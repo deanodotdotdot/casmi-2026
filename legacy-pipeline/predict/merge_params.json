@@ -1,0 +1,912 @@
+{
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+    "[M+H]+": 1.0,
+    "[M-H]-": 1.0,
+    "[M+NH4]+": 0.4,
+    "[M+CH2O2-H]-": 0.3,
+    "[M-2H2O+H]+": 0.3,
+    "[M+Na]+": 0.2,
+    "[M+K]+": 0.2,
+    "[M+Cl]-": 0.2,
+    "[M-H2O+H]+": 0.2,
+    "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0,
+  "variants": {
+    "merge": {
+      "submission": "S0",
+      "tiers": "AB",
+      "library": true,
+      "order": "ranker"
+    },
+    "merge_tierA": {
+      "submission": "S1",
+      "tiers": "A",
+      "library": true,
+      "order": "ranker"
+    },
+    "merge_nolib": {
+      "submission": "S3",
+      "tiers": "AB",
+      "library": false,
+      "order": "ranker"
+    },
+    "merge_random": {
+      "submission": "S2",
+      "tiers": "A",
+      "library": true,
+      "order": "random",
+      "seed": 0,
+      "fill_seed": 1
+    },
+    "merge_prior": {
+      "submission": "S4",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0
+    },
+    "merge_rerank": {
+      "submission": "S5",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model.json",
+        "top": 100,
+        "variant": "A"
+      }
+    },
+    "merge_rerank_example": {
+      "submission": "merge_rerank + example (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_example.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "example"
+        ]
+      }
+    },
+    "merge_rerank_analogue": {
+      "submission": "merge_rerank + analogue (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_analogue.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "analogue"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_mist": {
+      "submission": "merge_rerank + mist (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_mist.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "mist"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-mist",
+            "local": "build/rankers/mist/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_frag2": {
+      "submission": "merge_rerank + frag2 (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_frag2.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "frag2"
+        ]
+      }
+    },
+    "merge_rerank_frag2_glacier": {
+      "submission": "merge_rerank + frag2+glacier (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_frag2_glacier.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined4": {
+      "submission": "merge_rerank + frag2+glacier+analogue+mist (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined4.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "mist"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-mist",
+            "local": "build/rankers/mist/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3": {
+      "submission": "merge_rerank + frag2+glacier+analogue (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup": {
+      "submission": "merge_rerank + frag2+glacier+analogue (rankers/README.md; rankers-regroup2: combined3_regroup_keep_800)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_frag2_analogue_regroup": {
+      "submission": "merge_rerank + frag2+analogue (rankers/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_frag2_analogue_regroup.json",
+        "top": 100,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "analogue"
+        ]
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_top300": {
+      "submission": "merge_rerank + frag2+glacier+analogue (rankers/README.md); scope: S4's first 300, GLACIER's first 100 (results/rankers/scope/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_top300.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300": {
+      "submission": "merge_rerank + frag2+glacier+analogue (rankers/README.md), trained with tier 2's regrouped lists (resample, weight share 0.20); scope: S4's first 300, GLACIER's first 100 (results/rankers/scope/README.md)",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct": {
+      "submission": "Submitted on the user's decision of 3 November 2026 (as a platform sanity check of the structure-prior scorer path and a candidate for the finals, read as a sanity check and not as a selector; results/rankers/poolprior/README.md, 'The submission'): S1's recipe, merge_rerank + frag2+glacier+analogue (rankers/README.md), trained with tier 2's regrouped lists (resample, weight share 0.20), scope S4's first 300 and GLACIER's first 100 (results/rankers/scope/README.md), plus the 22 poolstruct columns (predict/scorers/poolstruct.py: NP-likeness with its rank, z and gap, the SA score, counts and ratios of the candidate's own structure); the trees rerank_model_combined3_regroup_top300_poolstruct.json, md5 e6096eb05176ecee6cea62aab70e0080, trained on branch rankers-poolprior (1c95ac6), on main since c3324c9. Dev reading against S1: expected board +0.0089 [+0.0035, +0.0146] at p2B 0.2; CASMI 2022 held-out read on 392 new molecules +0.031 [+0.017, +0.045]. Both under the board's 0.03 noise floor.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1": {
+      "submission": "Submitted on the user's authorization of 6 November 2026 (kernel v20, submission 58064031, public 0.420: the best public score, so the champion by POLICY.md's rule; results/kaggle/README.md, 'The reading of 6 November 2026'): the v16 variant with the trees rerank_model_combined3_regroup_top300_poolstruct_t1.json, gap-crossfit2's recipe with no fold held out (rankers/gap_final/fit.py): the same 92 columns and setting fitted on tier 2 plus the 609 GLACIER-clean would-be A and B tier-1 dev molecules, the regrouped lists' share of the class-2 weight held at 0.2, 720 rounds, 8 threads. No dev reading of its own (it trained on the dev molecules); the cross-fit of results/gap/crossfit2 was its estimate: expected board +0.017 [+0.010, +0.024] at p2B 0.2; the board read +0.016 over v16's 0.404, under its 0.03 noise floor. The final slice has not been read.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_conjugate_exchange": {
+      "submission": "Development candidate: fixed C3 round11 conjugate_exchange; results/c3_round11/README.md. No Kaggle submission of this method.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2,
+            5,
+            10
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true,
+          "edit_combinations": "conjugate_exchange"
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_exchange": {
+      "submission": "Development candidate: fixed C3 round11 mass_exchange; results/c3_round11/README.md. No Kaggle submission of this method.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2,
+            5,
+            10
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true,
+          "relative_selection": "mass_feasible",
+          "edit_combinations": "conjugate_exchange"
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_backfill": {
+      "submission": "Development candidate: fixed C3 round11 mass_backfill; results/c3_round11/README.md. No Kaggle submission of this method.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2,
+            5,
+            10
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true,
+          "relative_selection": "mass_feasible_if_empty"
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_exchange_backfill": {
+      "submission": "Development candidate: fixed C3 round11 mass_exchange_backfill; results/c3_round11/README.md. No Kaggle submission of this method.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2,
+            5,
+            10
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true,
+          "relative_selection": "mass_feasible_if_empty",
+          "edit_combinations": "conjugate_exchange"
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_exchange_single": {
+      "submission": "Development candidate: fixed C3 round11 mass_exchange_single; results/c3_round11/README.md. No Kaggle submission of this method.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true,
+          "relative_selection": "mass_feasible",
+          "edit_combinations": "conjugate_exchange"
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_feasible": {
+      "submission": "Development candidate: v20 plus the mass-feasible class-3 channel, 20 precursor-compatible relatives from depth 1000, 300 candidates, frozen channel_c3 model, slots 2/5/10 at P >= 0.02. Evidence: results/c3_followups/README.md. Persisted at the user's request; no Kaggle score for this variant.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2,
+            5,
+            10
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true,
+          "relative_selection": "mass_feasible",
+          "analogue_depth": 1000
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup": {
+      "submission": "The rollup (the user's instruction of 6 November 2026: everything with a positive dev board delta in one submission): the champion's variant (kernel v20, public 0.420) with the trees rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json (rankers/rollup/fit.py): its recipe (tier 2 plus the 609 GLACIER-clean would-be A and B dev molecules, the regrouped lists at 0.2 of the class-2 weight, 720 rounds, 8 threads) on its 92 columns plus glacier2's 17, isdb's 7 and adductfit's 23, with monotone constraints on the columns whose direction tier 2 supports, five seeds averaged. No dev reading of its own (it trained on the dev molecules); results/rollup/crossfit.json (the same recipe cross-fitted on gap-crossfit2's folds, against gap-crossfit2) is its estimate.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct",
+          "glacier2",
+          "isdb",
+          "adductfit"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-isdb",
+            "local": "build/rankers/isdb/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_poolstruct_class3_c3": {
+      "submission": "NOT A SUBMISSION CANDIDATE: do not submit (results/rankers/class3/README.md). The base variant merge_rerank_combined3_regroup_top300_poolstruct with the class-3 channel (predict/class3/: candidates edited from the analogue search's library relatives, inserted at slots [2, 5, 10] after the pool's leader when the channel's P reaches 0.02). Adopted by its pre-registered rule on tier 1's dev set (results/rankers/class3/read_c3.json): extended board +0.0084 [+0.0065, +0.0105] at p3 0.3 and p2B 0.2, class 3 +0.0446 over the dev set, the cost class 1 -0.0055, would-be A -0.0054, would-be B -0.0085, regrouped -0.012; all of the class-3 gain is on would-be-A molecules read under the class-3 condition (+0.0944), the gnps class-3 proxy gains +0.0051 and with it as the class-3 term the board is -0.0035 [-0.0050, -0.0019]. Whether the hidden test's class 3 resembles either is unknown: submissions are the user's decision.",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_poolstruct.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "poolstruct"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        },
+        "class3": {
+          "model": "class3/channel_c3.json",
+          "slots": [
+            2,
+            5,
+            10
+          ],
+          "threshold": 0.02,
+          "gate_library": false,
+          "relatives": 20,
+          "max_candidates": 300,
+          "pairs": true
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    },
+    "merge_rerank_combined3_regroup_top300_glacier2": {
+      "submission": "NOT A SUBMISSION CANDIDATE: do not submit (results/rankers/glacier2/README.md). Registered only because its pre-registered stacked-test rule adopted it, by a noise-sized margin: expected board +0.0040 [+0.0001, +0.0083] at p2B 0.2, about a seventh of the board's 0.03 noise floor, all of it on dev molecules whose spectra glacier2 reads exactly as glacier does; tier 2's out-of-fold class 2 falls -0.0123 [-0.0246, +0.0000]; its [M+K]+ column runs the [M+K]+ adduct conditioning the checkpoint never trained (AUC 0.57 alone). The finals stay S1 and combined3 (docs/session_handoff_2026-11-03.md). What it is: merge_rerank + frag2+glacier+analogue (rankers/README.md), trained with tier 2's regrouped lists (resample, weight share 0.20); scope: S4's first 300, GLACIER's first 100 (results/rankers/scope/README.md); with glacier2 (GLACIER at a fixed 35 eV for the negative spectra, as the [M+H]+ simulation moved by -2 protons, and for [M+K]+), scorers frag2, glacier, analogue, glacier2",
+      "tiers": "AB",
+      "library": true,
+      "order": "prior",
+      "prior_weight": 0.15,
+      "window_ppm_A": 10.0,
+      "rerank": {
+        "model": "rerank_model_combined3_regroup_top300_glacier2.json",
+        "top": 300,
+        "variant": "A",
+        "extra": [
+          "frag2",
+          "glacier",
+          "analogue",
+          "glacier2"
+        ],
+        "keep": 350,
+        "scorer_extra": {
+          "glacier_top_positions": 100
+        }
+      },
+      "kaggle": {
+        "datasets": [
+          {
+            "slug": "mass-spec-glacier",
+            "local": "build/rankers/glacier/kaggle_dataset"
+          },
+          {
+            "slug": "mass-spec-analogue",
+            "local": "build/rankers/analogue/kaggle_dataset"
+          }
+        ],
+        "gpu": false,
+        "pip": []
+      }
+    }
+  },
+  "provenance": {
+    "decided": "docs/merge_build.md, section 0 (the user's decisions of 29 October 2026)",
+    "cutoff": "results/merge/experiments.json, sweeps.H['library mean + S1 adduct weights']['R1|20/40/40'].params.c: the tier-2 choice at the 20/40/40 mix (0.65 at the even mix)",
+    "library_score": "results/merge/experiments.json, sweeps.B ('library mean'): a hit's score is the mean over the query spectra with a visible same-adduct row of it of each spectrum's best cosine",
+    "library_ppm": "predict.search.PPM_LIBRARY, the anchors' library window",
+    "window_ppm": "results/merge/tierb/README.md, T5: 10 ppm paid on tier A alone and not on tier A plus B",
+    "fill_ppm": "docs/merge_experiments.md, section 1, step 5",
+    "tier_prior": "results/merge/tierb/README.md, T4 (c) and T4b: tier-B scores multiplied by 0.6 before the sort",
+    "combine": "results/merge/experiments.json, secondary.S1: the adduct-weighted mean over the molecule's spectra",
+    "adduct_weights": "results/merge/experiments.json, secondary.S1.weights (the JSON is authoritative)",
+    "default_adduct_weight": "docs/merge_build.md, section 1, step 5: an adduct outside the table gets weight 1.0 and a log line",
+    "variants": "docs/merge_build.md, section 0, table of the four submissions, and section 1, step 9; merge_prior (S4): docs/merge_prior.md",
+    "prior_weight": "merge_prior: results/merge/prior.json, method.lambda: the tier-2 choice at the 20/40/40 mix on the reading of the method (tier A at 10 ppm, tier B at 5 ppm), benchmark/merge_prior.py; the even mix chooses 0.20 at a tier-2 difference below 0.00001",
+    "window_ppm_A": "merge_prior: results/merge/prior.json, method.window: the fill fix of docs/merge_prior.md, item 1 (S0's 10 ppm tier-A fill scored inside the order)",
+    "rerank": "merge_rerank (S5): docs/merge_reranker.md; S4's side (prior_weight, window_ppm_A) and order read to its first 100 keys, re-ranked by the gradient-boosted trees of predict/rerank_model.json; the variant chosen on tier 2 by benchmark/merge_rerank.py (results/merge/reranker.json)",
+    "pop": "merge_prior: docs/merge_prior.md, item 1: log1p(pmid_count) + log1p(patent_count) of the candidate's pool row (predict.merge.PoolCounts), z over the whole window (predict.merge.standardise)"
+  }
+}

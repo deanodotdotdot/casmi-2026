@@ -1,0 +1,501 @@
+{
+ "what": "The champion's five GLACIER feature tables recomputed on the remote with its own simulation cache, compared with the laptop-built tables (build/rankers/glacier/laptop_2026-11-03/)",
+ "date": "2026-11-05",
+ "commit_at_start": "9004b45a683d2f5b33001cd56b35fc29393853ff",
+ "environment": {
+  "GLACIER_SIM_CACHE": "build/rankers/glacier/sim_cache_remote",
+  "cwd": "~/mass-spec"
+ },
+ "commands": [
+  {
+   "command": ".venv/bin/python -I rankers/score.py --scorer glacier --top 300 --glacier-top 100 --tier 1",
+   "seconds": 2334
+  },
+  {
+   "command": ".venv/bin/python -I rankers/score.py --scorer glacier --top 300 --glacier-top 100 --tier 1 --retier",
+   "seconds": 29
+  },
+  {
+   "command": ".venv/bin/python -I rankers/score.py --scorer glacier --top 300 --glacier-top 100 --tier 1 --retier --variant resample",
+   "seconds": 23
+  },
+  {
+   "command": ".venv/bin/python -I rankers/score.py --scorer glacier --top 300 --glacier-top 100 --tier 2 --molecules build/rankers/regroup/dev_glacier_clean.txt",
+   "seconds": 414
+  },
+  {
+   "command": ".venv/bin/python -I rankers/score.py --scorer glacier --top 300 --glacier-top 100 --tier 2 --retier --variant resample --molecules build/rankers/regroup/dev_glacier_clean.txt",
+   "seconds": 36
+  }
+ ],
+ "exit_code": 0,
+ "comparison_script": "results/bootstrap/glacier_tables_compare.py",
+ "differ_definition": "NaN-aware: a value differs when exactly one side is NaN, or both are finite and unequal; max_abs_diff over rows finite on both sides",
+ "tables": {
+  "t1_top300": {
+   "sidecar": {
+    "rows": {
+     "laptop": 3858335,
+     "remote": 3858335,
+     "same": true
+    },
+    "molecules": {
+     "laptop": 2634,
+     "remote": 2634,
+     "same": true
+    },
+    "conditions": {
+     "laptop": [
+      "class1",
+      "class1_k1",
+      "class1_k3",
+      "class1_k10",
+      "class2"
+     ],
+     "remote": [
+      "class1",
+      "class1_k1",
+      "class1_k3",
+      "class1_k10",
+      "class2"
+     ],
+     "same": true
+    },
+    "scope": {
+     "laptop": {
+      "top": 300,
+      "processes": 4,
+      "glacier_sim_cache": "build/rankers/scope/sim_cache",
+      "glacier_top_positions": 100
+     },
+     "remote": {
+      "top": 300,
+      "processes": 32,
+      "glacier_sim_cache": "build/rankers/glacier/sim_cache_remote",
+      "glacier_top_positions": 100
+     },
+     "same_apart_from": [
+      "glacier_sim_cache",
+      "processes"
+     ],
+     "same": true
+    },
+    "all_same": true
+   },
+   "same_row_keys": true,
+   "rows": 3858335,
+   "columns": {
+    "glacier_cos": {
+     "differ_share": 0.271752,
+     "differ_rows": 1048509,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.061886586248874664
+    },
+    "glacier_cos_max": {
+     "differ_share": 0.271597,
+     "differ_rows": 1047913,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.061886586248874664
+    },
+    "glacier_cos_rank": {
+     "differ_share": 0.02567,
+     "differ_rows": 99044,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 28.0
+    },
+    "glacier_cos_gap": {
+     "differ_share": 0.30184,
+     "differ_rows": 1164600,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.06440708041191101
+    },
+    "glacier_cos_z": {
+     "differ_share": 0.307651,
+     "differ_rows": 1187019,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 3.1513683795928955
+    },
+    "glacier_n": {
+     "differ_share": 0.0,
+     "differ_rows": 0,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.0
+    },
+    "glacier_na_cos": {
+     "differ_share": 0.030677,
+     "differ_rows": 118364,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.05733070522546768
+    }
+   }
+  },
+  "t1_retier_top300": {
+   "sidecar": {
+    "rows": {
+     "laptop": 98908,
+     "remote": 98908,
+     "same": true
+    },
+    "molecules": {
+     "laptop": 334,
+     "remote": 334,
+     "same": true
+    },
+    "conditions": {
+     "laptop": [
+      "class2"
+     ],
+     "remote": [
+      "class2"
+     ],
+     "same": true
+    },
+    "scope": {
+     "laptop": {
+      "top": 300,
+      "processes": 4,
+      "glacier_sim_cache": "build/rankers/scope/sim_cache",
+      "glacier_top_positions": 100
+     },
+     "remote": {
+      "top": 300,
+      "processes": 32,
+      "glacier_sim_cache": "build/rankers/glacier/sim_cache_remote",
+      "glacier_top_positions": 100
+     },
+     "same_apart_from": [
+      "glacier_sim_cache",
+      "processes"
+     ],
+     "same": true
+    },
+    "all_same": true
+   },
+   "same_row_keys": true,
+   "rows": 98908,
+   "columns": {
+    "glacier_cos": {
+     "differ_share": 0.281292,
+     "differ_rows": 27822,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.026286814361810684
+    },
+    "glacier_cos_max": {
+     "differ_share": 0.281049,
+     "differ_rows": 27798,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.028271976858377457
+    },
+    "glacier_cos_rank": {
+     "differ_share": 0.02842,
+     "differ_rows": 2811,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 21.0
+    },
+    "glacier_cos_gap": {
+     "differ_share": 0.304131,
+     "differ_rows": 30081,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.02744579315185547
+    },
+    "glacier_cos_z": {
+     "differ_share": 0.309196,
+     "differ_rows": 30582,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 2.1179169416427612
+    },
+    "glacier_n": {
+     "differ_share": 0.0,
+     "differ_rows": 0,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.0
+    },
+    "glacier_na_cos": {
+     "differ_share": 0.061259,
+     "differ_rows": 6059,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.05733070522546768
+    }
+   }
+  },
+  "t1_retier_resample_top300": {
+   "sidecar": {
+    "rows": {
+     "laptop": 98908,
+     "remote": 98908,
+     "same": true
+    },
+    "molecules": {
+     "laptop": 334,
+     "remote": 334,
+     "same": true
+    },
+    "conditions": {
+     "laptop": [
+      "class2"
+     ],
+     "remote": [
+      "class2"
+     ],
+     "same": true
+    },
+    "scope": {
+     "laptop": {
+      "top": 300,
+      "processes": 4,
+      "glacier_sim_cache": "build/rankers/scope/sim_cache",
+      "glacier_top_positions": 100
+     },
+     "remote": {
+      "top": 300,
+      "processes": 32,
+      "glacier_sim_cache": "build/rankers/glacier/sim_cache_remote",
+      "glacier_top_positions": 100
+     },
+     "same_apart_from": [
+      "glacier_sim_cache",
+      "processes"
+     ],
+     "same": true
+    },
+    "all_same": true
+   },
+   "same_row_keys": true,
+   "rows": 98908,
+   "columns": {
+    "glacier_cos": {
+     "differ_share": 0.281302,
+     "differ_rows": 27823,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.026286814361810684
+    },
+    "glacier_cos_max": {
+     "differ_share": 0.281069,
+     "differ_rows": 27800,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.028271976858377457
+    },
+    "glacier_cos_rank": {
+     "differ_share": 0.02842,
+     "differ_rows": 2811,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 21.0
+    },
+    "glacier_cos_gap": {
+     "differ_share": 0.304465,
+     "differ_rows": 30114,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.02744579315185547
+    },
+    "glacier_cos_z": {
+     "differ_share": 0.309196,
+     "differ_rows": 30582,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 2.1179169416427612
+    },
+    "glacier_n": {
+     "differ_share": 0.0,
+     "differ_rows": 0,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.0
+    },
+    "glacier_na_cos": {
+     "differ_share": 0.061259,
+     "differ_rows": 6059,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.05733070522546768
+    }
+   }
+  },
+  "t2_top300": {
+   "sidecar": {
+    "rows": {
+     "laptop": 996532,
+     "remote": 996532,
+     "same": true
+    },
+    "molecules": {
+     "laptop": 699,
+     "remote": 699,
+     "same": true
+    },
+    "conditions": {
+     "laptop": [
+      "class1",
+      "class1_k1",
+      "class1_k3",
+      "class1_k10",
+      "class2"
+     ],
+     "remote": [
+      "class1",
+      "class1_k1",
+      "class1_k3",
+      "class1_k10",
+      "class2"
+     ],
+     "same": true
+    },
+    "scope": {
+     "laptop": {
+      "top": 300,
+      "processes": 4,
+      "glacier_sim_cache": "build/rankers/scope/sim_cache",
+      "molecules_file": "build/rankers/regroup/dev_glacier_clean.txt",
+      "glacier_top_positions": 100
+     },
+     "remote": {
+      "top": 300,
+      "processes": 32,
+      "glacier_sim_cache": "build/rankers/glacier/sim_cache_remote",
+      "molecules_file": "build/rankers/regroup/dev_glacier_clean.txt",
+      "glacier_top_positions": 100
+     },
+     "same_apart_from": [
+      "glacier_sim_cache",
+      "processes"
+     ],
+     "same": true
+    },
+    "all_same": true
+   },
+   "same_row_keys": true,
+   "rows": 996532,
+   "columns": {
+    "glacier_cos": {
+     "differ_share": 0.178141,
+     "differ_rows": 177523,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.04684525728225708
+    },
+    "glacier_cos_max": {
+     "differ_share": 0.177749,
+     "differ_rows": 177133,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.04684525728225708
+    },
+    "glacier_cos_rank": {
+     "differ_share": 0.017044,
+     "differ_rows": 16985,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 15.0
+    },
+    "glacier_cos_gap": {
+     "differ_share": 0.195409,
+     "differ_rows": 194731,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.04684525728225708
+    },
+    "glacier_cos_z": {
+     "differ_share": 0.196554,
+     "differ_rows": 195872,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 3.316624879837036
+    },
+    "glacier_n": {
+     "differ_share": 0.0,
+     "differ_rows": 0,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.0
+    },
+    "glacier_na_cos": {
+     "differ_share": 0.048615,
+     "differ_rows": 48446,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.03003918193280697
+    }
+   }
+  },
+  "t2_retier_resample_top300": {
+   "sidecar": {
+    "rows": {
+     "laptop": 194849,
+     "remote": 194849,
+     "same": true
+    },
+    "molecules": {
+     "laptop": 682,
+     "remote": 682,
+     "same": true
+    },
+    "conditions": {
+     "laptop": [
+      "class2"
+     ],
+     "remote": [
+      "class2"
+     ],
+     "same": true
+    },
+    "scope": {
+     "laptop": {
+      "top": 300,
+      "processes": 4,
+      "glacier_sim_cache": "build/rankers/scope/sim_cache",
+      "molecules_file": "build/rankers/regroup/dev_glacier_clean.txt",
+      "glacier_top_positions": 100
+     },
+     "remote": {
+      "top": 300,
+      "processes": 32,
+      "glacier_sim_cache": "build/rankers/glacier/sim_cache_remote",
+      "molecules_file": "build/rankers/regroup/dev_glacier_clean.txt",
+      "glacier_top_positions": 100
+     },
+     "same_apart_from": [
+      "glacier_sim_cache",
+      "processes"
+     ],
+     "same": true
+    },
+    "all_same": true
+   },
+   "same_row_keys": true,
+   "rows": 194849,
+   "columns": {
+    "glacier_cos": {
+     "differ_share": 0.17842,
+     "differ_rows": 34765,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.04684525728225708
+    },
+    "glacier_cos_max": {
+     "differ_share": 0.177994,
+     "differ_rows": 34682,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.04684525728225708
+    },
+    "glacier_cos_rank": {
+     "differ_share": 0.017049,
+     "differ_rows": 3322,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 15.0
+    },
+    "glacier_cos_gap": {
+     "differ_share": 0.195213,
+     "differ_rows": 38037,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.04684525728225708
+    },
+    "glacier_cos_z": {
+     "differ_share": 0.196398,
+     "differ_rows": 38268,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 3.316624879837036
+    },
+    "glacier_n": {
+     "differ_share": 0.0,
+     "differ_rows": 0,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.0
+    },
+    "glacier_na_cos": {
+     "differ_share": 0.048258,
+     "differ_rows": 9403,
+     "nan_mismatch_rows": 0,
+     "max_abs_diff": 0.03003918193280697
+    }
+   }
+  }
+ }
+}

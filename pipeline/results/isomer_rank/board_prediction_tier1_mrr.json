@@ -1,0 +1,72 @@
+{
+ "what": "the public-board prediction for tier 1 alone with the weights chosen by MRR@25 (the `mrr` variant), written before its submission; the submission separates the weight change from tier 3's fragment and analogue terms",
+ "date": "2026-11-13",
+ "pipeline": "tier 1: sim67, a 2.0887, lambda 0.5, b 70 (pipeline/isomer_rank/weights.py TIER1 since ba5e571); no fragment or analogue term; everything else as notebook versions 8 and 9",
+ "board_readings": {
+  "notebook_version_8": {
+   "public_score": 0.348,
+   "pipeline": "tier 1, sim67, a 2.0887, lambda 0.0143, b 24.8251"
+  },
+  "notebook_version_9": {
+   "public_score": 0.371,
+   "pipeline": "tier 3 on these tier-1 weights"
+  }
+ },
+ "readings": {
+  "source": "pipeline/results/isomer_rank/evaluation_refit.json, the external check: the shipped weights of notebook version 8 against `mrr`, paired by molecule, board-like",
+  "casmi2022_transfer_all": {
+   "molecules": 468,
+   "before": 0.343,
+   "after": 0.357,
+   "difference": 0.014,
+   "interval": [
+    0.001,
+    0.028
+   ]
+  },
+  "casmi2022_transfer_never_seen_no_reference_left": {
+   "molecules": 373,
+   "before": 0.232,
+   "after": 0.247,
+   "difference": 0.015,
+   "interval": [
+    -0.001,
+    0.03
+   ]
+  },
+  "casmi2022_transfer_never_seen_pubchem_only": {
+   "molecules": 201,
+   "difference": 0.052,
+   "interval": [
+    0.029,
+    0.078
+   ]
+  },
+  "tier3_against_mrr_never_seen_no_reference_left": {
+   "molecules": 373,
+   "difference": 0.053,
+   "source": "evaluation_fragments.json and evaluation_analogues.json: +0.019 and +0.034"
+  }
+ },
+ "method": [
+  "On CASMI 2022 transfer's never-seen molecules without a reference the weight change read +0.015 of the whole change's +0.068 (22 %); tier 3's terms the other +0.053.",
+  "Tier 3 moved the board +0.023, a third of the stratum's +0.068. If the board followed each part in the same proportion, the weight change alone would give about +0.005: 0.353.",
+  "If instead the weights carried the board's whole gain and the terms none, 0.371; if the weights cost on the board (lambda 0.5 favours documented candidates, the hidden test may be less documented than assumed) and the terms carried more than the whole gain, below 0.348.",
+  "Central 0.355, range 0.33 to 0.37."
+ ],
+ "prediction": {
+  "central": 0.355,
+  "range": [
+   0.33,
+   0.37
+  ]
+ },
+ "outcome": {
+  "public_score": 0.328,
+  "submission": 58293714,
+  "date_utc": "2026-11-13 03:29",
+  "notebook_version": 10,
+  "code": "ba5e571",
+  "reading": "below the range, just under its low end: -0.020 against notebook version 8's 0.348 (the old tier-1 weights), where CASMI 2022 transfer's never-seen molecules with no reference spectrum left read +0.015. With tier 3's 0.371 on these weights (notebook version 9), the board splits the whole change: the weights -0.020, the fragment and analogue terms +0.043 (CASMI 2022's stratum: +0.015 and +0.053). The evidence terms transferred to the board at about their stratum reading; the weights chosen by MRR@25 on the development folds did not."
+ }
+}

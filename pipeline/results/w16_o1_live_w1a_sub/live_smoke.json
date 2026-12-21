@@ -1,0 +1,997 @@
+{
+ "schema": "w16_o1_live_smoke/v1",
+ "processes": 16,
+ "kaggle_dry_run": {
+  "fast_chem_native_path": "/home/dean/mass-spec/build/fast_chem/_fast_chem_native.so",
+  "w16_sub2_w1a_search": {
+   "bundle_files": [
+    "c3_placer_sub2_w1a_r1_rank13.json",
+    "c3_placer_gpu_p2_twohop_v2.pt",
+    "w15_ma1a_joint_rxn_ema.pt",
+    "routing_policy_v1.json"
+   ],
+   "zero_collisions": true,
+   "notebook_render_ok": true
+  },
+  "w16_sub2_w1a_search_rank23": {
+   "bundle_files": [
+    "c3_placer_sub2_w1a_r1_rank23.json",
+    "c3_placer_gpu_p2_twohop_v2.pt",
+    "w15_ma1a_joint_rxn_ema.pt",
+    "routing_policy_v1.json"
+   ],
+   "zero_collisions": true,
+   "notebook_render_ok": true
+  }
+ },
+ "molecules": {
+  "timsbench_plant_standards": [
+   "ev-054ce0e8ddfa13d8",
+   "ev-17db81917eaeb260",
+   "ev-2a7dad58ce8ed0e3",
+   "ev-5ed7aa394ac750f2",
+   "ev-d2220b60ee7a63d7"
+  ],
+  "enveda_natural_products": [
+   "ev-b4c8ebf4d228e8d1",
+   "ev-06df5c26fa65d7a6",
+   "ev-05f433c4bc2aa3fd",
+   "ev-0ab4723ab54606e3",
+   "ev-6ada7f91469f41a6"
+  ]
+ },
+ "bitexact_parity": {
+  "molecules": [
+   "ev-05f433c4bc2aa3fd",
+   "ev-06df5c26fa65d7a6",
+   "ev-0ab4723ab54606e3",
+   "ev-150592cf838108b6",
+   "ev-b4c8ebf4d228e8d1"
+  ],
+  "c3_placer_unset_vs_main_all_equal": true,
+  "c3_placer_unset_vs_main": {
+   "tables": {
+    "molecules.parquet": {
+     "rows": 5,
+     "equal": true,
+     "diff": {}
+    },
+    "ranked.parquet": {
+     "rows": 474,
+     "equal": true,
+     "diff": {}
+    }
+   },
+   "all_equal": true
+  },
+  "other_disabled_vs_sub1_all_equal": true,
+  "other_disabled_vs_sub1": {
+   "tables": {
+    "c3_generated_pool.parquet": {
+     "rows": 109,
+     "equal": true,
+     "diff": {}
+    },
+    "molecules.parquet": {
+     "rows": 5,
+     "equal": true,
+     "diff": {}
+    },
+    "ranked.parquet": {
+     "rows": 474,
+     "equal": true,
+     "diff": {}
+    }
+   },
+   "all_equal": true
+  }
+ },
+ "benchmark": {
+  "A_noref": {
+   "timsbench_plant_standards": {
+    "timing": {
+     "sub1_s": 294.7,
+     "sub2_r13_s": 341.4,
+     "peak_rss_gb": null
+    },
+    "sub1_twohop_r13": {
+     "n": 5,
+     "mrr": 1.0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "hit25": 1.0
+    },
+    "sub2_w1a_r13": {
+     "n": 5,
+     "mrr": 1.0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "hit25": 1.0
+    },
+    "sub2_w1a_r23": {
+     "n": 5,
+     "mrr": 1.0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "hit25": 1.0
+    },
+    "delta_mrr_r13_vs_sub1": 0.0,
+    "delta_mrr_r23_vs_sub1": 0.0,
+    "telemetry_sub2": {
+     "c3_placer_info": {
+      "schema": "c3_placer_live/v1",
+      "config": "/home/dean/mass-spec-w16-o1-live-w1a-sub/build/w16_o1_live_w1a_sub/bench_t5_e5/A_noref/timsbench_plant_standards/c3_cfg_sub2_r13.json",
+      "checkpoint": "/home/dean/mass-spec/build/w16_c3_sub1_live/c3_placer_gpu_p2_twohop_v2.pt",
+      "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+      "policy": {
+       "mode": "rank13_cal",
+       "theta": 0.2,
+       "gamma": 1.5,
+       "gamma1": 1.5,
+       "theta1": 0.85,
+       "kmax_top": 2,
+       "admit_gate": 0.0
+      },
+      "episode": {
+       "m_reach": 12,
+       "m_other": 12,
+       "n_known": 5,
+       "reach_order": "sp_neural"
+      },
+      "generators": [
+       "other",
+       "twohop"
+      ],
+      "timing_s": {
+       "load": 0.012,
+       "query_meta": 0.003,
+       "twohop_generate": 72.891,
+       "twohop_stage2": 24.0,
+       "other_generate": 30.011,
+       "other_stage2": 20.159,
+       "episodes": 0.013,
+       "w13c1": 0.404,
+       "anacross": 6.24,
+       "model": 0.015,
+       "placement": 0.004
+      },
+      "sp_pre_w13c1": {
+       "max_abs_shift": 1.0764722446765517e-14
+      },
+      "generator_info": {
+       "twohop": {
+        "pool": {
+         "n_parents": 513366,
+         "n_coconut": 419506,
+         "n_ref_only": 93860,
+         "n_spectra": 1153833,
+         "n_with_spectrum": 509968,
+         "n_protected_removed": 488,
+         "seconds": 68.1
+        },
+        "molecules": 5,
+        "beam_tasks": 5,
+        "workers": 4,
+        "rows": 107,
+        "raw_generated": 324,
+        "counts": {
+         "delta_pairs_available": 1287,
+         "intermediates": 309,
+         "generated_unique": 324
+        },
+        "emulation": true,
+        "known_keys_deleted_by_emulation": 0,
+        "molecules_skipped": {},
+        "timing_s": {
+         "pool": 68.3,
+         "retrieval": 0.63,
+         "h1_encode": 0.28,
+         "beam": 3.09,
+         "h2_rank": 0.57
+        },
+        "rows_scored": 107
+       },
+       "other": {
+        "policy_file": "/home/dean/mass-spec-w16-o1-live-w1a-sub/pipeline/results/w16_o5_adaptive_routing/routing_policy_v1.json",
+        "policy_name": "o5_routing_policy_v1_r50_oof_median",
+        "policy_source": "policy",
+        "molecules": 5,
+        "tier_counts": {
+         "SKIP": 4,
+         "STANDARD": 1,
+         "DEEP": 0,
+         "SHED": 0
+        },
+        "budget_plan": {
+         "n_queries": 5,
+         "n_skip": 4,
+         "n_standard": 1,
+         "n_deep": 0,
+         "n_shed": 0,
+         "routed_frac": 0.2,
+         "tier1_cands": 600,
+         "tier2_cands": 0,
+         "uniform_baseline_cands": 600,
+         "tier1_width_multiplier": 1.0,
+         "tier2_width_multiplier": 0.0,
+         "mean_routed_width_multiplier": 1.0,
+         "target_minutes": 150.0,
+         "projected_total_minutes": 1.2133,
+         "utilization_frac": 0.0081
+        },
+        "reused_parent_retrieval": true,
+        "routed_executed": 1,
+        "stopped_by_deadline": 0,
+        "rows": 12,
+        "counts": {
+         "brics_raw": 22,
+         "reach_twohop_raw": 54,
+         "backfill_raw": 307,
+         "r0_unique": 349,
+         "r0_kept": 120,
+         "r1_raw": 967,
+         "r1_kept": 150,
+         "t2_scored": 270,
+         "emitted": 12
+        },
+        "emulation": true,
+        "molecules_skipped": {},
+        "effective_ms_per_cand": 95.1,
+        "timing_s": {
+         "routing": 0.003,
+         "parents": 0.003,
+         "load_scorers": 4.127,
+         "search": 25.861,
+         "total": 30.004
+        },
+        "rows_scored": 12
+       }
+      },
+      "episodes": 5,
+      "molecules_moved": 0,
+      "rows_by_source": {
+       "known": 25,
+       "other": 8,
+       "reach1hop": 54,
+       "twohop": 57
+      },
+      "rows_placed": 0,
+      "mean_p_admit": 0.3362079650163651,
+      "w13c1_coverage": 1.0,
+      "anacross_coverage": 1.0,
+      "seconds": 153.78
+     },
+     "p_live_by_source": {
+      "known": {
+       "n": 25,
+       "mean": 0.15446,
+       "p50": 0.05696,
+       "p90": 0.35643,
+       "max": 0.87061
+      },
+      "other": {
+       "n": 8,
+       "mean": 0.00116,
+       "p50": 0.00121,
+       "p90": 0.00208,
+       "max": 0.00233
+      },
+      "reach1hop": {
+       "n": 54,
+       "mean": 0.00409,
+       "p50": 0.00043,
+       "p90": 0.00349,
+       "max": 0.14524
+      },
+      "twohop": {
+       "n": 57,
+       "mean": 0.00068,
+       "p50": 3e-05,
+       "p90": 0.00184,
+       "max": 0.00794
+      }
+     },
+     "w13c1_coverage": 1.0,
+     "anacross_coverage": 1.0
+    },
+    "rank1_harm_r13_vs_sub1": {
+     "n_harmed": 0,
+     "h_top1": 0.0,
+     "harmed_mols": []
+    },
+    "rank1_harm_r23_vs_sub1": {
+     "n_harmed": 0,
+     "h_top1": 0.0,
+     "harmed_mols": []
+    }
+   },
+   "enveda_natural_products": {
+    "timing": {
+     "sub1_s": 379.8,
+     "sub2_r13_s": 524.1,
+     "peak_rss_gb": null
+    },
+    "sub1_twohop_r13": {
+     "n": 5,
+     "mrr": 1.0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "hit25": 1.0
+    },
+    "sub2_w1a_r13": {
+     "n": 5,
+     "mrr": 1.0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "hit25": 1.0
+    },
+    "sub2_w1a_r23": {
+     "n": 5,
+     "mrr": 1.0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "hit25": 1.0
+    },
+    "delta_mrr_r13_vs_sub1": 0.0,
+    "delta_mrr_r23_vs_sub1": 0.0,
+    "telemetry_sub2": {
+     "c3_placer_info": {
+      "schema": "c3_placer_live/v1",
+      "config": "/home/dean/mass-spec-w16-o1-live-w1a-sub/build/w16_o1_live_w1a_sub/bench_t5_e5/A_noref/enveda_natural_products/c3_cfg_sub2_r13.json",
+      "checkpoint": "/home/dean/mass-spec/build/w16_c3_sub1_live/c3_placer_gpu_p2_twohop_v2.pt",
+      "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+      "policy": {
+       "mode": "rank13_cal",
+       "theta": 0.2,
+       "gamma": 1.5,
+       "gamma1": 1.5,
+       "theta1": 0.85,
+       "kmax_top": 2,
+       "admit_gate": 0.0
+      },
+      "episode": {
+       "m_reach": 12,
+       "m_other": 12,
+       "n_known": 5,
+       "reach_order": "sp_neural"
+      },
+      "generators": [
+       "other",
+       "twohop"
+      ],
+      "timing_s": {
+       "load": 0.017,
+       "query_meta": 0.003,
+       "twohop_generate": 109.928,
+       "twohop_stage2": 25.856,
+       "other_generate": 127.477,
+       "other_stage2": 15.887,
+       "episodes": 0.016,
+       "w13c1": 0.66,
+       "anacross": 5.226,
+       "model": 0.014,
+       "placement": 0.004
+      },
+      "sp_pre_w13c1": {
+       "max_abs_shift": 3.604202282841088e-15
+      },
+      "generator_info": {
+       "twohop": {
+        "pool": {
+         "n_parents": 513366,
+         "n_coconut": 419506,
+         "n_ref_only": 93860,
+         "n_spectra": 1153833,
+         "n_with_spectrum": 509968,
+         "n_protected_removed": 488,
+         "seconds": 80.3
+        },
+        "molecules": 5,
+        "beam_tasks": 5,
+        "workers": 4,
+        "rows": 101,
+        "raw_generated": 192,
+        "counts": {
+         "delta_pairs_available": 777,
+         "intermediates": 215,
+         "generated_unique": 192
+        },
+        "emulation": true,
+        "known_keys_deleted_by_emulation": 0,
+        "molecules_skipped": {},
+        "timing_s": {
+         "pool": 80.46,
+         "retrieval": 0.64,
+         "h1_encode": 0.26,
+         "beam": 27.72,
+         "h2_rank": 0.8
+        },
+        "rows_scored": 101
+       },
+       "other": {
+        "policy_file": "/home/dean/mass-spec-w16-o1-live-w1a-sub/pipeline/results/w16_o5_adaptive_routing/routing_policy_v1.json",
+        "policy_name": "o5_routing_policy_v1_r50_oof_median",
+        "policy_source": "policy",
+        "molecules": 5,
+        "tier_counts": {
+         "SKIP": 4,
+         "STANDARD": 1,
+         "DEEP": 0,
+         "SHED": 0
+        },
+        "budget_plan": {
+         "n_queries": 5,
+         "n_skip": 4,
+         "n_standard": 1,
+         "n_deep": 0,
+         "n_shed": 0,
+         "routed_frac": 0.2,
+         "tier1_cands": 600,
+         "tier2_cands": 0,
+         "uniform_baseline_cands": 600,
+         "tier1_width_multiplier": 1.0,
+         "tier2_width_multiplier": 0.0,
+         "mean_routed_width_multiplier": 1.0,
+         "target_minutes": 150.0,
+         "projected_total_minutes": 1.2133,
+         "utilization_frac": 0.0081
+        },
+        "reused_parent_retrieval": true,
+        "routed_executed": 1,
+        "stopped_by_deadline": 0,
+        "rows": 12,
+        "counts": {
+         "brics_raw": 260,
+         "reach_twohop_raw": 45,
+         "backfill_raw": 0,
+         "r0_unique": 302,
+         "r0_kept": 120,
+         "r1_raw": 5556,
+         "r1_kept": 150,
+         "t2_scored": 270,
+         "emitted": 12
+        },
+        "emulation": true,
+        "molecules_skipped": {},
+        "effective_ms_per_cand": 455.568,
+        "timing_s": {
+         "routing": 0.003,
+         "parents": 0.003,
+         "load_scorers": 4.169,
+         "search": 123.281,
+         "total": 127.469
+        },
+        "rows_scored": 12
+       }
+      },
+      "episodes": 5,
+      "molecules_moved": 0,
+      "rows_by_source": {
+       "known": 25,
+       "other": 12,
+       "reach1hop": 60,
+       "twohop": 49
+      },
+      "rows_placed": 0,
+      "mean_p_admit": 0.24975731819868088,
+      "w13c1_coverage": 1.0,
+      "anacross_coverage": 1.0,
+      "seconds": 285.12
+     },
+     "p_live_by_source": {
+      "known": {
+       "n": 25,
+       "mean": 0.17768,
+       "p50": 0.00041,
+       "p90": 0.83104,
+       "max": 0.96704
+      },
+      "other": {
+       "n": 12,
+       "mean": 0.00039,
+       "p50": 0.00042,
+       "p90": 0.00057,
+       "max": 0.00091
+      },
+      "reach1hop": {
+       "n": 60,
+       "mean": 0.00191,
+       "p50": 0.00033,
+       "p90": 0.00318,
+       "max": 0.03719
+      },
+      "twohop": {
+       "n": 49,
+       "mean": 0.00016,
+       "p50": 3e-05,
+       "p90": 0.00046,
+       "max": 0.00254
+      }
+     },
+     "w13c1_coverage": 1.0,
+     "anacross_coverage": 1.0
+    },
+    "rank1_harm_r13_vs_sub1": {
+     "n_harmed": 0,
+     "h_top1": 0.0,
+     "harmed_mols": []
+    },
+    "rank1_harm_r23_vs_sub1": {
+     "n_harmed": 0,
+     "h_top1": 0.0,
+     "harmed_mols": []
+    }
+   }
+  },
+  "B_tier3a": {
+   "timsbench_plant_standards": {
+    "timing": {
+     "sub1_s": 288.0,
+     "sub2_r13_s": 354.4,
+     "peak_rss_gb": null
+    },
+    "sub1_twohop_r13": {
+     "n": 5,
+     "mrr": 0.3,
+     "hit1": 0.2,
+     "hit3": 0.4,
+     "hit25": 0.4
+    },
+    "sub2_w1a_r13": {
+     "n": 5,
+     "mrr": 0.3,
+     "hit1": 0.2,
+     "hit3": 0.4,
+     "hit25": 0.4
+    },
+    "sub2_w1a_r23": {
+     "n": 5,
+     "mrr": 0.2,
+     "hit1": 0.0,
+     "hit3": 0.4,
+     "hit25": 0.4
+    },
+    "delta_mrr_r13_vs_sub1": 0.0,
+    "delta_mrr_r23_vs_sub1": -0.1,
+    "telemetry_sub2": {
+     "c3_placer_info": {
+      "schema": "c3_placer_live/v1",
+      "config": "/home/dean/mass-spec-w16-o1-live-w1a-sub/build/w16_o1_live_w1a_sub/bench_t5_e5/B_tier3a/timsbench_plant_standards/c3_cfg_sub2_r13.json",
+      "checkpoint": "/home/dean/mass-spec/build/w16_c3_sub1_live/c3_placer_gpu_p2_twohop_v2.pt",
+      "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+      "policy": {
+       "mode": "rank13_cal",
+       "theta": 0.2,
+       "gamma": 1.5,
+       "gamma1": 1.5,
+       "theta1": 0.85,
+       "kmax_top": 2,
+       "admit_gate": 0.0
+      },
+      "episode": {
+       "m_reach": 12,
+       "m_other": 12,
+       "n_known": 5,
+       "reach_order": "sp_neural"
+      },
+      "generators": [
+       "other",
+       "twohop"
+      ],
+      "timing_s": {
+       "load": 0.013,
+       "query_meta": 0.002,
+       "twohop_generate": 65.964,
+       "twohop_stage2": 23.066,
+       "other_generate": 50.692,
+       "other_stage2": 23.207,
+       "episodes": 0.014,
+       "w13c1": 0.595,
+       "anacross": 7.092,
+       "model": 0.016,
+       "placement": 0.004
+      },
+      "sp_pre_w13c1": {
+       "max_abs_shift": 7.087484359223222e-15
+      },
+      "generator_info": {
+       "twohop": {
+        "pool": {
+         "n_parents": 513366,
+         "n_coconut": 419506,
+         "n_ref_only": 93860,
+         "n_spectra": 1153833,
+         "n_with_spectrum": 509968,
+         "n_protected_removed": 488,
+         "seconds": 60.8
+        },
+        "molecules": 5,
+        "beam_tasks": 5,
+        "workers": 4,
+        "rows": 109,
+        "raw_generated": 328,
+        "counts": {
+         "delta_pairs_available": 1287,
+         "intermediates": 309,
+         "generated_unique": 328
+        },
+        "emulation": true,
+        "known_keys_deleted_by_emulation": 5,
+        "molecules_skipped": {},
+        "timing_s": {
+         "pool": 60.95,
+         "retrieval": 0.59,
+         "h1_encode": 0.27,
+         "beam": 3.52,
+         "h2_rank": 0.61
+        },
+        "rows_scored": 109
+       },
+       "other": {
+        "policy_file": "/home/dean/mass-spec-w16-o1-live-w1a-sub/pipeline/results/w16_o5_adaptive_routing/routing_policy_v1.json",
+        "policy_name": "o5_routing_policy_v1_r50_oof_median",
+        "policy_source": "policy",
+        "molecules": 5,
+        "tier_counts": {
+         "SKIP": 3,
+         "STANDARD": 2,
+         "DEEP": 0,
+         "SHED": 0
+        },
+        "budget_plan": {
+         "n_queries": 5,
+         "n_skip": 3,
+         "n_standard": 2,
+         "n_deep": 0,
+         "n_shed": 0,
+         "routed_frac": 0.4,
+         "tier1_cands": 600,
+         "tier2_cands": 0,
+         "uniform_baseline_cands": 600,
+         "tier1_width_multiplier": 1.0,
+         "tier2_width_multiplier": 0.0,
+         "mean_routed_width_multiplier": 1.0,
+         "target_minutes": 150.0,
+         "projected_total_minutes": 1.4266,
+         "utilization_frac": 0.0095
+        },
+        "reused_parent_retrieval": true,
+        "routed_executed": 2,
+        "stopped_by_deadline": 0,
+        "rows": 24,
+        "counts": {
+         "brics_raw": 29,
+         "reach_twohop_raw": 95,
+         "backfill_raw": 585,
+         "r0_unique": 610,
+         "r0_kept": 240,
+         "r1_raw": 1627,
+         "r1_kept": 300,
+         "t2_scored": 540,
+         "emitted": 24
+        },
+        "emulation": true,
+        "molecules_skipped": {},
+        "effective_ms_per_cand": 85.754,
+        "timing_s": {
+         "routing": 0.003,
+         "parents": 0.005,
+         "load_scorers": 4.165,
+         "search": 46.498,
+         "total": 50.682
+        },
+        "rows_scored": 24
+       }
+      },
+      "episodes": 5,
+      "molecules_moved": 2,
+      "rows_by_source": {
+       "known": 25,
+       "other": 17,
+       "reach1hop": 52,
+       "twohop": 58
+      },
+      "rows_placed": 2,
+      "mean_p_admit": 0.6526703298091888,
+      "w13c1_coverage": 1.0,
+      "anacross_coverage": 1.0,
+      "seconds": 170.7
+     },
+     "p_live_by_source": {
+      "known": {
+       "n": 25,
+       "mean": 0.09476,
+       "p50": 0.0155,
+       "p90": 0.33477,
+       "max": 0.59572
+      },
+      "other": {
+       "n": 17,
+       "mean": 0.00096,
+       "p50": 0.00074,
+       "p90": 0.00149,
+       "max": 0.0043
+      },
+      "reach1hop": {
+       "n": 52,
+       "mean": 0.00243,
+       "p50": 0.00036,
+       "p90": 0.00335,
+       "max": 0.07497
+      },
+      "twohop": {
+       "n": 58,
+       "mean": 0.02681,
+       "p50": 3e-05,
+       "p90": 0.00557,
+       "max": 0.86888
+      }
+     },
+     "w13c1_coverage": 1.0,
+     "anacross_coverage": 1.0
+    },
+    "rescued_highlights": {}
+   },
+   "enveda_natural_products": {
+    "timing": {
+     "sub1_s": 334.2,
+     "sub2_r13_s": 525.3,
+     "peak_rss_gb": null
+    },
+    "sub1_twohop_r13": {
+     "n": 5,
+     "mrr": 0.3,
+     "hit1": 0.2,
+     "hit3": 0.4,
+     "hit25": 0.4
+    },
+    "sub2_w1a_r13": {
+     "n": 5,
+     "mrr": 0.3,
+     "hit1": 0.2,
+     "hit3": 0.4,
+     "hit25": 0.4
+    },
+    "sub2_w1a_r23": {
+     "n": 5,
+     "mrr": 0.2,
+     "hit1": 0.0,
+     "hit3": 0.4,
+     "hit25": 0.4
+    },
+    "delta_mrr_r13_vs_sub1": 0.0,
+    "delta_mrr_r23_vs_sub1": -0.1,
+    "telemetry_sub2": {
+     "c3_placer_info": {
+      "schema": "c3_placer_live/v1",
+      "config": "/home/dean/mass-spec-w16-o1-live-w1a-sub/build/w16_o1_live_w1a_sub/bench_t5_e5/B_tier3a/enveda_natural_products/c3_cfg_sub2_r13.json",
+      "checkpoint": "/home/dean/mass-spec/build/w16_c3_sub1_live/c3_placer_gpu_p2_twohop_v2.pt",
+      "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+      "policy": {
+       "mode": "rank13_cal",
+       "theta": 0.2,
+       "gamma": 1.5,
+       "gamma1": 1.5,
+       "theta1": 0.85,
+       "kmax_top": 2,
+       "admit_gate": 0.0
+      },
+      "episode": {
+       "m_reach": 12,
+       "m_other": 12,
+       "n_known": 5,
+       "reach_order": "sp_neural"
+      },
+      "generators": [
+       "other",
+       "twohop"
+      ],
+      "timing_s": {
+       "load": 0.016,
+       "query_meta": 0.003,
+       "twohop_generate": 111.597,
+       "twohop_stage2": 25.052,
+       "other_generate": 156.82,
+       "other_stage2": 20.094,
+       "episodes": 0.018,
+       "w13c1": 0.681,
+       "anacross": 5.147,
+       "model": 0.015,
+       "placement": 0.004
+      },
+      "sp_pre_w13c1": {
+       "max_abs_shift": 7.15871806278301e-15
+      },
+      "generator_info": {
+       "twohop": {
+        "pool": {
+         "n_parents": 513366,
+         "n_coconut": 419506,
+         "n_ref_only": 93860,
+         "n_spectra": 1153833,
+         "n_with_spectrum": 509968,
+         "n_protected_removed": 488,
+         "seconds": 83.1
+        },
+        "molecules": 5,
+        "beam_tasks": 5,
+        "workers": 4,
+        "rows": 101,
+        "raw_generated": 195,
+        "counts": {
+         "delta_pairs_available": 777,
+         "intermediates": 215,
+         "generated_unique": 195
+        },
+        "emulation": true,
+        "known_keys_deleted_by_emulation": 5,
+        "molecules_skipped": {},
+        "timing_s": {
+         "pool": 83.32,
+         "retrieval": 0.72,
+         "h1_encode": 0.29,
+         "beam": 26.47,
+         "h2_rank": 0.74
+        },
+        "rows_scored": 101
+       },
+       "other": {
+        "policy_file": "/home/dean/mass-spec-w16-o1-live-w1a-sub/pipeline/results/w16_o5_adaptive_routing/routing_policy_v1.json",
+        "policy_name": "o5_routing_policy_v1_r50_oof_median",
+        "policy_source": "policy",
+        "molecules": 5,
+        "tier_counts": {
+         "SKIP": 3,
+         "STANDARD": 2,
+         "DEEP": 0,
+         "SHED": 0
+        },
+        "budget_plan": {
+         "n_queries": 5,
+         "n_skip": 3,
+         "n_standard": 2,
+         "n_deep": 0,
+         "n_shed": 0,
+         "routed_frac": 0.4,
+         "tier1_cands": 600,
+         "tier2_cands": 0,
+         "uniform_baseline_cands": 600,
+         "tier1_width_multiplier": 1.0,
+         "tier2_width_multiplier": 0.0,
+         "mean_routed_width_multiplier": 1.0,
+         "target_minutes": 150.0,
+         "projected_total_minutes": 1.4266,
+         "utilization_frac": 0.0095
+        },
+        "reused_parent_retrieval": true,
+        "routed_executed": 2,
+        "stopped_by_deadline": 0,
+        "rows": 24,
+        "counts": {
+         "brics_raw": 274,
+         "reach_twohop_raw": 95,
+         "backfill_raw": 678,
+         "r0_unique": 993,
+         "r0_kept": 240,
+         "r1_raw": 7660,
+         "r1_kept": 300,
+         "t2_scored": 540,
+         "emitted": 24
+        },
+        "emulation": true,
+        "molecules_skipped": {},
+        "effective_ms_per_cand": 281.756,
+        "timing_s": {
+         "routing": 0.003,
+         "parents": 0.004,
+         "load_scorers": 4.446,
+         "search": 152.349,
+         "total": 156.813
+        },
+        "rows_scored": 24
+       }
+      },
+      "episodes": 5,
+      "molecules_moved": 2,
+      "rows_by_source": {
+       "known": 25,
+       "other": 24,
+       "reach1hop": 60,
+       "twohop": 49
+      },
+      "rows_placed": 2,
+      "mean_p_admit": 0.589572149515152,
+      "w13c1_coverage": 1.0,
+      "anacross_coverage": 1.0,
+      "seconds": 319.49
+     },
+     "p_live_by_source": {
+      "known": {
+       "n": 25,
+       "mean": 0.0797,
+       "p50": 0.00063,
+       "p90": 0.3307,
+       "max": 0.79074
+      },
+      "other": {
+       "n": 24,
+       "mean": 0.0004,
+       "p50": 0.00037,
+       "p90": 0.00078,
+       "max": 0.00138
+      },
+      "reach1hop": {
+       "n": 60,
+       "mean": 0.00392,
+       "p50": 0.00075,
+       "p90": 0.00959,
+       "max": 0.05879
+      },
+      "twohop": {
+       "n": 49,
+       "mean": 0.03352,
+       "p50": 6e-05,
+       "p90": 0.00174,
+       "max": 0.96785
+      }
+     },
+     "w13c1_coverage": 1.0,
+     "anacross_coverage": 1.0
+    },
+    "rescued_highlights": {
+     "ev-b4c8ebf4d228e8d1": {
+      "sub1": {
+       "rank": 2,
+       "rr": 0.5,
+       "source": "c3_placer:twohop"
+      },
+      "sub2_r13": {
+       "rank": 2,
+       "rr": 0.5,
+       "source": "c3_placer:twohop"
+      },
+      "sub2_r23": {
+       "rank": 2,
+       "rr": 0.5,
+       "source": "twohop"
+      }
+     },
+     "ev-06df5c26fa65d7a6": {
+      "sub1": {
+       "rank": null,
+       "rr": 0.0,
+       "source": null
+      },
+      "sub2_r13": {
+       "rank": null,
+       "rr": 0.0,
+       "source": null
+      },
+      "sub2_r23": {
+       "rank": null,
+       "rr": 0.0,
+       "source": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "joint_mrr": {
+  "timsbench_plant_standards": {
+   "sub1_twohop_r13": 0.65,
+   "sub2_w1a_r13": 0.65,
+   "sub2_w1a_r23": 0.6,
+   "delta_r13_vs_sub1": 0.0,
+   "delta_r23_vs_sub1": -0.05
+  },
+  "enveda_natural_products": {
+   "sub1_twohop_r13": 0.65,
+   "sub2_w1a_r13": 0.65,
+   "sub2_w1a_r23": 0.6,
+   "delta_r13_vs_sub1": 0.0,
+   "delta_r23_vs_sub1": -0.05
+  }
+ },
+ "peak_rss_gb_max": null
+}

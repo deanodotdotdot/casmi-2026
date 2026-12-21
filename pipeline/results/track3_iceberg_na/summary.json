@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_iceberg_na",
+  "date_utc": "2026-12-02T05:55:30Z",
+  "branch": "exp-w3-iceberg-na",
+  "track": "track3",
+  "title": "Wave 3-A: Dedicated non-backfill [M+Na]+/[M+K]+ ICEBERG 2.1 forward channel",
+  "verdict": "DROP",
+  "hypothesis": "Adding a dedicated [M+Na]+/[M+K]+-only ICEBERG 2.1 timsTOF forward channel strictly on multi-adduct molecules that already have GLACIER v2 coverage (weight >= 0, 0% spectral-to-prior shrinkage, frozen priors) improves wave_d_s4_t1a on dev04 without hurting Enveda/TIMS Bench.",
+  "outcome": "DROP at 0 CU (0 CASMI reads). Audited dev04_cube: 742 multi-adduct Na/K molecules (732 dev04) with 76,180 uncached (SMILES, adduct) pairs (>10k CPU threshold; Colab L4 plan ~0.93 CU saved in colab_plan_dev04.json). Ran 0-CU 4-core CPU pilot scoring all 44 multi-adduct molecules on Enveda (35) + TIMS Bench (9). Although Na/K ICEBERG is orthogonal to GLACIER v2 (Spearman 0.3025 Enveda, 0.1148 TIMS Bench), its standalone accuracy is far too weak (pure MRR@25 0.1767 Enveda, 0.1380 TIMS Bench vs GLACIER v2 0.4990 / 0.4005 and wave_d_s4_t1a 0.8712 noref / 0.9242 twins on the same 44 molecules). Strict 5-fold OOF selected w=0.0 on 5/5 folds (both zscore and raw_centered); every positive weight strictly hurt (+0 better / -2 to -3 worse: w=0.10 has_na_k_with_mh noref -0.0119 [-0.0455, 0.0000], Enveda -0.0031; w=0.30 has_na_k_with_mh noref -0.0233 [-0.0574, 0.0000], TIMS Bench -0.0294). Full Colab GPU spend (~0.93 CU) is not warranted; keep ICEBERG 2.1 in backfill-only mode.",
+  "metrics": {
+    "cu_spent": 0.0,
+    "casmi_reads": 0,
+    "dev04_multi_adduct_na_k_mols": 732,
+    "dev04_uncached_multi_pairs": 76180,
+    "pilot_multi_adduct_mols": 44,
+    "enveda_pure_iceberg_na_mrr25": 0.1767,
+    "timsbench_pure_iceberg_na_mrr25": 0.138,
+    "enveda_spearman_vs_glacier": 0.3025,
+    "timsbench_spearman_vs_glacier": 0.1148,
+    "oof_selected_weight_all_5_folds": 0.0,
+    "oof_np04_noref_diff": 0.0,
+    "w010_has_na_k_with_mh_noref_diff": -0.0119,
+    "w010_enveda_noref_diff": -0.0031,
+    "w030_has_na_k_with_mh_noref_diff": -0.0233,
+    "w030_timsbench_noref_diff": -0.0294
+  },
+  "record_path": "pipeline/results/track3_iceberg_na/README.md",
+  "commit": "4db9a857e79098a303fd5581585360baa3f971dd",
+  "merged": false,
+  "notes": "Colab L4 dry-run plan saved at pipeline/results/track3_iceberg_na/colab_plan_dev04.json (not executed after decisive 0-CU Enveda+TIMS Bench pilot)."
+}

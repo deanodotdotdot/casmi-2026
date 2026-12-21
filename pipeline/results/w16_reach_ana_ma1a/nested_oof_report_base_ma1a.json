@@ -1,0 +1,3640 @@
+{
+  "schema_version": "w16_reach_ana_ma1a_nested_oof/v1",
+  "timestamp": "2026-12-07T20:48:22Z",
+  "elapsed_seconds": 1898.6,
+  "smoke": false,
+  "protocol": {
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "inner": "4-fold on the outer-training folds, cluster-disjoint (tau 0.72)",
+    "arms": {
+      "base": {
+        "schema": "v3_multicond",
+        "extra_features": []
+      },
+      "ma1a": {
+        "schema": "w16_v3_ma1a",
+        "extra_features": [
+          "ma1a_h2",
+          "ma1a_h1_bce",
+          "ma1a_h2_poolz",
+          "ma1a_h2_minus_known_top1",
+          "has_ma1a"
+        ]
+      }
+    },
+    "policy_grid": [
+      "shipped_v4_base_not1",
+      "mc_safe_not1_t2p70",
+      "mc_safe_not1_t2p60",
+      "mc_safe_not1_t2p55m12",
+      "mc_safe_not1_t2p50m15"
+    ],
+    "policy_selection": "m6_sub1_calibrated on dev_2_3 folds != f, inner-model probabilities",
+    "rank1_guard": "place 1 = shipped cv2_0492 place 1",
+    "max_generated_top25": 2,
+    "n_boards": 20,
+    "n_boot": 10000,
+    "base": {
+      "profile": "wave_d_s4_t1a_v2_t1c_reach_v4_shift_p59v2_fb_w13c1",
+      "subformula_ranker_weight": 0.0,
+      "combiner_v2_arm": "sweep_4ch_w30_h0",
+      "flare_v1": "NaN",
+      "t08": false,
+      "t35": false
+    },
+    "dev_cube": "/home/dean/mass-spec-6-513da9-ma1a-joint-rxn/build/w15_ma1a_lite/eval/dev04_cube_dev",
+    "truth_absent_queries_in_denominator": true
+  },
+  "pool_scores": {
+    "ma1a_pool_rows": 90642,
+    "ma1a_known_rows": 334208,
+    "anacross_rows": 0
+  },
+  "cv2_patch": {
+    "dev04_shortlist_rows": 334208,
+    "dev04_novels": {
+      "novel_rows": 294436,
+      "novel_rows_recalibrated": 294436
+    },
+    "boardsim_novels": {
+      "novel_rows": 93870,
+      "novel_rows_recalibrated": 93870
+    }
+  },
+  "boardsim_stats": {
+    "missing_fold": 0,
+    "records": 8000
+  },
+  "shipped_replay_parity": {
+    "records": 8000,
+    "max_abs_mrr_diff": 0.0,
+    "n_diff": 0,
+    "boardsim_per_stratum": {
+      "Class1_twins": 0.9024776874715198,
+      "Class2A_coconut": 0.7600299605555134,
+      "Class2B_unannot": 0.37943014230326017,
+      "Class3A_1hop": 0.01934308143547274,
+      "Class3B_cluster": 0.014317307692307692
+    },
+    "records_per_stratum": {
+      "Class1_twins": 0.9024776874715198,
+      "Class2A_coconut": 0.7600299605555134,
+      "Class2B_unannot": 0.37943014230326017,
+      "Class3A_1hop": 0.01934308143547274,
+      "Class3B_cluster": 0.014317307692307692
+    },
+    "boardsim_m6_sub1": 0.48560627316160065
+  },
+  "fit_stats": {
+    "episode_rows": 236237,
+    "episode_positives": 2796,
+    "episodes": 12619,
+    "rows_by_condition": {
+      "lao": 59170,
+      "class2b_masked_indb": 58963,
+      "cluster_out_072": 41458,
+      "lao_nearest_parent_out": 40438,
+      "cluster_out_065": 36208
+    },
+    "ma1a_episode_feature_means": {
+      "ma1a_h2": 0.89053,
+      "ma1a_h1_bce": -59.28306,
+      "ma1a_h2_poolz": -0.0,
+      "ma1a_h2_minus_known_top1": -0.01618,
+      "has_ma1a": 1.0
+    },
+    "ma1a_episode_rows_has_ma1a": 1.0,
+    "ma1a_outer0_logit_weights_extra": {
+      "ma1a_h2": 0.22279,
+      "ma1a_h1_bce": 0.0,
+      "ma1a_h2_poolz": 0.23382,
+      "ma1a_h2_minus_known_top1": 0.19813,
+      "has_ma1a": 0.0
+    }
+  },
+  "chosen_policies": {
+    "base_fold0": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.490949,
+        "mc_safe_not1_t2p70": 0.492005,
+        "mc_safe_not1_t2p60": 0.492625,
+        "mc_safe_not1_t2p55m12": 0.492683,
+        "mc_safe_not1_t2p50m15": 0.493955
+      }
+    },
+    "base_fold1": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.481808,
+        "mc_safe_not1_t2p70": 0.481939,
+        "mc_safe_not1_t2p60": 0.482247,
+        "mc_safe_not1_t2p55m12": 0.482341,
+        "mc_safe_not1_t2p50m15": 0.48267
+      }
+    },
+    "base_fold2": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.481655,
+        "mc_safe_not1_t2p70": 0.482114,
+        "mc_safe_not1_t2p60": 0.482576,
+        "mc_safe_not1_t2p55m12": 0.482572,
+        "mc_safe_not1_t2p50m15": 0.483269
+      }
+    },
+    "base_fold3": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.489056,
+        "mc_safe_not1_t2p70": 0.489426,
+        "mc_safe_not1_t2p60": 0.489801,
+        "mc_safe_not1_t2p55m12": 0.489742,
+        "mc_safe_not1_t2p50m15": 0.490123
+      }
+    },
+    "base_fold4": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.480334,
+        "mc_safe_not1_t2p70": 0.480718,
+        "mc_safe_not1_t2p60": 0.481467,
+        "mc_safe_not1_t2p55m12": 0.481758,
+        "mc_safe_not1_t2p50m15": 0.482182
+      }
+    },
+    "ma1a_fold0": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.490829,
+        "mc_safe_not1_t2p70": 0.491864,
+        "mc_safe_not1_t2p60": 0.492762,
+        "mc_safe_not1_t2p55m12": 0.493484,
+        "mc_safe_not1_t2p50m15": 0.493639
+      }
+    },
+    "ma1a_fold1": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.481579,
+        "mc_safe_not1_t2p70": 0.4817,
+        "mc_safe_not1_t2p60": 0.482146,
+        "mc_safe_not1_t2p55m12": 0.482174,
+        "mc_safe_not1_t2p50m15": 0.482502
+      }
+    },
+    "ma1a_fold2": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.481475,
+        "mc_safe_not1_t2p70": 0.481864,
+        "mc_safe_not1_t2p60": 0.482295,
+        "mc_safe_not1_t2p55m12": 0.482421,
+        "mc_safe_not1_t2p50m15": 0.482648
+      }
+    },
+    "ma1a_fold3": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.488939,
+        "mc_safe_not1_t2p70": 0.489275,
+        "mc_safe_not1_t2p60": 0.489455,
+        "mc_safe_not1_t2p55m12": 0.489577,
+        "mc_safe_not1_t2p50m15": 0.489705
+      }
+    },
+    "ma1a_fold4": {
+      "policy": "mc_safe_not1_t2p50m15",
+      "inner_m6_sub1": {
+        "shipped_v4_base_not1": 0.47983,
+        "mc_safe_not1_t2p70": 0.480118,
+        "mc_safe_not1_t2p60": 0.480885,
+        "mc_safe_not1_t2p55m12": 0.481047,
+        "mc_safe_not1_t2p50m15": 0.481808
+      }
+    }
+  },
+  "dev_2_3": {
+    "shipped_cv2_0492": {
+      "per_stratum": {
+        "Class1_twins": 0.9024776874715198,
+        "Class2A_coconut": 0.7600299605555134,
+        "Class2B_unannot": 0.37943014230326017,
+        "Class3A_1hop": 0.01934308143547274,
+        "Class3B_cluster": 0.014317307692307692
+      },
+      "m6_sub1": 0.48560627316160065,
+      "h_top1_indb": 0.0,
+      "overall": 0.43018466216117385
+    },
+    "rank1_flips_vs_shipped": {
+      "base": 0,
+      "ma1a": 0
+    },
+    "base_vs_shipped": {
+      "n_clusters": 468,
+      "n_records": 8000,
+      "n_boot": 10000,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.4306592643148083,
+          "base": 0.43018466216117374,
+          "delta": 0.0004746021536344926,
+          "ci95": [
+            -0.0006407271832509537,
+            0.003945572702400907
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.4942893348493965,
+          "base": 0.4938526140860322,
+          "delta": 0.0004367207633643185,
+          "ci95": [
+            -0.0006276492762455269,
+            0.003776225034218617
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.48604581524170093,
+          "base": 0.4856062731616005,
+          "delta": 0.0004395420801003978,
+          "ci95": [
+            -0.000627479491222651,
+            0.0037765121502662644
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.9025160646645018,
+          "base": 0.9024776874715194,
+          "delta": 3.83771929824972e-05,
+          "ci95": [
+            0.0,
+            0.00011980390070143732
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.7602065336603997,
+          "base": 0.7600299605555134,
+          "delta": 0.00017657310488627953,
+          "ci95": [
+            -3.458766375188198e-05,
+            0.000415443077941206
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.37967831789897266,
+          "base": 0.37943014230326017,
+          "delta": 0.0002481755957124965,
+          "ci95": [
+            -0.000307293841167161,
+            0.0006961239769529039
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.018244047619047618,
+          "base": 0.01934308143547274,
+          "delta": -0.0010990338164251212,
+          "ci95": [
+            -0.003907775363506507,
+            0.006815419474722377
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.018525462962962962,
+          "base": 0.014317307692307693,
+          "delta": 0.004208155270655269,
+          "ci95": [
+            2.6309363772232167e-05,
+            0.01647682803270079
+          ]
+        }
+      },
+      "overall": {
+        "cand": 0.4306592643148083,
+        "base": 0.43018466216117385,
+        "delta": 0.00047460215363442915,
+        "ci95": [
+          -0.0007129926393561728,
+          0.002623408968900655
+        ]
+      },
+      "h_top1_indb": {
+        "cand": 0.0,
+        "base": 0.0,
+        "delta": 0.0
+      },
+      "t1_harm_all": {
+        "cand": 0,
+        "base": 0
+      },
+      "mean_gen_in_top25": {
+        "cand": 0.61725,
+        "base": 1.13075
+      }
+    },
+    "ma1a_vs_shipped": {
+      "n_clusters": 468,
+      "n_records": 8000,
+      "n_boot": 10000,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.4303721158020938,
+          "base": 0.43018466216117374,
+          "delta": 0.00018745364092001776,
+          "ci95": [
+            -0.0009214421859520812,
+            0.0036141902000553098
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.4940137744955366,
+          "base": 0.4938526140860322,
+          "delta": 0.00016116040950440126,
+          "ci95": [
+            -0.0009004895125278726,
+            0.0034697080358067774
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.4857711678535985,
+          "base": 0.4856062731616005,
+          "delta": 0.00016489469199795512,
+          "ci95": [
+            -0.0008973368857706016,
+            0.003472188239096206
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.9025681479978352,
+          "base": 0.9024776874715194,
+          "delta": 9.046052631589419e-05,
+          "ci95": [
+            0.0,
+            0.00023523831192571619
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.7602223164886825,
+          "base": 0.7600299605555134,
+          "delta": 0.00019235593316913047,
+          "ci95": [
+            -2.0914134562699592e-05,
+            0.00043703779469043584
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.37977035311317797,
+          "base": 0.37943014230326017,
+          "delta": 0.00034021080991780694,
+          "ci95": [
+            -0.00026873277008524323,
+            0.0007643050763316538
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.017700569358178056,
+          "base": 0.01934308143547274,
+          "delta": -0.0016425120772946833,
+          "ci95": [
+            -0.004420938130107184,
+            0.006505751203195093
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.017229166666666667,
+          "base": 0.014317307692307693,
+          "delta": 0.0029118589743589735,
+          "ci95": [
+            -0.001217550060178984,
+            0.014713381303938575
+          ]
+        }
+      },
+      "overall": {
+        "cand": 0.43037211580209384,
+        "base": 0.43018466216117385,
+        "delta": 0.00018745364091998784,
+        "ci95": [
+          -0.0010499787120912276,
+          0.0024264565511805274
+        ]
+      },
+      "h_top1_indb": {
+        "cand": 0.0,
+        "base": 0.0,
+        "delta": 0.0
+      },
+      "t1_harm_all": {
+        "cand": 0,
+        "base": 0
+      },
+      "mean_gen_in_top25": {
+        "cand": 0.59575,
+        "base": 1.13075
+      }
+    },
+    "ma1a_vs_base": {
+      "n_clusters": 468,
+      "n_records": 8000,
+      "n_boot": 10000,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.4303721158020938,
+          "base": 0.4306592643148083,
+          "delta": -0.00028714851271447486,
+          "ci95": [
+            -0.0006339819572261163,
+            -4.2705472396132376e-05
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.4940137744955366,
+          "base": 0.4942893348493965,
+          "delta": -0.0002755603538599173,
+          "ci95": [
+            -0.0006069886082684224,
+            -3.459859058677945e-05
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.4857711678535985,
+          "base": 0.48604581524170093,
+          "delta": -0.0002746473881024427,
+          "ci95": [
+            -0.0006058220150900147,
+            -3.490255887184479e-05
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.9025681479978352,
+          "base": 0.9025160646645018,
+          "delta": 5.2083333333396986e-05,
+          "ci95": [
+            0.0,
+            0.00017018379850238256
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.7602223164886825,
+          "base": 0.7602065336603997,
+          "delta": 1.5782828282850936e-05,
+          "ci95": [
+            0.0,
+            5.1156128504287855e-05
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.37977035311317797,
+          "base": 0.37967831789897266,
+          "delta": 9.203521420531047e-05,
+          "ci95": [
+            -8.47988139951724e-06,
+            0.00017116125279594878
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.017700569358178056,
+          "base": 0.018244047619047618,
+          "delta": -0.0005434782608695621,
+          "ci95": [
+            -0.0009107468123861542,
+            0.0
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.017229166666666667,
+          "base": 0.018525462962962962,
+          "delta": -0.0012962962962962954,
+          "ci95": [
+            -0.003458690685774176,
+            -0.0004077971856390673
+          ]
+        }
+      },
+      "overall": {
+        "cand": 0.43037211580209384,
+        "base": 0.4306592643148083,
+        "delta": -0.0002871485127144413,
+        "ci95": [
+          -0.0005027715015070616,
+          -1.3276361368782352e-05
+        ]
+      },
+      "h_top1_indb": {
+        "cand": 0.0,
+        "base": 0.0,
+        "delta": 0.0
+      },
+      "t1_harm_all": {
+        "cand": 0,
+        "base": 0
+      },
+      "mean_gen_in_top25": {
+        "cand": 0.59575,
+        "base": 0.61725
+      }
+    },
+    "pool_metrics_class3b_tier3b": {
+      "label": "boardsim Class3B (Tier 3B, co072)",
+      "pools_with_answer": 140,
+      "rows": 2587,
+      "positives": 140,
+      "scores": {
+        "sp_plus_f": {
+          "auroc": 0.67787,
+          "ap": 0.124,
+          "top1": 0.32143
+        },
+        "p_shipped": {
+          "auroc": 0.84753,
+          "ap": 0.47718,
+          "top1": 0.57143
+        },
+        "ma1a_h2": {
+          "auroc": 0.55547,
+          "ap": 0.08259,
+          "top1": 0.04286
+        },
+        "ma1a_h2_poolz": {
+          "auroc": 0.5281,
+          "ap": 0.05642,
+          "top1": 0.04286
+        },
+        "ma1a_h2_minus_known_top1": {
+          "auroc": 0.54081,
+          "ap": 0.07033,
+          "top1": 0.04286
+        },
+        "ana_pot": {
+          "auroc": 0.5,
+          "ap": 0.05412,
+          "top1": 0.06341
+        },
+        "ana_pot_poolz": {
+          "auroc": 0.5,
+          "ap": 0.05412,
+          "top1": 0.06341
+        },
+        "ana_pot_minus_known_max": {
+          "auroc": 0.5,
+          "ap": 0.05412,
+          "top1": 0.06341
+        },
+        "p_base": {
+          "auroc": 0.83591,
+          "ap": 0.43338,
+          "top1": 0.55714
+        },
+        "p_ma1a": {
+          "auroc": 0.82175,
+          "ap": 0.42961,
+          "top1": 0.55714
+        }
+      }
+    },
+    "pool_metrics_class3a": {
+      "label": "boardsim Class3A (Cond B)",
+      "pools_with_answer": 306,
+      "rows": 7703,
+      "positives": 306,
+      "scores": {
+        "sp_plus_f": {
+          "auroc": 0.69496,
+          "ap": 0.08932,
+          "top1": 0.27451
+        },
+        "p_shipped": {
+          "auroc": 0.891,
+          "ap": 0.36103,
+          "top1": 0.47386
+        },
+        "ma1a_h2": {
+          "auroc": 0.56514,
+          "ap": 0.05653,
+          "top1": 0.07516
+        },
+        "ma1a_h2_poolz": {
+          "auroc": 0.57795,
+          "ap": 0.04778,
+          "top1": 0.07516
+        },
+        "ma1a_h2_minus_known_top1": {
+          "auroc": 0.55355,
+          "ap": 0.0575,
+          "top1": 0.07516
+        },
+        "ana_pot": {
+          "auroc": 0.5,
+          "ap": 0.03972,
+          "top1": 0.04608
+        },
+        "ana_pot_poolz": {
+          "auroc": 0.5,
+          "ap": 0.03972,
+          "top1": 0.04608
+        },
+        "ana_pot_minus_known_max": {
+          "auroc": 0.5,
+          "ap": 0.03972,
+          "top1": 0.04608
+        },
+        "p_base": {
+          "auroc": 0.88913,
+          "ap": 0.36182,
+          "top1": 0.47059
+        },
+        "p_ma1a": {
+          "auroc": 0.88175,
+          "ap": 0.3697,
+          "top1": 0.45425
+        }
+      }
+    }
+  },
+  "dev04": {
+    "noref": {
+      "rank1_flips_vs_shipped": {
+        "base": {
+          "cond_a_all": 0,
+          "cond_a_enveda_tims": 0,
+          "cond_b_all": 0
+        },
+        "ma1a": {
+          "cond_a_all": 0,
+          "cond_a_enveda_tims": 0,
+          "cond_b_all": 0
+        }
+      },
+      "base_vs_shipped": {
+        "enveda_0_4": {
+          "cond_a": {
+            "n": 168,
+            "delta": 0.0003150236702868281,
+            "ci95": [
+              0.0,
+              0.0009276663881927037
+            ],
+            "n_better": 2,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 168,
+            "delta": 0.008661014911014911,
+            "ci95": [
+              -0.0012388017075517061,
+              0.018982420935545922
+            ],
+            "n_better": 22,
+            "n_worse": 14
+          },
+          "joint_6_1": {
+            "n": 168,
+            "delta": 0.003361310473152579,
+            "ci95": [
+              -0.00029452625605997285,
+              0.007129153138528139
+            ],
+            "n_better": 24,
+            "n_worse": 14
+          }
+        },
+        "timsbench": {
+          "cond_a": {
+            "n": 17,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 17,
+            "delta": 0.02142857142857143,
+            "ci95": [
+              -0.006372549019607842,
+              0.058403361344537816
+            ],
+            "n_better": 5,
+            "n_worse": 1
+          },
+          "joint_6_1": {
+            "n": 17,
+            "delta": 0.007821428571428573,
+            "ci95": [
+              -0.002325980392156862,
+              0.0213172268907563
+            ],
+            "n_better": 5,
+            "n_worse": 1
+          }
+        },
+        "enveda_0_4+timsbench": {
+          "cond_a": {
+            "n": 185,
+            "delta": 0.0002860755492334439,
+            "ci95": [
+              0.0,
+              0.000842421368737158
+            ],
+            "n_better": 2,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 185,
+            "delta": 0.009834249834249836,
+            "ci95": [
+              0.0002789039039039037,
+              0.020040467415467417
+            ],
+            "n_better": 27,
+            "n_worse": 15
+          },
+          "joint_6_1": {
+            "n": 185,
+            "delta": 0.0037711591632644263,
+            "ci95": [
+              0.00025032543993070376,
+              0.007476071111696109
+            ],
+            "n_better": 29,
+            "n_worse": 15
+          }
+        },
+        "public_np_0_4": {
+          "cond_a": {
+            "n": 843,
+            "delta": -0.0001483296240892349,
+            "ci95": [
+              -0.0009152118795052027,
+              0.000478552591007077
+            ],
+            "n_better": 23,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 843,
+            "delta": 0.0037808892182370365,
+            "ci95": [
+              -0.00020824720031032052,
+              0.007722664952717397
+            ],
+            "n_better": 83,
+            "n_worse": 63
+          },
+          "joint_6_1": {
+            "n": 843,
+            "delta": 0.001285835253359854,
+            "ci95": [
+              -0.00023629661477294229,
+              0.0028115812746173224
+            ],
+            "n_better": 105,
+            "n_worse": 68
+          }
+        },
+        "gnps_timstof_stress_0_4": {
+          "cond_a": {
+            "n": 2330,
+            "delta": 0.0003155390715250665,
+            "ci95": [
+              0.0001326153866694988,
+              0.0004936819377655896
+            ],
+            "n_better": 55,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 2330,
+            "delta": 0.002079445772326358,
+            "ci95": [
+              0.0003144314511472428,
+              0.003906930049949489
+            ],
+            "n_better": 127,
+            "n_worse": 102
+          },
+          "joint_6_1": {
+            "n": 2330,
+            "delta": 0.000959365017317538,
+            "ci95": [
+              0.00030637233008262585,
+              0.0016354628116671264
+            ],
+            "n_better": 180,
+            "n_worse": 107
+          }
+        },
+        "np_annotated": {
+          "cond_a": {
+            "n": 2063,
+            "delta": 4.651160094837699e-05,
+            "ci95": [
+              -0.0002711643137354861,
+              0.00030972420668421135
+            ],
+            "n_better": 39,
+            "n_worse": 7
+          },
+          "cond_b": {
+            "n": 2063,
+            "delta": 0.004858415184685653,
+            "ci95": [
+              0.0023673698954843865,
+              0.007353198289338267
+            ],
+            "n_better": 199,
+            "n_worse": 137
+          },
+          "joint_6_1": {
+            "n": 2063,
+            "delta": 0.0018028564090124828,
+            "ci95": [
+              0.0008814767250500886,
+              0.0027260971843084012
+            ],
+            "n_better": 237,
+            "n_worse": 143
+          }
+        },
+        "dev_pubchem_only": {
+          "cond_a": {
+            "n": 1295,
+            "delta": 0.0004379418589944905,
+            "ci95": [
+              0.00012504210521127815,
+              0.000749767714422638
+            ],
+            "n_better": 41,
+            "n_worse": 4
+          },
+          "cond_b": {
+            "n": 1295,
+            "delta": -0.000132182275039418,
+            "ci95": [
+              -0.00206704663847521,
+              0.0017918978811835948
+            ],
+            "n_better": 38,
+            "n_worse": 43
+          },
+          "joint_6_1": {
+            "n": 1295,
+            "delta": 0.00022984655007211394,
+            "ci95": [
+              -0.0005032605444943111,
+              0.0009552368090416061
+            ],
+            "n_better": 77,
+            "n_worse": 47
+          }
+        },
+        "dev04_all": {
+          "cond_a": {
+            "n": 3358,
+            "delta": 0.00019746519956949588,
+            "ci95": [
+              -3.664922031194619e-05,
+              0.0004058997081152329
+            ],
+            "n_better": 80,
+            "n_worse": 11
+          },
+          "cond_b": {
+            "n": 3358,
+            "delta": 0.0029338101488476636,
+            "ci95": [
+              0.0012529770563197624,
+              0.004642640491134373
+            ],
+            "n_better": 237,
+            "n_worse": 180
+          },
+          "joint_6_1": {
+            "n": 3358,
+            "delta": 0.0011962311060560273,
+            "ci95": [
+              0.0005593524898961212,
+              0.0018325478208763859
+            ],
+            "n_better": 314,
+            "n_worse": 190
+          }
+        },
+        "enveda_timsbench_nonzero_per_molecule": [
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05329efbd41f88ae",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1333333333333333
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05f433c4bc2aa3fd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0837142fe3333c30",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-083fcd23cc8c93a5",
+            "cond_a_diff": 0.0029239766081871343,
+            "cond_b_diff": 0.0
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ab4723ab54606e3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ffdec290a86913c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.06666666666666667
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-1c0cf71b2107613a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2380823eb4c738cc",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2ad3f154e40ee894",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2c63aaa449f552c1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666666
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-36e3ca9f1118757a",
+            "cond_a_diff": 0.04999999999999999,
+            "cond_b_diff": 0.0
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-3cc18bc9deb71d44",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-48408d89cea96be1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4a01f42ebe51c380",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4c9bc182f9ef91ea",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-518e0d1688d05870",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-55a60a718fe9d394",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-5e3bf0a65bd67d89",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6ada7f91469f41a6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6d09ebdde3e737f3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6fbcf37b6a394ec6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-727f1c8a641daeec",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-74a919c80fab2686",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-75926e498414021c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7efbabe476941e21",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7f01effd9d4c5a96",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9763e7a5ecb8c8c4",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9c00a39e7f07ce80",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.2
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-a0cec9a9a131f3ab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ad6f8f901647285e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-b9012703ea462d2b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-be91238749600bab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-bf01d5094f32cb9a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c031d85771f42b7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c744b5571acda17b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.03409090909090909
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-d03c7283a6c19976",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.058333333333333334
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-e664da4054a8fcf2",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1388888888888889
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ff19722b6c496772",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-156f401aeb18ee7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-17db81917eaeb260",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-3f8ed88d00fd60bd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-4099da0b9796ee6e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.01785714285714285
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-b2e4afbcd516b5d3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.004761904761904759
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-eb20b0f246017b35",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          }
+        ],
+        "enveda_timsbench_cond_a_regressions": 0
+      },
+      "judge_base_vs_shipped": {
+        "verdict": "KEEP",
+        "reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0012 (95% CI [+0.0001, +0.0022] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "json": "pipeline/results/w16_reach_ana_ma1a/judge_lao_w16_base_vs_shipped_base_ma1a_noref_dev04.json"
+      },
+      "ma1a_vs_shipped": {
+        "enveda_0_4": {
+          "cond_a": {
+            "n": 168,
+            "delta": 0.0003150236702868281,
+            "ci95": [
+              0.0,
+              0.0009276663881927037
+            ],
+            "n_better": 2,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 168,
+            "delta": 0.004610088985088985,
+            "ci95": [
+              -0.00471102392977393,
+              0.014369889369889371
+            ],
+            "n_better": 21,
+            "n_worse": 15
+          },
+          "joint_6_1": {
+            "n": 168,
+            "delta": 0.0018827225101896155,
+            "ci95": [
+              -0.0015392347859864309,
+              0.005441652495743776
+            ],
+            "n_better": 23,
+            "n_worse": 15
+          }
+        },
+        "timsbench": {
+          "cond_a": {
+            "n": 17,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 17,
+            "delta": 0.02633053221288515,
+            "ci95": [
+              0.002100840336134453,
+              0.061764705882352944
+            ],
+            "n_better": 5,
+            "n_worse": 0
+          },
+          "joint_6_1": {
+            "n": 17,
+            "delta": 0.009610644257703081,
+            "ci95": [
+              0.0007668067226890752,
+              0.022544117647058822
+            ],
+            "n_better": 5,
+            "n_worse": 0
+          }
+        },
+        "enveda_0_4+timsbench": {
+          "cond_a": {
+            "n": 185,
+            "delta": 0.0002860755492334439,
+            "ci95": [
+              0.0,
+              0.000842421368737158
+            ],
+            "n_better": 2,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 185,
+            "delta": 0.006606021606021607,
+            "ci95": [
+              -0.002613012363012364,
+              0.016270070395070394
+            ],
+            "n_better": 26,
+            "n_worse": 15
+          },
+          "joint_6_1": {
+            "n": 185,
+            "delta": 0.0025928558599611234,
+            "ci95": [
+              -0.0008539203159926842,
+              0.006135735776788404
+            ],
+            "n_better": 28,
+            "n_worse": 15
+          }
+        },
+        "public_np_0_4": {
+          "cond_a": {
+            "n": 843,
+            "delta": -0.00020816838190107031,
+            "ci95": [
+              -0.0009556295015540525,
+              0.00038574758277170045
+            ],
+            "n_better": 21,
+            "n_worse": 7
+          },
+          "cond_b": {
+            "n": 843,
+            "delta": 0.003726284537297836,
+            "ci95": [
+              -0.00019057465828864947,
+              0.0076411425846010985
+            ],
+            "n_better": 81,
+            "n_worse": 60
+          },
+          "joint_6_1": {
+            "n": 843,
+            "delta": 0.0012279069336065304,
+            "ci95": [
+              -0.00025476536532697554,
+              0.002718654934617369
+            ],
+            "n_better": 101,
+            "n_worse": 66
+          }
+        },
+        "gnps_timstof_stress_0_4": {
+          "cond_a": {
+            "n": 2330,
+            "delta": 0.0003237457959052718,
+            "ci95": [
+              0.0001447583607199069,
+              0.0004968025798094476
+            ],
+            "n_better": 56,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 2330,
+            "delta": 0.0015812378712496975,
+            "ci95": [
+              -0.00020219226655416984,
+              0.0034070245798074857
+            ],
+            "n_better": 122,
+            "n_worse": 111
+          },
+          "joint_6_1": {
+            "n": 2330,
+            "delta": 0.000782730403405987,
+            "ci95": [
+              0.0001218876466131503,
+              0.0014626243342138066
+            ],
+            "n_better": 176,
+            "n_worse": 117
+          }
+        },
+        "np_annotated": {
+          "cond_a": {
+            "n": 2063,
+            "delta": 4.7258112896389523e-05,
+            "ci95": [
+              -0.00026689202237741743,
+              0.0003006744519353715
+            ],
+            "n_better": 40,
+            "n_worse": 8
+          },
+          "cond_b": {
+            "n": 2063,
+            "delta": 0.004018930863047085,
+            "ci95": [
+              0.0015468109821833438,
+              0.006493212882124229
+            ],
+            "n_better": 190,
+            "n_worse": 141
+          },
+          "joint_6_1": {
+            "n": 2063,
+            "delta": 0.0014969186667013932,
+            "ci95": [
+              0.000585370724084415,
+              0.0024073859021632453
+            ],
+            "n_better": 229,
+            "n_worse": 148
+          }
+        },
+        "dev_pubchem_only": {
+          "cond_a": {
+            "n": 1295,
+            "delta": 0.0004125654426406307,
+            "ci95": [
+              0.00011119339078903913,
+              0.000707296002444359
+            ],
+            "n_better": 39,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 1295,
+            "delta": -0.00018795233080947366,
+            "ci95": [
+              -0.0021065265172408028,
+              0.0017606017427445999
+            ],
+            "n_better": 39,
+            "n_worse": 45
+          },
+          "joint_6_1": {
+            "n": 1295,
+            "delta": 0.0001933764553313426,
+            "ci95": [
+              -0.000544434956735533,
+              0.0009334847869326972
+            ],
+            "n_better": 76,
+            "n_worse": 50
+          }
+        },
+        "dev04_all": {
+          "cond_a": {
+            "n": 3358,
+            "delta": 0.00018813750301514836,
+            "ci95": [
+              -3.766831678097491e-05,
+              0.00039347000585167156
+            ],
+            "n_better": 79,
+            "n_worse": 13
+          },
+          "cond_b": {
+            "n": 3358,
+            "delta": 0.002396562269823665,
+            "ci95": [
+              0.0007318567476737769,
+              0.004072123443863992
+            ],
+            "n_better": 229,
+            "n_worse": 186
+          },
+          "joint_6_1": {
+            "n": 3358,
+            "delta": 0.000994212542900257,
+            "ci95": [
+              0.00036212867014434857,
+              0.0016262428358742522
+            ],
+            "n_better": 305,
+            "n_worse": 198
+          }
+        },
+        "enveda_timsbench_nonzero_per_molecule": [
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05329efbd41f88ae",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1333333333333333
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05f433c4bc2aa3fd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0837142fe3333c30",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-083fcd23cc8c93a5",
+            "cond_a_diff": 0.0029239766081871343,
+            "cond_b_diff": 0.0
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ab4723ab54606e3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ffdec290a86913c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.06666666666666667
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-1c0cf71b2107613a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2380823eb4c738cc",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2ad3f154e40ee894",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2c63aaa449f552c1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666666
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-36e3ca9f1118757a",
+            "cond_a_diff": 0.04999999999999999,
+            "cond_b_diff": 0.0
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-3cc18bc9deb71d44",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-48408d89cea96be1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4a01f42ebe51c380",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4c9bc182f9ef91ea",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.2
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-518e0d1688d05870",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-553133c960abcdee",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-55a60a718fe9d394",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-5e3bf0a65bd67d89",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6ada7f91469f41a6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6d09ebdde3e737f3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6fbcf37b6a394ec6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-75926e498414021c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7efbabe476941e21",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7f01effd9d4c5a96",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9763e7a5ecb8c8c4",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9c00a39e7f07ce80",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.2
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-a0cec9a9a131f3ab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.0111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ad6f8f901647285e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-b9012703ea462d2b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-be91238749600bab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-bf01d5094f32cb9a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c031d85771f42b7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c744b5571acda17b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.03409090909090909
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-d03c7283a6c19976",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.058333333333333334
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-dcae990555ee2bca",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-e664da4054a8fcf2",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1388888888888889
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ff19722b6c496772",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-156f401aeb18ee7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-17db81917eaeb260",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-3f8ed88d00fd60bd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-4099da0b9796ee6e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.01785714285714285
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-b2e4afbcd516b5d3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.004761904761904759
+          }
+        ],
+        "enveda_timsbench_cond_a_regressions": 0
+      },
+      "judge_ma1a_vs_shipped": {
+        "verdict": "INCONCLUSIVE",
+        "reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0010 (95% CI [-0.0000, +0.0020]) does not clear CI > 0 (guards passed)"
+        ],
+        "json": "pipeline/results/w16_reach_ana_ma1a/judge_lao_w16_ma1a_vs_shipped_base_ma1a_noref_dev04.json"
+      },
+      "ma1a_vs_base": {
+        "enveda_0_4": {
+          "cond_a": {
+            "n": 168,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 168,
+            "delta": -0.004050925925925926,
+            "ci95": [
+              -0.008432539682539684,
+              -0.00033068783068783083
+            ],
+            "n_better": 1,
+            "n_worse": 6
+          },
+          "joint_6_1": {
+            "n": 168,
+            "delta": -0.0014785879629629628,
+            "ci95": [
+              -0.003077876984126984,
+              -0.00012070105820105824
+            ],
+            "n_better": 1,
+            "n_worse": 6
+          }
+        },
+        "timsbench": {
+          "cond_a": {
+            "n": 17,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 17,
+            "delta": 0.0049019607843137246,
+            "ci95": [
+              0.0,
+              0.014705882352941173
+            ],
+            "n_better": 1,
+            "n_worse": 0
+          },
+          "joint_6_1": {
+            "n": 17,
+            "delta": 0.0017892156862745093,
+            "ci95": [
+              0.0,
+              0.005367647058823527
+            ],
+            "n_better": 1,
+            "n_worse": 0
+          }
+        },
+        "enveda_0_4+timsbench": {
+          "cond_a": {
+            "n": 185,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 185,
+            "delta": -0.003228228228228229,
+            "ci95": [
+              -0.007432432432432433,
+              0.0003003003003003001
+            ],
+            "n_better": 2,
+            "n_worse": 6
+          },
+          "joint_6_1": {
+            "n": 185,
+            "delta": -0.0011783033033033032,
+            "ci95": [
+              -0.002712837837837838,
+              0.00010960960960960956
+            ],
+            "n_better": 2,
+            "n_worse": 6
+          }
+        },
+        "public_np_0_4": {
+          "cond_a": {
+            "n": 843,
+            "delta": -5.983875781183537e-05,
+            "ci95": [
+              -0.0002114138204189265,
+              8.531800346746968e-05
+            ],
+            "n_better": 1,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 843,
+            "delta": -5.4604680939200447e-05,
+            "ci95": [
+              -0.0012922244817262613,
+              0.0011810615903142595
+            ],
+            "n_better": 10,
+            "n_worse": 10
+          },
+          "joint_6_1": {
+            "n": 843,
+            "delta": -5.792831975332365e-05,
+            "ci95": [
+              -0.0005246953895884347,
+              0.00041084626211405553
+            ],
+            "n_better": 11,
+            "n_worse": 16
+          }
+        },
+        "gnps_timstof_stress_0_4": {
+          "cond_a": {
+            "n": 2330,
+            "delta": 8.20672438020531e-06,
+            "ci95": [
+              -5.685332380893707e-05,
+              7.05259621286276e-05
+            ],
+            "n_better": 5,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 2330,
+            "delta": -0.000498207901076661,
+            "ci95": [
+              -0.001200857175289635,
+              0.0001871825608695948
+            ],
+            "n_better": 16,
+            "n_worse": 24
+          },
+          "joint_6_1": {
+            "n": 2330,
+            "delta": -0.00017663461391155086,
+            "ci95": [
+              -0.00043931032386532724,
+              7.491095977034538e-05
+            ],
+            "n_better": 21,
+            "n_worse": 30
+          }
+        },
+        "np_annotated": {
+          "cond_a": {
+            "n": 2063,
+            "delta": 7.465119480125008e-07,
+            "ci95": [
+              -6.803382378473531e-05,
+              7.225529931487908e-05
+            ],
+            "n_better": 4,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 2063,
+            "delta": -0.0008394843216385684,
+            "ci95": [
+              -0.0017452396221020097,
+              4.749860575880379e-05
+            ],
+            "n_better": 22,
+            "n_worse": 34
+          },
+          "joint_6_1": {
+            "n": 2063,
+            "delta": -0.0003059377423110894,
+            "ci95": [
+              -0.0006419807116029154,
+              2.128876994375781e-05
+            ],
+            "n_better": 26,
+            "n_worse": 40
+          }
+        },
+        "dev_pubchem_only": {
+          "cond_a": {
+            "n": 1295,
+            "delta": -2.537641635385995e-05,
+            "ci95": [
+              -0.00013026013026013025,
+              6.594356782326699e-05
+            ],
+            "n_better": 2,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 1295,
+            "delta": -5.57700557700557e-05,
+            "ci95": [
+              -0.0008043758043758042,
+              0.0006628056628056629
+            ],
+            "n_better": 6,
+            "n_worse": 6
+          },
+          "joint_6_1": {
+            "n": 1295,
+            "delta": -3.6470094740771395e-05,
+            "ci95": [
+              -0.000314300715188873,
+              0.00023256348667532876
+            ],
+            "n_better": 8,
+            "n_worse": 12
+          }
+        },
+        "dev04_all": {
+          "cond_a": {
+            "n": 3358,
+            "delta": -9.327696554347483e-06,
+            "ci95": [
+              -6.843732659929643e-05,
+              4.736219267529106e-05
+            ],
+            "n_better": 6,
+            "n_worse": 12
+          },
+          "cond_b": {
+            "n": 3358,
+            "delta": -0.0005372478790239989,
+            "ci95": [
+              -0.0011437881323229744,
+              6.746283924115316e-05
+            ],
+            "n_better": 28,
+            "n_worse": 40
+          },
+          "joint_6_1": {
+            "n": 3358,
+            "delta": -0.00020201856315577027,
+            "ci95": [
+              -0.0004269856463552368,
+              1.8829297901166977e-05
+            ],
+            "n_better": 34,
+            "n_worse": 52
+          }
+        },
+        "enveda_timsbench_nonzero_per_molecule": [
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4c9bc182f9ef91ea",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.125
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-553133c960abcdee",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-727f1c8a641daeec",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-74a919c80fab2686",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-a0cec9a9a131f3ab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ad6f8f901647285e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-dcae990555ee2bca",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-eb20b0f246017b35",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          }
+        ],
+        "enveda_timsbench_cond_a_regressions": 0
+      },
+      "judge_ma1a_vs_base": {
+        "verdict": "DROP",
+        "reasons": [
+          "Real-timsTOF regression on enveda_0_4 (\u0394Net@25%=-0.0010, CI [-0.0021, -0.0001])"
+        ],
+        "json": "pipeline/results/w16_reach_ana_ma1a/judge_lao_w16_ma1a_vs_base_base_ma1a_noref_dev04.json"
+      },
+      "pool_metrics_cond_b": {
+        "label": "dev04 noref Cond B",
+        "pools_with_answer": 1481,
+        "rows": 35732,
+        "positives": 1481,
+        "scores": {
+          "sp_plus_f": {
+            "auroc": 0.71103,
+            "ap": 0.10288,
+            "top1": 0.41256
+          },
+          "p_shipped": {
+            "auroc": 0.94589,
+            "ap": 0.65446,
+            "top1": 0.6867
+          },
+          "ma1a_h2": {
+            "auroc": 0.61677,
+            "ap": 0.06006,
+            "top1": 0.15327
+          },
+          "ma1a_h2_poolz": {
+            "auroc": 0.71654,
+            "ap": 0.09461,
+            "top1": 0.15327
+          },
+          "ma1a_h2_minus_known_top1": {
+            "auroc": 0.67871,
+            "ap": 0.06474,
+            "top1": 0.1534
+          },
+          "ana_pot": {
+            "auroc": 0.5,
+            "ap": 0.04145,
+            "top1": 0.05163
+          },
+          "ana_pot_poolz": {
+            "auroc": 0.5,
+            "ap": 0.04145,
+            "top1": 0.05163
+          },
+          "ana_pot_minus_known_max": {
+            "auroc": 0.5,
+            "ap": 0.04145,
+            "top1": 0.05163
+          },
+          "p_base": {
+            "auroc": 0.94756,
+            "ap": 0.67068,
+            "top1": 0.67995
+          },
+          "p_ma1a": {
+            "auroc": 0.948,
+            "ap": 0.67099,
+            "top1": 0.68535
+          }
+        }
+      },
+      "pool_metrics_cond_b_enveda_tims": {
+        "label": "dev04 noref Cond B, Enveda + TIMS Bench",
+        "pools_with_answer": 148,
+        "rows": 3737,
+        "positives": 148,
+        "scores": {
+          "sp_plus_f": {
+            "auroc": 0.77485,
+            "ap": 0.14008,
+            "top1": 0.43243
+          },
+          "p_shipped": {
+            "auroc": 0.98138,
+            "ap": 0.85391,
+            "top1": 0.86486
+          },
+          "ma1a_h2": {
+            "auroc": 0.67917,
+            "ap": 0.08001,
+            "top1": 0.24324
+          },
+          "ma1a_h2_poolz": {
+            "auroc": 0.77284,
+            "ap": 0.11791,
+            "top1": 0.24324
+          },
+          "ma1a_h2_minus_known_top1": {
+            "auroc": 0.72558,
+            "ap": 0.06887,
+            "top1": 0.24378
+          },
+          "ana_pot": {
+            "auroc": 0.5,
+            "ap": 0.0396,
+            "top1": 0.05253
+          },
+          "ana_pot_poolz": {
+            "auroc": 0.5,
+            "ap": 0.0396,
+            "top1": 0.05253
+          },
+          "ana_pot_minus_known_max": {
+            "auroc": 0.5,
+            "ap": 0.0396,
+            "top1": 0.05253
+          },
+          "p_base": {
+            "auroc": 0.98585,
+            "ap": 0.87089,
+            "top1": 0.88514
+          },
+          "p_ma1a": {
+            "auroc": 0.98574,
+            "ap": 0.87361,
+            "top1": 0.88514
+          }
+        }
+      },
+      "ranked_dirs": {
+        "shipped": [
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_shipped_cv2_base_ma1a_noref/cond_a",
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_shipped_cv2_base_ma1a_noref/cond_b"
+        ],
+        "base": [
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_base_base_ma1a_noref/cond_a",
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_base_base_ma1a_noref/cond_b"
+        ],
+        "ma1a": [
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_ma1a_base_ma1a_noref/cond_a",
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_ma1a_base_ma1a_noref/cond_b"
+        ]
+      }
+    },
+    "twins": {
+      "rank1_flips_vs_shipped": {
+        "base": {
+          "cond_a_all": 0,
+          "cond_a_enveda_tims": 0,
+          "cond_b_all": 0
+        },
+        "ma1a": {
+          "cond_a_all": 0,
+          "cond_a_enveda_tims": 0,
+          "cond_b_all": 0
+        }
+      },
+      "base_vs_shipped": {
+        "enveda_0_4": {
+          "cond_a": {
+            "n": 168,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 168,
+            "delta": 0.008661014911014911,
+            "ci95": [
+              -0.0012388017075517061,
+              0.018982420935545922
+            ],
+            "n_better": 22,
+            "n_worse": 14
+          },
+          "joint_6_1": {
+            "n": 168,
+            "delta": 0.0031612704425204425,
+            "ci95": [
+              -0.0004521626232563727,
+              0.006928583641474262
+            ],
+            "n_better": 22,
+            "n_worse": 14
+          }
+        },
+        "timsbench": {
+          "cond_a": {
+            "n": 17,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 17,
+            "delta": 0.02142857142857143,
+            "ci95": [
+              -0.006372549019607842,
+              0.058403361344537816
+            ],
+            "n_better": 5,
+            "n_worse": 1
+          },
+          "joint_6_1": {
+            "n": 17,
+            "delta": 0.007821428571428573,
+            "ci95": [
+              -0.002325980392156862,
+              0.0213172268907563
+            ],
+            "n_better": 5,
+            "n_worse": 1
+          }
+        },
+        "enveda_0_4+timsbench": {
+          "cond_a": {
+            "n": 185,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 185,
+            "delta": 0.009834249834249836,
+            "ci95": [
+              0.0002789039039039037,
+              0.020040467415467417
+            ],
+            "n_better": 27,
+            "n_worse": 15
+          },
+          "joint_6_1": {
+            "n": 185,
+            "delta": 0.00358950118950119,
+            "ci95": [
+              0.00010179992492492528,
+              0.007314770606645606
+            ],
+            "n_better": 27,
+            "n_worse": 15
+          }
+        },
+        "public_np_0_4": {
+          "cond_a": {
+            "n": 843,
+            "delta": 0.00026883130908593304,
+            "ci95": [
+              1.444416263289982e-05,
+              0.0005565973141783938
+            ],
+            "n_better": 19,
+            "n_worse": 3
+          },
+          "cond_b": {
+            "n": 843,
+            "delta": 0.0037808892182370365,
+            "ci95": [
+              -0.00020824720031032052,
+              0.007722664952717397
+            ],
+            "n_better": 83,
+            "n_worse": 63
+          },
+          "joint_6_1": {
+            "n": 843,
+            "delta": 0.0015507324459260855,
+            "ci95": [
+              8.776283599109259e-05,
+              0.0030015707331819278
+            ],
+            "n_better": 102,
+            "n_worse": 66
+          }
+        },
+        "gnps_timstof_stress_0_4": {
+          "cond_a": {
+            "n": 2330,
+            "delta": 0.00030209995937350805,
+            "ci95": [
+              0.00011860925608965708,
+              0.00047962972468358416
+            ],
+            "n_better": 52,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 2330,
+            "delta": 0.002079445772326358,
+            "ci95": [
+              0.0003144314511472428,
+              0.003906930049949489
+            ],
+            "n_better": 127,
+            "n_worse": 102
+          },
+          "joint_6_1": {
+            "n": 2330,
+            "delta": 0.0009508311811012985,
+            "ci95": [
+              0.00029802940718299804,
+              0.0016302774799429858
+            ],
+            "n_better": 177,
+            "n_worse": 107
+          }
+        },
+        "np_annotated": {
+          "cond_a": {
+            "n": 2063,
+            "delta": 0.00018054963673909798,
+            "ci95": [
+              6.236026348765369e-05,
+              0.00030498875287126263
+            ],
+            "n_better": 31,
+            "n_worse": 4
+          },
+          "cond_b": {
+            "n": 2063,
+            "delta": 0.004858415184685653,
+            "ci95": [
+              0.0023673698954843865,
+              0.007353198289338267
+            ],
+            "n_better": 199,
+            "n_worse": 137
+          },
+          "joint_6_1": {
+            "n": 2063,
+            "delta": 0.0018879705617395903,
+            "ci95": [
+              0.0009801515054581069,
+              0.002798980593521578
+            ],
+            "n_better": 230,
+            "n_worse": 141
+          }
+        },
+        "dev_pubchem_only": {
+          "cond_a": {
+            "n": 1295,
+            "delta": 0.00043092185197448355,
+            "ci95": [
+              0.00011843046353507286,
+              0.0007420511001136155
+            ],
+            "n_better": 40,
+            "n_worse": 4
+          },
+          "cond_b": {
+            "n": 1295,
+            "delta": -0.000132182275039418,
+            "ci95": [
+              -0.00206704663847521,
+              0.0017918978811835948
+            ],
+            "n_better": 38,
+            "n_worse": 43
+          },
+          "joint_6_1": {
+            "n": 1295,
+            "delta": 0.0002253888456144095,
+            "ci95": [
+              -0.0005058952700911639,
+              0.0009510868592651434
+            ],
+            "n_better": 76,
+            "n_worse": 47
+          }
+        },
+        "dev04_all": {
+          "cond_a": {
+            "n": 3358,
+            "delta": 0.00027710473463362576,
+            "ci95": [
+              0.0001324110127636323,
+              0.0004200887268081327
+            ],
+            "n_better": 71,
+            "n_worse": 8
+          },
+          "cond_b": {
+            "n": 3358,
+            "delta": 0.0029338101488476636,
+            "ci95": [
+              0.0012529770563197624,
+              0.004642640491134373
+            ],
+            "n_better": 237,
+            "n_worse": 180
+          },
+          "joint_6_1": {
+            "n": 3358,
+            "delta": 0.0012468022108217498,
+            "ci95": [
+              0.0006266455469764587,
+              0.0018792632043306394
+            ],
+            "n_better": 306,
+            "n_worse": 188
+          }
+        },
+        "enveda_timsbench_nonzero_per_molecule": [
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05329efbd41f88ae",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1333333333333333
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05f433c4bc2aa3fd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0837142fe3333c30",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ab4723ab54606e3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ffdec290a86913c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.06666666666666667
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-1c0cf71b2107613a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2380823eb4c738cc",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2ad3f154e40ee894",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2c63aaa449f552c1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666666
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-3cc18bc9deb71d44",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-48408d89cea96be1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4a01f42ebe51c380",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4c9bc182f9ef91ea",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-518e0d1688d05870",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-55a60a718fe9d394",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-5e3bf0a65bd67d89",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6ada7f91469f41a6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6d09ebdde3e737f3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6fbcf37b6a394ec6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-727f1c8a641daeec",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-74a919c80fab2686",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-75926e498414021c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7efbabe476941e21",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7f01effd9d4c5a96",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9763e7a5ecb8c8c4",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9c00a39e7f07ce80",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.2
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-a0cec9a9a131f3ab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ad6f8f901647285e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-b9012703ea462d2b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-be91238749600bab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-bf01d5094f32cb9a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c031d85771f42b7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c744b5571acda17b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.03409090909090909
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-d03c7283a6c19976",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.058333333333333334
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-e664da4054a8fcf2",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1388888888888889
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ff19722b6c496772",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-156f401aeb18ee7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-17db81917eaeb260",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-3f8ed88d00fd60bd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-4099da0b9796ee6e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.01785714285714285
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-b2e4afbcd516b5d3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.004761904761904759
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-eb20b0f246017b35",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          }
+        ],
+        "enveda_timsbench_cond_a_regressions": 0
+      },
+      "judge_base_vs_shipped": {
+        "verdict": "KEEP",
+        "reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0014 (95% CI [+0.0004, +0.0023] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "json": "pipeline/results/w16_reach_ana_ma1a/judge_lao_w16_base_vs_shipped_base_ma1a_twins_dev04.json"
+      },
+      "ma1a_vs_shipped": {
+        "enveda_0_4": {
+          "cond_a": {
+            "n": 168,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 168,
+            "delta": 0.004610088985088985,
+            "ci95": [
+              -0.00471102392977393,
+              0.014369889369889371
+            ],
+            "n_better": 21,
+            "n_worse": 15
+          },
+          "joint_6_1": {
+            "n": 168,
+            "delta": 0.00168268247955748,
+            "ci95": [
+              -0.0017195237343674845,
+              0.00524500962000962
+            ],
+            "n_better": 21,
+            "n_worse": 15
+          }
+        },
+        "timsbench": {
+          "cond_a": {
+            "n": 17,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 17,
+            "delta": 0.02633053221288515,
+            "ci95": [
+              0.002100840336134453,
+              0.061764705882352944
+            ],
+            "n_better": 5,
+            "n_worse": 0
+          },
+          "joint_6_1": {
+            "n": 17,
+            "delta": 0.009610644257703081,
+            "ci95": [
+              0.0007668067226890752,
+              0.022544117647058822
+            ],
+            "n_better": 5,
+            "n_worse": 0
+          }
+        },
+        "enveda_0_4+timsbench": {
+          "cond_a": {
+            "n": 185,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 185,
+            "delta": 0.006606021606021607,
+            "ci95": [
+              -0.002613012363012364,
+              0.016270070395070394
+            ],
+            "n_better": 26,
+            "n_worse": 15
+          },
+          "joint_6_1": {
+            "n": 185,
+            "delta": 0.002411197886197886,
+            "ci95": [
+              -0.0009537495124995126,
+              0.005938575694200692
+            ],
+            "n_better": 26,
+            "n_worse": 15
+          }
+        },
+        "public_np_0_4": {
+          "cond_a": {
+            "n": 843,
+            "delta": 0.00024853387195420844,
+            "ci95": [
+              4.037478054767587e-05,
+              0.0004851580670030919
+            ],
+            "n_better": 18,
+            "n_worse": 4
+          },
+          "cond_b": {
+            "n": 843,
+            "delta": 0.003726284537297836,
+            "ci95": [
+              -0.00019057465828864947,
+              0.0076411425846010985
+            ],
+            "n_better": 81,
+            "n_worse": 60
+          },
+          "joint_6_1": {
+            "n": 843,
+            "delta": 0.0015179128648046326,
+            "ci95": [
+              9.017347677053103e-05,
+              0.002953628384038628
+            ],
+            "n_better": 99,
+            "n_worse": 64
+          }
+        },
+        "gnps_timstof_stress_0_4": {
+          "cond_a": {
+            "n": 2330,
+            "delta": 0.000308262947804398,
+            "ci95": [
+              0.00013029595029992786,
+              0.00048124661467262547
+            ],
+            "n_better": 52,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 2330,
+            "delta": 0.0015812378712496975,
+            "ci95": [
+              -0.00020219226655416984,
+              0.0034070245798074857
+            ],
+            "n_better": 122,
+            "n_worse": 111
+          },
+          "joint_6_1": {
+            "n": 2330,
+            "delta": 0.0007728987948619322,
+            "ci95": [
+              0.00011175231268998992,
+              0.001452293031737118
+            ],
+            "n_better": 172,
+            "n_worse": 117
+          }
+        },
+        "np_annotated": {
+          "cond_a": {
+            "n": 2063,
+            "delta": 0.00019514560509594641,
+            "ci95": [
+              8.890077421216887e-05,
+              0.00030847716801483147
+            ],
+            "n_better": 32,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 2063,
+            "delta": 0.004018930863047085,
+            "ci95": [
+              0.0015468109821833438,
+              0.006493212882124229
+            ],
+            "n_better": 190,
+            "n_worse": 141
+          },
+          "joint_6_1": {
+            "n": 2063,
+            "delta": 0.0015908272242481118,
+            "ci95": [
+              0.0006984869162006243,
+              0.0024928829590173405
+            ],
+            "n_better": 222,
+            "n_worse": 146
+          }
+        },
+        "dev_pubchem_only": {
+          "cond_a": {
+            "n": 1295,
+            "delta": 0.0004055454356206236,
+            "ci95": [
+              0.00010666812030291058,
+              0.0007005545804223283
+            ],
+            "n_better": 38,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 1295,
+            "delta": -0.00018795233080947366,
+            "ci95": [
+              -0.0021065265172408028,
+              0.0017606017427445999
+            ],
+            "n_better": 39,
+            "n_worse": 45
+          },
+          "joint_6_1": {
+            "n": 1295,
+            "delta": 0.00018891875087363817,
+            "ci95": [
+              -0.0005493566838058994,
+              0.0009294430734966378
+            ],
+            "n_better": 75,
+            "n_worse": 50
+          }
+        },
+        "dev04_all": {
+          "cond_a": {
+            "n": 3358,
+            "delta": 0.00027628550400287223,
+            "ci95": [
+              0.0001416191231687123,
+              0.0004126856337914575
+            ],
+            "n_better": 70,
+            "n_worse": 10
+          },
+          "cond_b": {
+            "n": 3358,
+            "delta": 0.002396562269823665,
+            "ci95": [
+              0.0007318567476737769,
+              0.004072123443863992
+            ],
+            "n_better": 229,
+            "n_worse": 186
+          },
+          "joint_6_1": {
+            "n": 3358,
+            "delta": 0.0010501865235274617,
+            "ci95": [
+              0.0004369861981916926,
+              0.0016719722738278802
+            ],
+            "n_better": 297,
+            "n_worse": 196
+          }
+        },
+        "enveda_timsbench_nonzero_per_molecule": [
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05329efbd41f88ae",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1333333333333333
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-05f433c4bc2aa3fd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0837142fe3333c30",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ab4723ab54606e3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-0ffdec290a86913c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.06666666666666667
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-1c0cf71b2107613a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2380823eb4c738cc",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2ad3f154e40ee894",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-2c63aaa449f552c1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666666
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-3cc18bc9deb71d44",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-48408d89cea96be1",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4a01f42ebe51c380",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4c9bc182f9ef91ea",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.2
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-518e0d1688d05870",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-553133c960abcdee",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-55a60a718fe9d394",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.1111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-5e3bf0a65bd67d89",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6ada7f91469f41a6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6d09ebdde3e737f3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-6fbcf37b6a394ec6",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-75926e498414021c",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7efbabe476941e21",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.033333333333333354
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-7f01effd9d4c5a96",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.07500000000000001
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9763e7a5ecb8c8c4",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-9c00a39e7f07ce80",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.2
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-a0cec9a9a131f3ab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.0111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ad6f8f901647285e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-b9012703ea462d2b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-be91238749600bab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-bf01d5094f32cb9a",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.09090909090909091
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c031d85771f42b7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.25
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-c744b5571acda17b",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.03409090909090909
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-d03c7283a6c19976",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.058333333333333334
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-dcae990555ee2bca",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-e664da4054a8fcf2",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1388888888888889
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ff19722b6c496772",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-156f401aeb18ee7f",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.25
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-17db81917eaeb260",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.125
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-3f8ed88d00fd60bd",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.04999999999999999
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-4099da0b9796ee6e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.01785714285714285
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-b2e4afbcd516b5d3",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.004761904761904759
+          }
+        ],
+        "enveda_timsbench_cond_a_regressions": 0
+      },
+      "judge_ma1a_vs_shipped": {
+        "verdict": "KEEP",
+        "reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0012 (95% CI [+0.0003, +0.0021] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "json": "pipeline/results/w16_reach_ana_ma1a/judge_lao_w16_ma1a_vs_shipped_base_ma1a_twins_dev04.json"
+      },
+      "ma1a_vs_base": {
+        "enveda_0_4": {
+          "cond_a": {
+            "n": 168,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 168,
+            "delta": -0.004050925925925926,
+            "ci95": [
+              -0.008432539682539684,
+              -0.00033068783068783083
+            ],
+            "n_better": 1,
+            "n_worse": 6
+          },
+          "joint_6_1": {
+            "n": 168,
+            "delta": -0.0014785879629629628,
+            "ci95": [
+              -0.003077876984126984,
+              -0.00012070105820105824
+            ],
+            "n_better": 1,
+            "n_worse": 6
+          }
+        },
+        "timsbench": {
+          "cond_a": {
+            "n": 17,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 17,
+            "delta": 0.0049019607843137246,
+            "ci95": [
+              0.0,
+              0.014705882352941173
+            ],
+            "n_better": 1,
+            "n_worse": 0
+          },
+          "joint_6_1": {
+            "n": 17,
+            "delta": 0.0017892156862745093,
+            "ci95": [
+              0.0,
+              0.005367647058823527
+            ],
+            "n_better": 1,
+            "n_worse": 0
+          }
+        },
+        "enveda_0_4+timsbench": {
+          "cond_a": {
+            "n": 185,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_better": 0,
+            "n_worse": 0
+          },
+          "cond_b": {
+            "n": 185,
+            "delta": -0.003228228228228229,
+            "ci95": [
+              -0.007432432432432433,
+              0.0003003003003003001
+            ],
+            "n_better": 2,
+            "n_worse": 6
+          },
+          "joint_6_1": {
+            "n": 185,
+            "delta": -0.0011783033033033032,
+            "ci95": [
+              -0.002712837837837838,
+              0.00010960960960960956
+            ],
+            "n_better": 2,
+            "n_worse": 6
+          }
+        },
+        "public_np_0_4": {
+          "cond_a": {
+            "n": 843,
+            "delta": -2.0297437131724632e-05,
+            "ci95": [
+              -0.00014468067848850773,
+              0.00011414305318065183
+            ],
+            "n_better": 1,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 843,
+            "delta": -5.4604680939200447e-05,
+            "ci95": [
+              -0.0012922244817262613,
+              0.0011810615903142595
+            ],
+            "n_better": 10,
+            "n_worse": 10
+          },
+          "joint_6_1": {
+            "n": 843,
+            "delta": -3.281958112145332e-05,
+            "ci95": [
+              -0.0004995562699001504,
+              0.0004305798989485938
+            ],
+            "n_better": 11,
+            "n_worse": 15
+          }
+        },
+        "gnps_timstof_stress_0_4": {
+          "cond_a": {
+            "n": 2330,
+            "delta": 6.162988430889963e-06,
+            "ci95": [
+              -5.931236678638979e-05,
+              6.824961675876517e-05
+            ],
+            "n_better": 4,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 2330,
+            "delta": -0.000498207901076661,
+            "ci95": [
+              -0.001200857175289635,
+              0.0001871825608695948
+            ],
+            "n_better": 16,
+            "n_worse": 24
+          },
+          "joint_6_1": {
+            "n": 2330,
+            "delta": -0.0001779323862393661,
+            "ci95": [
+              -0.00044026178531988053,
+              7.357634895943851e-05
+            ],
+            "n_better": 20,
+            "n_worse": 30
+          }
+        },
+        "np_annotated": {
+          "cond_a": {
+            "n": 2063,
+            "delta": 1.4595968356848465e-05,
+            "ci95": [
+              -4.4304879390971854e-05,
+              7.989327002109144e-05
+            ],
+            "n_better": 3,
+            "n_worse": 5
+          },
+          "cond_b": {
+            "n": 2063,
+            "delta": -0.0008394843216385684,
+            "ci95": [
+              -0.0017452396221020097,
+              4.749860575880379e-05
+            ],
+            "n_better": 22,
+            "n_worse": 34
+          },
+          "joint_6_1": {
+            "n": 2063,
+            "delta": -0.00029714333749147865,
+            "ci95": [
+              -0.0006315676598116754,
+              2.8813988144807034e-05
+            ],
+            "n_better": 25,
+            "n_worse": 39
+          }
+        },
+        "dev_pubchem_only": {
+          "cond_a": {
+            "n": 1295,
+            "delta": -2.537641635385995e-05,
+            "ci95": [
+              -0.00013026013026013025,
+              6.594356782326699e-05
+            ],
+            "n_better": 2,
+            "n_worse": 6
+          },
+          "cond_b": {
+            "n": 1295,
+            "delta": -5.57700557700557e-05,
+            "ci95": [
+              -0.0008043758043758042,
+              0.0006628056628056629
+            ],
+            "n_better": 6,
+            "n_worse": 6
+          },
+          "joint_6_1": {
+            "n": 1295,
+            "delta": -3.6470094740771395e-05,
+            "ci95": [
+              -0.000314300715188873,
+              0.00023256348667532876
+            ],
+            "n_better": 8,
+            "n_worse": 12
+          }
+        },
+        "dev04_all": {
+          "cond_a": {
+            "n": 3358,
+            "delta": -8.192306307534993e-07,
+            "ci95": [
+              -5.581342706703708e-05,
+              5.3539120497717256e-05
+            ],
+            "n_better": 5,
+            "n_worse": 11
+          },
+          "cond_b": {
+            "n": 3358,
+            "delta": -0.0005372478790239989,
+            "ci95": [
+              -0.0011437881323229744,
+              6.746283924115316e-05
+            ],
+            "n_better": 28,
+            "n_worse": 40
+          },
+          "joint_6_1": {
+            "n": 3358,
+            "delta": -0.0001966156872942881,
+            "ci95": [
+              -0.0004215942506859042,
+              2.417033920053153e-05
+            ],
+            "n_better": 33,
+            "n_worse": 51
+          }
+        },
+        "enveda_timsbench_nonzero_per_molecule": [
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-4c9bc182f9ef91ea",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.125
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-553133c960abcdee",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-727f1c8a641daeec",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-74a919c80fab2686",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-a0cec9a9a131f3ab",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.1111111111111111
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-ad6f8f901647285e",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.16666666666666669
+          },
+          {
+            "dataset": "enveda_natural_products",
+            "molecule_id": "ev-dcae990555ee2bca",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": -0.08333333333333331
+          },
+          {
+            "dataset": "timsbench_plant_standards",
+            "molecule_id": "ev-eb20b0f246017b35",
+            "cond_a_diff": 0.0,
+            "cond_b_diff": 0.08333333333333331
+          }
+        ],
+        "enveda_timsbench_cond_a_regressions": 0
+      },
+      "judge_ma1a_vs_base": {
+        "verdict": "DROP",
+        "reasons": [
+          "Real-timsTOF regression on enveda_0_4 (\u0394Net@25%=-0.0010, CI [-0.0021, -0.0001])"
+        ],
+        "json": "pipeline/results/w16_reach_ana_ma1a/judge_lao_w16_ma1a_vs_base_base_ma1a_twins_dev04.json"
+      },
+      "ranked_dirs": {
+        "shipped": [
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_shipped_cv2_base_ma1a_twins/cond_a",
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_shipped_cv2_base_ma1a_twins/cond_b"
+        ],
+        "base": [
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_base_base_ma1a_twins/cond_a",
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_base_base_ma1a_twins/cond_b"
+        ],
+        "ma1a": [
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_ma1a_base_ma1a_twins/cond_a",
+          "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/r35_work_base_ma1a/dev04_lao/w16_ma1a_base_ma1a_twins/cond_b"
+        ]
+      }
+    }
+  },
+  "guard_version": 2,
+  "casmi_files_read": 0,
+  "sealed_1_3_read": false,
+  "forbidden_attempts": 0,
+  "external_check_read": true,
+  "parquet_reads_without_row_predicate": [
+    {
+      "path": "/home/dean/mass-spec/build/isomer_rank/coconut_obtainable.parquet",
+      "rule": "no_id_columns"
+    }
+  ],
+  "unresolved_sources": 0,
+  "non_parquet_opens": [
+    "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/eval_boardsim_ac/timstof_np_expanded_manifest.json",
+    "/home/dean/mass-spec/build/evaluation/index.json",
+    "/home/dean/mass-spec/build/formula_to_isomer/index/index_np_score.npy",
+    "/home/dean/mass-spec/build/isomer_rank/e180_only_keys.npy",
+    "/home/dean/mass-spec/build/track2_reach_v3_placement/production_specialist_live_tiered/monotone_hgbr.json",
+    "/home/dean/mass-spec/build/track2_reach_v3_placement/production_specialist_live_tiered/monotone_logistic.json",
+    "/home/dean/mass-spec/build/track2_reach_v3_placement/production_specialist_live_tiered/specialist.record.json",
+    "/home/dean/mass-spec/build/track2_w12_idea36_parent_shift/production_specialist_v1_shift/monotone_hgbr.json",
+    "/home/dean/mass-spec/build/track2_w12_idea36_parent_shift/production_specialist_v1_shift/monotone_logistic.json",
+    "/home/dean/mass-spec/build/track2_w12_idea36_parent_shift/production_specialist_v1_shift/specialist.record.json"
+  ],
+  "guarded_reads": 47,
+  "read_paths": [
+    "/home/dean/mass-spec-6-513da9-ma1a-joint-rxn/build/w15_ma1a_lite/eval/dev04_cube_dev [strict_load_cube_pushdown]",
+    "dev04_cube/molecules.parquet [is_dev04]",
+    "eval_boardsim_ac/candidate_index_flags.parquet [no_query_rows]",
+    "eval_boardsim_ac/parent_smiles_map.parquet [no_query_rows]",
+    "eval_boardsim_ac/timstof_np_expanded.parquet [is_dev04&fold&dataset+molecule_id]",
+    "evaluation/enveda_natural_products/3a087f5cd97bb869/answers.parquet [dataset_id+case_id]",
+    "evaluation/enveda_natural_products/3a087f5cd97bb869/population.parquet [fold&dataset_id+case_id]",
+    "evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/answers.parquet [dataset_id+case_id]",
+    "evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/population.parquet [fold&dataset_id+case_id]",
+    "evaluation/public_natural_products/f242d50756e10c63/answers.parquet [dataset_id+case_id]",
+    "evaluation/public_natural_products/f242d50756e10c63/population.parquet [fold&dataset_id+case_id]",
+    "evaluation/timsbench_plant_standards/8b1bbda511116c24/answers.parquet [dataset_id+case_id]",
+    "evaluation/timsbench_plant_standards/8b1bbda511116c24/population.parquet [fold&dataset_id+case_id]",
+    "evaluation_runs/enveda_natural_products/up_to_3_spectra/spectra/spectra.parquet [molecule_id]",
+    "evaluation_runs/gnps_timstof_stress/up_to_3_spectra/spectra/spectra.parquet [molecule_id]",
+    "evaluation_runs/timsbench_plant_standards/up_to_3_spectra/spectra/spectra.parquet [molecule_id]",
+    "isomer_rank/coconut_obtainable.parquet [no_id_columns]",
+    "track2_reach_v2/score_cache/enveda_natural_products_stage2_scores.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/gnps_timstof_stress_stage2_scores.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/enveda_natural_products_noref_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/enveda_natural_products_twins_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/gnps_timstof_stress_noref_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/gnps_timstof_stress_twins_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/public_natural_products_noref_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/public_natural_products_twins_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/timsbench_plant_standards_noref_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/pools/timsbench_plant_standards_twins_live.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/public_natural_products_stage2_scores.parquet [molecule_id]",
+    "track2_reach_v2/score_cache/timsbench_plant_standards_stage2_scores.parquet [molecule_id]",
+    "w13c1_subformula_v2/w13c1_v2_dev04_scores.parquet [dataset+molecule_id]",
+    "w16_reach_ana_ma1a/reach_ma1a_scores.parquet [dataset+molecule_id]"
+  ],
+  "reads_guard_v1_did_not_filter": [
+    "eval_boardsim_ac/parent_smiles_map.parquet [outside_v1_roots]",
+    "eval_boardsim_ac/timstof_np_expanded.parquet [outside_v1_roots]",
+    "evaluation/enveda_natural_products/3a087f5cd97bb869/answers.parquet [pandas_file_handle]",
+    "evaluation/enveda_natural_products/3a087f5cd97bb869/population.parquet [pandas_file_handle]",
+    "evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/answers.parquet [pandas_file_handle]",
+    "evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/population.parquet [pandas_file_handle]",
+    "evaluation/public_natural_products/f242d50756e10c63/answers.parquet [pandas_file_handle]",
+    "evaluation/public_natural_products/f242d50756e10c63/population.parquet [pandas_file_handle]",
+    "evaluation/timsbench_plant_standards/8b1bbda511116c24/answers.parquet [pandas_file_handle]",
+    "evaluation/timsbench_plant_standards/8b1bbda511116c24/population.parquet [pandas_file_handle]",
+    "evaluation_runs/enveda_natural_products/up_to_3_spectra/spectra/spectra.parquet [pandas_file_handle]",
+    "evaluation_runs/gnps_timstof_stress/up_to_3_spectra/spectra/spectra.parquet [pandas_file_handle]",
+    "evaluation_runs/timsbench_plant_standards/up_to_3_spectra/spectra/spectra.parquet [pandas_file_handle]",
+    "isomer_rank/coconut_obtainable.parquet [outside_v1_roots]",
+    "w16_reach_ana_ma1a/reach_ma1a_scores.parquet [outside_v1_roots]"
+  ],
+  "dev04_molecules": 3370
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "pregate_pg01_pack_audit",
+  "date_utc": "2026-12-04",
+  "branch": "exp-pg01-pack-shortcut-hardneg",
+  "track": "track3",
+  "title": "PG-01 Unified timsTOF Pack Domain-Shortcut Audit, Sim-Matching Augmentation, and Tanimoto-Stratified Hard Negatives",
+  "verdict": "INFRA",
+  "hypothesis": "Auditing w13_unified_timstof_pack for stepped-CE/peak-floor sim-vs-real shortcuts, calibrating pure-NumPy CPU sim-matching augmentation (AUC < 0.60), verifying attention_mask_mode, and building Tanimoto-stratified hard negatives (cap_cho=128, cap_other=32, >=50% in [0.45,0.95)) de-risks W13-C1 and W13-C2 GPU training at 0 CU.",
+  "outcome": "PASS (0 CU, 0 CASMI reads, 0 IK14 leaks): Baseline IK14-disjoint sim vs real AUC was 0.99389 (HGBC) / 0.98976 (LogReg); pure-NumPy online real-profile sim-matching augmentation drove sim_aug vs real AUC to 0.51975 (HGBC) / 0.51152 (LogReg) (< 0.60 target). Built formula_hard_negatives_tanimoto_v2_csr.npz (66.32 MiB, SHA-256 87e75cde2c14..., 100.0% >=50% close-isomer compliance across all 337,656 queries with available close isomers, doubling global [0.45,0.95) share from 12.67% to 24.75%). Confirmed pipeline/flare/_dreams.py requires attention_mask_mode='key' (not 'key_padding', which raises ValueError).",
+  "metrics": {
+    "baseline_sim_vs_real_hgbc_auc": 0.99389,
+    "baseline_sim_vs_real_logistic_auc": 0.98976,
+    "augmented_sim_vs_real_hgbc_auc": 0.51975,
+    "augmented_sim_vs_real_logistic_auc": 0.51152,
+    "augmented_sim_vs_enveda04_clean001_hgbc_auc": 0.88883,
+    "augmented_sim_vs_enveda04_clean001_logistic_auc": 0.7499,
+    "hard_neg_v1_close_frac": 0.1267,
+    "hard_neg_v2_close_frac": 0.24749,
+    "hard_neg_v2_ge50_compliance_when_avail_pct": 100.0,
+    "hard_neg_v2_ik14_leaks": 0,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/pregate_pg01_pack_audit/README.md",
+  "commit": "2cd584df",
+  "merged": false,
+  "notes": "Outside-git artifact build/w13_unified_timstof_pack/formula_hard_negatives_tanimoto_v2_csr.npz (69,543,995 B, SHA-256 87e75cde2c14cfe37d550b72571d02d7cf6b272b850e0dd64f143472ad357f19) staged in worktree build/ for read-only install on main after fresh reviewer PASS."
+}

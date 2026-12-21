@@ -1,0 +1,30 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "qm01_mobile_proton",
+  "date_utc": "2026-12-04T20:10:00Z",
+  "branch": "exp-qm01-mobile-proton-boltzmann",
+  "track": "track3",
+  "title": "QM-01 AIMNet2 Mobile-Proton & Deprotonation-Site Boltzmann Specialist (dev04 fast_kill)",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Coupling clean-room MIT AIMNet2 (wB97M-D3) CE-scaled mobile-proton (+1) and deprotonation-site (-1) Boltzmann occupancies, proton-lock gap, and neutral bond polarization explicitly to observed MS2 1-bond/RDA/neutral-loss peaks and precursor survival yield (coef >= 0, 0% prior shrinkage) lifts close-isomer (Tanimoto >= 0.5) dev04 ranking over wave_d_s4_t1a_v2_t1c and LCHO-02.",
+  "outcome": "INCONCLUSIVE (fast-kill gate FAILED at 0.22 CU on 1x L4): 183,249/183,249 real wB97M-D3 AIMNet2 geometries evaluated at 4,787 geom/s (99.93% stereo-stripped neutral conformers, 97.32% QM coverage, both null-shuffle +0.000000 and query-spectrum permutation +7.33e-8 controls PASS). Strict 5-fold nested OOF (coef >= 0, 0% shrinkage) clamped all 6 features to 0.0 on 4/5 folds (+0.0000 incremental vs wave_d_s4_t1a_v2_t1c and LCHO-02/07/03/all; fixed-weight equal-z sweep monotonically negative -0.0020 to -0.0085). Although qm_heterolytic_pol_int has standalone close-isomer AUC 0.5591 (0.5996 overall), all 6 features win only 33.1%-48.4% vs the 0.491 neural Rank-1 decoy on beaten near-misses.",
+  "metrics": {
+    "colab_cu_spent": 0.22,
+    "qm_geometries_finite": 183249,
+    "neutral_conformer_ok_rate": 0.9993,
+    "qm_coverage_frac": 0.9732,
+    "delta_fast_kill_all_nolib": 0.0,
+    "delta_enveda_0_4_nolib": 0.0,
+    "delta_timsbench_nolib": 0.0,
+    "delta_np_cho_nolib": 0.0,
+    "close_isomer_tanimoto_ge_050_oof_auc": 0.4972,
+    "close_isomer_tanimoto_ge_050_pol_univariate_auc": 0.5591,
+    "null_shuffle_mean_lift": 0.0,
+    "query_spectrum_perm_mean_lift": 7.33e-08,
+    "json_parity_max_abs_diff": 0.0
+  },
+  "record_path": "pipeline/results/qm01_mobile_proton/README.md",
+  "commit": "ce70dfbb",
+  "merged": false,
+  "notes": "0.22 CU on Colab 1x L4; zero CASMI reads; pure-NumPy JSON parity 0.0 with strict coef>=0 enforced; reusable neutral_conformers_fast_kill_top25.parquet (16,961 ok, 11 MB) and aimnet_cache_fast_kill_aimnet2.parquet (183,249 rows) preserved for QM-02/QM-03; proposed graveyard id qm01-mobile-proton-boltzmann-04dec in README.md."
+}

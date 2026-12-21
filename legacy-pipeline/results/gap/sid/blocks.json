@@ -1,0 +1,75 @@
+{
+ "what": "gap-sid column blocks (rankers/gap_sid/build.py)",
+ "columns": [
+  "sid_log",
+  "sidpm_log",
+  "pop_public",
+  "sid_log_rank",
+  "sid_log_z",
+  "sid_log_gap",
+  "pop_public_rank",
+  "pop_public_z",
+  "pop_public_gap"
+ ],
+ "donor_rule": "resampled tables: each retiered answer (is_answer and tier_b == 1) takes the raw substance and PubMed counts of rankers.regroup.donor(molecule_id, the list's tier-B non-answer keys); the donor is drawn from the list's rows (the tables' own donor came from the whole 5 ppm window and is not recorded); within-list columns are computed after the substitution",
+ "dataset_blocks": 105880815,
+ "unique_keys": 548622,
+ "unique_keys_covered": 0.9862,
+ "blocks": {
+  "t2_ordinary": {
+   "table": "/home/dean/mass-spec/build/lab/bundles/9f91b972317fd6c8c057909cefd29318162ea3ce146cc2b46d38642dc58c23df/candidates_t2_ordinary/candidates.parquet",
+   "rows": 996532,
+   "lists": 3495,
+   "rows_with_a_value": 0.9783,
+   "resampled": null,
+   "path": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t2_ordinary.parquet",
+   "sha256": "d8aff316f932ff21a0e942a964f3ae202bc3058e86a54f0d398bdc7c3c9f790c"
+  },
+  "t2_resampled": {
+   "table": "/home/dean/mass-spec/build/lab/bundles/9f91b972317fd6c8c057909cefd29318162ea3ce146cc2b46d38642dc58c23df/candidates_t2_resampled/candidates.parquet",
+   "rows": 194849,
+   "lists": 682,
+   "rows_with_a_value": 0.9781,
+   "resampled": {
+    "retiered_answer_rows": 616,
+    "given_a_donor": 616,
+    "kept_own_no_donor_in_list": 0,
+    "answer_rows_left_alone_tier_a": 2
+   },
+   "path": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t2_resampled.parquet",
+   "sha256": "6331d354a201842c5245a2bb77b5c59ad61f2b65d2b255b305822688a23fee05"
+  },
+  "t1_ordinary": {
+   "table": "/home/dean/mass-spec/build/merge/rerank_t1_top300.parquet",
+   "rows": 940665,
+   "lists": 3238,
+   "rows_with_a_value": 0.9822,
+   "resampled": null,
+   "path": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t1_ordinary.parquet",
+   "sha256": "bb786cbdec59edb06f2c7affb615dd10f9a3fccc56e942e2b04b2bf889c96561"
+  },
+  "t1_kept": {
+   "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_top300.parquet",
+   "rows": 64996,
+   "lists": 220,
+   "rows_with_a_value": 0.9919,
+   "resampled": null,
+   "path": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t1_kept.parquet",
+   "sha256": "e3adc2852a5cddef81cc2d0100be4d45729fd6c3bb55d6258dc83bb82e04aa5c"
+  },
+  "t1_resampled": {
+   "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_resample_top300.parquet",
+   "rows": 64996,
+   "lists": 220,
+   "rows_with_a_value": 0.992,
+   "resampled": {
+    "retiered_answer_rows": 196,
+    "given_a_donor": 196,
+    "kept_own_no_donor_in_list": 0,
+    "answer_rows_left_alone_tier_a": 0
+   },
+   "path": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t1_resampled.parquet",
+   "sha256": "3d135627feef5db936c029e128504db766b6390739f4f4d9704264be39851b6d"
+  }
+ }
+}

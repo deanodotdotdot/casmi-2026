@@ -1,0 +1,138 @@
+{
+  "schema": "w16_w1a_v2_colab_dryrun/v1",
+  "dry_run": true,
+  "compute_units_spent": 0.0,
+  "session": "w16-w1a-v2-search",
+  "remote_root": "/content/w1a_v2",
+  "job_prefix": "/content/job/w16_w1a_v2_search",
+  "processes": 10,
+  "widths": {
+    "r0_keep": 250,
+    "r1_keep": 350,
+    "r2_keep": 350,
+    "parents_per_round": 32,
+    "parents_top": 24
+  },
+  "pack_dir": "/home/dean/mass-spec-w16-w1a-v2-search/build/w16_w1a_v2_search/w1a_v2_gpu_pack",
+  "uploads_path": "/home/dean/mass-spec-w16-w1a-v2-search/build/w16_w1a_v2_search/w1a_v2_uploads.json",
+  "contains_answers": false,
+  "n_total_queries": 144,
+  "n_upload_files": 35,
+  "upload_bytes": 4856886948,
+  "upload_gb": 4.523,
+  "rehashed": false,
+  "anacross_4way_audit": {
+    "checked": true,
+    "tau": 0.72,
+    "ref_structs_taut_fp": "/home/dean/mass-spec-6-0a5a15-w16b-z7-verifier-union/build/w16b_z7_verifier_union/ref_structs_taut_fp.npy",
+    "n_queries_checked": 144,
+    "n_total_4way_congener_hits": 543,
+    "n_tautomer_only_congener_hits": 2,
+    "n_excluded_ref_name_rows": 476770,
+    "n_hide_rows": 4333,
+    "n_leaks": 0
+  },
+  "guide_mode": "fast_3verif",
+  "guide_weights": null,
+  "resume_summary": null,
+  "cu_cap": 12.0,
+  "min_cu_balance_guard": 150.0,
+  "max_active_sessions": 6,
+  "config_path": "/home/dean/mass-spec-w16-w1a-v2-search/build/w16_w1a_v2_search/colab_w16-w1a-v2-search/colab_meta/colab/sessions_w16-w1a-v2-search.json",
+  "ladder": [
+    {
+      "gpu": "L4",
+      "n_total_queries": 144,
+      "rows_per_query": 950,
+      "est_scored_rows": 136800,
+      "cpu_s": 216.0,
+      "gpu_s": 1504.8,
+      "phase2_s": 360.0,
+      "job_s": 2200.8,
+      "overhead_s": 1200.0,
+      "total_s": 3400.8,
+      "cu_per_hr": 2.73,
+      "projected_cu": 2.579,
+      "rate_source": "W1-A v2 C++20/OpenMP Tier-1 (~1.5s/q) + L4 FP16 GLACIER+FLAREv2+W13 (0.011s/row) + Phase-2 FLAREv1+AnaCross (360s)",
+      "session_s": 15810,
+      "timeout_s": 14400,
+      "budget_s": 13800,
+      "needed_s": 2861.0,
+      "budget_margin": 6.27,
+      "overhead_cu": 0.91,
+      "poll_budget_cu": 10.921,
+      "try": true,
+      "reason": "fits"
+    },
+    {
+      "gpu": "A100",
+      "n_total_queries": 144,
+      "rows_per_query": 950,
+      "est_scored_rows": 136800,
+      "cpu_s": 172.8,
+      "gpu_s": 957.6,
+      "phase2_s": 240.0,
+      "job_s": 1490.4,
+      "overhead_s": 1200.0,
+      "total_s": 2690.4,
+      "cu_per_hr": 12.0,
+      "projected_cu": 8.968,
+      "rate_source": "W1-A v2 C++20/OpenMP Tier-1 (~1.2s/q) + A100 FP16 GLACIER+FLAREv2+W13 (0.007s/row) + Phase-2 FLAREv1+AnaCross (240s)",
+      "session_s": 3597,
+      "timeout_s": 2397,
+      "budget_s": 1797,
+      "needed_s": 1937.5,
+      "budget_margin": 1.206,
+      "overhead_cu": 4.0,
+      "poll_budget_cu": 7.991,
+      "try": false,
+      "reason": "remote budget 1797s < 1938s needed (1.3x projected 1490.4s job)"
+    }
+  ],
+  "attempts": [
+    {
+      "schema_version": "colab_job/v1",
+      "session": "w16-w1a-v2-search",
+      "gpus": [
+        "L4"
+      ],
+      "timeout_seconds": 14400,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 10.921,
+      "budget_check": {
+        "candidate_gpus": [
+          "L4"
+        ],
+        "timeout_seconds": 14400,
+        "timeout_hours": 4.0,
+        "max_cu_budget": 10.921,
+        "approx_cu_per_hr": {
+          "L4": 2.73
+        },
+        "worst_case_cu_by_gpu": {
+          "L4": 10.92
+        },
+        "worst_case_cu": 10.92,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.0,
+        "segment_worst_cu": 10.92,
+        "startup_buffer_cu": 0.91,
+        "projected_cumulative_cu": 11.83,
+        "hard_cap_cu": 12.0
+      },
+      "tarball_bytes": 1562377,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_w1a_v2_search",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/w1a_v2/out\nrm -f /content/w1a_v2/.stop_sync\n( n=0; while [ ! -e /content/w1a_v2/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/w1a_v2/out_partial.tgz.tmp -C /content/w1a_v2 --exclude='\"'\"'*.tmp'\"'\"' out && mv /content/w1a_v2/out_partial.tgz.tmp /content/w1a_v2/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/w1a_v2/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/w1a_v2/out.tgz -C /content/w1a_v2 --exclude='\"'\"'*.tmp'\"'\"' out; sha256sum /content/w1a_v2/out.tgz | awk '\"'\"'{print $1}'\"'\"' > /content/w1a_v2/out.tgz.sha256; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.glacier_search.v2_remote --pack /content/w1a_v2/pack --inputs /content/w1a_v2/inputs --out /content/w1a_v2/out --partial-tgz /content/w1a_v2/out_partial.tgz --device cuda --threads 8 --processes 10 --rounds 2 --r0-keep 250 --r1-keep 350 --r2-keep 350 --parents-per-round 32 --parents-top 24 --guide-mode fast_3verif --guide-w13-weight 0.015 --budget-seconds 13800; } 2>&1 | tee -a /content/w1a_v2/out/w1a_v2_live.log\n'",
+      "dry_run": true,
+      "status": "ok"
+    }
+  ],
+  "status": "dry_run_ok",
+  "remote_command_preview": "bash -c 'set -u -o pipefail\nmkdir -p /content/w1a_v2/out\nrm -f /content/w1a_v2/.stop_sync\n( n=0; while [ ! -e /content/w1a_v2/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/w1a_v2/out_partial.tgz.tmp -C /content/w1a_v2 --exclude='\"'\"'*.tmp'\"'\"' out && mv /content/w1a_v2/out_partial.tgz.tmp /content/w1a_v2/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; "
+}

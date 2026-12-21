@@ -1,0 +1,30 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track13_w8d_adduct_shortlist",
+  "date_utc": "2026-12-03T17:42:00Z",
+  "branch": "exp-w8d-adduct-shortlist",
+  "track": "track1",
+  "title": "W8-D: Alkali no_g2 ICEBERG re-scale & selective adduct_energy routing (#48) + crowded-light K=100->250 shortlist (#46)",
+  "verdict": "DROP",
+  "hypothesis": "Downweighting ICEBERG on no_g2 alkali molecules + NL-aligned GLACIER v2 (#48a), enabling selective [M-H2O+H]+/[M+NH4]+ adduct_energy on s3_arm3_v2.pt (#48b), and expanding K=100->250 on crowded-light <=350 Da formulas (#46) lift dev04 MRR@25 with 0% prior shrinkage.",
+  "outcome": "DROP on both #48 and #46 at 0 GPU CU and 0 CASMI reads. #48a strict 5-fold OOF w_bf read np_0_4 -0.0000 [-0.0001,+0.0000], pos_na_k(15) -0.0017, all38 -0.0196 (NL-aligned GLACIER v2 hurt -0.0133 to -0.1083). #48b selective adduct_energy on 63/70 pos_other mols degraded standalone GLACIER np40 MRR -0.0552 and read judge INCONCLUSIVE: pos_other np40 +0.0019, pos_other all70 -0.0139, np_0_4 +0.0001 [0.0,+0.0002], enveda_0_4 +0.0000, dev_0_4 -0.0003. #46 triggered immediate Phase 0 kill gate: only 3/363 (0.83% < 1.5%) crowded-light np_0_4 answers sit at pre-shortlist ranks 101..250 (0/57 enveda_0_4, 0/10 timsbench). Production files untouched.",
+  "metrics": {
+    "part48a_oof_np_0_4_diff": -0.0000,
+    "part48a_oof_pos_na_k_15_diff": -0.0017,
+    "part48a_oof_all38_diff": -0.0196,
+    "part48b_pos_other_np40_diff": 0.0019,
+    "part48b_pos_other_all70_diff": -0.0139,
+    "part48b_np_0_4_diff": 0.0001,
+    "part48b_enveda_0_4_diff": 0.0,
+    "part48b_dev_0_4_diff": -0.0003,
+    "idea46_cl_np_0_4_pct_101_250": 0.8264,
+    "idea46_cl_enveda_0_4_pct_101_250": 0.0,
+    "idea46_cl_timsbench_pct_101_250": 0.0,
+    "gpu_cu_spent": 0.0
+  },
+  "record_path": "pipeline/results/track13_w8d_adduct_shortlist/README.md",
+  "commit": "53fb93e010406f15939f8943b8197ec2047f75ee",
+  "merged": false,
+  "graveyard_id": "w8d-alkali-adduct-routing-03dec",
+  "notes": "Records and scripts only; production files spectral_combiner_v2.py and shortlist.py left untouched. Two proposed graveyard.jsonl entries included in README.md."
+}

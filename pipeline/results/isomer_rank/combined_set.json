@@ -1,0 +1,1297 @@
+{
+ "what": "the first set with GLACIER's term and the fragment, loss and analogue terms together, by the rule of pipeline/docs/ranking-stage-decoupled.md, section 7a",
+ "reuse": "ranker-glacier+ranker-fragments-analogues",
+ "refit_as_a_named_set": "ranker-glacier-fragments-analogues",
+ "choice": {
+  "molecules": {
+   "enveda_natural_products": 14,
+   "timsbench_plant_standards": 1,
+   "public_natural_products": 178
+  },
+  "refit_minus_reuse": {
+   "n": 193,
+   "base": 0.5683,
+   "new": 0.5642,
+   "difference": -0.004,
+   "interval": [
+    -0.0174,
+    0.0089
+   ],
+   "higher": 7,
+   "lower": 21
+  },
+  "chosen": "reuse",
+  "date": "2026-11-15",
+  "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty",
+  "rule": "refit only when the interval of (refit - reuse) is above zero; otherwise reuse (section 7a, point 4)",
+  "runs_read": {
+   "enveda_natural_products": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/enveda_natural_products/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/enveda_natural_products/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/enveda_natural_products.parquet",
+     "weights_sha256": "3fc74492e66ceda780f736e0c81c2a780877210652f6a84c1056ed35c4ca1e48",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    }
+   },
+   "timsbench_plant_standards": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/timsbench_plant_standards/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/timsbench_plant_standards/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/timsbench_plant_standards.parquet",
+     "weights_sha256": "4dff0d264dc51bfe0af6f818d878912c1a61c64356d6aac7e9bd4f2597f0a151",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    }
+   },
+   "public_natural_products": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/public_natural_products/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/public_natural_products/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/public_natural_products.parquet",
+     "weights_sha256": "6717e203e63cfb852884b8ac6d9801cf266bfd74619f8c09e214acf32fdf624b",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    }
+   }
+  }
+ },
+ "development": {
+  "candidates": [
+   "reuse",
+   "refit"
+  ],
+  "datasets": {
+   "enveda_natural_products": {
+    "reuse_against_ranker_glacier": {
+     "every": {
+      "n": 168,
+      "base": 0.8206,
+      "new": 0.8315,
+      "difference": 0.0108,
+      "interval": [
+       -0.0005,
+       0.0235
+      ],
+      "higher": 12,
+      "lower": 3
+     },
+     "never_seen": {
+      "n": 168,
+      "base": 0.8206,
+      "new": 0.8315,
+      "difference": 0.0108,
+      "interval": [
+       -0.0005,
+       0.0235
+      ],
+      "higher": 12,
+      "lower": 3
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "refit_against_ranker_glacier": {
+     "every": {
+      "n": 168,
+      "base": 0.8206,
+      "new": 0.8331,
+      "difference": 0.0125,
+      "interval": [
+       0.0038,
+       0.0242
+      ],
+      "higher": 11,
+      "lower": 2
+     },
+     "never_seen": {
+      "n": 168,
+      "base": 0.8206,
+      "new": 0.8331,
+      "difference": 0.0125,
+      "interval": [
+       0.0038,
+       0.0242
+      ],
+      "higher": 11,
+      "lower": 2
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "ranker_fragments_analogues_against_ranker_glacier": {
+     "every": {
+      "n": 168,
+      "base": 0.8206,
+      "new": 0.8243,
+      "difference": 0.0037,
+      "interval": [
+       -0.0143,
+       0.0219
+      ],
+      "higher": 14,
+      "lower": 7
+     },
+     "never_seen": {
+      "n": 168,
+      "base": 0.8206,
+      "new": 0.8243,
+      "difference": 0.0037,
+      "interval": [
+       -0.0143,
+       0.0219
+      ],
+      "higher": 14,
+      "lower": 7
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "refit_against_reuse": {
+     "every": {
+      "n": 168,
+      "base": 0.8315,
+      "new": 0.8331,
+      "difference": 0.0017,
+      "interval": [
+       -0.0096,
+       0.014
+      ],
+      "higher": 3,
+      "lower": 5
+     },
+     "never_seen": {
+      "n": 168,
+      "base": 0.8315,
+      "new": 0.8331,
+      "difference": 0.0017,
+      "interval": [
+       -0.0096,
+       0.014
+      ],
+      "higher": 3,
+      "lower": 5
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "first_guess": {
+     "reuse": {
+      "molecules": 171,
+      "first_guess_changed": 6,
+      "of_them_between_two_formulas": 0,
+      "of_them_within_one_formula": 6
+     },
+     "refit": {
+      "molecules": 171,
+      "first_guess_changed": 5,
+      "of_them_between_two_formulas": 1,
+      "of_them_within_one_formula": 4
+     }
+    }
+   },
+   "timsbench_plant_standards": {
+    "reuse_against_ranker_glacier": {
+     "every": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "never_seen": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "refit_against_ranker_glacier": {
+     "every": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "never_seen": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "ranker_fragments_analogues_against_ranker_glacier": {
+     "every": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "never_seen": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "refit_against_reuse": {
+     "every": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "never_seen": {
+      "n": 17,
+      "base": 0.8824,
+      "new": 0.8824,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "key_like": {
+      "n": 0
+     }
+    },
+    "first_guess": {
+     "reuse": {
+      "molecules": 17,
+      "first_guess_changed": 1,
+      "of_them_between_two_formulas": 0,
+      "of_them_within_one_formula": 1
+     },
+     "refit": {
+      "molecules": 17,
+      "first_guess_changed": 1,
+      "of_them_between_two_formulas": 0,
+      "of_them_within_one_formula": 1
+     }
+    }
+   },
+   "public_natural_products": {
+    "reuse_against_ranker_glacier": {
+     "every": {
+      "n": 3226,
+      "base": 0.6907,
+      "new": 0.7073,
+      "difference": 0.0166,
+      "interval": [
+       0.0113,
+       0.0218
+      ],
+      "higher": 421,
+      "lower": 229
+     },
+     "never_seen": {
+      "n": 844,
+      "base": 0.6426,
+      "new": 0.6666,
+      "difference": 0.024,
+      "interval": [
+       0.0156,
+       0.0326
+      ],
+      "higher": 125,
+      "lower": 40
+     },
+     "key_like": {
+      "n": 34,
+      "base": 0.4879,
+      "new": 0.5252,
+      "difference": 0.0373,
+      "interval": [
+       -0.0262,
+       0.1163
+      ],
+      "higher": 7,
+      "lower": 7
+     }
+    },
+    "refit_against_ranker_glacier": {
+     "every": {
+      "n": 3226,
+      "base": 0.6907,
+      "new": 0.7062,
+      "difference": 0.0155,
+      "interval": [
+       0.011,
+       0.0199
+      ],
+      "higher": 393,
+      "lower": 195
+     },
+     "never_seen": {
+      "n": 844,
+      "base": 0.6426,
+      "new": 0.6634,
+      "difference": 0.0208,
+      "interval": [
+       0.0135,
+       0.0283
+      ],
+      "higher": 120,
+      "lower": 38
+     },
+     "key_like": {
+      "n": 34,
+      "base": 0.4879,
+      "new": 0.5173,
+      "difference": 0.0294,
+      "interval": [
+       -0.0066,
+       0.0788
+      ],
+      "higher": 8,
+      "lower": 5
+     }
+    },
+    "ranker_fragments_analogues_against_ranker_glacier": {
+     "every": {
+      "n": 3226,
+      "base": 0.6907,
+      "new": 0.7075,
+      "difference": 0.0168,
+      "interval": [
+       0.0099,
+       0.024
+      ],
+      "higher": 509,
+      "lower": 336
+     },
+     "never_seen": {
+      "n": 844,
+      "base": 0.6426,
+      "new": 0.6579,
+      "difference": 0.0153,
+      "interval": [
+       0.0039,
+       0.0267
+      ],
+      "higher": 131,
+      "lower": 88
+     },
+     "key_like": {
+      "n": 34,
+      "base": 0.4879,
+      "new": 0.4818,
+      "difference": -0.0061,
+      "interval": [
+       -0.0636,
+       0.0583
+      ],
+      "higher": 5,
+      "lower": 10
+     }
+    },
+    "refit_against_reuse": {
+     "every": {
+      "n": 3226,
+      "base": 0.7073,
+      "new": 0.7062,
+      "difference": -0.0012,
+      "interval": [
+       -0.0038,
+       0.0015
+      ],
+      "higher": 137,
+      "lower": 183
+     },
+     "never_seen": {
+      "n": 844,
+      "base": 0.6666,
+      "new": 0.6634,
+      "difference": -0.0032,
+      "interval": [
+       -0.0074,
+       0.001
+      ],
+      "higher": 26,
+      "lower": 55
+     },
+     "key_like": {
+      "n": 34,
+      "base": 0.5252,
+      "new": 0.5173,
+      "difference": -0.0079,
+      "interval": [
+       -0.0668,
+       0.0411
+      ],
+      "higher": 4,
+      "lower": 4
+     }
+    },
+    "first_guess": {
+     "reuse": {
+      "molecules": 3331,
+      "first_guess_changed": 363,
+      "of_them_between_two_formulas": 5,
+      "of_them_within_one_formula": 358
+     },
+     "refit": {
+      "molecules": 3331,
+      "first_guess_changed": 292,
+      "of_them_between_two_formulas": 7,
+      "of_them_within_one_formula": 285
+     }
+    }
+   },
+   "gnps_timstof_stress": {
+    "reuse_against_ranker_glacier": {
+     "every": {
+      "n": 8012,
+      "base": 0.6587,
+      "new": 0.6637,
+      "difference": 0.0051,
+      "interval": [
+       0.0038,
+       0.0065
+      ],
+      "higher": 259,
+      "lower": 93
+     },
+     "never_seen": {
+      "n": 2341,
+      "base": 0.4576,
+      "new": 0.4625,
+      "difference": 0.0049,
+      "interval": [
+       0.0025,
+       0.0074
+      ],
+      "higher": 74,
+      "lower": 31
+     },
+     "key_like": {
+      "n": 32,
+      "base": 0.4782,
+      "new": 0.4839,
+      "difference": 0.0056,
+      "interval": [
+       -0.0092,
+       0.0211
+      ],
+      "higher": 4,
+      "lower": 1
+     }
+    },
+    "refit_against_ranker_glacier": {
+     "every": {
+      "n": 8012,
+      "base": 0.6587,
+      "new": 0.6626,
+      "difference": 0.0039,
+      "interval": [
+       0.0027,
+       0.0052
+      ],
+      "higher": 239,
+      "lower": 87
+     },
+     "never_seen": {
+      "n": 2341,
+      "base": 0.4576,
+      "new": 0.4604,
+      "difference": 0.0028,
+      "interval": [
+       0.0008,
+       0.0049
+      ],
+      "higher": 66,
+      "lower": 31
+     },
+     "key_like": {
+      "n": 32,
+      "base": 0.4782,
+      "new": 0.4817,
+      "difference": 0.0035,
+      "interval": [
+       -0.0114,
+       0.0194
+      ],
+      "higher": 3,
+      "lower": 2
+     }
+    },
+    "ranker_fragments_analogues_against_ranker_glacier": {
+     "every": {
+      "n": 8012,
+      "base": 0.6587,
+      "new": 0.6609,
+      "difference": 0.0022,
+      "interval": [
+       -0.0,
+       0.0045
+      ],
+      "higher": 306,
+      "lower": 209
+     },
+     "never_seen": {
+      "n": 2341,
+      "base": 0.4576,
+      "new": 0.458,
+      "difference": 0.0004,
+      "interval": [
+       -0.0041,
+       0.0049
+      ],
+      "higher": 83,
+      "lower": 72
+     },
+     "key_like": {
+      "n": 32,
+      "base": 0.4782,
+      "new": 0.5094,
+      "difference": 0.0312,
+      "interval": [
+       -0.033,
+       0.1058
+      ],
+      "higher": 5,
+      "lower": 4
+     }
+    },
+    "refit_against_reuse": {
+     "every": {
+      "n": 8012,
+      "base": 0.6637,
+      "new": 0.6626,
+      "difference": -0.0011,
+      "interval": [
+       -0.0019,
+       -0.0005
+      ],
+      "higher": 51,
+      "lower": 125
+     },
+     "never_seen": {
+      "n": 2341,
+      "base": 0.4625,
+      "new": 0.4604,
+      "difference": -0.0021,
+      "interval": [
+       -0.0036,
+       -0.0009
+      ],
+      "higher": 12,
+      "lower": 42
+     },
+     "key_like": {
+      "n": 32,
+      "base": 0.4839,
+      "new": 0.4817,
+      "difference": -0.0022,
+      "interval": [
+       -0.0049,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 3
+     }
+    },
+    "first_guess": {
+     "reuse": {
+      "molecules": 8020,
+      "first_guess_changed": 525,
+      "of_them_between_two_formulas": 87,
+      "of_them_within_one_formula": 438
+     },
+     "refit": {
+      "molecules": 8020,
+      "first_guess_changed": 507,
+      "of_them_between_two_formulas": 118,
+      "of_them_within_one_formula": 389
+     }
+    }
+   }
+  },
+  "runs_read": {
+   "enveda_natural_products": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/enveda_natural_products/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/enveda_natural_products/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/enveda_natural_products.parquet",
+     "weights_sha256": "3fc74492e66ceda780f736e0c81c2a780877210652f6a84c1056ed35c4ca1e48",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "ranker-glacier": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/enveda_natural_products/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+     "set": "ranker-glacier",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    },
+    "ranker-fragments-analogues": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/enveda_natural_products/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+     "set": "ranker-fragments-analogues",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    }
+   },
+   "timsbench_plant_standards": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/timsbench_plant_standards/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/timsbench_plant_standards/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/timsbench_plant_standards.parquet",
+     "weights_sha256": "4dff0d264dc51bfe0af6f818d878912c1a61c64356d6aac7e9bd4f2597f0a151",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "ranker-glacier": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/timsbench_plant_standards/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+     "set": "ranker-glacier",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    },
+    "ranker-fragments-analogues": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/timsbench_plant_standards/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+     "set": "ranker-fragments-analogues",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    }
+   },
+   "public_natural_products": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/public_natural_products/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/public_natural_products/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/public_natural_products.parquet",
+     "weights_sha256": "6717e203e63cfb852884b8ac6d9801cf266bfd74619f8c09e214acf32fdf624b",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "ranker-glacier": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/public_natural_products/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+     "set": "ranker-glacier",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    },
+    "ranker-fragments-analogues": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/public_natural_products/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+     "set": "ranker-fragments-analogues",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    }
+   },
+   "gnps_timstof_stress": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/gnps_timstof_stress/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/gnps_timstof_stress/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/fits/refit/joint_ana/gnps_timstof_stress.parquet",
+     "weights_sha256": "24133c43816dad777066b9aa216af0dbebff25fe15950cdc6dfe461762e0e78e",
+     "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty"
+    },
+    "ranker-glacier": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/gnps_timstof_stress/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+     "set": "ranker-glacier",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    },
+    "ranker-fragments-analogues": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/gnps_timstof_stress/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+     "set": "ranker-fragments-analogues",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    }
+   }
+  },
+  "date": "2026-11-15",
+  "git_commit": "6536b355a7e6a73e5363fc31c33959cea1b9f2e0-dirty",
+  "b_enveda": {
+   "reuse": {
+    "n": 168,
+    "base": 0.8206,
+    "new": 0.8315,
+    "difference": 0.0108,
+    "interval": [
+     -0.0005,
+     0.0235
+    ],
+    "higher": 12,
+    "lower": 3
+   },
+   "refit": {
+    "n": 168,
+    "base": 0.8206,
+    "new": 0.8331,
+    "difference": 0.0125,
+    "interval": [
+     0.0038,
+     0.0242
+    ],
+    "higher": 11,
+    "lower": 2
+   }
+  }
+ },
+ "external_read_started": "2026-11-15T02:22:10",
+ "external": {
+  "candidates": [
+   "reuse",
+   "refit"
+  ],
+  "datasets": {
+   "casmi2022_transfer": {
+    "reuse_against_ranker_glacier": {
+     "every": {
+      "n": 468,
+      "base": 0.381,
+      "new": 0.4175,
+      "difference": 0.0365,
+      "interval": [
+       0.024,
+       0.0503
+      ],
+      "higher": 120,
+      "lower": 22
+     },
+     "never_seen": {
+      "n": 396,
+      "base": 0.309,
+      "new": 0.3497,
+      "difference": 0.0407,
+      "interval": [
+       0.0272,
+       0.0553
+      ],
+      "higher": 116,
+      "lower": 20
+     },
+     "key_row": {
+      "n": 172,
+      "base": 0.33,
+      "new": 0.391,
+      "difference": 0.061,
+      "interval": [
+       0.0341,
+       0.0918
+      ],
+      "higher": 59,
+      "lower": 10
+     }
+    },
+    "refit_against_ranker_glacier": {
+     "every": {
+      "n": 468,
+      "base": 0.381,
+      "new": 0.4132,
+      "difference": 0.0322,
+      "interval": [
+       0.0212,
+       0.0447
+      ],
+      "higher": 103,
+      "lower": 23
+     },
+     "never_seen": {
+      "n": 396,
+      "base": 0.309,
+      "new": 0.3448,
+      "difference": 0.0358,
+      "interval": [
+       0.0228,
+       0.0496
+      ],
+      "higher": 100,
+      "lower": 21
+     },
+     "key_row": {
+      "n": 172,
+      "base": 0.33,
+      "new": 0.3784,
+      "difference": 0.0484,
+      "interval": [
+       0.0235,
+       0.0757
+      ],
+      "higher": 52,
+      "lower": 12
+     }
+    },
+    "ranker_fragments_analogues_against_ranker_glacier": {
+     "every": {
+      "n": 468,
+      "base": 0.381,
+      "new": 0.3946,
+      "difference": 0.0136,
+      "interval": [
+       -0.0029,
+       0.0318
+      ],
+      "higher": 108,
+      "lower": 75
+     },
+     "never_seen": {
+      "n": 396,
+      "base": 0.309,
+      "new": 0.3214,
+      "difference": 0.0124,
+      "interval": [
+       -0.0067,
+       0.0324
+      ],
+      "higher": 101,
+      "lower": 73
+     },
+     "key_row": {
+      "n": 172,
+      "base": 0.33,
+      "new": 0.3673,
+      "difference": 0.0373,
+      "interval": [
+       0.0019,
+       0.0747
+      ],
+      "higher": 59,
+      "lower": 32
+     }
+    },
+    "refit_against_reuse": {
+     "every": {
+      "n": 468,
+      "base": 0.4175,
+      "new": 0.4132,
+      "difference": -0.0043,
+      "interval": [
+       -0.0104,
+       0.0016
+      ],
+      "higher": 27,
+      "lower": 57
+     },
+     "never_seen": {
+      "n": 396,
+      "base": 0.3497,
+      "new": 0.3448,
+      "difference": -0.0049,
+      "interval": [
+       -0.0121,
+       0.0014
+      ],
+      "higher": 27,
+      "lower": 55
+     },
+     "key_row": {
+      "n": 172,
+      "base": 0.391,
+      "new": 0.3784,
+      "difference": -0.0126,
+      "interval": [
+       -0.0267,
+       0.0004
+      ],
+      "higher": 12,
+      "lower": 33
+     }
+    },
+    "first_guess": {
+     "reuse": {
+      "molecules": 467,
+      "first_guess_changed": 89,
+      "of_them_between_two_formulas": 3,
+      "of_them_within_one_formula": 86
+     },
+     "refit": {
+      "molecules": 467,
+      "first_guess_changed": 75,
+      "of_them_between_two_formulas": 4,
+      "of_them_within_one_formula": 71
+     }
+    }
+   },
+   "casmi2017": {
+    "reuse_against_ranker_glacier": {
+     "every": {
+      "n": 164,
+      "base": 0.6929,
+      "new": 0.7119,
+      "difference": 0.019,
+      "interval": [
+       0.0014,
+       0.0395
+      ],
+      "higher": 15,
+      "lower": 10
+     },
+     "never_seen": {
+      "n": 49,
+      "base": 0.5848,
+      "new": 0.5916,
+      "difference": 0.0068,
+      "interval": [
+       -0.0266,
+       0.0481
+      ],
+      "higher": 8,
+      "lower": 6
+     },
+     "key_row": {
+      "n": 16,
+      "base": 0.3915,
+      "new": 0.4292,
+      "difference": 0.0377,
+      "interval": [
+       -0.0286,
+       0.1421
+      ],
+      "higher": 3,
+      "lower": 3
+     }
+    },
+    "refit_against_ranker_glacier": {
+     "every": {
+      "n": 164,
+      "base": 0.6929,
+      "new": 0.7082,
+      "difference": 0.0153,
+      "interval": [
+       0.0031,
+       0.0303
+      ],
+      "higher": 16,
+      "lower": 10
+     },
+     "never_seen": {
+      "n": 49,
+      "base": 0.5848,
+      "new": 0.5916,
+      "difference": 0.0067,
+      "interval": [
+       -0.0053,
+       0.0214
+      ],
+      "higher": 9,
+      "lower": 5
+     },
+     "key_row": {
+      "n": 16,
+      "base": 0.3915,
+      "new": 0.3985,
+      "difference": 0.0069,
+      "interval": [
+       -0.0275,
+       0.0466
+      ],
+      "higher": 4,
+      "lower": 3
+     }
+    },
+    "ranker_fragments_analogues_against_ranker_glacier": {
+     "every": {
+      "n": 164,
+      "base": 0.6929,
+      "new": 0.7022,
+      "difference": 0.0093,
+      "interval": [
+       -0.0166,
+       0.0351
+      ],
+      "higher": 17,
+      "lower": 19
+     },
+     "never_seen": {
+      "n": 49,
+      "base": 0.5848,
+      "new": 0.5632,
+      "difference": -0.0216,
+      "interval": [
+       -0.0704,
+       0.0323
+      ],
+      "higher": 7,
+      "lower": 12
+     },
+     "key_row": {
+      "n": 16,
+      "base": 0.3915,
+      "new": 0.3361,
+      "difference": -0.0554,
+      "interval": [
+       -0.1287,
+       0.0026
+      ],
+      "higher": 3,
+      "lower": 7
+     }
+    },
+    "refit_against_reuse": {
+     "every": {
+      "n": 164,
+      "base": 0.7119,
+      "new": 0.7082,
+      "difference": -0.0037,
+      "interval": [
+       -0.0164,
+       0.0066
+      ],
+      "higher": 8,
+      "lower": 6
+     },
+     "never_seen": {
+      "n": 49,
+      "base": 0.5916,
+      "new": 0.5916,
+      "difference": -0.0,
+      "interval": [
+       -0.0304,
+       0.0303
+      ],
+      "higher": 5,
+      "lower": 4
+     },
+     "key_row": {
+      "n": 16,
+      "base": 0.4292,
+      "new": 0.3985,
+      "difference": -0.0307,
+      "interval": [
+       -0.094,
+       0.002
+      ],
+      "higher": 2,
+      "lower": 2
+     }
+    },
+    "first_guess": {
+     "reuse": {
+      "molecules": 163,
+      "first_guess_changed": 14,
+      "of_them_between_two_formulas": 0,
+      "of_them_within_one_formula": 14
+     },
+     "refit": {
+      "molecules": 163,
+      "first_guess_changed": 11,
+      "of_them_between_two_formulas": 0,
+      "of_them_within_one_formula": 11
+     }
+    }
+   }
+  },
+  "runs_read": {
+   "casmi2022_transfer": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/casmi2022_transfer/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "86047209b5d87733fbfa8ae475f0bc8c743d18a2"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/casmi2022_transfer/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/weights/refit_all/casmi2022_transfer.parquet",
+     "weights_sha256": "a407eb01ee990bce7afbfa185d7ea246a1c45c5cef574904693637fe76ce9371",
+     "git_commit": "86047209b5d87733fbfa8ae475f0bc8c743d18a2"
+    },
+    "ranker-glacier": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/casmi2022_transfer/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+     "set": "ranker-glacier",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    },
+    "ranker-fragments-analogues": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/casmi2022_transfer/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+     "set": "ranker-fragments-analogues",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    }
+   },
+   "casmi2017": {
+    "reuse": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/casmi2017/isomer_rank_reuse",
+     "set": "ranker-glacier+ranker-fragments-analogues",
+     "git_commit": "86047209b5d87733fbfa8ae475f0bc8c743d18a2"
+    },
+    "refit": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/casmi2017/isomer_rank_refit",
+     "weights_file": "/home/dean/mass-spec-ranking-stage-decoupled/build/combined_set/weights/refit_all/casmi2017.parquet",
+     "weights_sha256": "27582753acc6df651aa9e7ffdb9ac01139c75432f3794fd9c839b22c0b3c41ea",
+     "git_commit": "86047209b5d87733fbfa8ae475f0bc8c743d18a2"
+    },
+    "ranker-glacier": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/casmi2017/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+     "set": "ranker-glacier",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    },
+    "ranker-fragments-analogues": {
+     "path": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/casmi2017/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+     "set": "ranker-fragments-analogues",
+     "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty"
+    }
+   }
+  },
+  "date": "2026-11-15",
+  "git_commit": "86047209b5d87733fbfa8ae475f0bc8c743d18a2-dirty"
+ },
+ "verdict": {
+  "reuse": {
+   "a_key_row_lower_end_above_-0.02": true,
+   "b_enveda_lower_end_above_-0.02": true,
+   "c_key_row_difference_above_zero": true,
+   "all_three_hold": true,
+   "under_the_rule_as_written": "kept as a named set, and a submission proposed to the user",
+   "now": "recorded only: by the user's decision of 15 November 2026 both candidates are submitted and the public board compares them; ranker-glacier stays the default (weights.DEFAULT) whatever these conditions say, and what becomes the default after the board is the user's decision"
+  },
+  "refit": {
+   "a_key_row_lower_end_above_-0.02": true,
+   "b_enveda_lower_end_above_-0.02": true,
+   "c_key_row_difference_above_zero": true,
+   "all_three_hold": true,
+   "under_the_rule_as_written": "kept as a named set, and a submission proposed to the user",
+   "now": "recorded only: by the user's decision of 15 November 2026 both candidates are submitted and the public board compares them; ranker-glacier stays the default (weights.DEFAULT) whatever these conditions say, and what becomes the default after the board is the user's decision"
+  }
+ },
+ "forecast": {
+  "reuse": {
+   "forecast": 0.4268,
+   "range": [
+    0.4114,
+    0.4443
+   ],
+   "rule": "0.392 + 0.57 x the key row's difference (pipeline/docs/ranking-stage-decoupled.md, section 7a, point 7)",
+   "weakness": "0.57 was fitted on three board moves, all of them changes of these same terms or weights; the two moves that brought GLACIER's simulations in beat the row's forecast by 0.069 and 0.025 (pipeline/results/evaluation/board_moves/board_moves.md)",
+   "reading_the_board": "within 0.03 of 0.392 is not evidence either way; 0.422 or more is a gain; 0.362 or less a loss; a board difference under 0.03 between the two candidates does not tell them apart",
+   "finals": "the user's decision; section 7a, point 8 proposes to keep ranker-glacier (0.392) in every case"
+  },
+  "refit": {
+   "forecast": 0.4196,
+   "range": [
+    0.4054,
+    0.4351
+   ],
+   "rule": "0.392 + 0.57 x the key row's difference (pipeline/docs/ranking-stage-decoupled.md, section 7a, point 7)",
+   "weakness": "0.57 was fitted on three board moves, all of them changes of these same terms or weights; the two moves that brought GLACIER's simulations in beat the row's forecast by 0.069 and 0.025 (pipeline/results/evaluation/board_moves/board_moves.md)",
+   "reading_the_board": "within 0.03 of 0.392 is not evidence either way; 0.422 or more is a gain; 0.362 or less a loss; a board difference under 0.03 between the two candidates does not tell them apart",
+   "finals": "the user's decision; section 7a, point 8 proposes to keep ranker-glacier (0.392) in every case"
+  }
+ },
+ "between_the_candidates": {
+  "refit_minus_reuse": {
+   "n": 172,
+   "base": 0.391,
+   "new": 0.3784,
+   "difference": -0.0126,
+   "interval": [
+    -0.0267,
+    0.0004
+   ],
+   "higher": 12,
+   "lower": 33
+  },
+  "times_factor": -0.0072,
+  "range": [
+   -0.0152,
+   0.0002
+  ],
+  "rule": "0.57 x the key row's difference (refit - reuse): the board difference between the two submissions it forecasts, with point 7's weakness",
+  "reading_the_board": "a board difference under 0.03 between the two candidates does not tell them apart"
+ },
+ "board": {
+  "ranker_glacier": 0.392,
+  "candidates": {
+   "reuse": {
+    "public_score": 0.408,
+    "against_ranker_glacier": 0.016,
+    "reading": "within 0.03 of 0.392: not evidence either way",
+    "forecast": 0.4268,
+    "range": [
+     0.4114,
+     0.4443
+    ],
+    "against_the_forecast": -0.0188,
+    "inside_the_range": false,
+    "share_of_the_key_row_s_difference": 0.26,
+    "factor": 0.57
+   },
+   "refit": {
+    "public_score": 0.409,
+    "against_ranker_glacier": 0.017,
+    "reading": "within 0.03 of 0.392: not evidence either way",
+    "forecast": 0.4196,
+    "range": [
+     0.4054,
+     0.4351
+    ],
+    "against_the_forecast": -0.0106,
+    "inside_the_range": true,
+    "share_of_the_key_row_s_difference": 0.35,
+    "factor": 0.57
+   }
+  },
+  "refit_minus_reuse": {
+   "board": 0.001,
+   "forecast": -0.0072,
+   "reading": "under 0.03: the board does not tell the two candidates apart"
+  },
+  "submissions": "2026-11-15 02:57 UTC, from commit 236c15f6: the notebook mass-spec-pipeline-submit-reuse, version 1 (Kaggle submission 58365929), and the notebook mass-spec-pipeline-submit-refit, version 1 (Kaggle submission 58365931); pipeline/deploy/README.md, \"Submissions\"",
+  "date": "2026-11-15"
+ }
+}

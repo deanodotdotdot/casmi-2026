@@ -1,0 +1,2899 @@
+{
+  "experiment": "track2_batch_anchor_reach",
+  "phase": 0,
+  "idea": "Deep Research Idea #23: test-batch-anchored vnp1 + mmp_edit Mode B generation",
+  "script": "pipeline/results/track2_batch_anchor_reach/phase0_headroom.py",
+  "stop_rule": {
+    "statement": "stop if (d) on np_0_4 in noref, anchor rule lib_or_p90, modified cosine >= 0.55, is under 12 molecules",
+    "slice": "np_0_4",
+    "mode": "noref",
+    "anchor_rule": "lib_or_p90",
+    "link_min": 0.55,
+    "threshold": 12,
+    "value": 0,
+    "stop": true
+  },
+  "definitions": {
+    "anchor_rules": {
+      "p90": "library-off posterior of the first candidate >= 0.9",
+      "lib_or_p90": "first candidate library-promoted in the mode, or p90"
+    },
+    "anchor_structure": "rank-1 row of the frozen wave_d_s4_t1a ranked table of the mode (label-free)",
+    "spectral_link": "max modified cosine over adduct-compatible pairs of the two molecules' query spectra, shifted by the formula difference's mass, min matched peaks 2 (shrinkage as shipped)",
+    "generators": {
+      "vnp1": "virtual_np_grounded.REACTIONS_BY_DELTA / apply_reaction_to_mol",
+      "mmp_edit_mode_b": "mmp_edit_gen.apply_mmp_transforms_to_mol, top 120 nonzero mined deltas, max 16 products per parent"
+    },
+    "query_target_formulas": "top-2 formulas by formula_rank in the dev04 cube (as the shipped stage)",
+    "condition_B": "query's answer keys (metric + plain IK14) exempt from the index de-duplication; anchors whose predicted structure has one of them excluded for that query",
+    "static_parent": "the structure is a RefParentIndex parent with a reference spectrum the mode leaves visible to the query (any adduct)",
+    "batches": "batch_delta_net._dev_batch_ids over all cube molecules of the dataset; fold external_check members then dropped",
+    "rescue_key": "the judge's answer keys (catalog metric_key, J._load_truth_keys)"
+  },
+  "inputs": {
+    "dev04_cube": "/home/dean/mass-spec/build/dev04_cube",
+    "frozen_baseline_profile": "wave_d_s4_t1a",
+    "frozen_baseline_manifest_sha256": "8ae9cf47bc793a9d0f489073e419f7583172725ae8b5e33982c155ee5ce20ba1",
+    "mmp_library": "/home/dean/mass-spec/build/track2_mmp_edit/coconut_mmp_lib.json",
+    "mmp_library_sha256": "d2c63ebb121ab66a727a7350aaef22b78e6e66d2d852f881ce3d8ef1e2199fda",
+    "reach_v2_pools": {
+      "status": "PROVISIONAL: rebuilt Reach v2 Stage-1 pools of worktree exp-w5-reach-v3-placement, composition 'live' (base wide + glyco_live + mmp_live), not yet installed on main; read only. Re-check (d) against the installed copy.",
+      "dir": "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools",
+      "manifest_sha256": "8da8af3e37987939f8f0c8be95dfd68e79d2e785e39b63b6eb76a81af2b9efb8",
+      "files": {
+        "enveda_natural_products_noref_live.parquet": {
+          "bytes": 197983,
+          "sha256": "f3fa39151965638926be97d6e149ae774c63e7b2c550e738185550aba00d66c4"
+        },
+        "enveda_natural_products_twins_live.parquet": {
+          "bytes": 199308,
+          "sha256": "94750cb4a89722d82165f48c586896d7ae9ff0d6b2b1902594b852479f1aa3f6"
+        },
+        "public_natural_products_noref_live.parquet": {
+          "bytes": 1072437,
+          "sha256": "66c08e11fe1a280c9c3e46eb08a7d35a6a20e91af8a59fb423921a829cf4f1e0"
+        },
+        "public_natural_products_twins_live.parquet": {
+          "bytes": 1074379,
+          "sha256": "d40a61bd9d4ec7aaa80a53d29ab57ccb2eb2e2d6ed83e14ee7b11c9e8b5ab08f"
+        },
+        "timsbench_plant_standards_noref_live.parquet": {
+          "bytes": 26674,
+          "sha256": "7d81435c381190e5e487e4c31dba6a17bea47b3cde74d21ad75075c2cd9bc265"
+        },
+        "timsbench_plant_standards_twins_live.parquet": {
+          "bytes": 26705,
+          "sha256": "6ffb6bad2913e19e2836ea0e626fe76e2d335cc923090a94cc565e33a9866e39"
+        }
+      }
+    },
+    "casmi_files_read": 0
+  },
+  "anchors": {
+    "enveda_natural_products": {
+      "batches": 1,
+      "members_folds_0_4": 168,
+      "noref_p90": {
+        "anchors": 57,
+        "place1_correct": 56,
+        "precision": 0.9825,
+        "anchors_per_batch_min_median_max": [
+          57,
+          57.0,
+          57
+        ]
+      },
+      "noref_lib_or_p90": {
+        "anchors": 89,
+        "place1_correct": 56,
+        "precision": 0.6292,
+        "anchors_per_batch_min_median_max": [
+          89,
+          89.0,
+          89
+        ]
+      },
+      "twins_p90": {
+        "anchors": 61,
+        "place1_correct": 61,
+        "precision": 1.0,
+        "anchors_per_batch_min_median_max": [
+          61,
+          61.0,
+          61
+        ]
+      },
+      "twins_lib_or_p90": {
+        "anchors": 138,
+        "place1_correct": 130,
+        "precision": 0.942,
+        "anchors_per_batch_min_median_max": [
+          138,
+          138.0,
+          138
+        ]
+      }
+    },
+    "timsbench_plant_standards": {
+      "batches": 1,
+      "members_folds_0_4": 17,
+      "noref_p90": {
+        "anchors": 6,
+        "place1_correct": 6,
+        "precision": 1.0,
+        "anchors_per_batch_min_median_max": [
+          6,
+          6.0,
+          6
+        ]
+      },
+      "noref_lib_or_p90": {
+        "anchors": 8,
+        "place1_correct": 6,
+        "precision": 0.75,
+        "anchors_per_batch_min_median_max": [
+          8,
+          8.0,
+          8
+        ]
+      },
+      "twins_p90": {
+        "anchors": 6,
+        "place1_correct": 6,
+        "precision": 1.0,
+        "anchors_per_batch_min_median_max": [
+          6,
+          6.0,
+          6
+        ]
+      },
+      "twins_lib_or_p90": {
+        "anchors": 14,
+        "place1_correct": 14,
+        "precision": 1.0,
+        "anchors_per_batch_min_median_max": [
+          14,
+          14.0,
+          14
+        ]
+      }
+    },
+    "public_natural_products": {
+      "batches": 23,
+      "members_folds_0_4": 844,
+      "noref_p90": {
+        "anchors": 192,
+        "place1_correct": 180,
+        "precision": 0.9375,
+        "anchors_per_batch_min_median_max": [
+          0,
+          2.0,
+          71
+        ]
+      },
+      "noref_lib_or_p90": {
+        "anchors": 345,
+        "place1_correct": 180,
+        "precision": 0.5217,
+        "anchors_per_batch_min_median_max": [
+          0,
+          5.0,
+          105
+        ]
+      },
+      "twins_p90": {
+        "anchors": 193,
+        "place1_correct": 183,
+        "precision": 0.9482,
+        "anchors_per_batch_min_median_max": [
+          0,
+          2.0,
+          69
+        ]
+      },
+      "twins_lib_or_p90": {
+        "anchors": 505,
+        "place1_correct": 391,
+        "precision": 0.7743,
+        "anchors_per_batch_min_median_max": [
+          0,
+          5.0,
+          158
+        ]
+      }
+    },
+    "gnps_timstof_stress": {
+      "batches": 6,
+      "members_folds_0_4": 2341,
+      "noref_p90": {
+        "anchors": 887,
+        "place1_correct": 823,
+        "precision": 0.9278,
+        "anchors_per_batch_min_median_max": [
+          128,
+          148.5,
+          166
+        ]
+      },
+      "noref_lib_or_p90": {
+        "anchors": 1182,
+        "place1_correct": 823,
+        "precision": 0.6963,
+        "anchors_per_batch_min_median_max": [
+          177,
+          197.5,
+          210
+        ]
+      },
+      "twins_p90": {
+        "anchors": 891,
+        "place1_correct": 832,
+        "precision": 0.9338,
+        "anchors_per_batch_min_median_max": [
+          129,
+          148.0,
+          168
+        ]
+      },
+      "twins_lib_or_p90": {
+        "anchors": 1417,
+        "place1_correct": 1106,
+        "precision": 0.7805,
+        "anchors_per_batch_min_median_max": [
+          210,
+          240.5,
+          248
+        ]
+      }
+    }
+  },
+  "per_dataset": {
+    "enveda_natural_products": {
+      "dataset": "enveda_natural_products",
+      "molecules_folds_0_4": 168,
+      "batches": {
+        "enveda_natural_products::all": {
+          "members_folds_0_4": 168,
+          "external_check_dropped": 3,
+          "noref_p90_anchors": 57,
+          "noref_p90_correct": 56,
+          "noref_lib_or_p90_anchors": 89,
+          "noref_lib_or_p90_correct": 56,
+          "twins_p90_anchors": 61,
+          "twins_p90_correct": 61,
+          "twins_lib_or_p90_anchors": 138,
+          "twins_lib_or_p90_correct": 130
+        }
+      },
+      "anchor_inputs": {
+        "noref": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/enveda_natural_products/noref",
+          "ranked_sha256": "b38e99b095f0b8e9378ba50d5b686576a8c5db84ccb9cfcef4ebd2bc14c2aadd",
+          "rank1_not_top_score_unpromoted": 0
+        },
+        "twins": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/enveda_natural_products/twins",
+          "ranked_sha256": "a34e6a175e7e8c01b949fe6da350ff9bb6e7511f369a809e721a2fe310c9886a",
+          "rank1_not_top_score_unpromoted": 0
+        }
+      },
+      "pools_available": true,
+      "n_real_pairs": {
+        "noref": 345,
+        "twins": 488
+      },
+      "n_oracle_pairs": 545,
+      "n_member_links": 559,
+      "n_realistic_generator_tasks": 197,
+      "n_oracle_generator_tasks": 519,
+      "generator_seconds_this_run": 8.4,
+      "seconds": 12.3
+    },
+    "timsbench_plant_standards": {
+      "dataset": "timsbench_plant_standards",
+      "molecules_folds_0_4": 17,
+      "batches": {
+        "timsbench_plant_standards::all": {
+          "members_folds_0_4": 17,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 6,
+          "noref_p90_correct": 6,
+          "noref_lib_or_p90_anchors": 8,
+          "noref_lib_or_p90_correct": 6,
+          "twins_p90_anchors": 6,
+          "twins_p90_correct": 6,
+          "twins_lib_or_p90_anchors": 14,
+          "twins_lib_or_p90_correct": 14
+        }
+      },
+      "anchor_inputs": {
+        "noref": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/timsbench_plant_standards/noref",
+          "ranked_sha256": "69568571f4bee703f8b37c717be15379c0d847438f1620c95536ae1fb305bb19",
+          "rank1_not_top_score_unpromoted": 0
+        },
+        "twins": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/timsbench_plant_standards/twins",
+          "ranked_sha256": "64f4f5c8a67c1e8b6e1ebb60ddb01c6d9a299aacd5e7f0899e07ea0d85986b39",
+          "rank1_not_top_score_unpromoted": 0
+        }
+      },
+      "pools_available": true,
+      "n_real_pairs": {
+        "noref": 6,
+        "twins": 18
+      },
+      "n_oracle_pairs": 22,
+      "n_member_links": 22,
+      "n_realistic_generator_tasks": 4,
+      "n_oracle_generator_tasks": 22,
+      "generator_seconds_this_run": 1.8,
+      "seconds": 6.2
+    },
+    "public_natural_products": {
+      "dataset": "public_natural_products",
+      "molecules_folds_0_4": 844,
+      "batches": {
+        "pubnp::boku_flavonoids": {
+          "members_folds_0_4": 25,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 0,
+          "noref_p90_correct": 0,
+          "noref_lib_or_p90_anchors": 18,
+          "noref_lib_or_p90_correct": 0,
+          "twins_p90_anchors": 0,
+          "twins_p90_correct": 0,
+          "twins_lib_or_p90_anchors": 23,
+          "twins_lib_or_p90_correct": 12
+        },
+        "pubnp::boku_flavonoids;gnps:TUEBINGEN-NATURAL-PRODUCT-COLLECTION;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 1,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 0,
+          "noref_p90_correct": 0,
+          "noref_lib_or_p90_anchors": 0,
+          "noref_lib_or_p90_correct": 0,
+          "twins_p90_anchors": 0,
+          "twins_p90_correct": 0,
+          "twins_lib_or_p90_anchors": 1,
+          "twins_lib_or_p90_correct": 1
+        },
+        "pubnp::boku_flavonoids;mona:HCD_natural_product_library": {
+          "members_folds_0_4": 1,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 0,
+          "noref_p90_correct": 0,
+          "noref_lib_or_p90_anchors": 0,
+          "noref_lib_or_p90_correct": 0,
+          "twins_p90_anchors": 0,
+          "twins_p90_correct": 0,
+          "twins_lib_or_p90_anchors": 1,
+          "twins_lib_or_p90_correct": 1
+        },
+        "pubnp::boku_flavonoids;mona:HCD_natural_product_library;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 8,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 1,
+          "noref_p90_correct": 1,
+          "noref_lib_or_p90_anchors": 6,
+          "noref_lib_or_p90_correct": 1,
+          "twins_p90_anchors": 1,
+          "twins_p90_correct": 1,
+          "twins_lib_or_p90_anchors": 7,
+          "twins_lib_or_p90_correct": 7
+        },
+        "pubnp::boku_flavonoids;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 27,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 1,
+          "noref_p90_correct": 1,
+          "noref_lib_or_p90_anchors": 15,
+          "noref_lib_or_p90_correct": 1,
+          "twins_p90_anchors": 2,
+          "twins_p90_correct": 2,
+          "twins_lib_or_p90_anchors": 21,
+          "twins_lib_or_p90_correct": 13
+        },
+        "pubnp::cembio:CEMBIO_standard_individual_20eV.mgf;cembio:CEMBIO_standard_mix_20eV.;cembio:LIPID_MAPS_filtered.mgf": {
+          "members_folds_0_4": 29,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 11,
+          "noref_p90_correct": 9,
+          "noref_lib_or_p90_anchors": 22,
+          "noref_lib_or_p90_correct": 9,
+          "twins_p90_anchors": 12,
+          "twins_p90_correct": 10,
+          "twins_lib_or_p90_anchors": 23,
+          "twins_lib_or_p90_correct": 12
+        },
+        "pubnp::cembio:CEMBIO_standard_individual_20eV.mgf;cembio:LIPID_MAPS_filtered.mgf": {
+          "members_folds_0_4": 1,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 1,
+          "noref_p90_correct": 1,
+          "noref_lib_or_p90_anchors": 1,
+          "noref_lib_or_p90_correct": 1,
+          "twins_p90_anchors": 1,
+          "twins_p90_correct": 1,
+          "twins_lib_or_p90_anchors": 1,
+          "twins_lib_or_p90_correct": 1
+        },
+        "pubnp::cembio:LIPID_MAPS_filtered.mgf": {
+          "members_folds_0_4": 19,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 6,
+          "noref_p90_correct": 6,
+          "noref_lib_or_p90_anchors": 9,
+          "noref_lib_or_p90_correct": 6,
+          "twins_p90_anchors": 6,
+          "twins_p90_correct": 6,
+          "twins_lib_or_p90_anchors": 9,
+          "twins_lib_or_p90_correct": 7
+        },
+        "pubnp::gnps:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+          "members_folds_0_4": 33,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 15,
+          "noref_p90_correct": 14,
+          "noref_lib_or_p90_anchors": 15,
+          "noref_lib_or_p90_correct": 14,
+          "twins_p90_anchors": 15,
+          "twins_p90_correct": 14,
+          "twins_lib_or_p90_anchors": 23,
+          "twins_lib_or_p90_correct": 22
+        },
+        "pubnp::gnps:TUEBINGEN-NATURAL-PRODUCT-COLLECTION;mona:HCD_natural_product_library;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 6,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 1,
+          "noref_p90_correct": 1,
+          "noref_lib_or_p90_anchors": 1,
+          "noref_lib_or_p90_correct": 1,
+          "twins_p90_anchors": 1,
+          "twins_p90_correct": 1,
+          "twins_lib_or_p90_anchors": 5,
+          "twins_lib_or_p90_correct": 5
+        },
+        "pubnp::gnps:TUEBINGEN-NATURAL-PRODUCT-COLLECTION;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 7,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 0,
+          "noref_p90_correct": 0,
+          "noref_lib_or_p90_anchors": 2,
+          "noref_lib_or_p90_correct": 0,
+          "twins_p90_anchors": 0,
+          "twins_p90_correct": 0,
+          "twins_lib_or_p90_anchors": 2,
+          "twins_lib_or_p90_correct": 2
+        },
+        "pubnp::massbank:MSBNK-EAWAG-EC/ED": {
+          "members_folds_0_4": 2,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 2,
+          "noref_p90_correct": 2,
+          "noref_lib_or_p90_anchors": 2,
+          "noref_lib_or_p90_correct": 2,
+          "twins_p90_anchors": 2,
+          "twins_p90_correct": 2,
+          "twins_lib_or_p90_anchors": 2,
+          "twins_lib_or_p90_correct": 2
+        },
+        "pubnp::massbank:MSBNK-EAWAG-EC/ED;massbank:MSBNK-MLU-ED": {
+          "members_folds_0_4": 1,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 0,
+          "noref_p90_correct": 0,
+          "noref_lib_or_p90_anchors": 0,
+          "noref_lib_or_p90_correct": 0,
+          "twins_p90_anchors": 0,
+          "twins_p90_correct": 0,
+          "twins_lib_or_p90_anchors": 0,
+          "twins_lib_or_p90_correct": 0
+        },
+        "pubnp::massbank:MSBNK-MLU-ED": {
+          "members_folds_0_4": 2,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 2,
+          "noref_p90_correct": 2,
+          "noref_lib_or_p90_anchors": 2,
+          "noref_lib_or_p90_correct": 2,
+          "twins_p90_anchors": 2,
+          "twins_p90_correct": 2,
+          "twins_lib_or_p90_anchors": 2,
+          "twins_lib_or_p90_correct": 2
+        },
+        "pubnp::mona:Alkaloids_QE": {
+          "members_folds_0_4": 6,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 3,
+          "noref_p90_correct": 3,
+          "noref_lib_or_p90_anchors": 3,
+          "noref_lib_or_p90_correct": 3,
+          "twins_p90_anchors": 3,
+          "twins_p90_correct": 3,
+          "twins_lib_or_p90_anchors": 5,
+          "twins_lib_or_p90_correct": 5
+        },
+        "pubnp::mona:Alkaloids_QE;mona:HCD_natural_product_library;mona:TOF_alkaloids;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 7,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 3,
+          "noref_p90_correct": 3,
+          "noref_lib_or_p90_anchors": 6,
+          "noref_lib_or_p90_correct": 3,
+          "twins_p90_anchors": 4,
+          "twins_p90_correct": 4,
+          "twins_lib_or_p90_anchors": 6,
+          "twins_lib_or_p90_correct": 5
+        },
+        "pubnp::mona:Alkaloids_QE;mona:HCD_natural_product_library;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 1,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 1,
+          "noref_p90_correct": 1,
+          "noref_lib_or_p90_anchors": 1,
+          "noref_lib_or_p90_correct": 1,
+          "twins_p90_anchors": 1,
+          "twins_p90_correct": 1,
+          "twins_lib_or_p90_anchors": 1,
+          "twins_lib_or_p90_correct": 1
+        },
+        "pubnp::mona:Alkaloids_QE;mona:TOF_alkaloids": {
+          "members_folds_0_4": 69,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 15,
+          "noref_p90_correct": 15,
+          "noref_lib_or_p90_anchors": 23,
+          "noref_lib_or_p90_correct": 15,
+          "twins_p90_anchors": 15,
+          "twins_p90_correct": 15,
+          "twins_lib_or_p90_anchors": 56,
+          "twins_lib_or_p90_correct": 55
+        },
+        "pubnp::mona:Alkaloids_QE;mona:TOF_alkaloids;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 25,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 9,
+          "noref_p90_correct": 9,
+          "noref_lib_or_p90_anchors": 12,
+          "noref_lib_or_p90_correct": 9,
+          "twins_p90_anchors": 9,
+          "twins_p90_correct": 9,
+          "twins_lib_or_p90_anchors": 20,
+          "twins_lib_or_p90_correct": 19
+        },
+        "pubnp::mona:HCD_natural_product_library": {
+          "members_folds_0_4": 8,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 3,
+          "noref_p90_correct": 2,
+          "noref_lib_or_p90_anchors": 5,
+          "noref_lib_or_p90_correct": 2,
+          "twins_p90_anchors": 3,
+          "twins_p90_correct": 2,
+          "twins_lib_or_p90_anchors": 5,
+          "twins_lib_or_p90_correct": 2
+        },
+        "pubnp::mona:HCD_natural_product_library;mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 307,
+          "external_check_dropped": 11,
+          "noref_p90_anchors": 71,
+          "noref_p90_correct": 67,
+          "noref_lib_or_p90_anchors": 105,
+          "noref_lib_or_p90_correct": 67,
+          "twins_p90_anchors": 69,
+          "twins_p90_correct": 67,
+          "twins_lib_or_p90_anchors": 158,
+          "twins_lib_or_p90_correct": 129
+        },
+        "pubnp::mona:TOF_alkaloids": {
+          "members_folds_0_4": 1,
+          "external_check_dropped": 0,
+          "noref_p90_anchors": 0,
+          "noref_p90_correct": 0,
+          "noref_lib_or_p90_anchors": 0,
+          "noref_lib_or_p90_correct": 0,
+          "twins_p90_anchors": 0,
+          "twins_p90_correct": 0,
+          "twins_lib_or_p90_anchors": 0,
+          "twins_lib_or_p90_correct": 0
+        },
+        "pubnp::mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "members_folds_0_4": 258,
+          "external_check_dropped": 9,
+          "noref_p90_anchors": 47,
+          "noref_p90_correct": 43,
+          "noref_lib_or_p90_anchors": 97,
+          "noref_lib_or_p90_correct": 43,
+          "twins_p90_anchors": 47,
+          "twins_p90_correct": 43,
+          "twins_lib_or_p90_anchors": 134,
+          "twins_lib_or_p90_correct": 88
+        }
+      },
+      "anchor_inputs": {
+        "noref": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/public_natural_products/noref",
+          "ranked_sha256": "42d9be62f812ec8b56a6b7009c856033c5284d741170208c86709866f7485ee3",
+          "rank1_not_top_score_unpromoted": 0
+        },
+        "twins": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/public_natural_products/twins",
+          "ranked_sha256": "77f3d008ed1c9be00600a0146611835ff88189239b980fb6cbf58fe6e0eeb298",
+          "rank1_not_top_score_unpromoted": 0
+        }
+      },
+      "pools_available": true,
+      "n_real_pairs": {
+        "noref": 2145,
+        "twins": 3214
+      },
+      "n_oracle_pairs": 6979,
+      "n_member_links": 6894,
+      "n_realistic_generator_tasks": 458,
+      "n_oracle_generator_tasks": 5424,
+      "generator_seconds_this_run": 22.8,
+      "seconds": 34.8
+    },
+    "gnps_timstof_stress": {
+      "dataset": "gnps_timstof_stress",
+      "molecules_folds_0_4": 2341,
+      "batches": {
+        "gnps::b0": {
+          "members_folds_0_4": 399,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 144,
+          "noref_p90_correct": 136,
+          "noref_lib_or_p90_anchors": 196,
+          "noref_lib_or_p90_correct": 136,
+          "twins_p90_anchors": 143,
+          "twins_p90_correct": 136,
+          "twins_lib_or_p90_anchors": 230,
+          "twins_lib_or_p90_correct": 177
+        },
+        "gnps::b1": {
+          "members_folds_0_4": 399,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 142,
+          "noref_p90_correct": 126,
+          "noref_lib_or_p90_anchors": 194,
+          "noref_lib_or_p90_correct": 126,
+          "twins_p90_anchors": 143,
+          "twins_p90_correct": 127,
+          "twins_lib_or_p90_anchors": 238,
+          "twins_lib_or_p90_correct": 175
+        },
+        "gnps::b2": {
+          "members_folds_0_4": 399,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 166,
+          "noref_p90_correct": 155,
+          "noref_lib_or_p90_anchors": 210,
+          "noref_lib_or_p90_correct": 155,
+          "twins_p90_anchors": 168,
+          "twins_p90_correct": 158,
+          "twins_lib_or_p90_anchors": 248,
+          "twins_lib_or_p90_correct": 202
+        },
+        "gnps::b3": {
+          "members_folds_0_4": 399,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 154,
+          "noref_p90_correct": 142,
+          "noref_lib_or_p90_anchors": 206,
+          "noref_lib_or_p90_correct": 142,
+          "twins_p90_anchors": 155,
+          "twins_p90_correct": 145,
+          "twins_lib_or_p90_anchors": 248,
+          "twins_lib_or_p90_correct": 200
+        },
+        "gnps::b4": {
+          "members_folds_0_4": 399,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 153,
+          "noref_p90_correct": 144,
+          "noref_lib_or_p90_anchors": 199,
+          "noref_lib_or_p90_correct": 144,
+          "twins_p90_anchors": 153,
+          "twins_p90_correct": 145,
+          "twins_lib_or_p90_anchors": 243,
+          "twins_lib_or_p90_correct": 195
+        },
+        "gnps::b5": {
+          "members_folds_0_4": 346,
+          "external_check_dropped": 1,
+          "noref_p90_anchors": 128,
+          "noref_p90_correct": 120,
+          "noref_lib_or_p90_anchors": 177,
+          "noref_lib_or_p90_correct": 120,
+          "twins_p90_anchors": 129,
+          "twins_p90_correct": 121,
+          "twins_lib_or_p90_anchors": 210,
+          "twins_lib_or_p90_correct": 157
+        }
+      },
+      "anchor_inputs": {
+        "noref": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/gnps_timstof_stress/noref",
+          "ranked_sha256": "d663ff9e1818b1a4f5d074527ce5e2727ceccfc254201eb651777dd1a53bd001",
+          "rank1_not_top_score_unpromoted": 0
+        },
+        "twins": {
+          "dir": "/home/dean/mass-spec/build/frozen_baselines/wave_d_s4_t1a/gnps_timstof_stress/twins",
+          "ranked_sha256": "749d920b73f45eaae2c7c3af21cbd877f7504b2c959408ed3a6babfd288f26b2",
+          "rank1_not_top_score_unpromoted": 0
+        }
+      },
+      "pools_available": false,
+      "n_real_pairs": {
+        "noref": 5503,
+        "twins": 6233
+      },
+      "n_oracle_pairs": 16226,
+      "n_member_links": 16841,
+      "n_realistic_generator_tasks": 1403,
+      "n_oracle_generator_tasks": 12738,
+      "generator_seconds_this_run": 26.5,
+      "seconds": 46.8
+    }
+  },
+  "slices": {
+    "np_0_4": {
+      "noref": {
+        "molecules": 1029,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 350,
+        "b_oracle_any": 141,
+        "b_oracle_vnp": 125,
+        "b_oracle_mmp": 80,
+        "b_oracle_static": 141,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 83,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 15,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 1,
+        "p90_mc55": {
+          "c_rescue": 19,
+          "c_rescue_vnp": 14,
+          "c_rescue_mmp": 10,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 19,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 0.152,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0204,
+            "total": 156
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 0.17,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0292,
+            "total": 175
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.057,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 2,
+            "share_nonzero": 0.0534,
+            "total": 59
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 0.101,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0146,
+            "total": 104
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 21,
+          "c_rescue_vnp": 16,
+          "c_rescue_mmp": 10,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 21,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 0.328,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0408,
+            "total": 338
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 0.349,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0515,
+            "total": 359
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.105,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0894,
+            "total": 108
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 0.265,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 19,
+            "share_nonzero": 0.034,
+            "total": 273
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 41,
+          "c_rescue_vnp": 33,
+          "c_rescue_mmp": 20,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 34,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 0.964,
+            "median": 0.0,
+            "p90": 0.20000000000004547,
+            "max": 48,
+            "share_nonzero": 0.1001,
+            "total": 992
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 1.004,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 48,
+            "share_nonzero": 0.1118,
+            "total": 1033
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.263,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 5,
+            "share_nonzero": 0.1691,
+            "total": 271
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 0.807,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 45,
+            "share_nonzero": 0.0914,
+            "total": 830
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 46,
+          "c_rescue_vnp": 38,
+          "c_rescue_mmp": 21,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 37,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 1.447,
+            "median": 0.0,
+            "p90": 2.2000000000000455,
+            "max": 61,
+            "share_nonzero": 0.1293,
+            "total": 1489
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 1.492,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 61,
+            "share_nonzero": 0.1419,
+            "total": 1535
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.417,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 10,
+            "share_nonzero": 0.2216,
+            "total": 429
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 1.255,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 51,
+            "share_nonzero": 0.1195,
+            "total": 1291
+          }
+        }
+      },
+      "twins": {
+        "molecules": 1029,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 350,
+        "b_oracle_any": 141,
+        "b_oracle_vnp": 125,
+        "b_oracle_mmp": 80,
+        "b_oracle_static": 141,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 83,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 15,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 1,
+        "p90_mc55": {
+          "c_rescue": 21,
+          "c_rescue_vnp": 16,
+          "c_rescue_mmp": 11,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 21,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 0.164,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0233,
+            "total": 169
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 0.185,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.033,
+            "total": 190
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.064,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 2,
+            "share_nonzero": 0.0573,
+            "total": 66
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 0.106,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0175,
+            "total": 109
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 23,
+          "c_rescue_vnp": 18,
+          "c_rescue_mmp": 11,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 23,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 0.352,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0437,
+            "total": 362
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 0.374,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0554,
+            "total": 385
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.115,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0943,
+            "total": 118
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 0.281,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 19,
+            "share_nonzero": 0.0369,
+            "total": 289
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 71,
+          "c_rescue_vnp": 59,
+          "c_rescue_mmp": 36,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 65,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 1.209,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 43,
+            "share_nonzero": 0.1399,
+            "total": 1244
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 1.278,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 44,
+            "share_nonzero": 0.1594,
+            "total": 1315
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.373,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 5,
+            "share_nonzero": 0.2332,
+            "total": 384
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 0.935,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 42,
+            "share_nonzero": 0.1176,
+            "total": 962
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 78,
+          "c_rescue_vnp": 66,
+          "c_rescue_mmp": 37,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 70,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 1029,
+            "mean": 1.892,
+            "median": 0.0,
+            "p90": 6.0,
+            "max": 60,
+            "share_nonzero": 0.1759,
+            "total": 1947
+          },
+          "e_loadB_per_molecule": {
+            "n": 1029,
+            "mean": 1.968,
+            "median": 0.0,
+            "p90": 6.0,
+            "max": 60,
+            "share_nonzero": 0.1953,
+            "total": 2025
+          },
+          "anchor_links_per_molecule": {
+            "n": 1029,
+            "mean": 0.59,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 10,
+            "share_nonzero": 0.2906,
+            "total": 607
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 1029,
+            "mean": 1.579,
+            "median": 0.0,
+            "p90": 4.0,
+            "max": 48,
+            "share_nonzero": 0.1555,
+            "total": 1625
+          }
+        }
+      }
+    },
+    "enveda_0_4": {
+      "noref": {
+        "molecules": 168,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 33,
+        "b_oracle_any": 30,
+        "b_oracle_vnp": 28,
+        "b_oracle_mmp": 20,
+        "b_oracle_static": 30,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 26,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 0,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 0,
+        "p90_mc55": {
+          "c_rescue": 7,
+          "c_rescue_vnp": 6,
+          "c_rescue_mmp": 3,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 7,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 0.315,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0417,
+            "total": 53
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 0.357,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0714,
+            "total": 60
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.149,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 2,
+            "share_nonzero": 0.131,
+            "total": 25
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 0.238,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0298,
+            "total": 40
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 7,
+          "c_rescue_vnp": 6,
+          "c_rescue_mmp": 3,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 7,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 0.619,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0833,
+            "total": 104
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 0.661,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 16,
+            "share_nonzero": 0.1131,
+            "total": 111
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.268,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 2,
+            "share_nonzero": 0.2262,
+            "total": 45
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 0.536,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0655,
+            "total": 90
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 13,
+          "c_rescue_vnp": 11,
+          "c_rescue_mmp": 6,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 12,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 1.292,
+            "median": 0.0,
+            "p90": 2.3000000000000114,
+            "max": 34,
+            "share_nonzero": 0.1429,
+            "total": 217
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 1.369,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 35,
+            "share_nonzero": 0.1845,
+            "total": 230
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.435,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 4,
+            "share_nonzero": 0.2619,
+            "total": 73
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 1.095,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 32,
+            "share_nonzero": 0.131,
+            "total": 184
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 13,
+          "c_rescue_vnp": 11,
+          "c_rescue_mmp": 6,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 12,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 1.875,
+            "median": 0.0,
+            "p90": 6.600000000000023,
+            "max": 34,
+            "share_nonzero": 0.1845,
+            "total": 315
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 1.952,
+            "median": 0.0,
+            "p90": 6.600000000000023,
+            "max": 35,
+            "share_nonzero": 0.2262,
+            "total": 328
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.667,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 6,
+            "share_nonzero": 0.3571,
+            "total": 112
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 1.673,
+            "median": 0.0,
+            "p90": 6.0,
+            "max": 32,
+            "share_nonzero": 0.1667,
+            "total": 281
+          }
+        }
+      },
+      "twins": {
+        "molecules": 168,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 33,
+        "b_oracle_any": 30,
+        "b_oracle_vnp": 28,
+        "b_oracle_mmp": 20,
+        "b_oracle_static": 30,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 26,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 0,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 0,
+        "p90_mc55": {
+          "c_rescue": 7,
+          "c_rescue_vnp": 6,
+          "c_rescue_mmp": 3,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 7,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 0.327,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0476,
+            "total": 55
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 0.369,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0774,
+            "total": 62
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.167,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 2,
+            "share_nonzero": 0.1369,
+            "total": 28
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 0.25,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0357,
+            "total": 42
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 7,
+          "c_rescue_vnp": 6,
+          "c_rescue_mmp": 3,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 7,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 0.631,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0893,
+            "total": 106
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 0.673,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 16,
+            "share_nonzero": 0.119,
+            "total": 113
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.286,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 2,
+            "share_nonzero": 0.2321,
+            "total": 48
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 0.548,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0714,
+            "total": 92
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 23,
+          "c_rescue_vnp": 20,
+          "c_rescue_mmp": 12,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 22,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 1.863,
+            "median": 0.0,
+            "p90": 8.0,
+            "max": 29,
+            "share_nonzero": 0.2083,
+            "total": 313
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 2.0,
+            "median": 0.0,
+            "p90": 9.0,
+            "max": 29,
+            "share_nonzero": 0.256,
+            "total": 336
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.613,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 5,
+            "share_nonzero": 0.3512,
+            "total": 103
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 1.494,
+            "median": 0.0,
+            "p90": 6.300000000000011,
+            "max": 27,
+            "share_nonzero": 0.1726,
+            "total": 251
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 24,
+          "c_rescue_vnp": 21,
+          "c_rescue_mmp": 12,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 23,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 168,
+            "mean": 2.78,
+            "median": 0.0,
+            "p90": 12.600000000000023,
+            "max": 35,
+            "share_nonzero": 0.256,
+            "total": 467
+          },
+          "e_loadB_per_molecule": {
+            "n": 168,
+            "mean": 2.923,
+            "median": 0.0,
+            "p90": 13.300000000000011,
+            "max": 35,
+            "share_nonzero": 0.3036,
+            "total": 491
+          },
+          "anchor_links_per_molecule": {
+            "n": 168,
+            "mean": 0.952,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 6,
+            "share_nonzero": 0.4345,
+            "total": 160
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 168,
+            "mean": 2.405,
+            "median": 0.0,
+            "p90": 10.300000000000011,
+            "max": 31,
+            "share_nonzero": 0.2143,
+            "total": 404
+          }
+        }
+      }
+    },
+    "timsbench": {
+      "noref": {
+        "molecules": 17,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 4,
+        "b_oracle_any": 2,
+        "b_oracle_vnp": 2,
+        "b_oracle_mmp": 0,
+        "b_oracle_static": 2,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 2,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 0,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 0,
+        "p90_mc55": {
+          "c_rescue": 0,
+          "c_rescue_vnp": 0,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 0,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 0,
+          "c_rescue_vnp": 0,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 0,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 0,
+          "c_rescue_vnp": 0,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 0,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 0,
+          "c_rescue_vnp": 0,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 0,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          }
+        }
+      },
+      "twins": {
+        "molecules": 17,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 4,
+        "b_oracle_any": 2,
+        "b_oracle_vnp": 2,
+        "b_oracle_mmp": 0,
+        "b_oracle_static": 2,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 2,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 0,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 0,
+        "p90_mc55": {
+          "c_rescue": 0,
+          "c_rescue_vnp": 0,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 0,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 0,
+          "c_rescue_vnp": 0,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 0,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 2,
+          "c_rescue_vnp": 2,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 2,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.176,
+            "median": 0.0,
+            "p90": 0.40000000000000036,
+            "max": 2,
+            "share_nonzero": 0.1176,
+            "total": 3
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.118,
+            "median": 0.0,
+            "p90": 0.40000000000000036,
+            "max": 1,
+            "share_nonzero": 0.1176,
+            "total": 2
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.0,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 0,
+            "share_nonzero": 0.0,
+            "total": 0
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 2,
+          "c_rescue_vnp": 2,
+          "c_rescue_mmp": 0,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 2,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 17,
+            "mean": 0.118,
+            "median": 0.0,
+            "p90": 0.40000000000000036,
+            "max": 1,
+            "share_nonzero": 0.1176,
+            "total": 2
+          },
+          "e_loadB_per_molecule": {
+            "n": 17,
+            "mean": 0.235,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 2,
+            "share_nonzero": 0.1765,
+            "total": 4
+          },
+          "anchor_links_per_molecule": {
+            "n": 17,
+            "mean": 0.235,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 1,
+            "share_nonzero": 0.2353,
+            "total": 4
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 17,
+            "mean": 0.059,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 1,
+            "share_nonzero": 0.0588,
+            "total": 1
+          }
+        }
+      }
+    },
+    "public_np_0_4": {
+      "noref": {
+        "molecules": 844,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 313,
+        "b_oracle_any": 109,
+        "b_oracle_vnp": 95,
+        "b_oracle_mmp": 60,
+        "b_oracle_static": 109,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 55,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 15,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 1,
+        "p90_mc55": {
+          "c_rescue": 12,
+          "c_rescue_vnp": 8,
+          "c_rescue_mmp": 7,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 12,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 0.122,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0166,
+            "total": 103
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 0.136,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0213,
+            "total": 115
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.04,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 2,
+            "share_nonzero": 0.0391,
+            "total": 34
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 0.076,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0118,
+            "total": 64
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 14,
+          "c_rescue_vnp": 10,
+          "c_rescue_mmp": 7,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 14,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 0.276,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.032,
+            "total": 233
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 0.293,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0391,
+            "total": 247
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.073,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0628,
+            "total": 62
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 0.216,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 19,
+            "share_nonzero": 0.0273,
+            "total": 182
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 28,
+          "c_rescue_vnp": 22,
+          "c_rescue_mmp": 14,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 22,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 0.918,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 48,
+            "share_nonzero": 0.0936,
+            "total": 775
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 0.951,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 48,
+            "share_nonzero": 0.0995,
+            "total": 803
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.235,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 5,
+            "share_nonzero": 0.154,
+            "total": 198
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 0.765,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 45,
+            "share_nonzero": 0.0853,
+            "total": 646
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 33,
+          "c_rescue_vnp": 27,
+          "c_rescue_mmp": 15,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 25,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 1.39,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 61,
+            "share_nonzero": 0.1197,
+            "total": 1173
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 1.429,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 61,
+            "share_nonzero": 0.1268,
+            "total": 1206
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.374,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 10,
+            "share_nonzero": 0.1979,
+            "total": 316
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 1.195,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 51,
+            "share_nonzero": 0.1114,
+            "total": 1009
+          }
+        }
+      },
+      "twins": {
+        "molecules": 844,
+        "pools_available_for_all": true,
+        "pool_B_lacks_answer": 313,
+        "b_oracle_any": 109,
+        "b_oracle_vnp": 95,
+        "b_oracle_mmp": 60,
+        "b_oracle_static": 109,
+        "b_oracle_nonstatic": 0,
+        "b_oracle_link55": 55,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 15,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 1,
+        "p90_mc55": {
+          "c_rescue": 14,
+          "c_rescue_vnp": 10,
+          "c_rescue_mmp": 8,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 14,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 0.135,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.019,
+            "total": 114
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 0.152,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0249,
+            "total": 128
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.045,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 2,
+            "share_nonzero": 0.0427,
+            "total": 38
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 0.079,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 16,
+            "share_nonzero": 0.0142,
+            "total": 67
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 16,
+          "c_rescue_vnp": 12,
+          "c_rescue_mmp": 8,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 16,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 0.302,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0344,
+            "total": 255
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 0.321,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 30,
+            "share_nonzero": 0.0427,
+            "total": 271
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.082,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0675,
+            "total": 69
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 0.232,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 19,
+            "share_nonzero": 0.0296,
+            "total": 196
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 46,
+          "c_rescue_vnp": 37,
+          "c_rescue_mmp": 24,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 41,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 1.102,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 43,
+            "share_nonzero": 0.128,
+            "total": 930
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 1.156,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 44,
+            "share_nonzero": 0.141,
+            "total": 976
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.331,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 5,
+            "share_nonzero": 0.2121,
+            "total": 279
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 0.842,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 42,
+            "share_nonzero": 0.109,
+            "total": 711
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 52,
+          "c_rescue_vnp": 43,
+          "c_rescue_mmp": 25,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 45,
+          "d_disjoint_from_reach_v2": 0,
+          "e_loadA_per_molecule": {
+            "n": 844,
+            "mean": 1.751,
+            "median": 0.0,
+            "p90": 5.0,
+            "max": 60,
+            "share_nonzero": 0.1611,
+            "total": 1478
+          },
+          "e_loadB_per_molecule": {
+            "n": 844,
+            "mean": 1.813,
+            "median": 0.0,
+            "p90": 5.0,
+            "max": 60,
+            "share_nonzero": 0.1742,
+            "total": 1530
+          },
+          "anchor_links_per_molecule": {
+            "n": 844,
+            "mean": 0.525,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 10,
+            "share_nonzero": 0.263,
+            "total": 443
+          },
+          "e_loadA_new_vs_pool_per_molecule": {
+            "n": 844,
+            "mean": 1.445,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 48,
+            "share_nonzero": 0.1457,
+            "total": 1220
+          }
+        }
+      }
+    },
+    "gnps_0_4": {
+      "noref": {
+        "molecules": 2341,
+        "pools_available_for_all": false,
+        "b_oracle_any": 266,
+        "b_oracle_vnp": 174,
+        "b_oracle_mmp": 129,
+        "b_oracle_static": 266,
+        "b_oracle_nonstatic": 5,
+        "b_oracle_link55": 153,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 0,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 0,
+        "p90_mc55": {
+          "c_rescue": 21,
+          "c_rescue_vnp": 10,
+          "c_rescue_mmp": 11,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 19,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 0.343,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0414,
+            "total": 802
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 0.352,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0444,
+            "total": 823
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.096,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0773,
+            "total": 225
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 23,
+          "c_rescue_vnp": 12,
+          "c_rescue_mmp": 11,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 21,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 0.484,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.056,
+            "total": 1134
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 0.494,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0585,
+            "total": 1157
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.143,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 4,
+            "share_nonzero": 0.1081,
+            "total": 334
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 74,
+          "c_rescue_vnp": 50,
+          "c_rescue_mmp": 32,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 52,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 1.76,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 74,
+            "share_nonzero": 0.1222,
+            "total": 4120
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 1.792,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 75,
+            "share_nonzero": 0.126,
+            "total": 4194
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.441,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 11,
+            "share_nonzero": 0.164,
+            "total": 1032
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 82,
+          "c_rescue_vnp": 58,
+          "c_rescue_mmp": 33,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 56,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 2.464,
+            "median": 0.0,
+            "p90": 6.0,
+            "max": 102,
+            "share_nonzero": 0.1491,
+            "total": 5768
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 2.499,
+            "median": 0.0,
+            "p90": 7.0,
+            "max": 103,
+            "share_nonzero": 0.1521,
+            "total": 5850
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.646,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 15,
+            "share_nonzero": 0.1986,
+            "total": 1513
+          }
+        }
+      },
+      "twins": {
+        "molecules": 2341,
+        "pools_available_for_all": false,
+        "b_oracle_any": 266,
+        "b_oracle_vnp": 174,
+        "b_oracle_mmp": 129,
+        "b_oracle_static": 266,
+        "b_oracle_nonstatic": 5,
+        "b_oracle_link55": 153,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 0,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 0,
+        "p90_mc55": {
+          "c_rescue": 22,
+          "c_rescue_vnp": 11,
+          "c_rescue_mmp": 12,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 20,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 0.343,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0414,
+            "total": 802
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 0.352,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0449,
+            "total": 824
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.097,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0777,
+            "total": 226
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 24,
+          "c_rescue_vnp": 13,
+          "c_rescue_mmp": 12,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 22,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 0.491,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0564,
+            "total": 1150
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 0.501,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0589,
+            "total": 1174
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.144,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 4,
+            "share_nonzero": 0.1085,
+            "total": 336
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 78,
+          "c_rescue_vnp": 53,
+          "c_rescue_mmp": 33,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 56,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 1.838,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 74,
+            "share_nonzero": 0.129,
+            "total": 4302
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 1.871,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 75,
+            "share_nonzero": 0.1337,
+            "total": 4380
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.468,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 11,
+            "share_nonzero": 0.1777,
+            "total": 1096
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 86,
+          "c_rescue_vnp": 61,
+          "c_rescue_mmp": 34,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 60,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 2341,
+            "mean": 2.613,
+            "median": 0.0,
+            "p90": 8.0,
+            "max": 102,
+            "share_nonzero": 0.1585,
+            "total": 6118
+          },
+          "e_loadB_per_molecule": {
+            "n": 2341,
+            "mean": 2.65,
+            "median": 0.0,
+            "p90": 8.0,
+            "max": 103,
+            "share_nonzero": 0.1623,
+            "total": 6204
+          },
+          "anchor_links_per_molecule": {
+            "n": 2341,
+            "mean": 0.692,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 15,
+            "share_nonzero": 0.2166,
+            "total": 1620
+          }
+        }
+      }
+    },
+    "dev_0_4": {
+      "noref": {
+        "molecules": 3370,
+        "pools_available_for_all": false,
+        "b_oracle_any": 407,
+        "b_oracle_vnp": 299,
+        "b_oracle_mmp": 209,
+        "b_oracle_static": 407,
+        "b_oracle_nonstatic": 5,
+        "b_oracle_link55": 236,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 15,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 1,
+        "p90_mc55": {
+          "c_rescue": 40,
+          "c_rescue_vnp": 24,
+          "c_rescue_mmp": 21,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 38,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 0.284,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.035,
+            "total": 958
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 0.296,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0398,
+            "total": 998
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.084,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.07,
+            "total": 284
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 44,
+          "c_rescue_vnp": 28,
+          "c_rescue_mmp": 21,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 42,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 0.437,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0513,
+            "total": 1472
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 0.45,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0564,
+            "total": 1516
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.131,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 4,
+            "share_nonzero": 0.1024,
+            "total": 442
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 115,
+          "c_rescue_vnp": 83,
+          "c_rescue_mmp": 52,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 86,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 1.517,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 74,
+            "share_nonzero": 0.1154,
+            "total": 5112
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 1.551,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 75,
+            "share_nonzero": 0.1217,
+            "total": 5227
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.387,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 11,
+            "share_nonzero": 0.1656,
+            "total": 1303
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 128,
+          "c_rescue_vnp": 96,
+          "c_rescue_mmp": 54,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 93,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 2.153,
+            "median": 0.0,
+            "p90": 5.0,
+            "max": 102,
+            "share_nonzero": 0.143,
+            "total": 7257
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 2.191,
+            "median": 0.0,
+            "p90": 5.0,
+            "max": 103,
+            "share_nonzero": 0.149,
+            "total": 7385
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.576,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 15,
+            "share_nonzero": 0.2056,
+            "total": 1942
+          }
+        }
+      },
+      "twins": {
+        "molecules": 3370,
+        "pools_available_for_all": false,
+        "b_oracle_any": 407,
+        "b_oracle_vnp": 299,
+        "b_oracle_mmp": 209,
+        "b_oracle_static": 407,
+        "b_oracle_nonstatic": 5,
+        "b_oracle_link55": 236,
+        "b_oracle_link55_nonstatic": 0,
+        "b_oracle_disjoint": 15,
+        "b_oracle_nonstatic_disjoint": 0,
+        "b_oracle_link55_disjoint": 1,
+        "p90_mc55": {
+          "c_rescue": 43,
+          "c_rescue_vnp": 27,
+          "c_rescue_mmp": 23,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 41,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 0.288,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0359,
+            "total": 971
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 0.301,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0412,
+            "total": 1014
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.087,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 3,
+            "share_nonzero": 0.0715,
+            "total": 292
+          }
+        },
+        "p90_mc45": {
+          "c_rescue": 47,
+          "c_rescue_vnp": 31,
+          "c_rescue_mmp": 23,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 45,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 0.449,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0525,
+            "total": 1512
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 0.463,
+            "median": 0.0,
+            "p90": 0.0,
+            "max": 43,
+            "share_nonzero": 0.0579,
+            "total": 1559
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.135,
+            "median": 0.0,
+            "p90": 1.0,
+            "max": 4,
+            "share_nonzero": 0.1042,
+            "total": 454
+          }
+        },
+        "lib_or_p90_mc55": {
+          "c_rescue": 149,
+          "c_rescue_vnp": 112,
+          "c_rescue_mmp": 69,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 121,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 1.646,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 74,
+            "share_nonzero": 0.1323,
+            "total": 5546
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 1.69,
+            "median": 0.0,
+            "p90": 3.0,
+            "max": 75,
+            "share_nonzero": 0.1415,
+            "total": 5695
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.439,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 11,
+            "share_nonzero": 0.1947,
+            "total": 1480
+          }
+        },
+        "lib_or_p90_mc45": {
+          "c_rescue": 164,
+          "c_rescue_vnp": 127,
+          "c_rescue_mmp": 71,
+          "c_rescue_from_nonstatic_anchor": 0,
+          "c_rescue_also_in_oracle_b": 130,
+          "d_disjoint_from_reach_v2": null,
+          "e_loadA_per_molecule": {
+            "n": 3370,
+            "mean": 2.393,
+            "median": 0.0,
+            "p90": 7.0,
+            "max": 102,
+            "share_nonzero": 0.1638,
+            "total": 8065
+          },
+          "e_loadB_per_molecule": {
+            "n": 3370,
+            "mean": 2.442,
+            "median": 0.0,
+            "p90": 7.0,
+            "max": 103,
+            "share_nonzero": 0.1724,
+            "total": 8229
+          },
+          "anchor_links_per_molecule": {
+            "n": 3370,
+            "mean": 0.661,
+            "median": 0.0,
+            "p90": 2.0,
+            "max": 15,
+            "share_nonzero": 0.2392,
+            "total": 2227
+          }
+        }
+      }
+    }
+  },
+  "seconds": 96.2
+}

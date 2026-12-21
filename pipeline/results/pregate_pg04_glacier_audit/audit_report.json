@@ -1,0 +1,3430 @@
+{
+  "gate": {
+    "schema_version": "glacier_v3_gate/v1",
+    "experiment": "PG-04",
+    "branch": "exp-pg04-glacier-enum-vs-pool",
+    "date_utc": "2026-12-04T18:44:08Z",
+    "recommendation": "PART2_FRAGMENT_SUBGRAPH_ATTENTION_ALONE",
+    "need_enumerator_or_proposer_upgrade": false,
+    "need_part2_subgraph_attention_upgrade": true,
+    "decision_thresholds": {
+      "enumerator_recoverable_subtotal_min": 0.1,
+      "intensity_stage_ceiling_min": 0.35,
+      "diff_subgraph_hidden_cos_median_min": 0.8
+    },
+    "per_polarity": {
+      "pos": {
+        "adduct": "[M+H]+",
+        "primary_population": "evaluation",
+        "specific_intensity_buckets_5mDa": {
+          "not_proposed": 0.3179,
+          "under_floor": 0.2612,
+          "predicted_also_by_isomer": 0.2937,
+          "predicted_only_by_own": 0.1272
+        },
+        "not_proposed_absolute_decomposition": {
+          "subformula_impossible_noise": 0.1927,
+          "proposer_recall_gap_k1_3": 0.0309,
+          "grammar_cap_bond_cut_or_depth": 0.0001,
+          "missing_rearrangement_or_multibond": 0.0942,
+          "enumerator_recoverable_subtotal": 0.031
+        },
+        "intensity_stage_ceiling_with_fixed_proposer": 0.5549,
+        "root_token_collision_hook": {
+          "n_pairs": 200,
+          "diff_subgraph_token_in_cos_median": 0.9993,
+          "diff_subgraph_post_decoder_cos_median": 0.9342,
+          "diff_subgraph_hidden_cos_median": 0.9886,
+          "diff_subgraph_share_hidden_cos_ge_0.90": 0.9124,
+          "diff_subgraph_active_hidden_cos_median": 0.9598,
+          "layer0_root_token_attn_mass": 0.0162
+        }
+      },
+      "neg": {
+        "adduct": "[M-H]-",
+        "primary_population": "evaluation",
+        "specific_intensity_buckets_5mDa": {
+          "not_proposed": 0.1151,
+          "under_floor": 0.2431,
+          "predicted_also_by_isomer": 0.1058,
+          "predicted_only_by_own": 0.536
+        },
+        "not_proposed_absolute_decomposition": {
+          "subformula_impossible_noise": 0.0923,
+          "proposer_recall_gap_k1_3": 0.002,
+          "grammar_cap_bond_cut_or_depth": 0.0,
+          "missing_rearrangement_or_multibond": 0.0208,
+          "enumerator_recoverable_subtotal": 0.002
+        },
+        "intensity_stage_ceiling_with_fixed_proposer": 0.3489,
+        "root_token_collision_hook": {
+          "n_pairs": 199,
+          "diff_subgraph_token_in_cos_median": 0.9989,
+          "diff_subgraph_post_decoder_cos_median": 0.8998,
+          "diff_subgraph_hidden_cos_median": 0.9832,
+          "diff_subgraph_share_hidden_cos_ge_0.90": 0.8825,
+          "diff_subgraph_active_hidden_cos_median": 0.9373,
+          "layer0_root_token_attn_mass": 0.0162
+        }
+      }
+    }
+  },
+  "part1_close_isomer_audit": {
+    "pos": {
+      "adduct": "[M+H]+",
+      "checkpoint": "/home/dean/mass-spec/build/glacier/s3_arm3_v2.pt",
+      "pairs": {
+        "library": {
+          "all": {
+            "pairs": 1027,
+            "molecule_pairs": 675,
+            "measured_isomer_cosine": {
+              "n": 1027,
+              "mean": 0.3648,
+              "p25": 0.0,
+              "median": 0.2632,
+              "p75": 0.6937
+            },
+            "simulated_isomer_cosine": {
+              "n": 1027,
+              "mean": 0.5859,
+              "p25": 0.2235,
+              "median": 0.7084,
+              "p75": 0.914
+            },
+            "measured_height_agreement": {
+              "n": 762,
+              "mean": 0.8871,
+              "p25": 0.8241,
+              "median": 0.9394,
+              "p75": 0.9873
+            },
+            "simulated_height_agreement": {
+              "n": 976,
+              "mean": 0.8678,
+              "p25": 0.797,
+              "median": 0.9319,
+              "p75": 0.9835
+            },
+            "measured_shared_share": {
+              "n": 1027,
+              "mean": 0.4095,
+              "p25": 0.0,
+              "median": 0.3338,
+              "p75": 0.7996
+            },
+            "simulated_shared_share": {
+              "n": 1027,
+              "mean": 0.6587,
+              "p25": 0.3478,
+              "median": 0.8357,
+              "p75": 0.9641
+            },
+            "measured_replicate_cosine": {
+              "n": 703,
+              "mean": 0.7404,
+              "p25": 0.6271,
+              "median": 0.8889,
+              "p75": 0.9839
+            },
+            "simulation_picks_right": {
+              "n": 2054,
+              "share": 0.7386,
+              "ci": [
+                0.7208,
+                0.7566
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 703,
+              "share": 0.8912,
+              "ci": [
+                0.8706,
+                0.9118
+              ]
+            }
+          },
+          "close_ge_0.5": {
+            "pairs": 626,
+            "molecule_pairs": 402,
+            "measured_isomer_cosine": {
+              "n": 626,
+              "mean": 0.4434,
+              "p25": 0.0,
+              "median": 0.458,
+              "p75": 0.8097
+            },
+            "simulated_isomer_cosine": {
+              "n": 626,
+              "mean": 0.7382,
+              "p25": 0.6281,
+              "median": 0.8614,
+              "p75": 0.9509
+            },
+            "measured_height_agreement": {
+              "n": 467,
+              "mean": 0.8975,
+              "p25": 0.8657,
+              "median": 0.9518,
+              "p75": 0.9853
+            },
+            "simulated_height_agreement": {
+              "n": 617,
+              "mean": 0.9132,
+              "p25": 0.8806,
+              "median": 0.9598,
+              "p75": 0.9865
+            },
+            "measured_shared_share": {
+              "n": 626,
+              "mean": 0.4906,
+              "p25": 0.0,
+              "median": 0.5656,
+              "p75": 0.8682
+            },
+            "simulated_shared_share": {
+              "n": 626,
+              "mean": 0.7981,
+              "p25": 0.7215,
+              "median": 0.9332,
+              "p75": 0.9818
+            },
+            "measured_replicate_cosine": {
+              "n": 442,
+              "mean": 0.7068,
+              "p25": 0.5167,
+              "median": 0.8564,
+              "p75": 0.9823
+            },
+            "simulation_picks_right": {
+              "n": 1252,
+              "share": 0.6809,
+              "ci": [
+                0.6561,
+                0.7053
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 442,
+              "share": 0.8699,
+              "ci": [
+                0.8428,
+                0.8971
+              ]
+            }
+          },
+          "far_lt_0.5": {
+            "pairs": 401,
+            "molecule_pairs": 273,
+            "measured_isomer_cosine": {
+              "n": 401,
+              "mean": 0.2422,
+              "p25": 0.0,
+              "median": 0.1033,
+              "p75": 0.4187
+            },
+            "simulated_isomer_cosine": {
+              "n": 401,
+              "mean": 0.3481,
+              "p25": 0.0638,
+              "median": 0.2368,
+              "p75": 0.6311
+            },
+            "measured_height_agreement": {
+              "n": 295,
+              "mean": 0.8706,
+              "p25": 0.7858,
+              "median": 0.9178,
+              "p75": 0.9945
+            },
+            "simulated_height_agreement": {
+              "n": 359,
+              "mean": 0.7898,
+              "p25": 0.6707,
+              "median": 0.8172,
+              "p75": 0.9543
+            },
+            "measured_shared_share": {
+              "n": 401,
+              "mean": 0.283,
+              "p25": 0.0,
+              "median": 0.1288,
+              "p75": 0.54
+            },
+            "simulated_shared_share": {
+              "n": 401,
+              "mean": 0.441,
+              "p25": 0.0745,
+              "median": 0.3916,
+              "p75": 0.8034
+            },
+            "measured_replicate_cosine": {
+              "n": 261,
+              "mean": 0.7974,
+              "p25": 0.7329,
+              "median": 0.9348,
+              "p75": 0.9864
+            },
+            "simulation_picks_right": {
+              "n": 802,
+              "share": 0.8286,
+              "ci": [
+                0.8036,
+                0.8529
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 261,
+              "share": 0.9272,
+              "ci": [
+                0.8966,
+                0.954
+              ]
+            }
+          },
+          "tanimoto_0.0_0.3": {
+            "pairs": 241,
+            "molecule_pairs": 159,
+            "measured_isomer_cosine": {
+              "n": 241,
+              "mean": 0.1962,
+              "p25": 0.0,
+              "median": 0.0593,
+              "p75": 0.2758
+            },
+            "simulated_isomer_cosine": {
+              "n": 241,
+              "mean": 0.2808,
+              "p25": 0.0358,
+              "median": 0.1942,
+              "p75": 0.4331
+            },
+            "measured_height_agreement": {
+              "n": 164,
+              "mean": 0.8636,
+              "p25": 0.7739,
+              "median": 0.9186,
+              "p75": 0.9965
+            },
+            "simulated_height_agreement": {
+              "n": 211,
+              "mean": 0.7733,
+              "p25": 0.6473,
+              "median": 0.8023,
+              "p75": 0.9459
+            },
+            "measured_shared_share": {
+              "n": 241,
+              "mean": 0.2324,
+              "p25": 0.0,
+              "median": 0.0695,
+              "p75": 0.39
+            },
+            "simulated_shared_share": {
+              "n": 241,
+              "mean": 0.3737,
+              "p25": 0.0412,
+              "median": 0.275,
+              "p75": 0.6993
+            },
+            "measured_replicate_cosine": {
+              "n": 153,
+              "mean": 0.8221,
+              "p25": 0.79,
+              "median": 0.9571,
+              "p75": 0.9881
+            },
+            "simulation_picks_right": {
+              "n": 482,
+              "share": 0.8257,
+              "ci": [
+                0.7946,
+                0.8568
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 153,
+              "share": 0.9412,
+              "ci": [
+                0.9052,
+                0.9739
+              ]
+            }
+          },
+          "tanimoto_0.3_0.5": {
+            "pairs": 160,
+            "molecule_pairs": 114,
+            "measured_isomer_cosine": {
+              "n": 160,
+              "mean": 0.3115,
+              "p25": 0.0209,
+              "median": 0.2262,
+              "p75": 0.5356
+            },
+            "simulated_isomer_cosine": {
+              "n": 160,
+              "mean": 0.4494,
+              "p25": 0.1227,
+              "median": 0.4608,
+              "p75": 0.7483
+            },
+            "measured_height_agreement": {
+              "n": 131,
+              "mean": 0.8793,
+              "p25": 0.7949,
+              "median": 0.9154,
+              "p75": 0.9825
+            },
+            "simulated_height_agreement": {
+              "n": 148,
+              "mean": 0.8132,
+              "p25": 0.711,
+              "median": 0.8603,
+              "p75": 0.9619
+            },
+            "measured_shared_share": {
+              "n": 160,
+              "mean": 0.3592,
+              "p25": 0.0209,
+              "median": 0.3071,
+              "p75": 0.6424
+            },
+            "simulated_shared_share": {
+              "n": 160,
+              "mean": 0.5423,
+              "p25": 0.17,
+              "median": 0.6708,
+              "p75": 0.8821
+            },
+            "measured_replicate_cosine": {
+              "n": 108,
+              "mean": 0.7625,
+              "p25": 0.6798,
+              "median": 0.892,
+              "p75": 0.9801
+            },
+            "simulation_picks_right": {
+              "n": 320,
+              "share": 0.8328,
+              "ci": [
+                0.7922,
+                0.8703
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 108,
+              "share": 0.9074,
+              "ci": [
+                0.8519,
+                0.9537
+              ]
+            }
+          },
+          "tanimoto_0.5_0.7": {
+            "pairs": 375,
+            "molecule_pairs": 251,
+            "measured_isomer_cosine": {
+              "n": 375,
+              "mean": 0.3873,
+              "p25": 0.0099,
+              "median": 0.3509,
+              "p75": 0.6861
+            },
+            "simulated_isomer_cosine": {
+              "n": 375,
+              "mean": 0.6655,
+              "p25": 0.4733,
+              "median": 0.7675,
+              "p75": 0.9093
+            },
+            "measured_height_agreement": {
+              "n": 282,
+              "mean": 0.8712,
+              "p25": 0.8086,
+              "median": 0.926,
+              "p75": 0.9781
+            },
+            "simulated_height_agreement": {
+              "n": 368,
+              "mean": 0.8889,
+              "p25": 0.8317,
+              "median": 0.9324,
+              "p75": 0.9736
+            },
+            "measured_shared_share": {
+              "n": 375,
+              "mean": 0.4448,
+              "p25": 0.0099,
+              "median": 0.4647,
+              "p75": 0.7947
+            },
+            "simulated_shared_share": {
+              "n": 375,
+              "mean": 0.7389,
+              "p25": 0.6121,
+              "median": 0.8936,
+              "p75": 0.9656
+            },
+            "measured_replicate_cosine": {
+              "n": 265,
+              "mean": 0.72,
+              "p25": 0.5545,
+              "median": 0.8744,
+              "p75": 0.9823
+            },
+            "simulation_picks_right": {
+              "n": 750,
+              "share": 0.7187,
+              "ci": [
+                0.6873,
+                0.748
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 265,
+              "share": 0.8906,
+              "ci": [
+                0.8566,
+                0.9208
+              ]
+            }
+          },
+          "tanimoto_0.7_1.0": {
+            "pairs": 251,
+            "molecule_pairs": 151,
+            "measured_isomer_cosine": {
+              "n": 251,
+              "mean": 0.5273,
+              "p25": 0.0,
+              "median": 0.6831,
+              "p75": 0.8832
+            },
+            "simulated_isomer_cosine": {
+              "n": 251,
+              "mean": 0.8469,
+              "p25": 0.8307,
+              "median": 0.9411,
+              "p75": 0.9766
+            },
+            "measured_height_agreement": {
+              "n": 185,
+              "mean": 0.9375,
+              "p25": 0.9184,
+              "median": 0.9716,
+              "p75": 0.9903
+            },
+            "simulated_height_agreement": {
+              "n": 249,
+              "mean": 0.9493,
+              "p25": 0.9519,
+              "median": 0.9816,
+              "p75": 0.9932
+            },
+            "measured_shared_share": {
+              "n": 251,
+              "mean": 0.5591,
+              "p25": 0.0,
+              "median": 0.7718,
+              "p75": 0.9192
+            },
+            "simulated_shared_share": {
+              "n": 251,
+              "mean": 0.8867,
+              "p25": 0.8799,
+              "median": 0.9705,
+              "p75": 0.992
+            },
+            "measured_replicate_cosine": {
+              "n": 177,
+              "mean": 0.687,
+              "p25": 0.4826,
+              "median": 0.8309,
+              "p75": 0.9823
+            },
+            "simulation_picks_right": {
+              "n": 502,
+              "share": 0.6245,
+              "ci": [
+                0.5847,
+                0.6653
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 177,
+              "share": 0.839,
+              "ci": [
+                0.7881,
+                0.8842
+              ]
+            }
+          }
+        },
+        "evaluation": {
+          "all": {
+            "pairs": 1126,
+            "molecule_pairs": 1120,
+            "measured_isomer_cosine": {
+              "n": 1126,
+              "mean": 0.395,
+              "p25": 0.0648,
+              "median": 0.3194,
+              "p75": 0.7243
+            },
+            "simulated_isomer_cosine": {
+              "n": 1126,
+              "mean": 0.6541,
+              "p25": 0.5019,
+              "median": 0.7614,
+              "p75": 0.9242
+            },
+            "measured_height_agreement": {
+              "n": 1003,
+              "mean": 0.9001,
+              "p25": 0.8506,
+              "median": 0.9385,
+              "p75": 0.9828
+            },
+            "simulated_height_agreement": {
+              "n": 1079,
+              "mean": 0.9224,
+              "p25": 0.9041,
+              "median": 0.9557,
+              "p75": 0.9786
+            },
+            "measured_shared_share": {
+              "n": 1126,
+              "mean": 0.435,
+              "p25": 0.0727,
+              "median": 0.3763,
+              "p75": 0.8061
+            },
+            "simulated_shared_share": {
+              "n": 1126,
+              "mean": 0.698,
+              "p25": 0.5788,
+              "median": 0.8633,
+              "p75": 0.9578
+            },
+            "measured_replicate_cosine": {
+              "n": 743,
+              "mean": 0.7977,
+              "p25": 0.7633,
+              "median": 0.9289,
+              "p75": 0.9732
+            },
+            "simulation_picks_right": {
+              "n": 2252,
+              "share": 0.6674,
+              "ci": [
+                0.6474,
+                0.6874
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 743,
+              "share": 0.8694,
+              "ci": [
+                0.8445,
+                0.8937
+              ]
+            }
+          },
+          "close_ge_0.5": {
+            "pairs": 825,
+            "molecule_pairs": 820,
+            "measured_isomer_cosine": {
+              "n": 825,
+              "mean": 0.4827,
+              "p25": 0.1683,
+              "median": 0.4933,
+              "p75": 0.8
+            },
+            "simulated_isomer_cosine": {
+              "n": 825,
+              "mean": 0.7985,
+              "p25": 0.6701,
+              "median": 0.8791,
+              "p75": 0.9407
+            },
+            "measured_height_agreement": {
+              "n": 765,
+              "mean": 0.9115,
+              "p25": 0.8705,
+              "median": 0.9468,
+              "p75": 0.9822
+            },
+            "simulated_height_agreement": {
+              "n": 824,
+              "mean": 0.9398,
+              "p25": 0.9268,
+              "median": 0.9608,
+              "p75": 0.9799
+            },
+            "measured_shared_share": {
+              "n": 825,
+              "mean": 0.5265,
+              "p25": 0.1898,
+              "median": 0.5686,
+              "p75": 0.8606
+            },
+            "simulated_shared_share": {
+              "n": 825,
+              "mean": 0.8446,
+              "p25": 0.7355,
+              "median": 0.9292,
+              "p75": 0.9686
+            },
+            "measured_replicate_cosine": {
+              "n": 529,
+              "mean": 0.7583,
+              "p25": 0.6235,
+              "median": 0.9066,
+              "p75": 0.9664
+            },
+            "simulation_picks_right": {
+              "n": 1650,
+              "share": 0.5945,
+              "ci": [
+                0.5712,
+                0.6176
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 529,
+              "share": 0.8214,
+              "ci": [
+                0.7883,
+                0.8526
+              ]
+            }
+          },
+          "far_lt_0.5": {
+            "pairs": 301,
+            "molecule_pairs": 300,
+            "measured_isomer_cosine": {
+              "n": 301,
+              "mean": 0.1545,
+              "p25": 0.0085,
+              "median": 0.0631,
+              "p75": 0.2055
+            },
+            "simulated_isomer_cosine": {
+              "n": 301,
+              "mean": 0.2584,
+              "p25": 0.0228,
+              "median": 0.0956,
+              "p75": 0.4967
+            },
+            "measured_height_agreement": {
+              "n": 238,
+              "mean": 0.8638,
+              "p25": 0.7839,
+              "median": 0.9029,
+              "p75": 0.9844
+            },
+            "simulated_height_agreement": {
+              "n": 255,
+              "mean": 0.8663,
+              "p25": 0.8087,
+              "median": 0.9154,
+              "p75": 0.9668
+            },
+            "measured_shared_share": {
+              "n": 301,
+              "mean": 0.184,
+              "p25": 0.0085,
+              "median": 0.0729,
+              "p75": 0.2933
+            },
+            "simulated_shared_share": {
+              "n": 301,
+              "mean": 0.2961,
+              "p25": 0.0262,
+              "median": 0.138,
+              "p75": 0.5757
+            },
+            "measured_replicate_cosine": {
+              "n": 214,
+              "mean": 0.8949,
+              "p25": 0.9023,
+              "median": 0.9596,
+              "p75": 0.9844
+            },
+            "simulation_picks_right": {
+              "n": 602,
+              "share": 0.8671,
+              "ci": [
+                0.8397,
+                0.8937
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 214,
+              "share": 0.9883,
+              "ci": [
+                0.972,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.0_0.3": {
+            "pairs": 210,
+            "molecule_pairs": 209,
+            "measured_isomer_cosine": {
+              "n": 210,
+              "mean": 0.0888,
+              "p25": 0.0007,
+              "median": 0.0359,
+              "p75": 0.1219
+            },
+            "simulated_isomer_cosine": {
+              "n": 210,
+              "mean": 0.1096,
+              "p25": 0.012,
+              "median": 0.0513,
+              "p75": 0.1288
+            },
+            "measured_height_agreement": {
+              "n": 157,
+              "mean": 0.8554,
+              "p25": 0.7678,
+              "median": 0.9148,
+              "p75": 1.0
+            },
+            "simulated_height_agreement": {
+              "n": 164,
+              "mean": 0.8519,
+              "p25": 0.7744,
+              "median": 0.8915,
+              "p75": 0.9907
+            },
+            "measured_shared_share": {
+              "n": 210,
+              "mean": 0.1139,
+              "p25": 0.0007,
+              "median": 0.0423,
+              "p75": 0.1724
+            },
+            "simulated_shared_share": {
+              "n": 210,
+              "mean": 0.1371,
+              "p25": 0.012,
+              "median": 0.0557,
+              "p75": 0.1716
+            },
+            "measured_replicate_cosine": {
+              "n": 172,
+              "mean": 0.9211,
+              "p25": 0.9299,
+              "median": 0.9665,
+              "p75": 0.9874
+            },
+            "simulation_picks_right": {
+              "n": 420,
+              "share": 0.9452,
+              "ci": [
+                0.9238,
+                0.9643
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 172,
+              "share": 0.9913,
+              "ci": [
+                0.9767,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.3_0.5": {
+            "pairs": 91,
+            "molecule_pairs": 91,
+            "measured_isomer_cosine": {
+              "n": 91,
+              "mean": 0.3061,
+              "p25": 0.0725,
+              "median": 0.2502,
+              "p75": 0.4693
+            },
+            "simulated_isomer_cosine": {
+              "n": 91,
+              "mean": 0.6019,
+              "p25": 0.4964,
+              "median": 0.6343,
+              "p75": 0.8134
+            },
+            "measured_height_agreement": {
+              "n": 81,
+              "mean": 0.8801,
+              "p25": 0.829,
+              "median": 0.8997,
+              "p75": 0.9514
+            },
+            "simulated_height_agreement": {
+              "n": 91,
+              "mean": 0.8923,
+              "p25": 0.8836,
+              "median": 0.9276,
+              "p75": 0.949
+            },
+            "measured_shared_share": {
+              "n": 91,
+              "mean": 0.3457,
+              "p25": 0.0797,
+              "median": 0.2917,
+              "p75": 0.5438
+            },
+            "simulated_shared_share": {
+              "n": 91,
+              "mean": 0.6629,
+              "p25": 0.5246,
+              "median": 0.701,
+              "p75": 0.8742
+            },
+            "measured_replicate_cosine": {
+              "n": 42,
+              "mean": 0.7875,
+              "p25": 0.7639,
+              "median": 0.8953,
+              "p75": 0.9596
+            },
+            "simulation_picks_right": {
+              "n": 182,
+              "share": 0.6868,
+              "ci": [
+                0.6181,
+                0.7555
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 42,
+              "share": 0.9762,
+              "ci": [
+                0.9286,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.5_0.7": {
+            "pairs": 615,
+            "molecule_pairs": 610,
+            "measured_isomer_cosine": {
+              "n": 615,
+              "mean": 0.4322,
+              "p25": 0.1349,
+              "median": 0.3928,
+              "p75": 0.727
+            },
+            "simulated_isomer_cosine": {
+              "n": 615,
+              "mean": 0.7593,
+              "p25": 0.6357,
+              "median": 0.81,
+              "p75": 0.9145
+            },
+            "measured_height_agreement": {
+              "n": 567,
+              "mean": 0.8997,
+              "p25": 0.8534,
+              "median": 0.9316,
+              "p75": 0.9746
+            },
+            "simulated_height_agreement": {
+              "n": 614,
+              "mean": 0.9286,
+              "p25": 0.9131,
+              "median": 0.9522,
+              "p75": 0.9689
+            },
+            "measured_shared_share": {
+              "n": 615,
+              "mean": 0.4805,
+              "p25": 0.1526,
+              "median": 0.4712,
+              "p75": 0.809
+            },
+            "simulated_shared_share": {
+              "n": 615,
+              "mean": 0.8132,
+              "p25": 0.6887,
+              "median": 0.8938,
+              "p75": 0.9522
+            },
+            "measured_replicate_cosine": {
+              "n": 381,
+              "mean": 0.7658,
+              "p25": 0.6281,
+              "median": 0.9123,
+              "p75": 0.9654
+            },
+            "simulation_picks_right": {
+              "n": 1230,
+              "share": 0.6154,
+              "ci": [
+                0.589,
+                0.6415
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 381,
+              "share": 0.8675,
+              "ci": [
+                0.8333,
+                0.899
+              ]
+            }
+          },
+          "tanimoto_0.7_1.0": {
+            "pairs": 210,
+            "molecule_pairs": 210,
+            "measured_isomer_cosine": {
+              "n": 210,
+              "mean": 0.6308,
+              "p25": 0.3366,
+              "median": 0.7549,
+              "p75": 0.9088
+            },
+            "simulated_isomer_cosine": {
+              "n": 210,
+              "mean": 0.9132,
+              "p25": 0.9146,
+              "median": 0.952,
+              "p75": 0.9725
+            },
+            "measured_height_agreement": {
+              "n": 198,
+              "mean": 0.9451,
+              "p25": 0.9312,
+              "median": 0.9727,
+              "p75": 0.9927
+            },
+            "simulated_height_agreement": {
+              "n": 210,
+              "mean": 0.9726,
+              "p25": 0.9727,
+              "median": 0.9842,
+              "p75": 0.9919
+            },
+            "measured_shared_share": {
+              "n": 210,
+              "mean": 0.6612,
+              "p25": 0.3921,
+              "median": 0.8271,
+              "p75": 0.9288
+            },
+            "simulated_shared_share": {
+              "n": 210,
+              "mean": 0.9368,
+              "p25": 0.9513,
+              "median": 0.9721,
+              "p75": 0.9822
+            },
+            "measured_replicate_cosine": {
+              "n": 148,
+              "mean": 0.739,
+              "p25": 0.5055,
+              "median": 0.8989,
+              "p75": 0.9675
+            },
+            "simulation_picks_right": {
+              "n": 420,
+              "share": 0.5333,
+              "ci": [
+                0.4869,
+                0.581
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 148,
+              "share": 0.7027,
+              "ci": [
+                0.6318,
+                0.7736
+              ]
+            }
+          }
+        }
+      },
+      "specific_peaks": {
+        "tol_10mDa_15ppm": {
+          "library": {
+            "all": {
+              "comparisons": 2296,
+              "mean_specific_intensity_share": 0.5802,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.2845,
+                  "under_floor": 0.2223,
+                  "predicted": 0.4932,
+                  "predicted_also_by_isomer": 0.1589,
+                  "predicted_only_by_own": 0.3343
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 34161,
+                  "not_proposed": 0.2455,
+                  "under_floor": 0.4159,
+                  "predicted_also_by_isomer": 0.1289,
+                  "predicted_only_by_own": 0.2098
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0265,
+                  "under_floor": 0.0838,
+                  "predicted": 0.8897,
+                  "predicted_also_by_isomer": 0.8282,
+                  "predicted_only_by_own": 0.0614
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 15160,
+                  "not_proposed": 0.0642,
+                  "under_floor": 0.2499,
+                  "predicted_also_by_isomer": 0.6028,
+                  "predicted_only_by_own": 0.083
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 1380,
+              "mean_specific_intensity_share": 0.4923,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.3527,
+                  "under_floor": 0.2572,
+                  "predicted": 0.3901,
+                  "predicted_also_by_isomer": 0.1798,
+                  "predicted_only_by_own": 0.2104
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 18176,
+                  "not_proposed": 0.271,
+                  "under_floor": 0.4407,
+                  "predicted_also_by_isomer": 0.1496,
+                  "predicted_only_by_own": 0.1387
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0229,
+                  "under_floor": 0.0742,
+                  "predicted": 0.9029,
+                  "predicted_also_by_isomer": 0.8553,
+                  "predicted_only_by_own": 0.0476
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 10710,
+                  "not_proposed": 0.0632,
+                  "under_floor": 0.2511,
+                  "predicted_also_by_isomer": 0.6145,
+                  "predicted_only_by_own": 0.0712
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 916,
+              "mean_specific_intensity_share": 0.7127,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.2134,
+                  "under_floor": 0.1861,
+                  "predicted": 0.6005,
+                  "predicted_also_by_isomer": 0.1372,
+                  "predicted_only_by_own": 0.4633
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 15985,
+                  "not_proposed": 0.2165,
+                  "under_floor": 0.3876,
+                  "predicted_also_by_isomer": 0.1053,
+                  "predicted_only_by_own": 0.2906
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0361,
+                  "under_floor": 0.1095,
+                  "predicted": 0.8544,
+                  "predicted_also_by_isomer": 0.7561,
+                  "predicted_only_by_own": 0.0984
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 4450,
+                  "not_proposed": 0.0667,
+                  "under_floor": 0.247,
+                  "predicted_also_by_isomer": 0.5748,
+                  "predicted_only_by_own": 0.1115
+                }
+              }
+            }
+          },
+          "evaluation": {
+            "all": {
+              "comparisons": 2258,
+              "mean_specific_intensity_share": 0.548,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1553,
+                  "under_floor": 0.2937,
+                  "predicted": 0.551,
+                  "predicted_also_by_isomer": 0.2396,
+                  "predicted_only_by_own": 0.3113
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 63245,
+                  "not_proposed": 0.1943,
+                  "under_floor": 0.3846,
+                  "predicted_also_by_isomer": 0.2782,
+                  "predicted_only_by_own": 0.1428
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.045,
+                  "under_floor": 0.1498,
+                  "predicted": 0.8051,
+                  "predicted_also_by_isomer": 0.7406,
+                  "predicted_only_by_own": 0.0645
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 33282,
+                  "not_proposed": 0.0416,
+                  "under_floor": 0.2271,
+                  "predicted_also_by_isomer": 0.6794,
+                  "predicted_only_by_own": 0.0519
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 1656,
+              "mean_specific_intensity_share": 0.4595,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1967,
+                  "under_floor": 0.346,
+                  "predicted": 0.4574,
+                  "predicted_also_by_isomer": 0.3105,
+                  "predicted_only_by_own": 0.1469
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 46250,
+                  "not_proposed": 0.2095,
+                  "under_floor": 0.3826,
+                  "predicted_also_by_isomer": 0.3253,
+                  "predicted_only_by_own": 0.0826
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0429,
+                  "under_floor": 0.1495,
+                  "predicted": 0.8076,
+                  "predicted_also_by_isomer": 0.7545,
+                  "predicted_only_by_own": 0.0532
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 29278,
+                  "not_proposed": 0.0403,
+                  "under_floor": 0.2256,
+                  "predicted_also_by_isomer": 0.6874,
+                  "predicted_only_by_own": 0.0467
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 602,
+              "mean_specific_intensity_share": 0.7915,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0893,
+                  "under_floor": 0.2104,
+                  "predicted": 0.7004,
+                  "predicted_also_by_isomer": 0.1264,
+                  "predicted_only_by_own": 0.574
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 16995,
+                  "not_proposed": 0.1529,
+                  "under_floor": 0.3902,
+                  "predicted_also_by_isomer": 0.1502,
+                  "predicted_only_by_own": 0.3067
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0602,
+                  "under_floor": 0.1526,
+                  "predicted": 0.7873,
+                  "predicted_also_by_isomer": 0.6417,
+                  "predicted_only_by_own": 0.1456
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 4004,
+                  "not_proposed": 0.0512,
+                  "under_floor": 0.2385,
+                  "predicted_also_by_isomer": 0.6206,
+                  "predicted_only_by_own": 0.0897
+                }
+              }
+            }
+          }
+        },
+        "tol_5mDa_15ppm": {
+          "library": {
+            "all": {
+              "comparisons": 2296,
+              "mean_specific_intensity_share": 0.5881,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.3396,
+                  "under_floor": 0.177,
+                  "predicted": 0.4834,
+                  "predicted_also_by_isomer": 0.157,
+                  "predicted_only_by_own": 0.3264
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 34619,
+                  "not_proposed": 0.3066,
+                  "under_floor": 0.3664,
+                  "predicted_also_by_isomer": 0.1257,
+                  "predicted_only_by_own": 0.2012
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0333,
+                  "under_floor": 0.0787,
+                  "predicted": 0.888,
+                  "predicted_also_by_isomer": 0.8264,
+                  "predicted_only_by_own": 0.0616
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 14702,
+                  "not_proposed": 0.0798,
+                  "under_floor": 0.2419,
+                  "predicted_also_by_isomer": 0.596,
+                  "predicted_only_by_own": 0.0823
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 1380,
+              "mean_specific_intensity_share": 0.501,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.4161,
+                  "under_floor": 0.2029,
+                  "predicted": 0.381,
+                  "predicted_also_by_isomer": 0.1787,
+                  "predicted_only_by_own": 0.2023
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 18516,
+                  "not_proposed": 0.3368,
+                  "under_floor": 0.3859,
+                  "predicted_also_by_isomer": 0.1461,
+                  "predicted_only_by_own": 0.1312
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0308,
+                  "under_floor": 0.0692,
+                  "predicted": 0.9,
+                  "predicted_also_by_isomer": 0.852,
+                  "predicted_only_by_own": 0.048
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 10370,
+                  "not_proposed": 0.0817,
+                  "under_floor": 0.2418,
+                  "predicted_also_by_isomer": 0.6058,
+                  "predicted_only_by_own": 0.0708
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 916,
+              "mean_specific_intensity_share": 0.7194,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.2594,
+                  "under_floor": 0.1498,
+                  "predicted": 0.5908,
+                  "predicted_also_by_isomer": 0.1343,
+                  "predicted_only_by_own": 0.4566
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 16103,
+                  "not_proposed": 0.2719,
+                  "under_floor": 0.3441,
+                  "predicted_also_by_isomer": 0.1022,
+                  "predicted_only_by_own": 0.2818
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.04,
+                  "under_floor": 0.104,
+                  "predicted": 0.8559,
+                  "predicted_also_by_isomer": 0.7578,
+                  "predicted_only_by_own": 0.0981
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 4332,
+                  "not_proposed": 0.0753,
+                  "under_floor": 0.2422,
+                  "predicted_also_by_isomer": 0.5727,
+                  "predicted_only_by_own": 0.1099
+                }
+              }
+            }
+          },
+          "evaluation": {
+            "all": {
+              "comparisons": 2258,
+              "mean_specific_intensity_share": 0.576,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.2529,
+                  "under_floor": 0.2307,
+                  "predicted": 0.5164,
+                  "predicted_also_by_isomer": 0.2291,
+                  "predicted_only_by_own": 0.2873
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 65807,
+                  "not_proposed": 0.294,
+                  "under_floor": 0.3181,
+                  "predicted_also_by_isomer": 0.2597,
+                  "predicted_only_by_own": 0.1283
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0786,
+                  "under_floor": 0.1348,
+                  "predicted": 0.7866,
+                  "predicted_also_by_isomer": 0.7247,
+                  "predicted_only_by_own": 0.0619
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 30720,
+                  "not_proposed": 0.0683,
+                  "under_floor": 0.2065,
+                  "predicted_also_by_isomer": 0.6755,
+                  "predicted_only_by_own": 0.0497
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 1656,
+              "mean_specific_intensity_share": 0.4946,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.3179,
+                  "under_floor": 0.2612,
+                  "predicted": 0.4208,
+                  "predicted_also_by_isomer": 0.2937,
+                  "predicted_only_by_own": 0.1272
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 48546,
+                  "not_proposed": 0.317,
+                  "under_floor": 0.3095,
+                  "predicted_also_by_isomer": 0.302,
+                  "predicted_only_by_own": 0.0715
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0781,
+                  "under_floor": 0.1337,
+                  "predicted": 0.7882,
+                  "predicted_also_by_isomer": 0.7377,
+                  "predicted_only_by_own": 0.0505
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 26982,
+                  "not_proposed": 0.0675,
+                  "under_floor": 0.2046,
+                  "predicted_also_by_isomer": 0.6836,
+                  "predicted_only_by_own": 0.0444
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 602,
+              "mean_specific_intensity_share": 0.8,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1422,
+                  "under_floor": 0.1789,
+                  "predicted": 0.6789,
+                  "predicted_also_by_isomer": 0.1193,
+                  "predicted_only_by_own": 0.5597
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 17261,
+                  "not_proposed": 0.2292,
+                  "under_floor": 0.3424,
+                  "predicted_also_by_isomer": 0.1405,
+                  "predicted_only_by_own": 0.2879
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0823,
+                  "under_floor": 0.1424,
+                  "predicted": 0.7753,
+                  "predicted_also_by_isomer": 0.6343,
+                  "predicted_only_by_own": 0.1411
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 3738,
+                  "not_proposed": 0.0744,
+                  "under_floor": 0.2202,
+                  "predicted_also_by_isomer": 0.6169,
+                  "predicted_only_by_own": 0.0886
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "neg": {
+      "adduct": "[M-H]-",
+      "checkpoint": "/home/dean/mass-spec/build/glacier/s3_neg_v2.pt",
+      "pairs": {
+        "library": {
+          "all": {
+            "pairs": 619,
+            "molecule_pairs": 434,
+            "measured_isomer_cosine": {
+              "n": 619,
+              "mean": 0.4085,
+              "p25": 0.0823,
+              "median": 0.3602,
+              "p75": 0.7029
+            },
+            "simulated_isomer_cosine": {
+              "n": 619,
+              "mean": 0.4558,
+              "p25": 0.0454,
+              "median": 0.4364,
+              "p75": 0.8652
+            },
+            "measured_height_agreement": {
+              "n": 539,
+              "mean": 0.8609,
+              "p25": 0.7815,
+              "median": 0.9208,
+              "p75": 0.9856
+            },
+            "simulated_height_agreement": {
+              "n": 525,
+              "mean": 0.8602,
+              "p25": 0.7777,
+              "median": 0.9358,
+              "p75": 0.9928
+            },
+            "measured_shared_share": {
+              "n": 619,
+              "mean": 0.471,
+              "p25": 0.0958,
+              "median": 0.4991,
+              "p75": 0.8227
+            },
+            "simulated_shared_share": {
+              "n": 619,
+              "mean": 0.5262,
+              "p25": 0.0523,
+              "median": 0.6023,
+              "p75": 0.9584
+            },
+            "measured_replicate_cosine": {
+              "n": 242,
+              "mean": 0.8763,
+              "p25": 0.8721,
+              "median": 0.9811,
+              "p75": 0.9926
+            },
+            "simulation_picks_right": {
+              "n": 1238,
+              "share": 0.8417,
+              "ci": [
+                0.8215,
+                0.8623
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 242,
+              "share": 0.9215,
+              "ci": [
+                0.8884,
+                0.9525
+              ]
+            }
+          },
+          "close_ge_0.5": {
+            "pairs": 268,
+            "molecule_pairs": 188,
+            "measured_isomer_cosine": {
+              "n": 268,
+              "mean": 0.5867,
+              "p25": 0.3616,
+              "median": 0.626,
+              "p75": 0.8453
+            },
+            "simulated_isomer_cosine": {
+              "n": 268,
+              "mean": 0.7017,
+              "p25": 0.5045,
+              "median": 0.8349,
+              "p75": 0.9688
+            },
+            "measured_height_agreement": {
+              "n": 260,
+              "mean": 0.8822,
+              "p25": 0.8276,
+              "median": 0.9363,
+              "p75": 0.9845
+            },
+            "simulated_height_agreement": {
+              "n": 261,
+              "mean": 0.8912,
+              "p25": 0.8559,
+              "median": 0.945,
+              "p75": 0.9901
+            },
+            "measured_shared_share": {
+              "n": 268,
+              "mean": 0.661,
+              "p25": 0.4761,
+              "median": 0.7626,
+              "p75": 0.9223
+            },
+            "simulated_shared_share": {
+              "n": 268,
+              "mean": 0.7768,
+              "p25": 0.6851,
+              "median": 0.9439,
+              "p75": 0.9875
+            },
+            "measured_replicate_cosine": {
+              "n": 91,
+              "mean": 0.8886,
+              "p25": 0.8635,
+              "median": 0.9833,
+              "p75": 0.9941
+            },
+            "simulation_picks_right": {
+              "n": 536,
+              "share": 0.7537,
+              "ci": [
+                0.7183,
+                0.791
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 91,
+              "share": 0.8901,
+              "ci": [
+                0.8242,
+                0.9451
+              ]
+            }
+          },
+          "far_lt_0.5": {
+            "pairs": 351,
+            "molecule_pairs": 246,
+            "measured_isomer_cosine": {
+              "n": 351,
+              "mean": 0.2725,
+              "p25": 0.0228,
+              "median": 0.1439,
+              "p75": 0.4819
+            },
+            "simulated_isomer_cosine": {
+              "n": 351,
+              "mean": 0.268,
+              "p25": 0.0052,
+              "median": 0.0931,
+              "p75": 0.4863
+            },
+            "measured_height_agreement": {
+              "n": 279,
+              "mean": 0.8412,
+              "p25": 0.7515,
+              "median": 0.9026,
+              "p75": 0.9857
+            },
+            "simulated_height_agreement": {
+              "n": 264,
+              "mean": 0.8295,
+              "p25": 0.7136,
+              "median": 0.915,
+              "p75": 1.0
+            },
+            "measured_shared_share": {
+              "n": 351,
+              "mean": 0.3259,
+              "p25": 0.0232,
+              "median": 0.1979,
+              "p75": 0.6007
+            },
+            "simulated_shared_share": {
+              "n": 351,
+              "mean": 0.3349,
+              "p25": 0.0052,
+              "median": 0.133,
+              "p75": 0.7273
+            },
+            "measured_replicate_cosine": {
+              "n": 151,
+              "mean": 0.869,
+              "p25": 0.8923,
+              "median": 0.9798,
+              "p75": 0.9918
+            },
+            "simulation_picks_right": {
+              "n": 702,
+              "share": 0.9088,
+              "ci": [
+                0.8875,
+                0.9288
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 151,
+              "share": 0.9404,
+              "ci": [
+                0.9007,
+                0.9735
+              ]
+            }
+          },
+          "tanimoto_0.0_0.3": {
+            "pairs": 225,
+            "molecule_pairs": 153,
+            "measured_isomer_cosine": {
+              "n": 225,
+              "mean": 0.2021,
+              "p25": 0.0098,
+              "median": 0.0913,
+              "p75": 0.3119
+            },
+            "simulated_isomer_cosine": {
+              "n": 225,
+              "mean": 0.1806,
+              "p25": 0.0,
+              "median": 0.0509,
+              "p75": 0.2194
+            },
+            "measured_height_agreement": {
+              "n": 171,
+              "mean": 0.8443,
+              "p25": 0.7515,
+              "median": 0.9164,
+              "p75": 0.9955
+            },
+            "simulated_height_agreement": {
+              "n": 161,
+              "mean": 0.8464,
+              "p25": 0.7359,
+              "median": 0.9451,
+              "p75": 1.0
+            },
+            "measured_shared_share": {
+              "n": 225,
+              "mean": 0.2427,
+              "p25": 0.0098,
+              "median": 0.1146,
+              "p75": 0.3718
+            },
+            "simulated_shared_share": {
+              "n": 225,
+              "mean": 0.2317,
+              "p25": 0.0,
+              "median": 0.0584,
+              "p75": 0.3576
+            },
+            "measured_replicate_cosine": {
+              "n": 102,
+              "mean": 0.8394,
+              "p25": 0.8089,
+              "median": 0.9765,
+              "p75": 0.9908
+            },
+            "simulation_picks_right": {
+              "n": 450,
+              "share": 0.94,
+              "ci": [
+                0.9178,
+                0.9611
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 102,
+              "share": 0.9216,
+              "ci": [
+                0.8676,
+                0.9657
+              ]
+            }
+          },
+          "tanimoto_0.3_0.5": {
+            "pairs": 126,
+            "molecule_pairs": 93,
+            "measured_isomer_cosine": {
+              "n": 126,
+              "mean": 0.3981,
+              "p25": 0.0835,
+              "median": 0.3355,
+              "p75": 0.7128
+            },
+            "simulated_isomer_cosine": {
+              "n": 126,
+              "mean": 0.4241,
+              "p25": 0.05,
+              "median": 0.4093,
+              "p75": 0.7667
+            },
+            "measured_height_agreement": {
+              "n": 108,
+              "mean": 0.8363,
+              "p25": 0.7577,
+              "median": 0.8783,
+              "p75": 0.9712
+            },
+            "simulated_height_agreement": {
+              "n": 103,
+              "mean": 0.8032,
+              "p25": 0.66,
+              "median": 0.8926,
+              "p75": 0.9845
+            },
+            "measured_shared_share": {
+              "n": 126,
+              "mean": 0.4745,
+              "p25": 0.1074,
+              "median": 0.508,
+              "p75": 0.819
+            },
+            "simulated_shared_share": {
+              "n": 126,
+              "mean": 0.5193,
+              "p25": 0.0806,
+              "median": 0.5861,
+              "p75": 0.9269
+            },
+            "measured_replicate_cosine": {
+              "n": 49,
+              "mean": 0.9306,
+              "p25": 0.9525,
+              "median": 0.9837,
+              "p75": 0.9935
+            },
+            "simulation_picks_right": {
+              "n": 252,
+              "share": 0.8532,
+              "ci": [
+                0.8095,
+                0.8929
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 49,
+              "share": 0.9796,
+              "ci": [
+                0.9388,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.5_0.7": {
+            "pairs": 164,
+            "molecule_pairs": 118,
+            "measured_isomer_cosine": {
+              "n": 164,
+              "mean": 0.4983,
+              "p25": 0.263,
+              "median": 0.5045,
+              "p75": 0.7167
+            },
+            "simulated_isomer_cosine": {
+              "n": 164,
+              "mean": 0.6167,
+              "p25": 0.3515,
+              "median": 0.7154,
+              "p75": 0.9023
+            },
+            "measured_height_agreement": {
+              "n": 159,
+              "mean": 0.8739,
+              "p25": 0.8067,
+              "median": 0.9273,
+              "p75": 0.9839
+            },
+            "simulated_height_agreement": {
+              "n": 159,
+              "mean": 0.859,
+              "p25": 0.7949,
+              "median": 0.9157,
+              "p75": 0.9833
+            },
+            "measured_shared_share": {
+              "n": 164,
+              "mean": 0.5717,
+              "p25": 0.3206,
+              "median": 0.6109,
+              "p75": 0.8348
+            },
+            "simulated_shared_share": {
+              "n": 164,
+              "mean": 0.7091,
+              "p25": 0.5021,
+              "median": 0.8646,
+              "p75": 0.9729
+            },
+            "measured_replicate_cosine": {
+              "n": 55,
+              "mean": 0.8535,
+              "p25": 0.792,
+              "median": 0.9682,
+              "p75": 0.9944
+            },
+            "simulation_picks_right": {
+              "n": 328,
+              "share": 0.8171,
+              "ci": [
+                0.7744,
+                0.8598
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 55,
+              "share": 0.8727,
+              "ci": [
+                0.7818,
+                0.9455
+              ]
+            }
+          },
+          "tanimoto_0.7_1.0": {
+            "pairs": 104,
+            "molecule_pairs": 70,
+            "measured_isomer_cosine": {
+              "n": 104,
+              "mean": 0.7262,
+              "p25": 0.6027,
+              "median": 0.8158,
+              "p75": 0.9328
+            },
+            "simulated_isomer_cosine": {
+              "n": 104,
+              "mean": 0.8356,
+              "p25": 0.8095,
+              "median": 0.9555,
+              "p75": 0.9858
+            },
+            "measured_height_agreement": {
+              "n": 101,
+              "mean": 0.8952,
+              "p25": 0.8651,
+              "median": 0.9408,
+              "p75": 0.9856
+            },
+            "simulated_height_agreement": {
+              "n": 102,
+              "mean": 0.9416,
+              "p25": 0.9235,
+              "median": 0.9786,
+              "p75": 0.994
+            },
+            "measured_shared_share": {
+              "n": 104,
+              "mean": 0.8018,
+              "p25": 0.733,
+              "median": 0.9013,
+              "p75": 0.96
+            },
+            "simulated_shared_share": {
+              "n": 104,
+              "mean": 0.8835,
+              "p25": 0.9132,
+              "median": 0.9805,
+              "p75": 0.9942
+            },
+            "measured_replicate_cosine": {
+              "n": 36,
+              "mean": 0.9422,
+              "p25": 0.9618,
+              "median": 0.9885,
+              "p75": 0.994
+            },
+            "simulation_picks_right": {
+              "n": 208,
+              "share": 0.6538,
+              "ci": [
+                0.5889,
+                0.7163
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 36,
+              "share": 0.9167,
+              "ci": [
+                0.8056,
+                1.0
+              ]
+            }
+          }
+        },
+        "evaluation": {
+          "all": {
+            "pairs": 686,
+            "molecule_pairs": 563,
+            "measured_isomer_cosine": {
+              "n": 686,
+              "mean": 0.3752,
+              "p25": 0.2285,
+              "median": 0.359,
+              "p75": 0.5129
+            },
+            "simulated_isomer_cosine": {
+              "n": 686,
+              "mean": 0.3972,
+              "p25": 0.2063,
+              "median": 0.3678,
+              "p75": 0.5442
+            },
+            "measured_height_agreement": {
+              "n": 660,
+              "mean": 0.8301,
+              "p25": 0.7407,
+              "median": 0.8565,
+              "p75": 0.9418
+            },
+            "simulated_height_agreement": {
+              "n": 662,
+              "mean": 0.8255,
+              "p25": 0.7485,
+              "median": 0.8533,
+              "p75": 0.9451
+            },
+            "measured_shared_share": {
+              "n": 686,
+              "mean": 0.4541,
+              "p25": 0.2961,
+              "median": 0.4672,
+              "p75": 0.6114
+            },
+            "simulated_shared_share": {
+              "n": 686,
+              "mean": 0.4826,
+              "p25": 0.2868,
+              "median": 0.4637,
+              "p75": 0.697
+            },
+            "measured_replicate_cosine": {
+              "n": 52,
+              "mean": 0.8416,
+              "p25": 0.8495,
+              "median": 0.9443,
+              "p75": 0.9781
+            },
+            "simulation_picks_right": {
+              "n": 1372,
+              "share": 0.9042,
+              "ci": [
+                0.8885,
+                0.9191
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 52,
+              "share": 0.9423,
+              "ci": [
+                0.8654,
+                1.0
+              ]
+            }
+          },
+          "close_ge_0.5": {
+            "pairs": 382,
+            "molecule_pairs": 287,
+            "measured_isomer_cosine": {
+              "n": 382,
+              "mean": 0.4408,
+              "p25": 0.3096,
+              "median": 0.4253,
+              "p75": 0.5579
+            },
+            "simulated_isomer_cosine": {
+              "n": 382,
+              "mean": 0.4659,
+              "p25": 0.2909,
+              "median": 0.422,
+              "p75": 0.6009
+            },
+            "measured_height_agreement": {
+              "n": 380,
+              "mean": 0.838,
+              "p25": 0.7586,
+              "median": 0.863,
+              "p75": 0.9359
+            },
+            "simulated_height_agreement": {
+              "n": 378,
+              "mean": 0.8532,
+              "p25": 0.7863,
+              "median": 0.8792,
+              "p75": 0.9563
+            },
+            "measured_shared_share": {
+              "n": 382,
+              "mean": 0.5266,
+              "p25": 0.3845,
+              "median": 0.5209,
+              "p75": 0.6855
+            },
+            "simulated_shared_share": {
+              "n": 382,
+              "mean": 0.5467,
+              "p25": 0.3463,
+              "median": 0.5089,
+              "p75": 0.741
+            },
+            "measured_replicate_cosine": {
+              "n": 36,
+              "mean": 0.8591,
+              "p25": 0.8631,
+              "median": 0.9571,
+              "p75": 0.9825
+            },
+            "simulation_picks_right": {
+              "n": 764,
+              "share": 0.9123,
+              "ci": [
+                0.8914,
+                0.9313
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 36,
+              "share": 0.9167,
+              "ci": [
+                0.8056,
+                1.0
+              ]
+            }
+          },
+          "far_lt_0.5": {
+            "pairs": 304,
+            "molecule_pairs": 276,
+            "measured_isomer_cosine": {
+              "n": 304,
+              "mean": 0.2927,
+              "p25": 0.1129,
+              "median": 0.2764,
+              "p75": 0.4221
+            },
+            "simulated_isomer_cosine": {
+              "n": 304,
+              "mean": 0.3108,
+              "p25": 0.1032,
+              "median": 0.2745,
+              "p75": 0.4748
+            },
+            "measured_height_agreement": {
+              "n": 280,
+              "mean": 0.8195,
+              "p25": 0.715,
+              "median": 0.846,
+              "p75": 0.9536
+            },
+            "simulated_height_agreement": {
+              "n": 284,
+              "mean": 0.7888,
+              "p25": 0.6848,
+              "median": 0.8179,
+              "p75": 0.9237
+            },
+            "measured_shared_share": {
+              "n": 304,
+              "mean": 0.3629,
+              "p25": 0.1544,
+              "median": 0.3576,
+              "p75": 0.5285
+            },
+            "simulated_shared_share": {
+              "n": 304,
+              "mean": 0.402,
+              "p25": 0.1357,
+              "median": 0.3904,
+              "p75": 0.611
+            },
+            "measured_replicate_cosine": {
+              "n": 16,
+              "mean": 0.8023,
+              "p25": 0.5543,
+              "median": 0.9378,
+              "p75": 0.9635
+            },
+            "simulation_picks_right": {
+              "n": 608,
+              "share": 0.8939,
+              "ci": [
+                0.8692,
+                0.9161
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 16,
+              "share": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.0_0.3": {
+            "pairs": 120,
+            "molecule_pairs": 113,
+            "measured_isomer_cosine": {
+              "n": 120,
+              "mean": 0.2114,
+              "p25": 0.0329,
+              "median": 0.1334,
+              "p75": 0.2831
+            },
+            "simulated_isomer_cosine": {
+              "n": 120,
+              "mean": 0.2025,
+              "p25": 0.0259,
+              "median": 0.1067,
+              "p75": 0.2761
+            },
+            "measured_height_agreement": {
+              "n": 101,
+              "mean": 0.8337,
+              "p25": 0.7034,
+              "median": 0.9179,
+              "p75": 0.9942
+            },
+            "simulated_height_agreement": {
+              "n": 103,
+              "mean": 0.7786,
+              "p25": 0.6245,
+              "median": 0.8044,
+              "p75": 0.9705
+            },
+            "measured_shared_share": {
+              "n": 120,
+              "mean": 0.2612,
+              "p25": 0.035,
+              "median": 0.1745,
+              "p75": 0.4647
+            },
+            "simulated_shared_share": {
+              "n": 120,
+              "mean": 0.2754,
+              "p25": 0.0259,
+              "median": 0.1446,
+              "p75": 0.4484
+            },
+            "measured_replicate_cosine": {
+              "n": 1,
+              "mean": 0.9378,
+              "p25": 0.9378,
+              "median": 0.9378,
+              "p75": 0.9378
+            },
+            "simulation_picks_right": {
+              "n": 240,
+              "share": 0.8479,
+              "ci": [
+                0.8021,
+                0.8917
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 1,
+              "share": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.3_0.5": {
+            "pairs": 184,
+            "molecule_pairs": 163,
+            "measured_isomer_cosine": {
+              "n": 184,
+              "mean": 0.3457,
+              "p25": 0.2178,
+              "median": 0.3379,
+              "p75": 0.4542
+            },
+            "simulated_isomer_cosine": {
+              "n": 184,
+              "mean": 0.3815,
+              "p25": 0.2058,
+              "median": 0.3469,
+              "p75": 0.5076
+            },
+            "measured_height_agreement": {
+              "n": 179,
+              "mean": 0.8114,
+              "p25": 0.7326,
+              "median": 0.8362,
+              "p75": 0.9116
+            },
+            "simulated_height_agreement": {
+              "n": 181,
+              "mean": 0.7946,
+              "p25": 0.7029,
+              "median": 0.8195,
+              "p75": 0.8999
+            },
+            "measured_shared_share": {
+              "n": 184,
+              "mean": 0.4292,
+              "p25": 0.2948,
+              "median": 0.4386,
+              "p75": 0.561
+            },
+            "simulated_shared_share": {
+              "n": 184,
+              "mean": 0.4846,
+              "p25": 0.3199,
+              "median": 0.4674,
+              "p75": 0.6758
+            },
+            "measured_replicate_cosine": {
+              "n": 15,
+              "mean": 0.7932,
+              "p25": 0.537,
+              "median": 0.9378,
+              "p75": 0.9635
+            },
+            "simulation_picks_right": {
+              "n": 368,
+              "share": 0.9239,
+              "ci": [
+                0.8967,
+                0.9511
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 15,
+              "share": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.5_0.7": {
+            "pairs": 195,
+            "molecule_pairs": 156,
+            "measured_isomer_cosine": {
+              "n": 195,
+              "mean": 0.4374,
+              "p25": 0.3076,
+              "median": 0.4225,
+              "p75": 0.557
+            },
+            "simulated_isomer_cosine": {
+              "n": 195,
+              "mean": 0.4701,
+              "p25": 0.2887,
+              "median": 0.42,
+              "p75": 0.622
+            },
+            "measured_height_agreement": {
+              "n": 193,
+              "mean": 0.8485,
+              "p25": 0.7634,
+              "median": 0.8883,
+              "p75": 0.9555
+            },
+            "simulated_height_agreement": {
+              "n": 191,
+              "mean": 0.8447,
+              "p25": 0.781,
+              "median": 0.865,
+              "p75": 0.9561
+            },
+            "measured_shared_share": {
+              "n": 195,
+              "mean": 0.5165,
+              "p25": 0.3743,
+              "median": 0.5083,
+              "p75": 0.6873
+            },
+            "simulated_shared_share": {
+              "n": 195,
+              "mean": 0.558,
+              "p25": 0.3438,
+              "median": 0.5621,
+              "p75": 0.7886
+            },
+            "measured_replicate_cosine": {
+              "n": 10,
+              "mean": 0.8336,
+              "p25": 0.854,
+              "median": 0.9028,
+              "p75": 0.9378
+            },
+            "simulation_picks_right": {
+              "n": 390,
+              "share": 0.9051,
+              "ci": [
+                0.8756,
+                0.9333
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 10,
+              "share": 0.9,
+              "ci": [
+                0.7,
+                1.0
+              ]
+            }
+          },
+          "tanimoto_0.7_1.0": {
+            "pairs": 187,
+            "molecule_pairs": 131,
+            "measured_isomer_cosine": {
+              "n": 187,
+              "mean": 0.4443,
+              "p25": 0.3197,
+              "median": 0.4313,
+              "p75": 0.5591
+            },
+            "simulated_isomer_cosine": {
+              "n": 187,
+              "mean": 0.4615,
+              "p25": 0.2964,
+              "median": 0.4232,
+              "p75": 0.5795
+            },
+            "measured_height_agreement": {
+              "n": 187,
+              "mean": 0.8272,
+              "p25": 0.7532,
+              "median": 0.8554,
+              "p75": 0.9134
+            },
+            "simulated_height_agreement": {
+              "n": 187,
+              "mean": 0.8618,
+              "p25": 0.8086,
+              "median": 0.8847,
+              "p75": 0.9545
+            },
+            "measured_shared_share": {
+              "n": 187,
+              "mean": 0.5372,
+              "p25": 0.3985,
+              "median": 0.5289,
+              "p75": 0.6853
+            },
+            "simulated_shared_share": {
+              "n": 187,
+              "mean": 0.535,
+              "p25": 0.3494,
+              "median": 0.4955,
+              "p75": 0.6957
+            },
+            "measured_replicate_cosine": {
+              "n": 26,
+              "mean": 0.8689,
+              "p25": 0.9058,
+              "median": 0.9708,
+              "p75": 0.9897
+            },
+            "simulation_picks_right": {
+              "n": 374,
+              "share": 0.9198,
+              "ci": [
+                0.893,
+                0.9452
+              ]
+            },
+            "measured_reference_picks_right": {
+              "n": 26,
+              "share": 0.9231,
+              "ci": [
+                0.8077,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "specific_peaks": {
+        "tol_10mDa_15ppm": {
+          "library": {
+            "all": {
+              "comparisons": 1566,
+              "mean_specific_intensity_share": 0.5036,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0823,
+                  "under_floor": 0.2304,
+                  "predicted": 0.6874,
+                  "predicted_also_by_isomer": 0.1104,
+                  "predicted_only_by_own": 0.577
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 20732,
+                  "not_proposed": 0.1482,
+                  "under_floor": 0.5213,
+                  "predicted_also_by_isomer": 0.0668,
+                  "predicted_only_by_own": 0.2637
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0255,
+                  "under_floor": 0.098,
+                  "predicted": 0.8765,
+                  "predicted_also_by_isomer": 0.7613,
+                  "predicted_only_by_own": 0.1151
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 9836,
+                  "not_proposed": 0.0507,
+                  "under_floor": 0.3686,
+                  "predicted_also_by_isomer": 0.4749,
+                  "predicted_only_by_own": 0.1057
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 630,
+              "mean_specific_intensity_share": 0.3152,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0944,
+                  "under_floor": 0.3195,
+                  "predicted": 0.586,
+                  "predicted_also_by_isomer": 0.1936,
+                  "predicted_only_by_own": 0.3924
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 7531,
+                  "not_proposed": 0.1337,
+                  "under_floor": 0.5931,
+                  "predicted_also_by_isomer": 0.1004,
+                  "predicted_only_by_own": 0.1728
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0127,
+                  "under_floor": 0.0869,
+                  "predicted": 0.9004,
+                  "predicted_also_by_isomer": 0.8489,
+                  "predicted_only_by_own": 0.0515
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 5932,
+                  "not_proposed": 0.0334,
+                  "under_floor": 0.3635,
+                  "predicted_also_by_isomer": 0.5308,
+                  "predicted_only_by_own": 0.0723
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 936,
+              "mean_specific_intensity_share": 0.6305,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0781,
+                  "under_floor": 0.2004,
+                  "predicted": 0.7215,
+                  "predicted_also_by_isomer": 0.0824,
+                  "predicted_only_by_own": 0.6391
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 13201,
+                  "not_proposed": 0.1564,
+                  "under_floor": 0.4803,
+                  "predicted_also_by_isomer": 0.0476,
+                  "predicted_only_by_own": 0.3157
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0416,
+                  "under_floor": 0.1118,
+                  "predicted": 0.8466,
+                  "predicted_also_by_isomer": 0.6521,
+                  "predicted_only_by_own": 0.1945
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 3904,
+                  "not_proposed": 0.0771,
+                  "under_floor": 0.3765,
+                  "predicted_also_by_isomer": 0.3899,
+                  "predicted_only_by_own": 0.1565
+                }
+              }
+            }
+          },
+          "evaluation": {
+            "all": {
+              "comparisons": 1444,
+              "mean_specific_intensity_share": 0.5327,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1302,
+                  "under_floor": 0.2484,
+                  "predicted": 0.6214,
+                  "predicted_also_by_isomer": 0.1052,
+                  "predicted_only_by_own": 0.5163
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 37652,
+                  "not_proposed": 0.2981,
+                  "under_floor": 0.4225,
+                  "predicted_also_by_isomer": 0.0605,
+                  "predicted_only_by_own": 0.219
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.088,
+                  "under_floor": 0.1718,
+                  "predicted": 0.7402,
+                  "predicted_also_by_isomer": 0.5984,
+                  "predicted_only_by_own": 0.1418
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 21874,
+                  "not_proposed": 0.1514,
+                  "under_floor": 0.3533,
+                  "predicted_also_by_isomer": 0.3765,
+                  "predicted_only_by_own": 0.1187
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 790,
+              "mean_specific_intensity_share": 0.4578,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1034,
+                  "under_floor": 0.2499,
+                  "predicted": 0.6467,
+                  "predicted_also_by_isomer": 0.1065,
+                  "predicted_only_by_own": 0.5403
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 19387,
+                  "not_proposed": 0.2934,
+                  "under_floor": 0.4424,
+                  "predicted_also_by_isomer": 0.0638,
+                  "predicted_only_by_own": 0.2004
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0669,
+                  "under_floor": 0.187,
+                  "predicted": 0.7461,
+                  "predicted_also_by_isomer": 0.6094,
+                  "predicted_only_by_own": 0.1367
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 14834,
+                  "not_proposed": 0.125,
+                  "under_floor": 0.3755,
+                  "predicted_also_by_isomer": 0.3868,
+                  "predicted_only_by_own": 0.1127
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 654,
+              "mean_specific_intensity_share": 0.6233,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1539,
+                  "under_floor": 0.2471,
+                  "predicted": 0.599,
+                  "predicted_also_by_isomer": 0.104,
+                  "predicted_only_by_own": 0.495
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 18265,
+                  "not_proposed": 0.303,
+                  "under_floor": 0.4014,
+                  "predicted_also_by_isomer": 0.0569,
+                  "predicted_only_by_own": 0.2387
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1246,
+                  "under_floor": 0.1455,
+                  "predicted": 0.7299,
+                  "predicted_also_by_isomer": 0.5794,
+                  "predicted_only_by_own": 0.1505
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 7040,
+                  "not_proposed": 0.2071,
+                  "under_floor": 0.3067,
+                  "predicted_also_by_isomer": 0.3548,
+                  "predicted_only_by_own": 0.1314
+                }
+              }
+            }
+          }
+        },
+        "tol_5mDa_15ppm": {
+          "library": {
+            "all": {
+              "comparisons": 1566,
+              "mean_specific_intensity_share": 0.5093,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1108,
+                  "under_floor": 0.2168,
+                  "predicted": 0.6724,
+                  "predicted_also_by_isomer": 0.1083,
+                  "predicted_only_by_own": 0.5641
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 20900,
+                  "not_proposed": 0.2125,
+                  "under_floor": 0.4798,
+                  "predicted_also_by_isomer": 0.0598,
+                  "predicted_only_by_own": 0.2479
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0347,
+                  "under_floor": 0.0941,
+                  "predicted": 0.8712,
+                  "predicted_also_by_isomer": 0.7566,
+                  "predicted_only_by_own": 0.1146
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 9668,
+                  "not_proposed": 0.0794,
+                  "under_floor": 0.3489,
+                  "predicted_also_by_isomer": 0.4668,
+                  "predicted_only_by_own": 0.1049
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 630,
+              "mean_specific_intensity_share": 0.32,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1304,
+                  "under_floor": 0.295,
+                  "predicted": 0.5746,
+                  "predicted_also_by_isomer": 0.1894,
+                  "predicted_only_by_own": 0.3852
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 7641,
+                  "not_proposed": 0.207,
+                  "under_floor": 0.5359,
+                  "predicted_also_by_isomer": 0.0929,
+                  "predicted_only_by_own": 0.1641
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0232,
+                  "under_floor": 0.0827,
+                  "predicted": 0.8941,
+                  "predicted_also_by_isomer": 0.8442,
+                  "predicted_only_by_own": 0.0499
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 5822,
+                  "not_proposed": 0.0672,
+                  "under_floor": 0.3399,
+                  "predicted_also_by_isomer": 0.5227,
+                  "predicted_only_by_own": 0.0703
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 936,
+              "mean_specific_intensity_share": 0.6368,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1042,
+                  "under_floor": 0.1904,
+                  "predicted": 0.7055,
+                  "predicted_also_by_isomer": 0.0809,
+                  "predicted_only_by_own": 0.6246
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 13259,
+                  "not_proposed": 0.2156,
+                  "under_floor": 0.4475,
+                  "predicted_also_by_isomer": 0.0407,
+                  "predicted_only_by_own": 0.2962
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0493,
+                  "under_floor": 0.1085,
+                  "predicted": 0.8422,
+                  "predicted_also_by_isomer": 0.6461,
+                  "predicted_only_by_own": 0.1961
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 3846,
+                  "not_proposed": 0.098,
+                  "under_floor": 0.3625,
+                  "predicted_also_by_isomer": 0.3822,
+                  "predicted_only_by_own": 0.1573
+                }
+              }
+            }
+          },
+          "evaluation": {
+            "all": {
+              "comparisons": 1444,
+              "mean_specific_intensity_share": 0.5357,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1529,
+                  "under_floor": 0.2346,
+                  "predicted": 0.6125,
+                  "predicted_also_by_isomer": 0.1042,
+                  "predicted_only_by_own": 0.5082
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 37812,
+                  "not_proposed": 0.3315,
+                  "under_floor": 0.3979,
+                  "predicted_also_by_isomer": 0.0578,
+                  "predicted_only_by_own": 0.2129
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0938,
+                  "under_floor": 0.17,
+                  "predicted": 0.7362,
+                  "predicted_also_by_isomer": 0.5957,
+                  "predicted_only_by_own": 0.1406
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 21714,
+                  "not_proposed": 0.156,
+                  "under_floor": 0.3496,
+                  "predicted_also_by_isomer": 0.376,
+                  "predicted_only_by_own": 0.1184
+                }
+              }
+            },
+            "close_ge_0.5": {
+              "comparisons": 790,
+              "mean_specific_intensity_share": 0.4598,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1151,
+                  "under_floor": 0.2431,
+                  "predicted": 0.6418,
+                  "predicted_also_by_isomer": 0.1058,
+                  "predicted_only_by_own": 0.536
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 19467,
+                  "not_proposed": 0.3164,
+                  "under_floor": 0.425,
+                  "predicted_also_by_isomer": 0.0616,
+                  "predicted_only_by_own": 0.1969
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.0718,
+                  "under_floor": 0.1854,
+                  "predicted": 0.7429,
+                  "predicted_also_by_isomer": 0.6068,
+                  "predicted_only_by_own": 0.136
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 14754,
+                  "not_proposed": 0.1278,
+                  "under_floor": 0.3735,
+                  "predicted_also_by_isomer": 0.3861,
+                  "predicted_only_by_own": 0.1126
+                }
+              }
+            },
+            "far_lt_0.5": {
+              "comparisons": 654,
+              "mean_specific_intensity_share": 0.6274,
+              "specific": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1864,
+                  "under_floor": 0.2271,
+                  "predicted": 0.5865,
+                  "predicted_also_by_isomer": 0.1028,
+                  "predicted_only_by_own": 0.4836
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 18345,
+                  "not_proposed": 0.3475,
+                  "under_floor": 0.369,
+                  "predicted_also_by_isomer": 0.0536,
+                  "predicted_only_by_own": 0.2298
+                }
+              },
+              "shared": {
+                "intensity_weighted": {
+                  "not_proposed": 0.1323,
+                  "under_floor": 0.1431,
+                  "predicted": 0.7246,
+                  "predicted_also_by_isomer": 0.5761,
+                  "predicted_only_by_own": 0.1485
+                },
+                "peak_count_weighted": {
+                  "total_peaks": 6960,
+                  "not_proposed": 0.2159,
+                  "under_floor": 0.299,
+                  "predicted_also_by_isomer": 0.3546,
+                  "predicted_only_by_own": 0.1305
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "part2_zero_mass_decomposition": {
+    "pos": {
+      "library": {
+        "n_peaks": 6236,
+        "n_unique_smiles": 487,
+        "total_missed_intensity_weight": 287.6597,
+        "breakdown": {
+          "subformula_impossible": {
+            "intensity_share_of_missed": 0.4656,
+            "peak_share_of_missed": 0.4798,
+            "n_peaks": 2992
+          },
+          "proposer_recall_gap_k1_3": {
+            "intensity_share_of_missed": 0.067,
+            "peak_share_of_missed": 0.0904,
+            "n_peaks": 564
+          },
+          "grammar_cap_bond_cut_or_depth": {
+            "intensity_share_of_missed": 0.0068,
+            "peak_share_of_missed": 0.0091,
+            "n_peaks": 57
+          },
+          "missing_rearrangement_or_multibond": {
+            "intensity_share_of_missed": 0.4606,
+            "peak_share_of_missed": 0.4206,
+            "n_peaks": 2623
+          }
+        },
+        "total_enumerator_cap_share_intensity": 0.0738
+      },
+      "evaluation": {
+        "n_peaks": 15390,
+        "n_unique_smiles": 727,
+        "total_missed_intensity_weight": 260.4017,
+        "breakdown": {
+          "subformula_impossible": {
+            "intensity_share_of_missed": 0.6062,
+            "peak_share_of_missed": 0.6016,
+            "n_peaks": 9258
+          },
+          "proposer_recall_gap_k1_3": {
+            "intensity_share_of_missed": 0.0972,
+            "peak_share_of_missed": 0.0977,
+            "n_peaks": 1504
+          },
+          "grammar_cap_bond_cut_or_depth": {
+            "intensity_share_of_missed": 0.0003,
+            "peak_share_of_missed": 0.0005,
+            "n_peaks": 8
+          },
+          "missing_rearrangement_or_multibond": {
+            "intensity_share_of_missed": 0.2963,
+            "peak_share_of_missed": 0.3002,
+            "n_peaks": 4620
+          }
+        },
+        "total_enumerator_cap_share_intensity": 0.0975
+      },
+      "combined": {
+        "n_peaks": 21626,
+        "n_unique_smiles": 1214,
+        "total_missed_intensity_weight": 548.0614,
+        "breakdown": {
+          "subformula_impossible": {
+            "intensity_share_of_missed": 0.5324,
+            "peak_share_of_missed": 0.5664,
+            "n_peaks": 12250
+          },
+          "proposer_recall_gap_k1_3": {
+            "intensity_share_of_missed": 0.0813,
+            "peak_share_of_missed": 0.0956,
+            "n_peaks": 2068
+          },
+          "grammar_cap_bond_cut_or_depth": {
+            "intensity_share_of_missed": 0.0038,
+            "peak_share_of_missed": 0.003,
+            "n_peaks": 65
+          },
+          "missing_rearrangement_or_multibond": {
+            "intensity_share_of_missed": 0.3825,
+            "peak_share_of_missed": 0.3349,
+            "n_peaks": 7243
+          }
+        },
+        "total_enumerator_cap_share_intensity": 0.0851
+      }
+    },
+    "neg": {
+      "library": {
+        "n_peaks": 1582,
+        "n_unique_smiles": 213,
+        "total_missed_intensity_weight": 26.2844,
+        "breakdown": {
+          "subformula_impossible": {
+            "intensity_share_of_missed": 0.6658,
+            "peak_share_of_missed": 0.6037,
+            "n_peaks": 955
+          },
+          "proposer_recall_gap_k1_3": {
+            "intensity_share_of_missed": 0.0384,
+            "peak_share_of_missed": 0.0544,
+            "n_peaks": 86
+          },
+          "grammar_cap_bond_cut_or_depth": {
+            "intensity_share_of_missed": 0.0002,
+            "peak_share_of_missed": 0.0013,
+            "n_peaks": 2
+          },
+          "missing_rearrangement_or_multibond": {
+            "intensity_share_of_missed": 0.2957,
+            "peak_share_of_missed": 0.3407,
+            "n_peaks": 539
+          }
+        },
+        "total_enumerator_cap_share_intensity": 0.0386
+      },
+      "evaluation": {
+        "n_peaks": 6160,
+        "n_unique_smiles": 213,
+        "total_missed_intensity_weight": 41.8016,
+        "breakdown": {
+          "subformula_impossible": {
+            "intensity_share_of_missed": 0.8019,
+            "peak_share_of_missed": 0.8503,
+            "n_peaks": 5238
+          },
+          "proposer_recall_gap_k1_3": {
+            "intensity_share_of_missed": 0.0173,
+            "peak_share_of_missed": 0.012,
+            "n_peaks": 74
+          },
+          "grammar_cap_bond_cut_or_depth": {
+            "intensity_share_of_missed": 0.0,
+            "peak_share_of_missed": 0.0,
+            "n_peaks": 0
+          },
+          "missing_rearrangement_or_multibond": {
+            "intensity_share_of_missed": 0.1808,
+            "peak_share_of_missed": 0.1377,
+            "n_peaks": 848
+          }
+        },
+        "total_enumerator_cap_share_intensity": 0.0173
+      },
+      "combined": {
+        "n_peaks": 7742,
+        "n_unique_smiles": 426,
+        "total_missed_intensity_weight": 68.086,
+        "breakdown": {
+          "subformula_impossible": {
+            "intensity_share_of_missed": 0.7493,
+            "peak_share_of_missed": 0.7999,
+            "n_peaks": 6193
+          },
+          "proposer_recall_gap_k1_3": {
+            "intensity_share_of_missed": 0.0254,
+            "peak_share_of_missed": 0.0207,
+            "n_peaks": 160
+          },
+          "grammar_cap_bond_cut_or_depth": {
+            "intensity_share_of_missed": 0.0001,
+            "peak_share_of_missed": 0.0003,
+            "n_peaks": 2
+          },
+          "missing_rearrangement_or_multibond": {
+            "intensity_share_of_missed": 0.2251,
+            "peak_share_of_missed": 0.1792,
+            "n_peaks": 1387
+          }
+        },
+        "total_enumerator_cap_share_intensity": 0.0255
+      }
+    }
+  },
+  "part3_root_token_collision_hook": {
+    "pos": {
+      "adduct": "[M+H]+",
+      "n_close_isomer_pairs_evaluated": 200,
+      "n_eval_pairs": 100,
+      "n_library_pairs": 100,
+      "root_token_cosine": {
+        "n": 200,
+        "mean": 0.9952,
+        "p25": 0.9936,
+        "median": 0.9967,
+        "p75": 0.9981
+      },
+      "membership_decoder_attention_mass": {
+        "layer_0": {
+          "in_frag_interior": 0.3428,
+          "complement_interior": 0.1562,
+          "root_token": 0.0162,
+          "boundary_in": 0.2906,
+          "boundary_out": 0.1941,
+          "total_in_frag": 0.6334,
+          "total_complement": 0.3503
+        },
+        "layer_1": {
+          "in_frag_interior": 0.2519,
+          "complement_interior": 0.2035,
+          "root_token": 0.0363,
+          "boundary_in": 0.2294,
+          "boundary_out": 0.2789,
+          "total_in_frag": 0.4813,
+          "total_complement": 0.4824
+        },
+        "layer_2": {
+          "in_frag_interior": 0.482,
+          "complement_interior": 0.0954,
+          "root_token": 0.0316,
+          "boundary_in": 0.1415,
+          "boundary_out": 0.2495,
+          "total_in_frag": 0.6235,
+          "total_complement": 0.3449
+        }
+      },
+      "same_formula_same_subgraph": {
+        "n_fragment_pairs": 11011,
+        "root_token_cos": {
+          "n": 11011,
+          "mean": 0.9956,
+          "p25": 0.9942,
+          "median": 0.997,
+          "p75": 0.9985
+        },
+        "token_in_cos": {
+          "n": 11011,
+          "mean": 0.9943,
+          "p25": 0.9992,
+          "median": 0.9997,
+          "p75": 0.9999
+        },
+        "post_decoder_cos": {
+          "n": 11011,
+          "mean": 0.9632,
+          "p25": 0.9531,
+          "median": 0.9849,
+          "p75": 0.9963
+        },
+        "hidden_cos": {
+          "n": 11011,
+          "mean": 0.9899,
+          "p25": 0.9892,
+          "median": 0.9962,
+          "p75": 0.9986
+        },
+        "abs_inten_diff": {
+          "n": 11011,
+          "mean": 0.0091,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0006
+        },
+        "share_hidden_cos_ge_0.90": 0.993,
+        "share_hidden_cos_ge_0.95": 0.968,
+        "share_post_decoder_cos_ge_0.90": 0.895,
+        "share_both_pred_ge_floor": 0.1432
+      },
+      "same_formula_different_subgraph": {
+        "n_fragment_pairs": 27410,
+        "root_token_cos": {
+          "n": 27410,
+          "mean": 0.9956,
+          "p25": 0.9942,
+          "median": 0.9968,
+          "p75": 0.9982
+        },
+        "token_in_cos": {
+          "n": 27410,
+          "mean": 0.9517,
+          "p25": 0.9592,
+          "median": 0.9993,
+          "p75": 0.9998
+        },
+        "post_decoder_cos": {
+          "n": 27410,
+          "mean": 0.885,
+          "p25": 0.8377,
+          "median": 0.9342,
+          "p75": 0.9741
+        },
+        "hidden_cos": {
+          "n": 27410,
+          "mean": 0.9661,
+          "p25": 0.9645,
+          "median": 0.9886,
+          "p75": 0.9964
+        },
+        "abs_inten_diff": {
+          "n": 27410,
+          "mean": 0.0229,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0017
+        },
+        "share_hidden_cos_ge_0.90": 0.9124,
+        "share_hidden_cos_ge_0.95": 0.8138,
+        "share_post_decoder_cos_ge_0.90": 0.6195,
+        "share_both_pred_ge_floor": 0.1333
+      },
+      "same_formula_different_subgraph_active_ge_floor": {
+        "n_fragment_pairs": 6233,
+        "root_token_cos": {
+          "n": 6233,
+          "mean": 0.9951,
+          "p25": 0.9936,
+          "median": 0.9964,
+          "p75": 0.9979
+        },
+        "token_in_cos": {
+          "n": 6233,
+          "mean": 0.9402,
+          "p25": 0.9469,
+          "median": 0.999,
+          "p75": 0.9997
+        },
+        "post_decoder_cos": {
+          "n": 6233,
+          "mean": 0.8182,
+          "p25": 0.7289,
+          "median": 0.8776,
+          "p75": 0.9488
+        },
+        "hidden_cos": {
+          "n": 6233,
+          "mean": 0.9212,
+          "p25": 0.9016,
+          "median": 0.9598,
+          "p75": 0.9827
+        },
+        "abs_inten_diff": {
+          "n": 6233,
+          "mean": 0.0998,
+          "p25": 0.0067,
+          "median": 0.0204,
+          "p75": 0.0867
+        },
+        "share_hidden_cos_ge_0.90": 0.7542,
+        "share_hidden_cos_ge_0.95": 0.5702,
+        "share_post_decoder_cos_ge_0.90": 0.4338,
+        "share_both_pred_ge_floor": 0.5862
+      }
+    },
+    "neg": {
+      "adduct": "[M-H]-",
+      "n_close_isomer_pairs_evaluated": 199,
+      "n_eval_pairs": 100,
+      "n_library_pairs": 100,
+      "root_token_cosine": {
+        "n": 199,
+        "mean": 0.993,
+        "p25": 0.9914,
+        "median": 0.9958,
+        "p75": 0.9981
+      },
+      "membership_decoder_attention_mass": {
+        "layer_0": {
+          "in_frag_interior": 0.3318,
+          "complement_interior": 0.1356,
+          "root_token": 0.0162,
+          "boundary_in": 0.3102,
+          "boundary_out": 0.2063,
+          "total_in_frag": 0.642,
+          "total_complement": 0.3418
+        },
+        "layer_1": {
+          "in_frag_interior": 0.2097,
+          "complement_interior": 0.221,
+          "root_token": 0.0252,
+          "boundary_in": 0.2406,
+          "boundary_out": 0.3034,
+          "total_in_frag": 0.4503,
+          "total_complement": 0.5245
+        },
+        "layer_2": {
+          "in_frag_interior": 0.4729,
+          "complement_interior": 0.0737,
+          "root_token": 0.0285,
+          "boundary_in": 0.1785,
+          "boundary_out": 0.2464,
+          "total_in_frag": 0.6514,
+          "total_complement": 0.3201
+        }
+      },
+      "same_formula_same_subgraph": {
+        "n_fragment_pairs": 9292,
+        "root_token_cos": {
+          "n": 9292,
+          "mean": 0.994,
+          "p25": 0.9932,
+          "median": 0.9968,
+          "p75": 0.9984
+        },
+        "token_in_cos": {
+          "n": 9292,
+          "mean": 0.9939,
+          "p25": 0.9988,
+          "median": 0.9996,
+          "p75": 0.9998
+        },
+        "post_decoder_cos": {
+          "n": 9292,
+          "mean": 0.9458,
+          "p25": 0.9258,
+          "median": 0.9726,
+          "p75": 0.9911
+        },
+        "hidden_cos": {
+          "n": 9292,
+          "mean": 0.9846,
+          "p25": 0.9848,
+          "median": 0.9946,
+          "p75": 0.998
+        },
+        "abs_inten_diff": {
+          "n": 9292,
+          "mean": 0.0174,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0003
+        },
+        "share_hidden_cos_ge_0.90": 0.9741,
+        "share_hidden_cos_ge_0.95": 0.9268,
+        "share_post_decoder_cos_ge_0.90": 0.824,
+        "share_both_pred_ge_floor": 0.0852
+      },
+      "same_formula_different_subgraph": {
+        "n_fragment_pairs": 22218,
+        "root_token_cos": {
+          "n": 22218,
+          "mean": 0.9937,
+          "p25": 0.9926,
+          "median": 0.9962,
+          "p75": 0.9982
+        },
+        "token_in_cos": {
+          "n": 22218,
+          "mean": 0.9394,
+          "p25": 0.9472,
+          "median": 0.9989,
+          "p75": 0.9997
+        },
+        "post_decoder_cos": {
+          "n": 22218,
+          "mean": 0.8514,
+          "p25": 0.7812,
+          "median": 0.8998,
+          "p75": 0.9636
+        },
+        "hidden_cos": {
+          "n": 22218,
+          "mean": 0.9579,
+          "p25": 0.9498,
+          "median": 0.9832,
+          "p75": 0.9951
+        },
+        "abs_inten_diff": {
+          "n": 22218,
+          "mean": 0.0201,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0006
+        },
+        "share_hidden_cos_ge_0.90": 0.8825,
+        "share_hidden_cos_ge_0.95": 0.7491,
+        "share_post_decoder_cos_ge_0.90": 0.4992,
+        "share_both_pred_ge_floor": 0.0669
+      },
+      "same_formula_different_subgraph_active_ge_floor": {
+        "n_fragment_pairs": 3513,
+        "root_token_cos": {
+          "n": 3513,
+          "mean": 0.9921,
+          "p25": 0.9884,
+          "median": 0.9952,
+          "p75": 0.9977
+        },
+        "token_in_cos": {
+          "n": 3513,
+          "mean": 0.9092,
+          "p25": 0.8263,
+          "median": 0.9928,
+          "p75": 0.9995
+        },
+        "post_decoder_cos": {
+          "n": 3513,
+          "mean": 0.7669,
+          "p25": 0.6453,
+          "median": 0.8089,
+          "p75": 0.941
+        },
+        "hidden_cos": {
+          "n": 3513,
+          "mean": 0.8949,
+          "p25": 0.8559,
+          "median": 0.9373,
+          "p75": 0.9732
+        },
+        "abs_inten_diff": {
+          "n": 3513,
+          "mean": 0.126,
+          "p25": 0.0081,
+          "median": 0.0229,
+          "p75": 0.1012
+        },
+        "share_hidden_cos_ge_0.90": 0.6499,
+        "share_hidden_cos_ge_0.95": 0.4327,
+        "share_post_decoder_cos_ge_0.90": 0.3367,
+        "share_both_pred_ge_floor": 0.4233
+      }
+    }
+  }
+}

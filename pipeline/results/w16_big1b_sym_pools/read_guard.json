@@ -1,0 +1,86 @@
+{
+  "stages": {
+    "prepare": {
+      "receipt": "read_guard_prepare.json",
+      "completed": true,
+      "n_reads": 19,
+      "casmi_files_read": 0,
+      "sealed_1_3_read": false,
+      "external_check_rows_materialised": 0,
+      "denied_attempts": [],
+      "n_development_ids": 1175,
+      "reads_with_molecule_id_predicate": 17,
+      "reads_without_molecule_rows": 1,
+      "fold_predicate_only_reads": [
+        {
+          "path": "/home/dean/mass-spec/build/dev04_cube/molecules.parquet",
+          "rows": 3370
+        }
+      ]
+    },
+    "generate": {
+      "receipt": "read_guard_generate.json",
+      "completed": true,
+      "n_reads": 4,
+      "casmi_files_read": 0,
+      "sealed_1_3_read": false,
+      "external_check_rows_materialised": 0,
+      "denied_attempts": [],
+      "n_development_ids": 1175,
+      "reads_with_molecule_id_predicate": 4,
+      "reads_without_molecule_rows": 0,
+      "fold_predicate_only_reads": []
+    },
+    "report": {
+      "receipt": "read_guard_report.json",
+      "completed": true,
+      "n_reads": 0,
+      "casmi_files_read": 0,
+      "sealed_1_3_read": false,
+      "external_check_rows_materialised": 0,
+      "denied_attempts": [],
+      "n_development_ids": 1175,
+      "reads_with_molecule_id_predicate": 0,
+      "reads_without_molecule_rows": 0,
+      "fold_predicate_only_reads": []
+    }
+  },
+  "cohort_ids": 1175,
+  "manifest_read": {
+    "path": "INPUTS/eval_boardsim_ac/timstof_np_expanded.parquet",
+    "predicate": [
+      [
+        "is_dev04",
+        "==",
+        true
+      ],
+      [
+        "fold",
+        "in",
+        [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      ]
+    ],
+    "rows": 2508,
+    "recorded_by_guard": false
+  },
+  "zero_sealed_cluster_reads_claimed_for": [
+    "prepare",
+    "generate",
+    "report (default, without --archive-parity)"
+  ],
+  "not_claimed_for": {
+    "stage": "first archive parity cross-check (report.py at 1a2565c2 and inline checks)",
+    "inputs": [
+      "pipeline/results/w16_big1_unfilt_2hop/generation_spectral.jsonl.gz",
+      "w16_big1_unfilt_2hop/cache/formulas.json (Big 1B worktree)"
+    ],
+    "disclosure": "The archived Big 1B record is mixed: besides the 1,175 dev_2_3 queries it holds dev04 anchor molecules of sealed clusters. The first parity cross-check (report.py at 1a2565c2, and inline development checks) deserialized every record of it before filtering in_dev23, and also loaded Big 1B's mixed-cohort blind-formula cache (cache/formulas.json). Those reads are outside pool construction and fed no pool, score or parent; zero sealed-cluster reads is NOT claimed for them. A rerun with --archive-parity decompresses the whole file but parses only cohort lines; the default report reads this saved record instead."
+  },
+  "note": "Pool construction: two reads are wider than the cohort: the dev04 molecule-id list (molecule_id column only, 3,370 rows) and the board structure manifest (2,508 dev04 structure rows, outside the guard's protected roots, so not in its receipt). The dev_2_3 congener split must be computed over all dev04 manifest rows, as in every boardsim_ac run. No candidate, channel, score, pool, parent or spectrum row outside the 1,175 cohort ids was read: every such read carries the molecule_id predicate and the context asserts its cube rows are a subset of the cohort."
+}

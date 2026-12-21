@@ -1,0 +1,15 @@
+{
+  "issue": "The original parquet guard passed file-handle sources through unchanged. pandas.read_parquet therefore materialized full population and answer tables before the historical loader selected dev04 IDs.",
+  "affected_calls": [
+    "pipeline.evaluation.catalog.population (four permitted development datasets)",
+    "pipeline.evaluation.catalog.answers (four permitted development datasets)",
+    "potential boardsim_ac spectra reads in the completed historical smoke"
+  ],
+  "external_check_read": true,
+  "exact_extra_row_count": null,
+  "count_note": "Not measured by the original guard; the affected development tables contain non-development rows. No retrospective zero-read claim is made.",
+  "casmi_files_read": 0,
+  "sealed_metrics_read": false,
+  "data_used_by_models": "Only dev04 IDs survived the universe construction; cached episodes and parent features are revalidated against permitted query IDs and cluster/exclusion provenance before reuse.",
+  "remedy": "Run stopped with SIGINT; named-file-handle and pandas path guards added with observed row-scope receipts. New nested runs use the corrected guard."
+}

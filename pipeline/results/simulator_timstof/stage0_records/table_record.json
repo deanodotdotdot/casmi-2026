@@ -1,0 +1,223 @@
+{
+  "what": "Stage 0 / Stage 1 timsTOF simulator training table, holdouts and folds",
+  "written": "2026-11-22 19:31:15",
+  "git_commit": "66849fd2",
+  "seeds": {
+    "group_a": 20261122,
+    "group_a_cho": 20261123,
+    "val": 20261124,
+    "folds": 20261125
+  },
+  "inputs": {
+    "combined_parquet": {
+      "path": "/home/dean/mass-spec/build/clean/combined.parquet",
+      "sha256": "02184f6de4dad6b12b7cc643a0ed7a152ade378b8946a112ea602c9c4deeb252"
+    },
+    "glacier_ckpt": {
+      "path": "/home/dean/mass-spec/build/glacier/glacier_msg.ckpt",
+      "sha256": "f43322c71802eafd1fe35886598df9b95649c9074a24d5fb5b84733159ea8fdb"
+    },
+    "massspecgym": {
+      "labels_path": "/home/dean/mass-spec/build/rankers/glacier/downloads/msg_all_extracted/data/msg_all/labels.tsv",
+      "labels_sha256": "308c76a1aaaed96120c6d73895aaffb7044d3256202e0060c7b8f510259084a8",
+      "split_path": "/home/dean/mass-spec/build/rankers/glacier/downloads/msg_all_extracted/data/msg_all/splits/split.tsv",
+      "split_sha256": "5b049fd52855eb491719bd3038fb1643c662fa0071367b1fd36a280b268a21e4",
+      "rows": 231104,
+      "unique_smiles": 31602,
+      "blocks": 30540
+    },
+    "exclusions": {
+      "total_excluded_blocks": 7782,
+      "sources": {
+        "exclude_keys.txt": {
+          "path": "legacy-pipeline/benchmark/frozen/exclude_keys.txt",
+          "sha256": "22b3027348d2a384fd4a537005c16f9fa1e1c5b2db386549fada17583a56c898",
+          "keys": 5806
+        },
+        "exclude_alias_keys.txt": {
+          "path": "legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt",
+          "sha256": "f9935c0752055bfedb267f6d59d51469aaa2bade62a879afca1522194a7b7cf0",
+          "keys": 683
+        },
+        "final_slice_t1.txt": {
+          "path": "legacy-pipeline/benchmark/frozen/final_slice_t1.txt",
+          "sha256": "c9ff661814ba443ad4c00181c13a3b3c9c12b80d9243dfb7115af8a90b5fcdce",
+          "keys": 579
+        },
+        "answers:casmi2022_transfer": {
+          "path": "/home/dean/mass-spec/build/evaluation/casmi2022_transfer/8a1062adb114550b/answers.parquet",
+          "sha256": "e1e3e0c6a5a4188604e06b7eb813c38e75940c5545076fa215f99df29ac3fb51",
+          "keys": 520
+        },
+        "answers:casmi2017": {
+          "path": "/home/dean/mass-spec/build/evaluation/casmi2017/952185add632ece4/answers.parquet",
+          "sha256": "79cc341bd0d7b94bb67094a5b96382f73201f27a7f4b91891a9aa5eeeb8bcf71",
+          "keys": 180
+        },
+        "dev_external_check_fold": {
+          "keys": 141
+        },
+        "dev_never_seen_answers": {
+          "path": "/home/dean/mass-spec/build/answers_at_places_2_to_25/dataset/all_molecules.parquet",
+          "sha256": "c4f15332abaf6baaf9c9bd51f3a463acc04733a7cde5160d48d366027bea26c6",
+          "keys": 3418
+        },
+        "placeholder_answers.parquet": {
+          "path": "/home/dean/mass-spec/build/predict/placeholder_answers.parquet",
+          "sha256": "9555675a81d4c5b2f9e6804d2a0e916f64c6d23b2a5c500ceeda5af16b1c6e25",
+          "molecules": 400,
+          "keys": 400
+        }
+      }
+    }
+  },
+  "filter_counts": {
+    "combined_total_rows": 2235970,
+    "mh_rows": 1159601,
+    "dropped_bad_label_flag": 15914,
+    "dropped_instrument_class": 15860,
+    "dropped_not_beam_cid_hcd": 0,
+    "dropped_no_energy": 100603,
+    "dropped_multi_energy": 251423,
+    "kept_single_energy_clean_pre_mol": 775801,
+    "dropped_unsimulatable_or_charged": 241,
+    "dropped_mandatory_exclusions_rows": 64711,
+    "dropped_mandatory_exclusions_mols": 3384,
+    "dropped_empty_peaks": 763
+  },
+  "splits": {
+    "train": {
+      "rows": 674534,
+      "molecules": 200641,
+      "formulas": 32599,
+      "cho_only_molecules": 3686,
+      "glycoside_molecules": 1319,
+      "heavy_gt70_molecules": 237,
+      "by_instrument_rows": {
+        "timsTOF": 407753,
+        "Orbitrap": 192838,
+        "QTOF": 73943
+      },
+      "enveda180_rows": 407749,
+      "enveda180_molecules": 158020
+    },
+    "val": {
+      "rows": 14091,
+      "molecules": 4095,
+      "formulas": 702,
+      "cho_only_molecules": 108,
+      "glycoside_molecules": 41,
+      "heavy_gt70_molecules": 1,
+      "by_instrument_rows": {
+        "timsTOF": 8158,
+        "Orbitrap": 4174,
+        "QTOF": 1759
+      },
+      "enveda180_rows": 8158,
+      "enveda180_molecules": 3145
+    },
+    "group_a": {
+      "rows": 12947,
+      "molecules": 5002,
+      "formulas": 678,
+      "cho_only_molecules": 1,
+      "glycoside_molecules": 0,
+      "heavy_gt70_molecules": 0,
+      "by_instrument_rows": {
+        "timsTOF": 12947
+      },
+      "enveda180_rows": 12947,
+      "enveda180_molecules": 5002
+    },
+    "group_a_cho": {
+      "rows": 1175,
+      "molecules": 225,
+      "formulas": 158,
+      "cho_only_molecules": 225,
+      "glycoside_molecules": 57,
+      "heavy_gt70_molecules": 32,
+      "by_instrument_rows": {
+        "Orbitrap": 811,
+        "QTOF": 364
+      },
+      "enveda180_rows": 0,
+      "enveda180_molecules": 0
+    },
+    "spillover_excluded": {
+      "rows": 7339,
+      "molecules": 1107,
+      "formulas": 361,
+      "cho_only_molecules": 184,
+      "glycoside_molecules": 20,
+      "heavy_gt70_molecules": 0,
+      "by_instrument_rows": {
+        "Orbitrap": 5072,
+        "QTOF": 2264,
+        "timsTOF": 3
+      },
+      "enveda180_rows": 3,
+      "enveda180_molecules": 1
+    }
+  },
+  "train_folds": {
+    "0": {
+      "molecules": 40129,
+      "formulas": 6520,
+      "rows": 136004
+    },
+    "1": {
+      "molecules": 40128,
+      "formulas": 6519,
+      "rows": 136140
+    },
+    "2": {
+      "molecules": 40128,
+      "formulas": 6520,
+      "rows": 133066
+    },
+    "3": {
+      "molecules": 40128,
+      "formulas": 6520,
+      "rows": 133660
+    },
+    "4": {
+      "molecules": 40128,
+      "formulas": 6520,
+      "rows": 135664
+    }
+  },
+  "outputs": {
+    "spectra.parquet": {
+      "path": "build/simulator_timstof/table/spectra.parquet",
+      "bytes": 30546821,
+      "sha256": "e60328fa2a5dec5bbc020b7fcc6b757995c0c982f9014c017b3cef254799e46e"
+    },
+    "peaks_mz.npy": {
+      "path": "build/simulator_timstof/table/peaks_mz.npy",
+      "bytes": 254130336,
+      "sha256": "387747b0688ff566018b52fe689213adeb41fed86adc3871b1de9d783130e7fb"
+    },
+    "peaks_it.npy": {
+      "path": "build/simulator_timstof/table/peaks_it.npy",
+      "bytes": 127065232,
+      "sha256": "ee7564a151abed56439b1e504bc665b0bee0907e9fa7c854f1d762df90e6062b"
+    },
+    "offsets.npy": {
+      "path": "build/simulator_timstof/table/offsets.npy",
+      "bytes": 5509136,
+      "sha256": "e4eead027307d7f7082977151864b0b2fc02c4c6585c0405002527a80535a8cf"
+    },
+    "training_molecules.parquet": {
+      "path": "build/simulator_timstof/table/training_molecules.parquet",
+      "bytes": 7212286,
+      "sha256": "2215d632b1d1d300111f01ed61462c47aa84e52633e9d6374a6a8b520badded8"
+    },
+    "holdout_molecules.parquet": {
+      "path": "build/simulator_timstof/table/holdout_molecules.parquet",
+      "bytes": 285246,
+      "sha256": "d071957991b2e37e8cf99261a70c1ffe2f112a7bfa3e0e968aa69b4ff1ea3be4"
+    }
+  },
+  "leakage_checks_passed": true,
+  "seconds": 56.0
+}

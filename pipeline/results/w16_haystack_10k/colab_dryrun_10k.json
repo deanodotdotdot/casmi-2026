@@ -1,0 +1,161 @@
+{
+  "schema": "w16_haystack_10k_colab_launch/v1",
+  "session": "w16-haystack-10k",
+  "gpus": [
+    "L4",
+    "A100"
+  ],
+  "cu_cap": 15.0,
+  "max_rounds": 30,
+  "retry_pause_seconds": 60,
+  "min_cu_balance_guard": 150.0,
+  "max_active_sessions": 6,
+  "n_uploads": 34,
+  "upload_bytes": 3296477172,
+  "uploads_rehashed": true,
+  "contains_answers": false,
+  "review_gate": null,
+  "dry_run": true,
+  "pack": {
+    "n_queries": 100,
+    "n_calib_queries": 25,
+    "calib_rows": 250025,
+    "pool_rows": 990100,
+    "blind_rows": 1020,
+    "manifest_rows": 991420,
+    "est_phase2_rows": 408695,
+    "parity_rows": {
+      "": 991120,
+      "known_w13c1": 150,
+      "reach_spectral": 150
+    }
+  },
+  "config_path": "build/w16_haystack_10k/colab_w16-haystack-10k_r2/colab_meta/colab/sessions_w16-haystack-10k.json",
+  "attempts": [
+    {
+      "schema_version": "colab_job/v1",
+      "session": "w16-haystack-10k",
+      "gpus": [
+        "L4"
+      ],
+      "timeout_seconds": 14400,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 10.921,
+      "budget_check": {
+        "candidate_gpus": [
+          "L4"
+        ],
+        "timeout_seconds": 14400,
+        "timeout_hours": 4.0,
+        "max_cu_budget": 10.921,
+        "approx_cu_per_hr": {
+          "L4": 2.73
+        },
+        "worst_case_cu_by_gpu": {
+          "L4": 10.92
+        },
+        "worst_case_cu": 10.92,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.0,
+        "segment_worst_cu": 10.92,
+        "startup_buffer_cu": 0.91,
+        "projected_cumulative_cu": 11.83,
+        "hard_cap_cu": 15.0
+      },
+      "tarball_bytes": 1503200,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_haystack_10k",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/haystack10k/out\ntar xzf /content/haystack10k/resume.tgz -C /content/haystack10k || exit 3\nrm -f /content/haystack10k/.stop_sync\n( n=0; while [ ! -e /content/haystack10k/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; flock -n /content/haystack10k/.out_partial.lock bash -c '\"'\"'tmp=\"/content/haystack10k/out_partial.$$.$(date +%s%N).tgz.tmp\"; tar --warning=no-file-changed -czf \"$tmp\" -C /content/haystack10k --exclude=\"*.tmp\" --exclude=\"out/glacier_chunks/_glacier_cache\" out && mv \"$tmp\" /content/haystack10k/out_partial.tgz || rm -f \"$tmp\"'\"'\"'; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/haystack10k/.stop_sync; wait $SYNC 2>/dev/null; tar --warning=no-file-changed -czf /content/haystack10k/out.tgz -C /content/haystack10k --exclude='\"'\"'*.tmp'\"'\"' --exclude='\"'\"'out/glacier_chunks/_glacier_cache'\"'\"' out && sha256sum /content/haystack10k/out.tgz | awk '\"'\"'{print $1}'\"'\"' > /content/haystack10k/out.tgz.sha256; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.haystack_10k.remote_10k --pack /content/haystack10k/pack --inputs /content/haystack10k/inputs --out /content/haystack10k/out --processes 10 --budget-seconds 13800 --resume-prior-fingerprint 5c55971a4ad8ec196d9eb771659b9eb11f96847a383ac863240b92c9b88c170d; } 2>&1 | tee -a /content/haystack10k/out/haystack10k_live.log\n'",
+      "dry_run": true,
+      "status": "ok"
+    },
+    {
+      "schema_version": "colab_job/v1",
+      "session": "w16-haystack-10k",
+      "gpus": [
+        "A100"
+      ],
+      "timeout_seconds": 3297,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 10.991,
+      "budget_check": {
+        "candidate_gpus": [
+          "A100"
+        ],
+        "timeout_seconds": 3297,
+        "timeout_hours": 0.916,
+        "max_cu_budget": 10.991,
+        "approx_cu_per_hr": {
+          "A100": 12.0
+        },
+        "worst_case_cu_by_gpu": {
+          "A100": 10.99
+        },
+        "worst_case_cu": 10.99,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.0,
+        "segment_worst_cu": 10.99,
+        "startup_buffer_cu": 4.0,
+        "projected_cumulative_cu": 14.99,
+        "hard_cap_cu": 15.0
+      },
+      "tarball_bytes": 1503200,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_haystack_10k",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/haystack10k/out\ntar xzf /content/haystack10k/resume.tgz -C /content/haystack10k || exit 3\nrm -f /content/haystack10k/.stop_sync\n( n=0; while [ ! -e /content/haystack10k/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; flock -n /content/haystack10k/.out_partial.lock bash -c '\"'\"'tmp=\"/content/haystack10k/out_partial.$$.$(date +%s%N).tgz.tmp\"; tar --warning=no-file-changed -czf \"$tmp\" -C /content/haystack10k --exclude=\"*.tmp\" --exclude=\"out/glacier_chunks/_glacier_cache\" out && mv \"$tmp\" /content/haystack10k/out_partial.tgz || rm -f \"$tmp\"'\"'\"'; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/haystack10k/.stop_sync; wait $SYNC 2>/dev/null; tar --warning=no-file-changed -czf /content/haystack10k/out.tgz -C /content/haystack10k --exclude='\"'\"'*.tmp'\"'\"' --exclude='\"'\"'out/glacier_chunks/_glacier_cache'\"'\"' out && sha256sum /content/haystack10k/out.tgz | awk '\"'\"'{print $1}'\"'\"' > /content/haystack10k/out.tgz.sha256; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.haystack_10k.remote_10k --pack /content/haystack10k/pack --inputs /content/haystack10k/inputs --out /content/haystack10k/out --processes 10 --budget-seconds 2697 --resume-prior-fingerprint 5c55971a4ad8ec196d9eb771659b9eb11f96847a383ac863240b92c9b88c170d; } 2>&1 | tee -a /content/haystack10k/out/haystack10k_live.log\n'",
+      "dry_run": true,
+      "status": "ok"
+    }
+  ],
+  "ladder": [
+    {
+      "gpu": "L4",
+      "phase1_s": 221.7,
+      "phase2_s": 1748.3,
+      "job_s": 2090.0,
+      "overhead_s": 1200.0,
+      "total_s": 3290.0,
+      "cu_per_hr": 2.73,
+      "projected_cu": 2.495,
+      "session_s": 19767,
+      "timeout_s": 14400,
+      "budget_s": 13800,
+      "needed_s": 2717.0,
+      "budget_margin": 6.603,
+      "overhead_cu": 0.91,
+      "poll_budget_cu": 10.921,
+      "try": true,
+      "reason": "fits"
+    },
+    {
+      "gpu": "A100",
+      "phase1_s": 135.1,
+      "phase2_s": 1139.8,
+      "job_s": 1394.9,
+      "overhead_s": 1200.0,
+      "total_s": 2594.9,
+      "cu_per_hr": 12.0,
+      "projected_cu": 8.65,
+      "session_s": 4497,
+      "timeout_s": 3297,
+      "budget_s": 2697,
+      "needed_s": 1813.4,
+      "budget_margin": 1.933,
+      "overhead_cu": 4.0,
+      "poll_budget_cu": 10.991,
+      "try": true,
+      "reason": "fits"
+    }
+  ],
+  "status": "dry_run_ok"
+}

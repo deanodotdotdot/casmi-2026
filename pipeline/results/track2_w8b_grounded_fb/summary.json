@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track2_w8b_grounded_fb",
+  "date_utc": "2026-12-03",
+  "branch": "exp-w8b-grounded-fb",
+  "track": "track2",
+  "title": "Wave 8-B: RefParentIndex+SIMILE Grounded Pickaxe Fallback (#38) & Stratified Per-ΔF Quota + RetroRules d=6 (#40)",
+  "verdict": "DROP",
+  "hypothesis": "RefParentIndex+SIMILE grounding with isolated fallback rescues Pickaxe precision >= 1:3 and lifts np_annotated >= +0.0012 over reach_v3_p12 (#38), and stratified top-3/ΔF parent quota (#40a) + grounded diameter-6 RetroRules (#40b) rescue >= 4/21 not_generated timsTOF answers and lift Net@25%.",
+  "outcome": "0-CU CPU evaluation (0 CASMI reads, zero production files modified) dropped all three parts: #38 improved >max_known_sp+0.5 precision from 19.2:1 to 6.5:1-7.7:1 (< 1:3 gate) and yielded np_annotated +0.000243 [+0.000061,+0.000486] vs reach_v3_p12 (4/0, enveda +0.000000, dirs +0/-0); #40b RetroRules d=6 rescued 0/21 not_generated timsTOF (+6 raw np_0_4, rank-4 ceiling +0.00036) and failed Stage-1 kill-test; #40a rescued +37 raw disjoint np_0_4 hits (all 3/3 cap-dropped Enveda + 31 Public NP; +24 at !promoted K=6, 2,923 CPU Stage-2 pairs), but Stage-2 >max_known_sp+0.5 precision was 15.7:1 (3h/47d) and isolated fallback OOF vs reach_v3_p12 gave np_annotated +0.000182 (sp00, 3/0) / +0.000231 (sp_m30, 7/7, dirs -0.0002 INCONCLUSIVE).",
+  "metrics": {
+    "colab_cu_spent": 0.0,
+    "casmi_files_read": 0,
+    "idea38_best_stage2_prec_gt05_noref": 0.133,
+    "idea38_best_stage2_decoy_to_hit_gt05_noref": 6.5,
+    "idea38_vs_p12_np_annotated_delta_net25_noref": 0.000243,
+    "idea38_vs_p12_np_annotated_delta_net25_twins": 0.000122,
+    "idea40a_stage1_raw_disjoint_np04_hits": 37,
+    "idea40a_stage1_cap_dropped_enveda_rescued": 3,
+    "idea40a_cpu_stage2_pairs_scored": 2923,
+    "idea40a_stage2_prec_gt05_noref": 0.06,
+    "idea40a_vs_p12_np_annotated_delta_net25_sp00_noref": 0.000182,
+    "idea40a_vs_p12_np_annotated_delta_net25_spm30_noref": 0.000231,
+    "idea40b_stage1_not_gen_timstof_rescued": 0,
+    "idea40b_stage1_raw_disjoint_np04_hits": 6,
+    "h_top1_all_variants": 0.0
+  },
+  "record_path": "pipeline/results/track2_w8b_grounded_fb/idea40a_phase2_report.json",
+  "commit": "f4380a89",
+  "merged": false
+}

@@ -1,0 +1,115 @@
+{
+  "timestamp_utc": "2026-11-07T15:25:06.587954+00:00",
+  "inputs": {
+    "/home/dean/mass-spec-dn15-manager/results/dn15/manager/encoder_alias_audit.json": "6fbe068a7ee59ea50e01677f62ae87ca87279e5bf9bff5d1b2c3ff9179e827eb",
+    "/home/dean/mass-spec-dn15-manager/results/dn15/manager/encoder_alias_clean_dev_ids.txt": "8dade6be4079d9ba9c6768ad5e983e83eae53d6b89231c4dce5a0c862feeeecf"
+  },
+  "audit": {
+    "finding": "Conservative potential-alias-negative exposure screen for historical final30 encoder; does not prove actual sampled exposure.",
+    "method": "Flag any DEV ID with a known alias key anywhere in tier-A pool; this is a superset of aliases in actual negative windows.",
+    "source_note": "results/benchmark/hygiene/README.md:287 and f1_negatives.json",
+    "input_sha256": {
+      "/home/dean/mass-spec/build/ranker/pool_A.parquet": "6af70fb0f7b607d7bff95317f852442b7d1a3808f8a1595b88dff3afc1e17156",
+      "/home/dean/mass-spec-dn15-manager/benchmark/frozen/alias_keys_t1.json": "be502f0831643f34e828d5444571ce0f6622851ade180a4439a38050ca191313",
+      "/home/dean/mass-spec-c3-round10/build/c3_followups/jobs.parquet": "1a106cb4006c6746203fc698b8a456a105162a5fcfe3a085d2acfc17cd290fc0"
+    },
+    "dev_n": 2146,
+    "potentially_exposed_dev_n": 21,
+    "conservative_clean_dev_n": 2125,
+    "flagged_dev_aliases": {
+      "b1_01f4a7c7": [
+        "WRIZWKOAYKZGHB"
+      ],
+      "b1_2021137f": [
+        "GUXHBMASAHGULD",
+        "LMLVCNDXGZKGJN",
+        "YMGPFLUAOJHKJO"
+      ],
+      "b1_533e6851": [
+        "FPGXTJXAYVNDRS"
+      ],
+      "b1_5aacbe8e": [
+        "GEKPVLASKAWWBZ"
+      ],
+      "b1_68246452": [
+        "SJDLGGQSZOOSAA"
+      ],
+      "b1_6eeea2f2": [
+        "DBPWSSGDRRHUNT"
+      ],
+      "b1_7090eed7": [
+        "SOGYGBQCZCBDAD"
+      ],
+      "b1_74926ad4": [
+        "RDTOURARQPNLFK"
+      ],
+      "b1_7d3b865d": [
+        "HPNOZNNQWOBHKB",
+        "JRKKETOWZBGAML",
+        "OWFJMIVZYSDULZ"
+      ],
+      "b1_94cf9be6": [
+        "NPAGDVCDWIYMMC"
+      ],
+      "b1_a07b6ae1": [
+        "TUXFWOHFPFBNEJ"
+      ],
+      "b1_ab3c96f5": [
+        "FRIDWDPNPZWDGV",
+        "NWXMGUDVXFXRIG",
+        "QSTWPXAMJICSRV"
+      ],
+      "b1_b0f42305": [
+        "FNQDSLSOLMXCMU",
+        "LEMOCKLYNMZOCJ"
+      ],
+      "b1_bb49fd28": [
+        "DOBMPNYZJYQDGZ",
+        "HIZKPJUTKKJDGA"
+      ],
+      "b1_c25ee8b3": [
+        "MAKUINLSDCHLMJ",
+        "NLHROOUFHCQKOW",
+        "XIYOPDCBBDCGOE"
+      ],
+      "b1_c35038d6": [
+        "PKMFOAKNKZEDBU"
+      ],
+      "b1_c71084bd": [
+        "QYDURWHTEIUTEI"
+      ],
+      "b1_ceecda88": [
+        "ZIUSSTSXXLLKKK"
+      ],
+      "b1_dbf03307": [
+        "FWGLCIXJKZJCGH"
+      ],
+      "b1_df865023": [
+        "CXQWRCVTCMQVQX",
+        "YAAGNRWEJSZFLV"
+      ],
+      "b1_e22d0ec4": [
+        "RNIADBXQDMCFEN"
+      ]
+    },
+    "by_group": {
+      "would-be 3": {
+        "n": 1010,
+        "flagged": 0,
+        "conservative_clean": 1010
+      },
+      "would-be A": {
+        "n": 894,
+        "flagged": 21,
+        "conservative_clean": 873
+      },
+      "would-be B": {
+        "n": 242,
+        "flagged": 0,
+        "conservative_clean": 242
+      }
+    },
+    "scope": "Negative-pool alias audit only; not an audit of other model training sources. No score/answer identity read."
+  },
+  "generation_uses_encoder": false
+}

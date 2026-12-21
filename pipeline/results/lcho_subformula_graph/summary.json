@@ -1,0 +1,27 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "lcho_08_subformula_graph",
+  "date_utc": "2026-12-04T17:26:00Z",
+  "branch": "exp-lcho-08-subformula-graph",
+  "track": "track3",
+  "title": "LCHO-08 Exact (C,H,O) Subformula & Rearrangement-Tolerant Connected-Subgraph Stoichiometry Specialist",
+  "verdict": "DROP",
+  "hypothesis": "Assign exact <=5 mDa / 10 ppm (C,H,O) peak subformulas and score stereo-stripped <=3-cut connected heavy-atom (C,O,RDBE) subgraph feasibility (+-3 H rearrangement tolerant), RDBE concordance, and oxygen-cluster proximity on shortlisted light-CHO (<=350 Da) isomer groups.",
+  "outcome": "Numba bitwise subgraph enumerator ran in 0.227 ms/SMILES (33,529/33,529 OK; 95.75% unambiguous peak subformulas) and showed genuine global within-formula signal (AUC f_feasible_int=0.5984, f_rdbe_match=0.6339, f_oxy_cluster=0.5574), but all 3 features lost to the neural rank-1 decoy on beaten near-misses (37.9%-43.9%). 5-fold nested OOF CLL clamped f_feasible_int and f_rdbe_match to 0.0 on 5/5 folds (w_oxy=0.0480), yielding np_cho_light_le348 noref -0.00053 [-0.00236, +0.00118] (+7/-5), enveda_0_4 -0.00099, timsbench -0.00980 (breaching -0.0015 guard), np_chno +0.00000 exact, null control -0.001502 PASS; secondary >350 Da selected w=[0,0,0].",
+  "metrics": {
+    "delta_np_cho_light_le348_noref": -0.000529,
+    "delta_np_cho_noref": -0.000247,
+    "delta_np_0_4_noref": -0.000172,
+    "delta_enveda_0_4_noref": -0.000992,
+    "delta_timsbench_noref": -0.009804,
+    "delta_np_chno_noref": 0.0,
+    "within_group_auc_rdbe": 0.63386,
+    "within_group_auc_feasible": 0.59841,
+    "within_group_auc_oxy_cluster": 0.55744,
+    "null_control_noref_mean": -0.001502
+  },
+  "record_path": "pipeline/results/lcho_subformula_graph/README.md",
+  "commit": "df1be6dc",
+  "merged": false,
+  "notes": "0-CU local CPU only (80.96s); zero CASMI reads; pure-NumPy JSON parity 0.000e+00; aligned 396,292-row oof_scores.parquet saved; not kept / do not bundle."
+}

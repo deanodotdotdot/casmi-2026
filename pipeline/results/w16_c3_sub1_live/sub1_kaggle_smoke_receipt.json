@@ -1,0 +1,138 @@
+{
+  "schema_version": "kaggle_smoke_receipt/v1",
+  "status": "READY_FOR_SUPERVISOR_SUBMIT",
+  "submitted": false,
+  "smoke_completed_utc": "2026-12-08T11:25:23Z",
+  "profile": "w16_sub1_c3_placer_twohop",
+  "variant": "w16-sub1-c3-twohop",
+  "notebook_slug": "deanodotdotdot/mass-spec-pipeline-submit-w16-sub1-c3-twohop",
+  "notebook_version": 1,
+  "code_dataset": "deanodotdotdot/mass-spec-pipeline-code-w16-sub1-c3-twohop",
+  "code_dataset_version": 1,
+  "ranker_dataset": "deanodotdotdot/mass-spec-ranker-w16-sub1-c3-twohop",
+  "ranker_dataset_version": 1,
+  "main_commit": "d9180d14",
+  "source_branch": "rex-swarm/4-045659/w16-c3-sub1-live",
+  "source_commit": "723d91f1",
+  "reviews": {
+    "rev_neon_sub1": "PASS (0b77ccdd)",
+    "rev_fable_sub1": "PASS (0b77ccdd)",
+    "rev_astra_sub1": "PASS (0b77ccdd)",
+    "rev_neon_sub1_r3": "PASS (44b3d167..723d91f1)"
+  },
+  "commit_smoke": {
+    "gpu": "2x Tesla T4",
+    "commit_smoke_n": 10,
+    "notebook_done_s": 809,
+    "pipeline_total_s": 527.0,
+    "isomer_rank_s": 518.4,
+    "ranked": 10,
+    "fallback": 0,
+    "submission_rows": 400,
+    "submission_bytes": 16439,
+    "submission_sha256": "c8559603512754a45ba12b5bc288f8102cc9fc5ec06c03ff175d453833f02d6d",
+    "submission_check_parse_true": "PASS",
+    "c3_placer": {
+      "schema": "c3_placer_live/v1",
+      "config": "/tmp/c3_placer/c3_placer_sub1_twohop_rank13.json",
+      "checkpoint": "/kaggle/input/datasets/deanodotdotdot/mass-spec-ranker-w16-sub1-c3-twohop/c3_placer_gpu_p2_twohop_v2.pt",
+      "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+      "policy": {
+        "mode": "rank13_cal",
+        "theta": 0.2,
+        "gamma": 1.5,
+        "gamma1": 1.5,
+        "theta1": 0.85,
+        "kmax_top": 2,
+        "admit_gate": 0.0
+      },
+      "episode": {
+        "m_reach": 12,
+        "m_other": 12,
+        "n_known": 5,
+        "reach_order": "sp_neural"
+      },
+      "generators": [
+        "twohop"
+      ],
+      "timing_s": {
+        "load": 0.031,
+        "query_meta": 0.009,
+        "twohop_generate": 154.194,
+        "twohop_stage2": 34.659,
+        "episodes": 0.178,
+        "w13c1": 1.235,
+        "anacross": 7.912,
+        "model": 0.093,
+        "placement": 0.012
+      },
+      "sp_pre_w13c1": {
+        "max_abs_shift": 3.552713678800501e-15
+      },
+      "generator_info": {
+        "twohop": {
+          "pool": {
+            "n_parents": 513366,
+            "n_coconut": 419506,
+            "n_ref_only": 93860,
+            "n_spectra": 1153833,
+            "n_with_spectrum": 510455,
+            "n_protected_removed": 0,
+            "seconds": 131.4
+          },
+          "molecules": 10,
+          "beam_tasks": 10,
+          "workers": 1,
+          "rows": 82,
+          "raw_generated": 152,
+          "counts": {
+            "delta_pairs_available": 246,
+            "intermediates": 138,
+            "generated_unique": 152
+          },
+          "emulation": false,
+          "known_keys_deleted_by_emulation": 0,
+          "molecules_skipped": {},
+          "timing_s": {
+            "pool": 131.61,
+            "retrieval": 2.25,
+            "h1_encode": 1.88,
+            "beam": 8.07,
+            "h2_rank": 5.48
+          },
+          "rows_scored": 82
+        }
+      },
+      "episodes": 10,
+      "molecules_moved": 0,
+      "rows_by_source": {
+        "known": 50,
+        "reach1hop": 115,
+        "twohop": 54
+      },
+      "rows_placed": 0,
+      "mean_p_admit": 0.1418526317924261,
+      "w13c1_coverage": 1.0,
+      "anacross_coverage": 1.0,
+      "seconds": 204.5
+    },
+    "anacross_std_ratio": 1.0,
+    "subformula_std_ratio": 1.0,
+    "projected_hidden_runtime_400mol_hr": "2.8-3.5 hr (anchor ~2.0-2.5 hr + 2.2 min one-time pool + ~48.6 min two-hop/placer; 9h limit)"
+  },
+  "offline_nested_oof_dev23": {
+    "n_molecules": 1175,
+    "m6_sub1_diff": "+0.0330 [+0.0240, +0.0425]",
+    "C3A_diff": "+0.1110",
+    "C3B_diff": "+0.0747",
+    "heldout_H_top1": "0.0040 (14/3,525)",
+    "spectrum_blind_control": 0.0,
+    "enveda_A_B_3B_Joint": "-0.0067 / +0.2664 / +0.2126 / +0.1299",
+    "timsbench_A_B_3B_Joint": "0.0000 / +0.1167 / +0.0910 / +0.0583",
+    "board_forecast": "+0.009 to +0.019 (0.26-0.57 transfer factor, under 0.030 board noise)"
+  },
+  "live_anchor_verification": {
+    "timsbench_17": "Cond A +0.0000 / Cond B +0.1765 [+0.029, +0.353] / Joint +0.0882 [+0.015, +0.176]",
+    "enveda_20": "Cond A -0.0083 (0 R1 lost) / Cond B +0.2250 [+0.100, +0.375] / Joint +0.1083 [+0.042, +0.188]"
+  }
+}

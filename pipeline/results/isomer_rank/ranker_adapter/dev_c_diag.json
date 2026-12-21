@@ -1,0 +1,750 @@
+{
+ "rule": "Written 18 November 2026, 11:15 CET, before any metric of an adapter. Forms (a), (b), (c) as FORMS, sim67's cosine only (its third of the mean of three); the loss: softmax over the molecule's captured rows (the shortlist, 30 rows outside it, the answers) of the vendor set's score with the adapted sim67 cosine in place, minus log of the answers' share, mean over molecules, plus lambda x the squared Frobenius norm of the adapter's matrices; Adam, 300 full-batch steps, rate 0.02. Lambda chosen in each outer training set by an inner 4-fold cross-validation (inner folds: the outer training folds) on the inner held-out MRR@25 with no reference, the larger lambda within 0.001, no adapter among the choices. The added-term form: the vendor score plus g x the adapted cosine, g fitted on the inner out-of-fold adapted cosines over GAINS, the smaller |g| within 0.001. Outer: train on four of folds 0 to 4, read the fifth, pool. Training molecules: Enveda natural products, TIMS Bench plant standards, Public natural products never seen (folds 0 to 4), without held-out identities and without any whose answer's first InChIKey block is an answer of CASMI 2022 transfer or CASMI 2017. Proposal rule: an adapter form is proposed only if its out-of-fold paired gain against the vendor set on Enveda natural products plus TIMS Bench plant standards, no reference left, has a 95 % bootstrap interval above zero and Public natural products never seen does not lose (its paired difference, no reference and board-like, at or above zero). Among forms that meet it, the one with the largest pooled gain (Enveda + TIMS Bench, no reference). Stop if no form gains by 12:40 CET.",
+ "forms": {
+  "a_spectrum": "W = I + P A P^T on the query spectrum's embedding (A: K_SUB x K_SUB, ridge toward 0)",
+  "b_both": "the same on the spectrum's and the structure's embeddings (A and B)",
+  "c_diag": "a per-direction reweighting of the spectrum's embedding in the subspace (A diagonal)"
+ },
+ "excluded": {
+  "enveda_natural_products": 0,
+  "timsbench_plant_standards": 0,
+  "public_natural_products": 0
+ },
+ "training_molecules": 1028,
+ "folds": {
+  "c_diag | 0": {
+   "lambda": 0.01,
+   "inner": {
+    "0.01": 0.604,
+    "0.1": 0.6028,
+    "1.0": 0.6028,
+    "10.0": 0.6028,
+    "None": 0.6028
+   },
+   "g": -10.0,
+   "g_inner": {
+    "-10.0": 0.6091,
+    "-5.0": 0.6065,
+    "0.0": 0.6028,
+    "2.5": 0.6021,
+    "5.0": 0.5965,
+    "10.0": 0.5878,
+    "15.0": 0.5816,
+    "20.0": 0.5725,
+    "30.0": 0.552
+   },
+   "train": 823,
+   "read": 205,
+   "adapter_norm": 1.1259,
+   "seconds": 104.0
+  },
+  "c_diag | 1": {
+   "lambda": null,
+   "inner": {
+    "0.01": 0.5952,
+    "0.1": 0.5959,
+    "1.0": 0.596,
+    "10.0": 0.596,
+    "None": 0.596
+   },
+   "g": -10.0,
+   "g_inner": {
+    "-10.0": 0.6076,
+    "-5.0": 0.6029,
+    "0.0": 0.596,
+    "2.5": 0.593,
+    "5.0": 0.5898,
+    "10.0": 0.5828,
+    "15.0": 0.5761,
+    "20.0": 0.5692,
+    "30.0": 0.5508
+   },
+   "train": 810,
+   "read": 218,
+   "adapter_norm": 0.0,
+   "seconds": 108.1
+  },
+  "c_diag | 2": {
+   "lambda": 0.01,
+   "inner": {
+    "0.01": 0.5923,
+    "0.1": 0.5898,
+    "1.0": 0.5898,
+    "10.0": 0.5898,
+    "None": 0.5898
+   },
+   "g": -10.0,
+   "g_inner": {
+    "-10.0": 0.5971,
+    "-5.0": 0.5946,
+    "0.0": 0.5898,
+    "2.5": 0.5874,
+    "5.0": 0.5827,
+    "10.0": 0.5746,
+    "15.0": 0.5705,
+    "20.0": 0.5616,
+    "30.0": 0.5456
+   },
+   "train": 810,
+   "read": 218,
+   "adapter_norm": 0.9858,
+   "seconds": 114.2
+  },
+  "c_diag | 3": {
+   "lambda": 10.0,
+   "inner": {
+    "0.01": 0.5964,
+    "0.1": 0.5948,
+    "1.0": 0.5954,
+    "10.0": 0.5954,
+    "None": 0.5954
+   },
+   "g": -10.0,
+   "g_inner": {
+    "-10.0": 0.6075,
+    "-5.0": 0.6024,
+    "0.0": 0.5954,
+    "2.5": 0.5915,
+    "5.0": 0.5878,
+    "10.0": 0.5811,
+    "15.0": 0.572,
+    "20.0": 0.5645,
+    "30.0": 0.5474
+   },
+   "train": 823,
+   "read": 205,
+   "adapter_norm": 0.0012,
+   "seconds": 126.7
+  },
+  "c_diag | 4": {
+   "lambda": null,
+   "inner": {
+    "0.01": 0.5887,
+    "0.1": 0.5887,
+    "1.0": 0.5888,
+    "10.0": 0.5888,
+    "None": 0.5887
+   },
+   "g": -10.0,
+   "g_inner": {
+    "-10.0": 0.5988,
+    "-5.0": 0.5945,
+    "0.0": 0.5887,
+    "2.5": 0.5851,
+    "5.0": 0.5819,
+    "10.0": 0.575,
+    "15.0": 0.5662,
+    "20.0": 0.5597,
+    "30.0": 0.5411
+   },
+   "train": 846,
+   "read": 182,
+   "adapter_norm": 0.0,
+   "seconds": 102.5
+  }
+ },
+ "against_vendor": {
+  "c_diag in place | Enveda + TIMS Bench | twins": {
+   "n": 185,
+   "mrr": 0.8611,
+   "against": 0.8638,
+   "diff": -0.0027,
+   "lo": -0.0081,
+   "hi": 0.0,
+   "up": 0,
+   "down": 1
+  },
+  "c_diag in place | Enveda + TIMS Bench | noref": {
+   "n": 185,
+   "mrr": 0.7182,
+   "against": 0.7209,
+   "diff": -0.0027,
+   "lo": -0.0081,
+   "hi": 0.0,
+   "up": 0,
+   "down": 1
+  },
+  "c_diag in place | Enveda | twins": {
+   "n": 168,
+   "mrr": 0.853,
+   "against": 0.856,
+   "diff": -0.003,
+   "lo": -0.0089,
+   "hi": 0.0,
+   "up": 0,
+   "down": 1
+  },
+  "c_diag in place | Enveda | noref": {
+   "n": 168,
+   "mrr": 0.7107,
+   "against": 0.7137,
+   "diff": -0.003,
+   "lo": -0.0089,
+   "hi": 0.0,
+   "up": 0,
+   "down": 1
+  },
+  "c_diag in place | TIMS Bench | twins": {
+   "n": 17,
+   "mrr": 0.9412,
+   "against": 0.9412,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "up": 0,
+   "down": 0
+  },
+  "c_diag in place | TIMS Bench | noref": {
+   "n": 17,
+   "mrr": 0.7917,
+   "against": 0.7917,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "up": 0,
+   "down": 0
+  },
+  "c_diag in place | Public NP never seen | twins": {
+   "n": 843,
+   "mrr": 0.6948,
+   "against": 0.6954,
+   "diff": -0.0005,
+   "lo": -0.0019,
+   "hi": 0.0003,
+   "up": 7,
+   "down": 8
+  },
+  "c_diag in place | Public NP never seen | noref": {
+   "n": 843,
+   "mrr": 0.5667,
+   "against": 0.5668,
+   "diff": -0.0001,
+   "lo": -0.0016,
+   "hi": 0.001,
+   "up": 14,
+   "down": 12
+  },
+  "c_diag in place | pooled | twins": {
+   "n": 1028,
+   "mrr": 0.7248,
+   "against": 0.7257,
+   "diff": -0.0009,
+   "lo": -0.0025,
+   "hi": 0.0001,
+   "up": 7,
+   "down": 9
+  },
+  "c_diag in place | pooled | noref": {
+   "n": 1028,
+   "mrr": 0.5939,
+   "against": 0.5945,
+   "diff": -0.0006,
+   "lo": -0.0022,
+   "hi": 0.0006,
+   "up": 14,
+   "down": 13
+  },
+  "c_diag added | Enveda + TIMS Bench | twins": {
+   "n": 185,
+   "mrr": 0.8736,
+   "against": 0.8638,
+   "diff": 0.0098,
+   "lo": -0.0044,
+   "hi": 0.0255,
+   "up": 6,
+   "down": 1
+  },
+  "c_diag added | Enveda + TIMS Bench | noref": {
+   "n": 185,
+   "mrr": 0.7345,
+   "against": 0.7209,
+   "diff": 0.0137,
+   "lo": -0.0041,
+   "hi": 0.032,
+   "up": 11,
+   "down": 3
+  },
+  "c_diag added | Enveda | twins": {
+   "n": 168,
+   "mrr": 0.8668,
+   "against": 0.856,
+   "diff": 0.0108,
+   "lo": -0.0039,
+   "hi": 0.0274,
+   "up": 6,
+   "down": 1
+  },
+  "c_diag added | Enveda | noref": {
+   "n": 168,
+   "mrr": 0.7307,
+   "against": 0.7137,
+   "diff": 0.017,
+   "lo": 0.0011,
+   "hi": 0.0358,
+   "up": 10,
+   "down": 2
+  },
+  "c_diag added | TIMS Bench | twins": {
+   "n": 17,
+   "mrr": 0.9412,
+   "against": 0.9412,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "up": 0,
+   "down": 0
+  },
+  "c_diag added | TIMS Bench | noref": {
+   "n": 17,
+   "mrr": 0.7721,
+   "against": 0.7917,
+   "diff": -0.0196,
+   "lo": -0.0882,
+   "hi": 0.0294,
+   "up": 1,
+   "down": 1
+  },
+  "c_diag added | Public NP never seen | twins": {
+   "n": 843,
+   "mrr": 0.7025,
+   "against": 0.6954,
+   "diff": 0.0071,
+   "lo": 0.0002,
+   "hi": 0.014,
+   "up": 69,
+   "down": 38
+  },
+  "c_diag added | Public NP never seen | noref": {
+   "n": 843,
+   "mrr": 0.5775,
+   "against": 0.5668,
+   "diff": 0.0107,
+   "lo": 0.0024,
+   "hi": 0.0194,
+   "up": 114,
+   "down": 60
+  },
+  "c_diag added | pooled | twins": {
+   "n": 1028,
+   "mrr": 0.7333,
+   "against": 0.7257,
+   "diff": 0.0076,
+   "lo": 0.0016,
+   "hi": 0.0139,
+   "up": 75,
+   "down": 39
+  },
+  "c_diag added | pooled | noref": {
+   "n": 1028,
+   "mrr": 0.6058,
+   "against": 0.5945,
+   "diff": 0.0112,
+   "lo": 0.0038,
+   "hi": 0.0191,
+   "up": 125,
+   "down": 63
+  },
+  "default | Enveda + TIMS Bench | twins": {
+   "n": 185,
+   "mrr": 0.8352,
+   "against": 0.8638,
+   "diff": -0.0286,
+   "lo": -0.0506,
+   "hi": -0.0084,
+   "up": 4,
+   "down": 16
+  },
+  "default | Enveda + TIMS Bench | noref": {
+   "n": 185,
+   "mrr": 0.6682,
+   "against": 0.7209,
+   "diff": -0.0527,
+   "lo": -0.0813,
+   "hi": -0.0271,
+   "up": 8,
+   "down": 37
+  },
+  "default | Enveda | twins": {
+   "n": 168,
+   "mrr": 0.8304,
+   "against": 0.856,
+   "diff": -0.0256,
+   "lo": -0.0491,
+   "hi": -0.0058,
+   "up": 4,
+   "down": 14
+  },
+  "default | Enveda | noref": {
+   "n": 168,
+   "mrr": 0.6696,
+   "against": 0.7137,
+   "diff": -0.0441,
+   "lo": -0.0724,
+   "hi": -0.0192,
+   "up": 7,
+   "down": 32
+  },
+  "default | TIMS Bench | twins": {
+   "n": 17,
+   "mrr": 0.8824,
+   "against": 0.9412,
+   "diff": -0.0588,
+   "lo": -0.1471,
+   "hi": 0.0,
+   "up": 0,
+   "down": 2
+  },
+  "default | TIMS Bench | noref": {
+   "n": 17,
+   "mrr": 0.6544,
+   "against": 0.7917,
+   "diff": -0.1373,
+   "lo": -0.2745,
+   "hi": -0.0294,
+   "up": 1,
+   "down": 5
+  },
+  "default | Public NP never seen | twins": {
+   "n": 843,
+   "mrr": 0.6639,
+   "against": 0.6954,
+   "diff": -0.0314,
+   "lo": -0.0418,
+   "hi": -0.0217,
+   "up": 42,
+   "down": 139
+  },
+  "default | Public NP never seen | noref": {
+   "n": 843,
+   "mrr": 0.5071,
+   "against": 0.5668,
+   "diff": -0.0597,
+   "lo": -0.0733,
+   "hi": -0.0471,
+   "up": 68,
+   "down": 248
+  },
+  "default | pooled | twins": {
+   "n": 1028,
+   "mrr": 0.6947,
+   "against": 0.7257,
+   "diff": -0.0309,
+   "lo": -0.04,
+   "hi": -0.0219,
+   "up": 46,
+   "down": 155
+  },
+  "default | pooled | noref": {
+   "n": 1028,
+   "mrr": 0.5361,
+   "against": 0.5945,
+   "diff": -0.0585,
+   "lo": -0.0708,
+   "hi": -0.0466,
+   "up": 76,
+   "down": 285
+  }
+ },
+ "against_default": {
+  "c_diag in place | Enveda + TIMS Bench | twins": {
+   "n": 185,
+   "mrr": 0.8611,
+   "against": 0.8352,
+   "diff": 0.0259,
+   "lo": 0.0076,
+   "hi": 0.0455,
+   "up": 16,
+   "down": 4
+  },
+  "c_diag in place | Enveda + TIMS Bench | noref": {
+   "n": 185,
+   "mrr": 0.7182,
+   "against": 0.6682,
+   "diff": 0.05,
+   "lo": 0.0258,
+   "hi": 0.0769,
+   "up": 37,
+   "down": 8
+  },
+  "c_diag in place | Enveda | twins": {
+   "n": 168,
+   "mrr": 0.853,
+   "against": 0.8304,
+   "diff": 0.0226,
+   "lo": 0.0039,
+   "hi": 0.0428,
+   "up": 14,
+   "down": 4
+  },
+  "c_diag in place | Enveda | noref": {
+   "n": 168,
+   "mrr": 0.7107,
+   "against": 0.6696,
+   "diff": 0.0412,
+   "lo": 0.0181,
+   "hi": 0.0671,
+   "up": 32,
+   "down": 7
+  },
+  "c_diag in place | TIMS Bench | twins": {
+   "n": 17,
+   "mrr": 0.9412,
+   "against": 0.8824,
+   "diff": 0.0588,
+   "lo": 0.0,
+   "hi": 0.1471,
+   "up": 2,
+   "down": 0
+  },
+  "c_diag in place | TIMS Bench | noref": {
+   "n": 17,
+   "mrr": 0.7917,
+   "against": 0.6544,
+   "diff": 0.1373,
+   "lo": 0.0294,
+   "hi": 0.2745,
+   "up": 5,
+   "down": 1
+  },
+  "c_diag in place | Public NP never seen | twins": {
+   "n": 843,
+   "mrr": 0.6948,
+   "against": 0.6639,
+   "diff": 0.0309,
+   "lo": 0.0212,
+   "hi": 0.0414,
+   "up": 140,
+   "down": 45
+  },
+  "c_diag in place | Public NP never seen | noref": {
+   "n": 843,
+   "mrr": 0.5667,
+   "against": 0.5071,
+   "diff": 0.0596,
+   "lo": 0.0468,
+   "hi": 0.0729,
+   "up": 250,
+   "down": 71
+  },
+  "c_diag in place | pooled | twins": {
+   "n": 1028,
+   "mrr": 0.7248,
+   "against": 0.6947,
+   "diff": 0.03,
+   "lo": 0.0212,
+   "hi": 0.0389,
+   "up": 156,
+   "down": 49
+  },
+  "c_diag in place | pooled | noref": {
+   "n": 1028,
+   "mrr": 0.5939,
+   "against": 0.5361,
+   "diff": 0.0579,
+   "lo": 0.0464,
+   "hi": 0.0699,
+   "up": 287,
+   "down": 79
+  },
+  "c_diag added | Enveda + TIMS Bench | twins": {
+   "n": 185,
+   "mrr": 0.8736,
+   "against": 0.8352,
+   "diff": 0.0384,
+   "lo": 0.0162,
+   "hi": 0.0622,
+   "up": 16,
+   "down": 2
+  },
+  "c_diag added | Enveda + TIMS Bench | noref": {
+   "n": 185,
+   "mrr": 0.7345,
+   "against": 0.6682,
+   "diff": 0.0664,
+   "lo": 0.0379,
+   "hi": 0.098,
+   "up": 38,
+   "down": 6
+  },
+  "c_diag added | Enveda | twins": {
+   "n": 168,
+   "mrr": 0.8668,
+   "against": 0.8304,
+   "diff": 0.0364,
+   "lo": 0.0146,
+   "hi": 0.0632,
+   "up": 14,
+   "down": 2
+  },
+  "c_diag added | Enveda | noref": {
+   "n": 168,
+   "mrr": 0.7307,
+   "against": 0.6696,
+   "diff": 0.0612,
+   "lo": 0.0339,
+   "hi": 0.0942,
+   "up": 33,
+   "down": 5
+  },
+  "c_diag added | TIMS Bench | twins": {
+   "n": 17,
+   "mrr": 0.9412,
+   "against": 0.8824,
+   "diff": 0.0588,
+   "lo": 0.0,
+   "hi": 0.1471,
+   "up": 2,
+   "down": 0
+  },
+  "c_diag added | TIMS Bench | noref": {
+   "n": 17,
+   "mrr": 0.7721,
+   "against": 0.6544,
+   "diff": 0.1176,
+   "lo": -0.01,
+   "hi": 0.2647,
+   "up": 5,
+   "down": 1
+  },
+  "c_diag added | Public NP never seen | twins": {
+   "n": 843,
+   "mrr": 0.7025,
+   "against": 0.6639,
+   "diff": 0.0385,
+   "lo": 0.0274,
+   "hi": 0.0514,
+   "up": 152,
+   "down": 45
+  },
+  "c_diag added | Public NP never seen | noref": {
+   "n": 843,
+   "mrr": 0.5775,
+   "against": 0.5071,
+   "diff": 0.0704,
+   "lo": 0.0559,
+   "hi": 0.0861,
+   "up": 274,
+   "down": 78
+  },
+  "c_diag added | pooled | twins": {
+   "n": 1028,
+   "mrr": 0.7333,
+   "against": 0.6947,
+   "diff": 0.0385,
+   "lo": 0.0282,
+   "hi": 0.05,
+   "up": 168,
+   "down": 47
+  },
+  "c_diag added | pooled | noref": {
+   "n": 1028,
+   "mrr": 0.6058,
+   "against": 0.5361,
+   "diff": 0.0697,
+   "lo": 0.0561,
+   "hi": 0.0836,
+   "up": 312,
+   "down": 84
+  },
+  "vendor | Enveda + TIMS Bench | twins": {
+   "n": 185,
+   "mrr": 0.8638,
+   "against": 0.8352,
+   "diff": 0.0286,
+   "lo": 0.0084,
+   "hi": 0.0506,
+   "up": 16,
+   "down": 4
+  },
+  "vendor | Enveda + TIMS Bench | noref": {
+   "n": 185,
+   "mrr": 0.7209,
+   "against": 0.6682,
+   "diff": 0.0527,
+   "lo": 0.0271,
+   "hi": 0.0813,
+   "up": 37,
+   "down": 8
+  },
+  "vendor | Enveda | twins": {
+   "n": 168,
+   "mrr": 0.856,
+   "against": 0.8304,
+   "diff": 0.0256,
+   "lo": 0.0058,
+   "hi": 0.0491,
+   "up": 14,
+   "down": 4
+  },
+  "vendor | Enveda | noref": {
+   "n": 168,
+   "mrr": 0.7137,
+   "against": 0.6696,
+   "diff": 0.0441,
+   "lo": 0.0192,
+   "hi": 0.0724,
+   "up": 32,
+   "down": 7
+  },
+  "vendor | TIMS Bench | twins": {
+   "n": 17,
+   "mrr": 0.9412,
+   "against": 0.8824,
+   "diff": 0.0588,
+   "lo": 0.0,
+   "hi": 0.1471,
+   "up": 2,
+   "down": 0
+  },
+  "vendor | TIMS Bench | noref": {
+   "n": 17,
+   "mrr": 0.7917,
+   "against": 0.6544,
+   "diff": 0.1373,
+   "lo": 0.0294,
+   "hi": 0.2745,
+   "up": 5,
+   "down": 1
+  },
+  "vendor | Public NP never seen | twins": {
+   "n": 843,
+   "mrr": 0.6954,
+   "against": 0.6639,
+   "diff": 0.0314,
+   "lo": 0.0217,
+   "hi": 0.0418,
+   "up": 139,
+   "down": 42
+  },
+  "vendor | Public NP never seen | noref": {
+   "n": 843,
+   "mrr": 0.5668,
+   "against": 0.5071,
+   "diff": 0.0597,
+   "lo": 0.0471,
+   "hi": 0.0733,
+   "up": 248,
+   "down": 68
+  },
+  "vendor | pooled | twins": {
+   "n": 1028,
+   "mrr": 0.7257,
+   "against": 0.6947,
+   "diff": 0.0309,
+   "lo": 0.0219,
+   "hi": 0.04,
+   "up": 155,
+   "down": 46
+  },
+  "vendor | pooled | noref": {
+   "n": 1028,
+   "mrr": 0.5945,
+   "against": 0.5361,
+   "diff": 0.0585,
+   "lo": 0.0466,
+   "hi": 0.0708,
+   "up": 285,
+   "down": 76
+  }
+ }
+}

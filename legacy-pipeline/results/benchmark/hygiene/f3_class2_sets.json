@@ -1,0 +1,89 @@
+{
+ "finding": "F3: hidden-library membership in the class-2 pool",
+ "would_be_counts_tier1": {
+  "B": 346,
+  "A": 1278,
+  "3": 1010
+ },
+ "estimate_json_tier1": {
+  "A": 1278,
+  "3": 1010,
+  "B": 346
+ },
+ "would_be_definition": {
+  "A": "in_coconut or any link flag",
+  "B": "only the library flag, with a PubChem CID",
+  "3": "otherwise",
+  "link_flags": [
+   "in_taxonomy",
+   "in_pathway",
+   "in_pubchemlite",
+   "in_chebi",
+   "in_norman",
+   "chebi_id",
+   "drugbank",
+   "hmdb",
+   "kegg",
+   "lipidmaps",
+   "metabolights",
+   "metabolomics_workbench"
+  ],
+  "excluded_membership_flags": [
+   "in_coconut",
+   "in_library"
+  ],
+  "source": "benchmark.merge_features_ab.would_be_of; scripts/merge_estimate.py would_be_tier"
+ },
+ "tier2_would_be": {
+  "A": 3172
+ },
+ "S5_dev": {
+  "class2 would-be A (plain rows)": {
+   "n": 894,
+   "mrr": 0.8403
+  },
+  "class2 would-be B (plain rows: answer kept in tier A)": {
+   "n": 242,
+   "mrr": 0.6983
+  },
+  "class2 regrouped would-be B (rows in the table)": {
+   "n": 232,
+   "mrr": 0.187
+  },
+  "class2 regrouped would-be B (missing molecules as 0)": {
+   "n": 242,
+   "mrr": 0.1793
+  },
+  "would-be B dev molecules without rows in the regrouped table": 10,
+  "of them with an accepted row among the plain table's class-2 first 100": 0
+ },
+ "combined3_glacier_clean_dev": {
+  "class1, refs >= 1": {
+   "n": 485,
+   "mrr": 0.926
+  },
+  "class2, would-be A": {
+   "n": 379,
+   "mrr": 0.8529
+  },
+  "class2, would-be B": {
+   "n": 230,
+   "mrr": 0.8152
+  },
+  "class2, regrouped would-be B": {
+   "n": 220,
+   "mrr": 0.3743
+  }
+ },
+ "combined3_all_tier1_glacier_clean (before the dev set)": {
+  "would-be B class2 (plain)": 0.8086,
+  "n": 327,
+  "regrouped class2": 0.3615,
+  "n_regrouped": 315
+ },
+ "files": [
+  "results/rankers/combined/realistic_glacier.json",
+  "results/rankers/combined3/stack.json",
+  "results/merge/estimate.json"
+ ]
+}

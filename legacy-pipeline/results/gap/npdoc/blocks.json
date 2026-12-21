@@ -1,0 +1,300 @@
+{
+ "what": "gap-npdoc tier-1 blocks over every tier-1 dev molecule (rankers/gap_npdoc/build.py)",
+ "kept_ids": {
+  "file": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/dev_all_nofinal.txt",
+  "sha256": "56c18a3b59be2a1214593f1edf3b9c35e2dfca5d11e01c140ea8ee302a26c3ab",
+  "dev_all": 2634,
+  "final_slice_removed": 488,
+  "kept": 2146,
+  "glacier_clean": 2318,
+  "glacier_clean_in_kept": 1619
+ },
+ "donor_rule": "resampled table: each retiered answer (is_answer and tier_b == 1) takes the raw values of rankers.regroup.donor(molecule_id, the list's tier-B non-answer keys); the donor is drawn from the list's rows (the tables' own donor came from the whole 5 ppm window and is not recorded); within-list columns are computed after the substitution",
+ "coco": {
+  "columns": [
+   "coco_in",
+   "coco_collections",
+   "coco_organisms",
+   "coco_dois",
+   "coco_synonyms",
+   "coco_annotation",
+   "coco_has_cas",
+   "coco_doc",
+   "coco_doc_rank",
+   "coco_doc_gap"
+  ],
+  "tables": {
+   "t1_ordinary": {
+    "table": "/home/dean/mass-spec/build/merge/rerank_t1_top300.parquet",
+    "rows": 1254011,
+    "lists": 4292,
+    "molecules": 2146,
+    "conditions": {
+     "class1": 627007,
+     "class2": 627004
+    },
+    "share_rows_coco_in": 0.0784,
+    "nan_rows_gap": 0,
+    "block": {
+     "path": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/blocks/coco/t1_ordinary.parquet",
+     "sha256": "50d068a9b6076284fb46c20257ec6f861711262f42542b7c7a353a0d8c71bd57"
+    },
+    "against_the_experiments_block": {
+     "old_block": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t1_ordinary.parquet",
+     "old_sha256": "3402bd09f06f3d672af11be711f4208d2b950efa70b3569503f0615025a09878",
+     "old_rows": 940665,
+     "old_rows_missing_in_rebuilt": 0,
+     "identical": true,
+     "nan_pattern_identical": true,
+     "max_abs_difference": 0.0,
+     "rebuilt_rows_of_clean_molecules": 940665
+    }
+   },
+   "t1_kept": {
+    "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_top300.parquet",
+    "rows": 68487,
+    "lists": 232,
+    "molecules": 232,
+    "conditions": {
+     "class2": 68487
+    },
+    "share_rows_coco_in": 0.0474,
+    "nan_rows_gap": 0,
+    "block": {
+     "path": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/blocks/coco/t1_kept.parquet",
+     "sha256": "2bce283f86239b86eb746bf008150ccb7467fc7943b9bc9f16964b9bc52e9b70"
+    },
+    "against_the_experiments_block": {
+     "old_block": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t1_kept.parquet",
+     "old_sha256": "085631645e38d5ae42e89a9b3e0782eb64f24d4c0a54ceee66a80d8e4781b454",
+     "old_rows": 64996,
+     "old_rows_missing_in_rebuilt": 0,
+     "identical": true,
+     "nan_pattern_identical": true,
+     "max_abs_difference": 0.0,
+     "rebuilt_rows_of_clean_molecules": 64996
+    }
+   },
+   "t1_resampled": {
+    "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_resample_top300.parquet",
+    "rows": 68487,
+    "lists": 232,
+    "molecules": 232,
+    "conditions": {
+     "class2": 68487
+    },
+    "share_rows_coco_in": 0.0474,
+    "resample": {
+     "retiered_answers": 209,
+     "took_a_donor": 209,
+     "no_donor_kept_own": 0,
+     "answers_own_coco_in": 0.0,
+     "answers_coco_in_after": 0.0,
+     "answers_own_coco_doc_mean": 0.0,
+     "answers_coco_doc_mean_after": 0.0,
+     "donor": "one tier-B non-answer row of the same list, rankers.regroup.donor(molecule_id, keys), drawn from the list's rows (the tables' own donor came from the whole 5 ppm window and is not recorded)"
+    },
+    "nan_rows_gap": 0,
+    "block": {
+     "path": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/blocks/coco/t1_resampled.parquet",
+     "sha256": "8d5001acc546b8c0e3622bb8965067774102d514bb560f0c3a6efd7bd6c077bc"
+    },
+    "against_the_experiments_block": {
+     "old_block": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t1_resampled.parquet",
+     "old_sha256": "250b1f8f2254f253bd8c2add87a27a0b9ea7b6587d2ab76b5e528386a47a27e6",
+     "old_rows": 64996,
+     "old_rows_missing_in_rebuilt": 0,
+     "identical": true,
+     "nan_pattern_identical": true,
+     "max_abs_difference": 0.0,
+     "rebuilt_rows_of_clean_molecules": 64996
+    }
+   }
+  },
+  "coconut": {
+   "file": "/home/dean/mass-spec/data/coconut/coconut_csv-10-2026.csv",
+   "sha256": "ad4b174454c16dded7cbb40e96dd045b8d4203bc9e96473bb6d0c1c87ea4b46a",
+   "licence": "CC0 1.0 (data/coconut/SOURCE.md)",
+   "rows": 738794,
+   "rows_without_a_key": 0,
+   "blocks": 479690,
+   "rows_sharing_a_block": 259104,
+   "fields_read": [
+    "standard_inchi_key",
+    "annotation_level",
+    "organisms",
+    "collections",
+    "dois",
+    "synonyms",
+    "cas"
+   ],
+   "field_not_used": "name (none of the ten fixed columns needs it)",
+   "annotation_levels": {
+    "0.0": 37846,
+    "1.0": 127735,
+    "2.0": 100567,
+    "3.0": 122325,
+    "4.0": 44629,
+    "5.0": 46588
+   },
+   "share_of_blocks": {
+    "coco_organisms": 0.3892,
+    "coco_dois": 0.3582,
+    "coco_has_cas": 0.0981,
+    "coco_synonyms": 0.5984
+   }
+  }
+ },
+ "sid": {
+  "columns": [
+   "sid_log",
+   "sidpm_log",
+   "pop_public",
+   "sid_log_rank",
+   "sid_log_z",
+   "sid_log_gap",
+   "pop_public_rank",
+   "pop_public_z",
+   "pop_public_gap"
+  ],
+  "tables": {
+   "t1_ordinary": {
+    "table": "/home/dean/mass-spec/build/merge/rerank_t1_top300.parquet",
+    "rows": 1254011,
+    "lists": 4292,
+    "molecules": 2146,
+    "rows_with_a_value": 0.9829,
+    "resampled": null,
+    "block": {
+     "path": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/blocks/sid/t1_ordinary.parquet",
+     "sha256": "0442a5229bccc754e014334e046cfd6704fe616699142965566e2e0536354d12"
+    },
+    "against_the_experiments_block": {
+     "old_block": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t1_ordinary.parquet",
+     "old_sha256": "bb786cbdec59edb06f2c7affb615dd10f9a3fccc56e942e2b04b2bf889c96561",
+     "old_rows": 940665,
+     "old_rows_missing_in_rebuilt": 0,
+     "identical": true,
+     "nan_pattern_identical": true,
+     "max_abs_difference": 0.0,
+     "rebuilt_rows_of_clean_molecules": 940665
+    }
+   },
+   "t1_kept": {
+    "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_top300.parquet",
+    "rows": 68487,
+    "lists": 232,
+    "molecules": 232,
+    "rows_with_a_value": 0.9916,
+    "resampled": null,
+    "block": {
+     "path": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/blocks/sid/t1_kept.parquet",
+     "sha256": "3ca394c5a7fa55ae71c604f18247d3d9d42bff4c98834c2b0f2a1159cc812db0"
+    },
+    "against_the_experiments_block": {
+     "old_block": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t1_kept.parquet",
+     "old_sha256": "e3adc2852a5cddef81cc2d0100be4d45729fd6c3bb55d6258dc83bb82e04aa5c",
+     "old_rows": 64996,
+     "old_rows_missing_in_rebuilt": 0,
+     "identical": true,
+     "nan_pattern_identical": true,
+     "max_abs_difference": 0.0,
+     "rebuilt_rows_of_clean_molecules": 64996
+    }
+   },
+   "t1_resampled": {
+    "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_resample_top300.parquet",
+    "rows": 68487,
+    "lists": 232,
+    "molecules": 232,
+    "rows_with_a_value": 0.9917,
+    "resampled": {
+     "retiered_answer_rows": 209,
+     "given_a_donor": 209,
+     "kept_own_no_donor_in_list": 0,
+     "answer_rows_left_alone_tier_a": 0
+    },
+    "block": {
+     "path": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/blocks/sid/t1_resampled.parquet",
+     "sha256": "2f63631575325711ad795ae70ed6e0e46eae2824222f9deb389c55650a4093ff"
+    },
+    "against_the_experiments_block": {
+     "old_block": "/home/dean/mass-spec-gap-sid/build/gap_sid/blocks/t1_resampled.parquet",
+     "old_sha256": "3d135627feef5db936c029e128504db766b6390739f4f4d9704264be39851b6d",
+     "old_rows": 64996,
+     "old_rows_missing_in_rebuilt": 0,
+     "identical": true,
+     "nan_pattern_identical": true,
+     "max_abs_difference": 0.0,
+     "rebuilt_rows_of_clean_molecules": 64996
+    }
+   }
+  },
+  "sources": {
+   "dataset": "prvsiyan/pubchem-popularity-counts",
+   "url": "https://www.kaggle.com/datasets/prvsiyan/pubchem-popularity-counts",
+   "licence": "CC0-1.0 (the dataset's README and PROVENANCE.json)",
+   "fetched_with": "kaggle datasets download prvsiyan/pubchem-popularity-counts -f FILE (6 November 2026)",
+   "pubchem_inputs": [
+    {
+     "file": "CID-InChI-Key.gz",
+     "url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-InChI-Key.gz",
+     "server_last_modified": "Sun, 27 Sep 2026 08:11:55 GMT",
+     "sha256": "f92fd592dc5b05db67a52e6c3f2859e9538d554b4f7633ae31d6dca9da0507ff"
+    },
+    {
+     "file": "CID-SID.gz",
+     "url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-SID.gz",
+     "server_last_modified": "Sun, 27 Sep 2026 07:12:13 GMT",
+     "sha256": "5cb91258903ecd43663e78eda1d17d5ee83d2d290f9399ddcc7cc5c744cd989e"
+    },
+    {
+     "file": "CID-PMID.gz",
+     "url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-PMID.gz",
+     "server_last_modified": "Fri, 29 Aug 2025 09:44:14 GMT",
+     "sha256": "33609732d13169c1b2a4d6eb6189035a0def31ccf3ca8d6f5f86bded46f82a89"
+    }
+   ],
+   "files": {
+    "README.md": {
+     "bytes": 3185,
+     "sha256": "579e33f54636eb1128e33e5d76493a785fa1f5cf8fe2c14c628719fc9ea3820b",
+     "matches_provenance": true
+    },
+    "PROVENANCE.json": {
+     "bytes": 3762,
+     "sha256": "5b615fc8299b5625e4c382be37595d2e300f1041dd6984b1a061ab9057d092d8",
+     "matches_provenance": null
+    },
+    "ap2pop_manifest.json": {
+     "bytes": 2257,
+     "sha256": "48d2378ab45a352749422af755b5ee4c7bd1db14e4c90b51d8d32cc4af616e4a",
+     "matches_provenance": true
+    },
+    "build_popularity.py": {
+     "bytes": 9288,
+     "sha256": "50880d1d7bd270ab9b3ab42df65dcb16693175a6edfc9cd6de13f4145766dd86",
+     "matches_provenance": true
+    },
+    "ap2pop_ik14.npy": {
+     "bytes": 1482331538,
+     "sha256": "7ab2d1835110eb66e27202342a1137e3c49292c880fddc0380c19d3e7d82cb5f",
+     "matches_provenance": true
+    },
+    "ap2pop_ik14_sid.npy": {
+     "bytes": 423523388,
+     "sha256": "14615e35defd4ff4040a33c61e35f9daf5e95f63ff1305492bdc621c6545699a",
+     "matches_provenance": true
+    },
+    "ap2pop_ik14_pmid.npy": {
+     "bytes": 423523388,
+     "sha256": "f50e98281eecd563f3a7cb57adb583abe852a840fd7de13811aeda07a6672cf0",
+     "matches_provenance": true
+    }
+   }
+  },
+  "unique_keys": 512601,
+  "unique_keys_covered": 0.9875
+ },
+ "seconds": 16.7
+}

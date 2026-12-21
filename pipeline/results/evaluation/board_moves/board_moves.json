@@ -1,0 +1,310 @@
+{
+ "what": "every move of the public board between the pipelines it scored, against the move of CASMI 2022 transfer's board-like MRR@25 (pipeline/results/evaluation/scripts/board_moves.py)",
+ "date": "2026-11-14",
+ "git_commit": "3303fc07f296055a87327e9e7de95146adf9fb93-dirty",
+ "dataset": "casmi2022_transfer",
+ "view": "up_to_3_spectra",
+ "strata": {
+  "annotated": {
+   "what": "the row: never seen, reachable, no reference spectrum left, annotated answer",
+   "molecules": 172
+  },
+  "pubchem_only": {
+   "what": "the same stratum, PubChem-only answer",
+   "molecules": 201
+  },
+  "stratum": {
+   "what": "never seen, reachable, no reference spectrum left",
+   "molecules": 373
+  },
+  "all": {
+   "what": "every molecule",
+   "molecules": 468
+  }
+ },
+ "factor": 0.57,
+ "within": 0.01,
+ "noise": 0.03,
+ "pipelines": [
+  {
+   "pipeline": "formula-only, fixed cut",
+   "notebook": "version 3",
+   "board": 0.188,
+   "table": "submitted_2026-11-11",
+   "column": "place_t0_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.1432,
+    "pubchem_only": 0.0648,
+    "stratum": 0.101,
+    "all": 0.2152
+   }
+  },
+  {
+   "pipeline": "the ranker (final30), fixed cut",
+   "notebook": "version 4",
+   "board": 0.264,
+   "table": "submitted_2026-11-11",
+   "column": "place_t1_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.2863,
+    "pubchem_only": 0.1442,
+    "stratum": 0.2097,
+    "all": 0.3016
+   }
+  },
+  {
+   "pipeline": "the ranker (final30), cut by share",
+   "notebook": "version 6",
+   "board": 0.264,
+   "table": "places",
+   "column": "place_t1_twins_v6",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.2872,
+    "pubchem_only": 0.1259,
+    "stratum": 0.2003,
+    "all": 0.314
+   }
+  },
+  {
+   "pipeline": "the ranker (sim50)",
+   "notebook": "version 7",
+   "board": 0.347,
+   "table": "places",
+   "column": "place_t1_twins_v7",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.3113,
+    "pubchem_only": 0.1813,
+    "stratum": 0.2413,
+    "all": 0.3476
+   }
+  },
+  {
+   "pipeline": "the ranker (sim67)",
+   "notebook": "version 8",
+   "board": 0.348,
+   "table": "submitted_2026-11-12",
+   "column": "place_t1_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.2972,
+    "pubchem_only": 0.1769,
+    "stratum": 0.2324,
+    "all": 0.3428
+   }
+  },
+  {
+   "pipeline": "the ranker, λ 0.5 and b 70",
+   "notebook": "version 10",
+   "board": 0.328,
+   "table": "submitted_2026-11-13",
+   "column": "place_t1_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.2684,
+    "pubchem_only": 0.229,
+    "stratum": 0.2471,
+    "all": 0.3566
+   }
+  },
+  {
+   "pipeline": "fragments and analogues on those weights",
+   "notebook": "version 9",
+   "board": 0.371,
+   "table": "submitted_2026-11-13",
+   "column": "place_t3_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.3359,
+    "pubchem_only": 0.2692,
+    "stratum": 0.2999,
+    "all": 0.3986
+   }
+  },
+  {
+   "pipeline": "ranker-fragments-analogues (flat)",
+   "notebook": "version 12",
+   "board": 0.386,
+   "table": "current",
+   "column": "place_ranker_fragments_analogues_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.3673,
+    "pubchem_only": 0.2306,
+    "stratum": 0.2936,
+    "all": 0.3946
+   }
+  },
+  {
+   "pipeline": "ranker-glacier (the ranker with GLACIER's term)",
+   "notebook": "glacier version 1",
+   "board": 0.392,
+   "table": "current",
+   "column": "place_ranker_glacier_twins",
+   "molecules_missing": 0,
+   "readings": {
+    "annotated": 0.33,
+    "pubchem_only": 0.238,
+    "stratum": 0.2804,
+    "all": 0.381
+   }
+  }
+ ],
+ "moves": [
+  {
+   "change": "formula-only → the ranker",
+   "from": "version 3",
+   "to": "version 4",
+   "brings_in_glacier": false,
+   "factor_fitted_on_it": false,
+   "board": 0.076,
+   "row": 0.1431,
+   "factor_times_row": 0.0816,
+   "miss": -0.0056,
+   "moves": {
+    "annotated": 0.1431,
+    "pubchem_only": 0.0794,
+    "stratum": 0.1087,
+    "all": 0.0864
+   }
+  },
+  {
+   "change": "fixed cut → cut by share",
+   "from": "version 4",
+   "to": "version 6",
+   "brings_in_glacier": false,
+   "factor_fitted_on_it": false,
+   "board": 0.0,
+   "row": 0.0009,
+   "factor_times_row": 0.0005,
+   "miss": -0.0005,
+   "moves": {
+    "annotated": 0.0009,
+    "pubchem_only": -0.0183,
+    "stratum": -0.0094,
+    "all": 0.0124
+   }
+  },
+  {
+   "change": "ranker retrained with GLACIER's simulations (sim50)",
+   "from": "version 6",
+   "to": "version 7",
+   "brings_in_glacier": true,
+   "factor_fitted_on_it": false,
+   "board": 0.083,
+   "row": 0.0241,
+   "factor_times_row": 0.0137,
+   "miss": 0.0693,
+   "moves": {
+    "annotated": 0.0241,
+    "pubchem_only": 0.0554,
+    "stratum": 0.041,
+    "all": 0.0336
+   }
+  },
+  {
+   "change": "sim50 → sim67 (more of GLACIER's simulations in the ranker's training)",
+   "from": "version 7",
+   "to": "version 8",
+   "brings_in_glacier": false,
+   "factor_fitted_on_it": false,
+   "board": 0.001,
+   "row": -0.0141,
+   "factor_times_row": -0.008,
+   "miss": 0.009,
+   "moves": {
+    "annotated": -0.0141,
+    "pubchem_only": -0.0044,
+    "stratum": -0.0089,
+    "all": -0.0048
+   }
+  },
+  {
+   "change": "λ 0.5 and b 70",
+   "from": "version 8",
+   "to": "version 10",
+   "brings_in_glacier": false,
+   "factor_fitted_on_it": true,
+   "board": -0.02,
+   "row": -0.0288,
+   "factor_times_row": -0.0164,
+   "miss": -0.0036,
+   "moves": {
+    "annotated": -0.0288,
+    "pubchem_only": 0.0521,
+    "stratum": 0.0147,
+    "all": 0.0138
+   }
+  },
+  {
+   "change": "fragment and analogue terms on those weights",
+   "from": "version 10",
+   "to": "version 9",
+   "brings_in_glacier": false,
+   "factor_fitted_on_it": true,
+   "board": 0.043,
+   "row": 0.0675,
+   "factor_times_row": 0.0385,
+   "miss": 0.0045,
+   "moves": {
+    "annotated": 0.0675,
+    "pubchem_only": 0.0402,
+    "stratum": 0.0528,
+    "all": 0.042
+   }
+  },
+  {
+   "change": "fragment and analogue terms, flat",
+   "from": "version 8",
+   "to": "version 12",
+   "brings_in_glacier": false,
+   "factor_fitted_on_it": true,
+   "board": 0.038,
+   "row": 0.0701,
+   "factor_times_row": 0.04,
+   "miss": -0.002,
+   "moves": {
+    "annotated": 0.0701,
+    "pubchem_only": 0.0537,
+    "stratum": 0.0612,
+    "all": 0.0518
+   }
+  },
+  {
+   "change": "GLACIER's term",
+   "from": "version 8",
+   "to": "glacier version 1",
+   "brings_in_glacier": true,
+   "factor_fitted_on_it": false,
+   "board": 0.044,
+   "row": 0.0328,
+   "factor_times_row": 0.0187,
+   "miss": 0.0253,
+   "moves": {
+    "annotated": 0.0328,
+    "pubchem_only": 0.0611,
+    "stratum": 0.048,
+    "all": 0.0382
+   }
+  }
+ ],
+ "within_count": {
+  "all_moves": 6,
+  "moves": 8,
+  "not_bringing_in_glacier": 6,
+  "of": 6,
+  "not_bringing_in_glacier_nor_fitted_on": 3,
+  "of_those": 3
+ },
+ "largest_miss": {
+  "not_bringing_in_glacier": 0.009,
+  "bringing_in_glacier": [
+   0.0693,
+   0.0253
+  ]
+ },
+ "factor_through_zero_on_the_moves_not_bringing_in_glacier": 0.549
+}

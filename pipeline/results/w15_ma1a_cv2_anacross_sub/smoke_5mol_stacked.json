@@ -1,0 +1,179 @@
+{
+  "schema_version": "w15_ma1a_cv2_smoke_5mol/v1",
+  "profile": "w15_ma1a_cv2_anacross_0492",
+  "molecules": [
+    "m_c567df",
+    "m_0f05e7",
+    "m_0259d4",
+    "m_8e45f7",
+    "m_extlib_0iso"
+  ],
+  "n_rows_csv": 5,
+  "submission_check_parse": true,
+  "flare_v1_dropped": true,
+  "flare_checkpoint_used": "flare_v2_ema.pt",
+  "spectral_combiner_v2": {
+    "path": "/home/dean/mass-spec/pipeline/results/w15_ma1a_combiner_v2/combiner_v2_ma1a_w30.json",
+    "sha256": "db57cd967045ecb60959840590ee205d4a69796d10b26847e823452aaec7481b",
+    "family": "linear_vp",
+    "channels": [
+      "ranker",
+      "glacier",
+      "flare_v2",
+      "subformula_ranker"
+    ],
+    "stats": {
+      "family": "linear_vp",
+      "channels": [
+        "ranker",
+        "glacier",
+        "flare_v2",
+        "subformula_ranker"
+      ],
+      "shortlist_rows": 500,
+      "molecules_combined": 5,
+      "molecules_fallback_base": 0,
+      "molecules_missing_channel": 0,
+      "mean_std_base": 4.085226,
+      "mean_std_new": 4.340649,
+      "shrinkage_pct": -6.2524,
+      "aprior_weight": 0.0,
+      "aprior_rows": 0,
+      "regime_counts": {
+        "pos_mh": 4,
+        "pos_other": 1
+      }
+    },
+    "seconds": 0.0
+  },
+  "subformula_ranker": {
+    "path": "/home/dean/mass-spec/build/w15_ma1a_joint_rxn/w15_ma1a_joint_rxn_ema.pt",
+    "sha256": "0a2d11eb8a0c4156be93d82c32276ed0c31e6e65ab30735cc7e7062fa39531dc",
+    "device": "cpu",
+    "amp_dtype": "float32",
+    "routed_to_combiner_v2": true,
+    "head": "h2",
+    "h1_frac": 0.0,
+    "per_candidate_formula": true,
+    "infer_missing_adduct": true,
+    "unique_smiles": 500,
+    "candidates_scored": 500,
+    "candidates_total": 500,
+    "seconds": 20.5
+  },
+  "anacross": {
+    "version": "orth_anacross_prod/v1",
+    "weight": 0.25,
+    "blend_mode": "raw",
+    "checkpoints": [
+      {
+        "path": "/home/dean/mass-spec/build/orth_anacross/anacross_seed1.pt",
+        "name": "anacross_seed1.pt",
+        "sha256": "22a796a87f8c23cf5f2247cf5b1822d821f6c9b99525d9aba67dadf42642a628",
+        "bytes": 80490531,
+        "n_params": 6694358
+      },
+      {
+        "path": "/home/dean/mass-spec/build/orth_anacross/anacross_seed2.pt",
+        "name": "anacross_seed2.pt",
+        "sha256": "950ea2682be12c7590a5bed797c6645591a36e50df45a309b08fca5ca145cd49",
+        "bytes": 80490531,
+        "n_params": 6694358
+      }
+    ],
+    "stores": {
+      "n_relative_entries": 3117,
+      "n_relative_structures": 3117,
+      "n_relative_spectra": 4317,
+      "n_candidate_rows": 495,
+      "relative_chemistry_seconds": 1.9,
+      "frac_candidate_rows_with_ge1_relative": 0.8565656565656565,
+      "mean_relatives_per_candidate_row_capped8": 5.496969696969697
+    },
+    "n_units": 2069,
+    "ensemble": {
+      "n_checkpoints": 2,
+      "ckpt_stds": [
+        0.9908066314399311,
+        0.9427894691176534
+      ],
+      "spread_ratio": 1.0509309489500518,
+      "calibrated": false,
+      "scales": [
+        1.0,
+        1.0
+      ],
+      "spread_ratio_max": 1.25,
+      "n_real_jobs": 947,
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    "reference_side": {
+      "ref_structs": "/home/dean/mass-spec/build/orth_anacross/ref_structs_v1.parquet",
+      "n_ref_structs": 274785,
+      "n_allowed": 271096,
+      "ref_meta": {
+        "source": "/home/dean/mass-spec/build/orth_anacross/ref_meta.npz",
+        "n_ref": 2235970,
+        "n_reference_spectra": 2236816,
+        "extra_spectra": 846
+      },
+      "n_reference_spectra": 2236816,
+      "n_usable_spectra": 1907239,
+      "n_enveda180_spectra": 1137312,
+      "seconds": 1.69
+    },
+    "hide": {
+      "path": null,
+      "molecules": 0,
+      "spectra_hidden": 0
+    },
+    "counts": {
+      "molecules": 5,
+      "molecules_with_spectra": 5,
+      "molecules_with_context": 5,
+      "contexts": 22,
+      "singleton_groups": 5,
+      "rows_unreadable": 0,
+      "query_spectra": 21,
+      "jobs": 947,
+      "shortlisted_rows": 500,
+      "rows_with_potential": 493
+    },
+    "potential": {
+      "std": 0.8987775247175813,
+      "max_abs": 3.8770544714072153
+    },
+    "blend": {
+      "molecules": 5,
+      "molecules_blended": 5,
+      "molecules_kept": 0,
+      "rows_covered": 493,
+      "mean_std_ratio": 1.0,
+      "max_abs_std_ratio_err": 2.220446049250313e-16,
+      "max_abs_mean_shift": 3.552713678800501e-15,
+      "rows_changed": 493
+    },
+    "timing_s": {
+      "checkpoints": 1.054,
+      "reference": 1.694,
+      "inputs": 0.01,
+      "candidate_chemistry": 0.419,
+      "contexts": 2.385,
+      "stores": 1.94,
+      "scoring": 89.652,
+      "potentials": 0.04
+    },
+    "seconds": 97.193
+  },
+  "deep_reach_admitted": 4,
+  "deep_reach_admitted_by_source": {
+    "local_spec_regio": 3,
+    "local_spec_vnp1": 1
+  },
+  "deep_reach_predicted_parent_admitted": 0,
+  "deep_reach_seconds": 45.81,
+  "sklearn_pickle_warnings": 0,
+  "peak_rss_gb": 13.652,
+  "elapsed_s": 267.79
+}

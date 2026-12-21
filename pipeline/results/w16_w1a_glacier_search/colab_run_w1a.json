@@ -1,0 +1,161 @@
+{
+  "schema": "w16_w1a_glacier_search_colab_launch/v1",
+  "session": "w16-w1a-glacier-search",
+  "gpus": [
+    "L4"
+  ],
+  "cu_cap": 16.5,
+  "max_rounds": 30,
+  "retry_pause_seconds": 60,
+  "min_cu_balance_guard": 150.0,
+  "max_active_sessions": 6,
+  "tier1_mode": "union_75_25",
+  "r0_keep": 200,
+  "round_keep": 150,
+  "n_rounds": 3,
+  "n_uploads": 16,
+  "upload_bytes": 1939577891,
+  "uploads_rehashed": true,
+  "contains_answers": false,
+  "review_gate": {
+    "record": "/home/dean/mass-spec-w16-w1a-glacier-search/build/w16_w1a_glacier_search/rev_pregpu_pass_r3.txt",
+    "commit": "6550eb8ed43cf398f4923ca33af24045540c0ffe",
+    "sha256": "d8847cb68b9814431795bc008abd46b913691e97cc0e6b4e0fa355cf6dc6cfbc"
+  },
+  "dry_run": false,
+  "pack": {
+    "n_real_queries": 124,
+    "n_blind_queries": 20,
+    "n_total_queries": 144,
+    "n_round0_seeds": 39780,
+    "n_formula_wall_4_10": 23
+  },
+  "config_path": "/home/dean/mass-spec-w16-w1a-glacier-search/build/w16_w1a_glacier_search/colab_w16-w1a-glacier-search/colab_meta/colab/sessions_w16-w1a-glacier-search.json",
+  "attempts": [
+    {
+      "round": 1,
+      "schema_version": "colab_job/v1",
+      "session": "w16-w1a-glacier-search",
+      "gpus": [
+        "L4"
+      ],
+      "timeout_seconds": 14400,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 10.921,
+      "budget_check": {
+        "candidate_gpus": [
+          "L4"
+        ],
+        "timeout_seconds": 14400,
+        "timeout_hours": 4.0,
+        "max_cu_budget": 10.921,
+        "approx_cu_per_hr": {
+          "L4": 2.73
+        },
+        "worst_case_cu_by_gpu": {
+          "L4": 10.92
+        },
+        "worst_case_cu": 10.92,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.1532,
+        "segment_worst_cu": 10.92,
+        "startup_buffer_cu": 0.6825,
+        "projected_cumulative_cu": 11.7557,
+        "hard_cap_cu": 16.5
+      },
+      "tarball_bytes": 1334302,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_w1a_glacier_search",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/w1a/out\nrm -f /content/w1a/.stop_sync\n( n=0; while [ ! -e /content/w1a/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/w1a/out_partial.tgz.tmp -C /content/w1a --exclude='\"'\"'*.tmp'\"'\"' out && mv /content/w1a/out_partial.tgz.tmp /content/w1a/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/w1a/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/w1a/out.tgz -C /content/w1a --exclude='\"'\"'*.tmp'\"'\"' out; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.glacier_search.remote_search --pack /content/w1a/pack --inputs /content/w1a/inputs --out /content/w1a/out --device cuda --threads 8 --tier1-mode union_75_25 --r0-keep 200 --round-keep 150 --n-rounds 3 --budget-seconds 13800; } 2>&1 | tee -a /content/w1a/out/w1a_live.log\n'",
+      "dry_run": false,
+      "status": "ok",
+      "allocated_gpu": "L4",
+      "static_pack_results": [],
+      "poll_result": {
+        "rc": 0,
+        "polls": 138,
+        "elapsed_s": 5733.47,
+        "n_lines": 723,
+        "checkpoint_syncs": [
+          {
+            "elapsed_s": 1831.81,
+            "synced": [
+              "/content/w1a/out_partial.tgz"
+            ],
+            "skipped": [],
+            "errors": []
+          },
+          {
+            "elapsed_s": 3666.78,
+            "synced": [
+              "/content/w1a/out_partial.tgz"
+            ],
+            "skipped": [],
+            "errors": []
+          },
+          {
+            "elapsed_s": 5548.78,
+            "synced": [
+              "/content/w1a/out_partial.tgz"
+            ],
+            "skipped": [],
+            "errors": []
+          }
+        ]
+      },
+      "log_downloaded": true,
+      "local_log_path": "/home/dean/mass-spec-w16-w1a-glacier-search/build/w16_w1a_glacier_search/colab_w16-w1a-glacier-search/w16_w1a_glacier_search.log",
+      "downloaded_artifacts": [
+        "/content/w1a/out.tgz"
+      ],
+      "download_errors": []
+    }
+  ],
+  "ladder": [
+    {
+      "gpu": "L4",
+      "n_total_queries": 144,
+      "est_scored_rows": 93600,
+      "cpu_s": 1656.0,
+      "gpu_s": 1404.0,
+      "job_s": 3180.0,
+      "overhead_s": 900.0,
+      "total_s": 4080.0,
+      "cu_per_hr": 2.73,
+      "projected_cu": 3.094,
+      "rate_source": "5q MASS_SPEC_DISABLE_FAST_CHEM=1 CPU bench (11.5s/q@8c) + L4 FP16 GLACIER+W13 (0.015s/row)",
+      "session_s": 21543,
+      "timeout_s": 14400,
+      "budget_s": 13800,
+      "needed_s": 4134.0,
+      "budget_margin": 4.34,
+      "overhead_cu": 0.6825,
+      "poll_budget_cu": 10.921,
+      "try": true,
+      "reason": "fits"
+    }
+  ],
+  "ledger_cu": 7.3232,
+  "remote_status": {
+    "schema": "w16_w1a_glacier_search_status/v1",
+    "complete": true,
+    "device": "cuda",
+    "done_queries": 144,
+    "total_queries": 144,
+    "total_scored_rows": 87510,
+    "glacier_sims_run": 275530,
+    "tier1_mode": "union_75_25",
+    "n_rounds": 3,
+    "r0_keep": 200,
+    "round_keep": 150,
+    "wall_seconds": 5689.81,
+    "s_per_query": 39.51,
+    "ms_per_scored_row": 65.019,
+    "peak_rss_mb": 3729.6
+  }
+}

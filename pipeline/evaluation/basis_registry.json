@@ -1,0 +1,154 @@
+{
+  "schema_version": "orth_basis_registry/v1",
+  "description": "Frozen reference bases for the zero-MRR orthogonal scorecard (pipeline/evaluation/orthogonal_scorecard.py). B_full = 6 neural + raw_frag_v2 + raw_ana + lib_noref_t1a + frozen prior offset; B_spec = 6 neural + raw_frag_v2 + raw_ana (no prior); B_neural = 6 neural. A sibling workstream registers an accepted channel by adding an entry under additional_channels (same fields as channels); it then joins every basis it lists, so no two programs count the same residual twice.",
+  "query_tier": "up_to_3_spectra (dev04_cube channels and acquisition metadata); see per-channel query_tier overrides",
+  "channels": {
+    "ranker_ens4": {
+      "source": "cube",
+      "cube_channel": "ranker_ens4",
+      "column": "cos_ens4_zscore_mean",
+      "family": "neural",
+      "bases": [
+        "B_full",
+        "B_spec",
+        "B_neural"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true
+    },
+    "glacier_v2_bf": {
+      "source": "cube",
+      "cube_channel": "glacier_v2",
+      "column": "g2_hybrid",
+      "backfill": {
+        "cube_channel": "iceberg_backfill",
+        "column": "iceberg_hybrid"
+      },
+      "family": "neural",
+      "bases": [
+        "B_full",
+        "B_spec",
+        "B_neural"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true
+    },
+    "flare_v1": {
+      "source": "cube",
+      "cube_channel": "flare_v1_v2",
+      "column": "flare_v1_score_legacy",
+      "family": "neural",
+      "bases": [
+        "B_full",
+        "B_spec",
+        "B_neural"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true
+    },
+    "flare_v2": {
+      "source": "cube",
+      "cube_channel": "flare_v1_v2",
+      "column": "flare_v2_score_fe",
+      "family": "neural",
+      "bases": [
+        "B_full",
+        "B_spec",
+        "B_neural"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true
+    },
+    "w13_t07_h1": {
+      "source": "inputs_file",
+      "path": "w14_t07_w13c1_bugfixes/w13c1_v2_dev04_scores_t07.parquet",
+      "sha256": "7acc6051d11ce583ec6cf731badcf84272a8463b7be792c533594ad6384fa235",
+      "column": "h1_bce",
+      "family": "neural",
+      "bases": [
+        "B_full",
+        "B_spec",
+        "B_neural"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true,
+      "caveat": "Query tier up_to_16_spectra (both the original eval_w13c1_dev04.py and the T07 rescore read up_to_16_spectra; s0-fp board posts #19-#20), while the dev04_cube channels were scored on up_to_3_spectra; this basis channel therefore sees more spectra than the cube channels. The file has 392,505 rows against 396,292 in base_candidates; rows are aligned on exact keys and missing rows are counted, never filled positionally.",
+      "query_tier": "up_to_16_spectra"
+    },
+    "w13_t07_h2": {
+      "source": "inputs_file",
+      "path": "w14_t07_w13c1_bugfixes/w13c1_v2_dev04_scores_t07.parquet",
+      "sha256": "7acc6051d11ce583ec6cf731badcf84272a8463b7be792c533594ad6384fa235",
+      "column": "h2",
+      "family": "neural",
+      "bases": [
+        "B_full",
+        "B_spec",
+        "B_neural"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true,
+      "caveat": "Same file as w13_t07_h1; same up_to_16_spectra query-tier caveat.",
+      "query_tier": "up_to_16_spectra"
+    },
+    "raw_frag_v2": {
+      "source": "base",
+      "column": "raw_frag_v2",
+      "family": "spectral_rule",
+      "bases": [
+        "B_full",
+        "B_spec"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true
+    },
+    "raw_ana": {
+      "source": "base",
+      "column": "raw_ana",
+      "family": "spectral_library",
+      "bases": [
+        "B_full",
+        "B_spec"
+      ],
+      "fill": "set_mean",
+      "positive_evidence": true
+    },
+    "lib_noref_t1a": {
+      "source": "cube",
+      "cube_channel": "lib_t1a",
+      "column": "lib_noref_t1a",
+      "family": "library",
+      "bases": [
+        "B_full"
+      ],
+      "fill": 0.0,
+      "positive_evidence": true,
+      "caveat": "NaN means no library match (97% of shortlist rows), so it is filled with the constant 0.0, not the set mean."
+    },
+    "prior": {
+      "source": "base",
+      "column": "prior",
+      "family": "prior",
+      "bases": [
+        "B_full"
+      ],
+      "role": "frozen_offset",
+      "fill": "set_mean",
+      "positive_evidence": true,
+      "caveat": "Entered as a fixed offset with coefficient 1.0. Never refitted (AGENTS.md spectral-to-prior lock)."
+    }
+  },
+  "controls": {
+    "cos_B_ema": {
+      "source": "cube",
+      "cube_channel": "ranker_ens4",
+      "column": "cos_B_ema",
+      "family": "neural_clone",
+      "bases": [],
+      "fill": "set_mean",
+      "positive_evidence": true,
+      "caveat": "Held-out single-checkpoint clone control: one of the four checkpoints averaged into ranker_ens4."
+    }
+  },
+  "additional_channels": {}
+}

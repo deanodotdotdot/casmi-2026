@@ -1,0 +1,156 @@
+{
+ "run": "E0_timing",
+ "config": {
+  "preset": "E0",
+  "run_name": "E0_timing",
+  "regime": "frozen",
+  "structure_encoder": "fingerprint",
+  "backbone_init": "dreams",
+  "condition_mode": "additive",
+  "use_instrument_token": false,
+  "fourier_periods": [
+   2000.0,
+   4000.0
+  ],
+  "hard_negatives": false,
+  "k_negatives": 16,
+  "negative_library_share": 0.5,
+  "curriculum_final_share": 0.1,
+  "curriculum_lr_restart": 0.3,
+  "curriculum_warmup_steps": 200,
+  "batch_size": 256,
+  "synthetic_cap": 0.3,
+  "batch_mode": "mixed",
+  "lr_pretrained": 1e-05,
+  "lr_new": 0.001,
+  "lr_scratch": 0.0001,
+  "scratch_warmup_steps": 5000,
+  "weight_decay": 0.01,
+  "warmup_epochs": 1,
+  "epochs": 1,
+  "patience": 3,
+  "temperature": 0.05,
+  "learn_temperature": false,
+  "condition_dropout": 0.1,
+  "energy_dropout": 0.5,
+  "grad_clip": 1.0,
+  "mixed_precision": true,
+  "n_val_molecules": 3000,
+  "n_train_molecules": null,
+  "pool_tiers": "A",
+  "ppm": 5.0,
+  "seed": 0,
+  "device": "cuda",
+  "processes": 16,
+  "smoke": false,
+  "max_steps_per_epoch": null,
+  "log_every": 20,
+  "dreams_checkpoint": "/vol/ssl_model.ckpt",
+  "library": "/vol/combined.parquet",
+  "pool": "/vol/pool.parquet",
+  "exclude_keys": "/root/mass-spec/benchmark/frozen/exclude_keys.txt",
+  "fingerprints_dir": "/vol/fingerprints",
+  "checkpoints_dir": "/vol/checkpoints",
+  "results_dir": "/vol/results",
+  "pool_cache_dir": "/vol",
+  "backbone_args_override": null
+ },
+ "hardware": {
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "python": "3.12.10",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "device_name": "NVIDIA A100-SXM4-40GB",
+  "cpu_count": 32
+ },
+ "backbone": {
+  "d_model": 1024,
+  "n_layers": 7,
+  "n_heads": 8,
+  "d_fourier": 980,
+  "d_peak": 44
+ },
+ "data": {
+  "train_molecules": 265828,
+  "val_molecules": 3000,
+  "spectra": 2038877,
+  "pool_rows": 1140414,
+  "enveda180_train_molecules": 178645,
+  "enveda180_train_spectra": 1110236,
+  "train_spectra": 2015386,
+  "enveda180_val_molecules": 2005,
+  "train_window_negatives": 28159675,
+  "train_window_negatives_library_share": 0.5988479625563861,
+  "epoch_molecules": 124547,
+  "epoch_enveda180_molecules": 37364
+ },
+ "regime_counts": {
+  "regime": "frozen",
+  "backbone_trainable": 0,
+  "backbone_total": 95549381,
+  "additions_trainable": 87040
+ },
+ "schedule": {
+  "steps_per_epoch": 488,
+  "total_steps": 488,
+  "curriculum_start_step": null,
+  "curriculum_warmup_steps": 0,
+  "scratch_warmup_steps": 0,
+  "lr": {
+   "pretrained": 1e-05,
+   "new": 0.001
+  }
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "steps": 488,
+   "loss": 3.095127488257455,
+   "val": {
+    "n": 3000,
+    "mrr@25": 0.4105631857562154,
+    "hit@1": 0.27466666666666667,
+    "hit@25": 0.8486666666666667,
+    "answer_absent": 4,
+    "window_median": 76.0,
+    "groups": {
+     "rest": {
+      "n": 995,
+      "mrr@25": 0.48402045395503973,
+      "hit@1": 0.35175879396984927,
+      "hit@25": 0.8753768844221106
+     },
+     "enveda180": {
+      "n": 2005,
+      "mrr@25": 0.37410932946802083,
+      "hit@1": 0.23640897755610973,
+      "hit@25": 0.8354114713216958
+     }
+    }
+   },
+   "negatives_used": 0,
+   "temperature": 0.05000000074505806,
+   "lr_mult": 1.036092691286683e-05,
+   "lr": {
+    "pretrained": 1.0360926912866831e-10,
+    "new": 1.036092691286683e-08
+   },
+   "train_s": 62.7,
+   "val_s": 3.6
+  }
+ ],
+ "best": {
+  "epoch": 1,
+  "mrr@25": 0.48402045395503973,
+  "selection": "rest",
+  "selected_from_epoch": 1,
+  "checkpoint": "/vol/checkpoints/E0_timing/best.pt"
+ },
+ "stages_s": {
+  "data": 47.6,
+  "model": 3.9,
+  "train": 62.7,
+  "validate": 3.6
+ },
+ "elapsed_s": 119.2
+}

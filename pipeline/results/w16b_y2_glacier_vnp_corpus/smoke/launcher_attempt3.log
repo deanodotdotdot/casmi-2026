@@ -1,0 +1,104 @@
+{
+  "mode": "smoke",
+  "label": "smoke1000",
+  "gpu_procs": 3,
+  "rows": 1000,
+  "rows_to_simulate": 1000,
+  "input": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/sim/smoke/smoke1000.input.parquet",
+  "input_sha256": "a3894bfccacc9d3e1cc8753cdde5d01772093cd3fac0c83c28c40ece558ad28d",
+  "inputs": {
+    "structures_sha256": "b25792999bcab4eb109987e4a149bf9c0bd323115cc2fc415ae3dedffe7dfa89",
+    "pos_ckpt_sha256": "64efd4b9ecbf91ce9788a7eda15990ff6895a2f3c265811ffe53e1afccb7456a",
+    "neg_ckpt_sha256": "4cad8b0dcf53cce3619d5237f6a599182a83906241314d9dc3b8303feb2822e9"
+  },
+  "gpus": [
+    "L4"
+  ],
+  "timeout_s": 900,
+  "sim_timeout_s": 300,
+  "max_cu_budget": 0.69,
+  "simulator_abort_cu": 0.69,
+  "code_tarball": "/content/job_code_smoke1000.tar.gz",
+  "skip_chunks": {
+    "smoke1000_p0": [],
+    "smoke1000_p1": [],
+    "smoke1000_p2": []
+  },
+  "remote_cmd": "( cd /content/code || exit 3; pids=''; timeout --signal=TERM --kill-after=60 300 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/smoke1000.input.parquet --out-dir /content/job/out --label smoke1000_p0 --shard-idx 0 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 100 --max-shard-minutes 4.5 --max-total-cu 0.69 --expect-sha256 a3894bfccacc9d3e1cc8753cdde5d01772093cd3fac0c83c28c40ece558ad28d --smoke-n 1000 & pids=\"$pids $!\"; timeout --signal=TERM --kill-after=60 300 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/smoke1000.input.parquet --out-dir /content/job/out --label smoke1000_p1 --shard-idx 1 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 100 --max-shard-minutes 4.5 --max-total-cu 0.69 --expect-sha256 a3894bfccacc9d3e1cc8753cdde5d01772093cd3fac0c83c28c40ece558ad28d --smoke-n 1000 & pids=\"$pids $!\"; timeout --signal=TERM --kill-after=60 300 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/smoke1000.input.parquet --out-dir /content/job/out --label smoke1000_p2 --shard-idx 2 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 100 --max-shard-minutes 4.5 --max-total-cu 0.69 --expect-sha256 a3894bfccacc9d3e1cc8753cdde5d01772093cd3fac0c83c28c40ece558ad28d --smoke-n 1000 & pids=\"$pids $!\"; rc=0; for p in $pids; do wait $p || rc=$?; done; exit $rc )",
+  "dry_run": false
+}
+[05:31:24] Colab usage before: balance=1013.02 CU, active=1
+[05:31:26] Colab sessions before:
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+[?] gpu-l4-s-ass1b0-1gf5mzo68zuib | Hardware: L4 | Shape: Standard | Variant: GPU
+[05:31:26] Allocating Colab session -s w16b-y2-vnp-smoke1000 on L4 (config=/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/sim/smoke/colab_meta/colab/sessions_w16b-y2-vnp-smoke1000.json) ...
+[05:32:35]   Chunked upload s3_arm3_v2.pt (67.1 MB -> 3 parts, 3 workers)...
+[05:32:55]   [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+UPLOAD_REASM_OK 64efd4b9ecbf
+[05:32:56]   Chunked upload s3_neg_v2.pt (67.1 MB -> 3 parts, 3 workers)...
+[05:33:44]   [colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+UPLOAD_REASM_OK 4cad8b0dcf53
+[05:34:22] [remote]   "checkpoints": {
+[05:34:22] [remote]     "pos": "/content/job/s3_arm3_v2.pt",
+[05:34:22] [remote]     "neg": "/content/job/s3_neg_v2.pt"
+[05:34:22] [remote]   }
+[05:34:22] [remote] }
+[05:36:21] Stopping Colab session -s w16b-y2-vnp-smoke1000 ...
+[05:36:25] Colab usage after: balance=1012.7 CU (spent=0.32 CU)
+{
+  "n_molecules": 48,
+  "polarities": [
+    "neg",
+    "pos"
+  ],
+  "n_spectra": 384,
+  "cpu_ok": 48,
+  "ok_mismatch": 0,
+  "cosine_min": 0.9994534575327128,
+  "cosine_p01": 0.9998735515616034,
+  "cosine_median": 0.9999999999995475,
+  "cosine_mean": 0.9999915478180913,
+  "frac_cosine_ge_0999": 1.0,
+  "frac_same_peak_count": 1.0,
+  "worst5": [
+    {
+      "cosine": 0.999453,
+      "row": 31,
+      "polarity": "pos",
+      "spectrum": "60"
+    },
+    {
+      "cosine": 0.999534,
+      "row": 20,
+      "polarity": "neg",
+      "spectrum": "60"
+    },
+    {
+      "cosine": 0.999681,
+      "row": 31,
+      "polarity": "pos",
+      "spectrum": "40"
+    },
+    {
+      "cosine": 0.999821,
+      "row": 31,
+      "polarity": "pos",
+      "spectrum": "stepped"
+    },
+    {
+      "cosine": 0.999884,
+      "row": 20,
+      "polarity": "neg",
+      "spectrum": "20"
+    }
+  ],
+  "criterion": "mean >= 0.9999 and min >= 0.99 and ok_mismatch == 0",
+  "verdict": "PASS"
+}
+exit=0

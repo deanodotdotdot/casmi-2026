@@ -1,0 +1,173 @@
+{
+  "checkpoint": "cho_ranker_best_ema.pt",
+  "checkpoint_sha256": "1bfed32949f5ab4354e4439005380f564a48a7b4f018a66a4a28d68c5ed11174",
+  "checkpoint_bytes": 424554804,
+  "created_utc": "2026-12-01T20:13:32Z",
+  "config": {
+    "experiment": "track3_cho_ranker",
+    "base_checkpoint": "ranker_v2_v2_B_best_ema.pt",
+    "base_checkpoint_sha256": "6aa0d7ef2b46c331ca2c885bf6542fd12270fa9ca16d32dc8de7fd90e1bd4030",
+    "intensity_transform": "linear",
+    "strip_stereo": false,
+    "use_instrument_token": false,
+    "mixed_precision": true,
+    "epochs": 12,
+    "best_epoch": 1,
+    "batch_size": 64,
+    "k_neg": 32,
+    "replay_frac": 0.28,
+    "lr_backbone": 4e-05,
+    "lr_cond": 0.0002,
+    "lr_struct": 0.0002,
+    "lr_temp": 0.0005,
+    "ema_decay": 0.992,
+    "w_iso": 0.5,
+    "w_margin": 0.25,
+    "w_batch": 0.25,
+    "margin": 0.08,
+    "seed": 20261201
+  },
+  "pack_audit": {
+    "train_molecules": {
+      "checked": 17868,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    },
+    "val_molecules": {
+      "checked": 1558,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    },
+    "negative_isomers": {
+      "checked": 624219,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    },
+    "train_val_key14_overlap": 0,
+    "train_neg_val_overlap": 0,
+    "casmi_files_read": 0
+  },
+  "pack_files": {
+    "banned_keys.txt": {
+      "bytes": 108555,
+      "mb": 0.1,
+      "sha256": "312f95b17818fac972610bd74c3f78cd47e75df64466048a961efc4ec891a759"
+    },
+    "molecules.parquet": {
+      "bytes": 1168857,
+      "mb": 1.11,
+      "sha256": "f308d0c03184ba879c54834f13b1726cde54de156feb537067ca3722337b78ec"
+    },
+    "spectra.parquet": {
+      "bytes": 32823441,
+      "mb": 31.3,
+      "sha256": "33d3340c5b2a4bcd10332457079999879a2fc2eeb26f0fb6f2f2968528e9af58"
+    },
+    "fingerprints.parquet": {
+      "bytes": 55243072,
+      "mb": 52.68,
+      "sha256": "43cf6c02673903e833a53e62e83e631af48846ae3a9e9146f87b428b93675756"
+    },
+    "isomer_pools.parquet": {
+      "bytes": 7850892,
+      "mb": 7.49,
+      "sha256": "d16adff74d3e84ebe2051d64008a55e37cf9e563234f18416786dfb6abe76eaf"
+    },
+    "val_panel.parquet": {
+      "bytes": 1286957,
+      "mb": 1.23,
+      "sha256": "033dd9e2973eff13f591e7a0f12ad33a91deeab07d47b4f0f61246ea413d072c"
+    }
+  },
+  "val0": {
+    "n": 1552,
+    "n_cho": 1352,
+    "n_chno_tims": 200,
+    "mrr25_all": 0.70682,
+    "mrr25_cho": 0.67461,
+    "hit1_cho": 0.56583,
+    "mrr25_chno_tims": 0.92454,
+    "select_score": 0.7371
+  },
+  "val_best_ema": {
+    "n": 1552,
+    "n_cho": 1352,
+    "n_chno_tims": 200,
+    "mrr25_all": 0.65419,
+    "mrr25_cho": 0.61479,
+    "hit1_cho": 0.49112,
+    "mrr25_chno_tims": 0.92054,
+    "select_score": 0.69123
+  },
+  "delta_val_cho_mrr25": -0.05982,
+  "delta_val_chno_tims_mrr25": -0.004,
+  "health": {
+    "passed": true,
+    "failures": [],
+    "min_rel_l2_threshold": 0.01,
+    "module_movement": {
+      "spectrum_backbone": {
+        "delta_l2": 3.063499,
+        "init_l2": 265.284302,
+        "rel_l2": 0.011548,
+        "n_tensors": 63
+      },
+      "spectrum_tokens_adduct": {
+        "delta_l2": 0.261485,
+        "init_l2": 14.064892,
+        "rel_l2": 0.018591,
+        "n_tensors": 1
+      },
+      "spectrum_tokens_energy": {
+        "delta_l2": 0.263203,
+        "init_l2": 9.025512,
+        "rel_l2": 0.029162,
+        "n_tensors": 1
+      },
+      "spectrum_fourier_ext": {
+        "delta_l2": 0.056547,
+        "init_l2": 1.229426,
+        "rel_l2": 0.045995,
+        "n_tensors": 1
+      },
+      "structure_encoder": {
+        "delta_l2": 6.918342,
+        "init_l2": 320.098533,
+        "rel_l2": 0.021613,
+        "n_tensors": 4
+      },
+      "overall": {
+        "delta_l2": 7.575575,
+        "init_l2": 416.076464,
+        "rel_l2": 0.018207
+      }
+    },
+    "temperature": {
+      "value": 0.03779171034693718,
+      "logit_scale": 26.460829394059026,
+      "t_min": 0.015,
+      "t_max": 0.25,
+      "lower_headroom_frac": 1.5194,
+      "upper_headroom_frac": 0.8488,
+      "ok": true
+    },
+    "conditioning_norms": {
+      "adduct": {
+        "table_norm": 14.065057,
+        "unknown_row_norm": 0.080169,
+        "nonzero_rows": 46,
+        "total_rows": 52
+      },
+      "energy": {
+        "table_norm": 9.023301,
+        "unknown_row_norm": 0.681163,
+        "nonzero_rows": 31,
+        "total_rows": 31
+      }
+    }
+  },
+  "elapsed_s": 2458.5
+}

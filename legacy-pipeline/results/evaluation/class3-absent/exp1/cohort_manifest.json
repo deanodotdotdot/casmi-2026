@@ -1,0 +1,149 @@
+{
+ "git_commit": "f6ace0f",
+ "cohort_sha256": "5947e9489808f99d0a4e743127da045f0531bfaecbd87926131fd1f9638e8cfb",
+ "file": "results/evaluation/class3-absent/exp1/cohort.json",
+ "funnel": [
+  {
+   "step": "C0 universe (absent by metric key; final slice dropped)",
+   "n": 15816
+  },
+  {
+   "step": "C1 absent by InChIKey block",
+   "rule": "no PubChem or COCONUT pool row keyed by any InChIKey first block of the molecule's library rows",
+   "fails_alone": 2,
+   "removed_here": 2,
+   "n": 15814
+  },
+  {
+   "step": "C2 structure",
+   "rule": "the representative SMILES parses, net formal charge 0, no structure-level label flag (charged_structure, salt_desalted) on any row",
+   "fails_alone": 18,
+   "removed_here": 18,
+   "n": 15796
+  },
+  {
+   "step": "C3 mass in range",
+   "rule": "exact mass in [157, 1159] Da",
+   "fails_alone": 743,
+   "removed_here": 735,
+   "n": 15061
+  },
+  {
+   "step": "C4 test adduct",
+   "rule": "at least one spectrum with a test adduct and no label flag",
+   "fails_alone": 436,
+   "removed_here": 149,
+   "n": 14912
+  },
+  {
+   "step": "C5 NP-like",
+   "rule": "RDKit NP-likeness > 0",
+   "fails_alone": 7953,
+   "removed_here": 7586,
+   "n": 7326
+  },
+  {
+   "step": "C6 not multiplex",
+   "rule": "metric key and InChIKey blocks not among the multiplex structures' metric keys or blocks",
+   "fails_alone": 1205,
+   "removed_here": 737,
+   "n": 6589
+  },
+  {
+   "step": "C6b not multiplex-like",
+   "rule": "the nearest multiplex structure (stereo-free Morgan r2 2048, own key excluded) has Tanimoto < 0.7",
+   "fails_alone": 2815,
+   "removed_here": 1427,
+   "n": 5162
+  },
+  {
+   "step": "C7 not enveda-180",
+   "rule": "no spectrum from enveda-180 (the Enamine screening compounds)",
+   "fails_alone": 4870,
+   "removed_here": 83,
+   "n": 5079
+  },
+  {
+   "step": "C8 not tier 2",
+   "rule": "not a tier-2 molecule (tier 2 is COCONUT: none expected)",
+   "fails_alone": 0,
+   "removed_here": 0,
+   "n": 5079
+  },
+  {
+   "step": "C9 live PubChem",
+   "rule": "molecules the spot-check finds in PubChem today removed",
+   "removed_here": 7,
+   "checked": 5079,
+   "n": 5072
+  },
+  {
+   "step": "queries",
+   "rule": "at least one chosen query spectrum",
+   "n": 5072
+  }
+ ],
+ "molecules": 5072,
+ "split": {
+  "dev": 3551,
+  "confirmation": 1521
+ },
+ "blocks": 2709,
+ "dev": {
+  "molecules": 3551,
+  "blocks": 1999,
+  "stratum": {
+   "other": 3502,
+   "timsTOF": 49
+  },
+  "source": {
+   "gnps ingest only": 2999,
+   "other sources": 552
+  },
+  "queries": 6954,
+  "queries_tims": 51
+ },
+ "headline_stratum": "all instruments",
+ "headline_rule": "timsTOF if at least 100 dev molecules have a timsTOF query, else all instruments",
+ "composition_all": {
+  "primary_lib": {
+   "gnps": 4331,
+   "spectraverse": 698,
+   "boku_flavonoids": 18,
+   "pluskal_ms2": 11,
+   "utrecht_endogenous": 3,
+   "riken": 3,
+   "mona": 2,
+   "msdial": 2,
+   "gnps_reframe_orbitrap:REFRAME-NEGATIVE-LIBRARY": 1,
+   "massbank": 1,
+   "gnps_small_libraries:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 1,
+   "drug_plus": 1
+  },
+  "chem_class": {
+   "other": 1703,
+   "lipid or fatty acyl": 1380,
+   "N-acyl amino acid or amide conjugate": 589,
+   "bile acid or steroid": 541,
+   "alkaloid N-heterocycle": 414,
+   "peptide": 244,
+   "glycoside": 201
+  },
+  "stratum": {
+   "other": 5009,
+   "timsTOF": 63
+  },
+  "source": {
+   "gnps ingest only": 4320,
+   "other sources": 752
+  },
+  "ranker_split": {
+   "train": 4945,
+   "val": 64,
+   "excluded": 63
+  },
+  "in_tier1": 63,
+  "in_competition_train": 5049
+ },
+ "seconds": 4.5
+}

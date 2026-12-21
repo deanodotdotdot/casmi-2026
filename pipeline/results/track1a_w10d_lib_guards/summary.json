@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track1a_w10d_lib_guards",
+  "date_utc": "2026-12-04",
+  "branch": "exp-w10d-lib-guards",
+  "track": "track1",
+  "title": "W10-D Track 1A Library Guards Inside Hard S5 Promotion (Ideas #67 and #68)",
+  "verdict": "DROP",
+  "hypothesis": "Energy-matched reference blending (#67) and same-formula distinct-scaffold k-th isomer promiscuity guard (#68) cut residual wrong_library_promotion on wave_d_s4_t1a_v2_t1c without harming twins.",
+  "outcome": "Both ideas DROP on strict 5-fold OOF dev04 against wave_d_s4_t1a_v2_t1c (0 GPU CUs, 0 CASMI reads, confirmed on W9-G metasci_clean.parquet overlay). Idea #67 (energy-matched reference blending, w_ce in {0.65,0.75,0.85} x delta_ce in {15,20} eV, null/unmatched refs bit-exact): OOF np_0_4 noref +0.0006 [+0.0000, +0.0018] (< +0.0035), np_0_4 has_ref_twins -0.0019 [-0.0044, +0.0000] (< -0.0015), enveda_0_4 twins +0.0000, nolib +0.0000 exact; random-CE control lifts np_0_4 noref more (+0.0036 vs +0.0016 at w0.65_d15), showing residual FPs are not driven by CE mismatch. Idea #68 (same-formula distinct-scaffold k-th isomer promiscuity guard, Morgan r=2 2048b Tanimoto<0.85, k in {2,3} x margin in {0.03,0.05,0.08}, zero score/prior): OOF np_0_4 noref +0.0023 [+0.0011, +0.0037] (< +0.0030), np_0_4 twins -0.0021 (< -0.0015), np_0_4 has_ref_twins -0.0023 (< -0.0015), enveda_0_4 twins -0.0030, nolib +0.0000 exact; k=2 harms Enveda twins (-0.0060 to -0.0206) due to distinct-scaffold regioisomers while k=3 caps np_0_4 noref at +0.0007..+0.0009.",
+  "metrics": {
+    "67_oof_np04_noref_vs_t1a_v2_t1c": 0.0006,
+    "67_oof_np04_twins_vs_t1a_v2_t1c": -0.0017,
+    "67_oof_np04_has_ref_twins_vs_t1a_v2_t1c": -0.0019,
+    "67_oof_enveda04_twins_vs_t1a_v2_t1c": 0.0,
+    "67_fixed_w065_d15_np04_noref_vs_t1a_v2_t1c": 0.0016,
+    "67_rand_ctrl_w065_d15_np04_noref_vs_t1a_v2_t1c": 0.0036,
+    "68_oof_np04_noref_vs_t1a_v2_t1c": 0.0023,
+    "68_oof_np04_twins_vs_t1a_v2_t1c": -0.0021,
+    "68_oof_np04_has_ref_twins_vs_t1a_v2_t1c": -0.0023,
+    "68_oof_enveda04_noref_vs_t1a_v2_t1c": 0.0033,
+    "68_oof_enveda04_twins_vs_t1a_v2_t1c": -0.003,
+    "68_metasci_oof_np04_noref_vs_t1a_v2_t1c": 0.002,
+    "68_fixed_k2_m005_enveda04_twins_vs_t1a_v2_t1c": -0.0206
+  },
+  "record_path": "pipeline/results/track1a_w10d_lib_guards/README.md",
+  "commit": "9701fb26",
+  "merged": false,
+  "graveyard_id": "w10d-ce-matched-ref-blend-04dec",
+  "notes": "Zero production files modified. Both #67 and #68 proposed for graveyard.jsonl."
+}

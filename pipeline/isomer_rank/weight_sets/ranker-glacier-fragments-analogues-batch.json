@@ -1,0 +1,80 @@
+{
+ "extends": "ranker",
+ "c": 17.767,
+ "f": 3.0212,
+ "l": -0.1639,
+ "an": 2.2037,
+ "shortlist": 100,
+ "adduct": "[M+H]+",
+ "energy_ev": 35.0,
+ "instrument": "QTOF",
+ "glacier_sha256": "f43322c71802eafd1fe35886598df9b95649c9074a24d5fb5b84733159ea8fdb",
+ "eps": 0.2,
+ "analogue_eps": 0.05,
+ "power": 3,
+ "centring": "equal",
+ "fitted_on": {
+  "a": 2.0887,
+  "lambda": 0.0143,
+  "b": 24.8251,
+  "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+  "pooling": "weighted-mean"
+ },
+ "ba": 2.0404,
+ "batch_eps": 0.05,
+ "batch_rule": "batch = log((EPS + K) / (EPS + the mean of K over c's formula in the scope)), K(c) = the mean of the POOL largest values over the molecule's N_RELATIVES best relatives B in the run (the entropy similarity s over spectra of one polarity under a mass shift, neutral masses within WINDOW_DA, at least MIN_MATCHED matched peaks) of s^POWER * Tanimoto(c, B's first candidate under the first pass); the scope: each molecule's first SCOPE rows by the first pass's score, library off",
+ "provenance": {
+  "fitted_by": "pipeline/results/isomer_rank/scripts/batch_analogues.py development (ba alone, by the conditional log-likelihood of the answer among the shortlisted candidates of its formula in the default set's library-off runs; every other weight held)",
+  "written_by": "pipeline/results/isomer_rank/scripts/batch_analogues.py set (from the record: no number typed)",
+  "record": "pipeline/results/isomer_rank/batch_analogues.json",
+  "date": "2026-11-17",
+  "other_weights": "ranker-glacier-fragments-analogues's, unchanged (its provenance: weight_sets/ranker-glacier-fragments-analogues.json)",
+  "molecules": "folds 0 to 4 of Enveda natural products and TIMS Bench plant standards, and the never-seen molecules of Public natural products (batches: Enveda and TIMS Bench one each, Public natural products one per source library)",
+  "w_by_fold": {
+   "0": 2.1464743257266345,
+   "1": 2.4209535131247852,
+   "2": 2.425838988821031,
+   "3": 1.7421968602445983,
+   "4": 1.5400880430505424
+  },
+  "external_check_casmi2022_transfer_board_like": {
+   "key row: never seen, no reference spectrum left, annotated answer": {
+    "n": 172,
+    "base": 0.3784,
+    "new": 0.3912,
+    "difference": 0.0128,
+    "interval": [
+     0.0035,
+     0.0247
+    ],
+    "higher": 18,
+    "lower": 4
+   },
+   "PubChem-only answers of the same stratum": {
+    "n": 201,
+    "base": 0.2671,
+    "new": 0.2686,
+    "difference": 0.0015,
+    "interval": [
+     -0.0014,
+     0.0048
+    ],
+    "higher": 17,
+    "lower": 4
+   },
+   "whole dataset": {
+    "n": 468,
+    "base": 0.4132,
+    "new": 0.4185,
+    "difference": 0.0053,
+    "interval": [
+     0.0016,
+     0.0099
+    ],
+    "higher": 35,
+    "lower": 8
+   }
+  },
+  "decision": "a candidate set: not the default (pipeline/results/isomer_rank/batch_analogues.md)"
+ }
+}

@@ -1,0 +1,81 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+.................................................s...s.................. [ 19%]
+......................s...................s............................. [ 26%]
+.................................................s...................... [ 32%]
+........................................................................ [ 39%]
+................................................s....................... [ 45%]
+........................................s.............ss................ [ 52%]
+.................................................................ssssss. [ 58%]
+s........s.................s..................................F......... [ 65%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................s............... [ 85%]
+........................s......................s................s....s.. [ 91%]
+...................................................s.................... [ 98%]
+.s.....s............                                                     [100%]
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_casmi2022.py ___________________
+tests/test_casmi2022.py:10: in <module>
+    from clean.sources import SOURCES
+clean/sources.py:151: in <module>
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": _mona("BEH_C18_2_1_mm_Natural_Products_Pos", "yes", "unspecified", "none", None),
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clean/sources.py:102: in _mona
+    return Source(f"mona_natural_products:{short}", group, [(z, R.zip_member(z, ".msp"), "msp")], licence, energy,
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+clean/readers.py:164: in zip_member
+    with zipfile.ZipFile(path) as z:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/zipfile/__init__.py:1347: in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-dn15-learned/data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip'
+________________ ERROR collecting tests/test_readers_convert.py ________________
+tests/test_readers_convert.py:11: in <module>
+    from clean.sources import Source
+clean/sources.py:151: in <module>
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": _mona("BEH_C18_2_1_mm_Natural_Products_Pos", "yes", "unspecified", "none", None),
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clean/sources.py:102: in _mona
+    return Source(f"mona_natural_products:{short}", group, [(z, R.zip_member(z, ".msp"), "msp")], licence, energy,
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+clean/readers.py:164: in zip_member
+    with zipfile.ZipFile(path) as z:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/zipfile/__init__.py:1347: in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-dn15-learned/data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip'
+=================================== FAILURES ===================================
+_______ test_prepare_is_reusable_and_thread_environment_changes_identity _______
+
+tmp_path = PosixPath('/tmp/pytest-of-dean/pytest-279/test_prepare_is_reusable_and_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe61b111490>
+
+    def test_prepare_is_reusable_and_thread_environment_changes_identity(tmp_path, monkeypatch):
+        from labtools.artifacts import prepare
+        first, _, _ = prepare({'name': 'same'}, tmp_path, runs_root=tmp_path / 'runs')
+        second, _, _ = prepare({'name': 'same'}, tmp_path, runs_root=tmp_path / 'runs')
+        assert first == second
+        monkeypatch.setenv('OMP_NUM_THREADS', '3')
+        third, _, _ = prepare({'name': 'same'}, tmp_path, runs_root=tmp_path / 'runs')
+>       assert third != first
+E       AssertionError: assert PosixPath('/tmp/pytest-of-dean/pytest-279/test_prepare_is_reusable_and_t0/runs/same/c6b40c1d4d655750f642fe3ed0b772b970a7038d1a638460c21be97cdc4543d3') != PosixPath('/tmp/pytest-of-dean/pytest-279/test_prepare_is_reusable_and_t0/runs/same/c6b40c1d4d655750f642fe3ed0b772b970a7038d1a638460c21be97cdc4543d3')
+
+tests/test_lab_paths.py:209: AssertionError
+=============================== warnings summary ===============================
+tests/test_rerank_trees.py::test_compiled_equals_numpy[rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json]
+  /home/dean/mass-spec-dn15-learned/tests/test_rerank_trees.py:29: RuntimeWarning: overflow encountered in nextafter
+    col = np.where(kind == 0, pick, np.where(kind == 1, np.nextafter(pick, np.float32(-np.inf)),
+
+tests/test_stab.py: 10 warnings
+  /home/dean/mass-spec-dn15-learned/predict/scorers/stab.py:246: DeprecationWarning: This process (pid=1507317) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity
+ERROR tests/test_casmi2022.py - FileNotFoundError: [Errno 2] No such file or ...
+ERROR tests/test_readers_convert.py - FileNotFoundError: [Errno 2] No such fi...
+1 failed, 1073 passed, 26 skipped, 11 warnings, 2 errors in 229.25s (0:03:49)

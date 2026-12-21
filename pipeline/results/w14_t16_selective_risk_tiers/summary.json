@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "w14_t16_selective_risk_tiers",
+  "date_utc": "2026-12-05T20:55:00Z",
+  "branch": "exp-w14-t16-selective-risk-tiers",
+  "track": "track2",
+  "title": "Wave 14-2 T16: 4-Family Epistemic Disagreement & Guaranteed-Risk SGR Placement Gate",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Protecting Known Places 1-3 whenever all 4 neural families agree on the known candidate, and calibrating Tier 1-3 admission via Selection with Guaranteed Risk (SGR) binomial upper bounds on multi-condition episodes, eliminates Class 2B displacement",
+  "outcome": "Step 1 kill-test passed cleanly (known_k_max_fam_rank AUROC 0.7887 on dev_2_3 episodes, 0.7913 unique mols, 0.8269 Class 2B vs Class 3 >= 0.70 gate). Opt-in SelectiveRiskTierGate (default OFF bit-exact) added to local_isomer_reranker.py. Arm A (H_top1==0, allow_place1=False) is a clean DROP: dev_2_3 nested OOF +0.00057 [-0.00011,+0.00111] def / +0.00056 [-0.00006,+0.00116] M6 vs W13-C1 (C1 +0.00000, C2A +0.00000, C2B -0.00021) and judge.py lao dev04 DROP (enveda -0.0022, np_annotated -0.0014). Arm B (Place-1-unlocked) had 0 feasible harm-limited configs in all 5 folds on dev_2_3, falling back to unconstrained selection (9-14 extra Class 2 harms/fold) with OOF +0.00078 [-0.00120,+0.00197] def / +0.00093 [-0.00071,+0.00208] M6 vs W13-C1 (C1 +0.00000) and significantly negative OOF Class 2B (-0.00187 [-0.00566,-0.00024]). On dev04, modal Arm B (combining looser Place-1 thresholds 0.96/2.5->0.65/0.5 with 4-family gate r1=8/r23=5) passed judge.py lao KEEP in noref (+0.0108 np_annotated) & twins (+0.0113) and Section 6.1 enveda+timsbench joint expected MRR (+0.02801 [+0.01937,+0.03767] vs shipped_reach_v4, +0.01073 [+0.00214,+0.01957] vs reach_v4_tier_cal, 0 H_top1 flips). Clopper-Pearson SGR bounds are descriptive only (multi-board resampling, 2-slot 1/4 shift, non-governing). sealed_1_3 was NOT read (0 reads).",
+  "metrics": {
+    "step1_auroc_all_k123": 0.7887,
+    "step1_auroc_unique_k123": 0.7913,
+    "step1_auroc_c2b_vs_c3_k123": 0.8269,
+    "dev23_arm_a_oof_d_default_vs_w13c1": 0.00057,
+    "dev23_arm_a_oof_d_m6_vs_w13c1": 0.00056,
+    "dev23_arm_b_oof_d_default_vs_w13c1": 0.00078,
+    "dev23_arm_b_oof_d_m6_vs_w13c1": 0.00093,
+    "dev23_arm_b_oof_d_c2b_vs_w13c1": -0.00187,
+    "dev23_arm_b_oof_d_default_vs_tier_cal": 0.00054,
+    "dev04_arm_b_env_tims_joint_vs_v4": 0.02801,
+    "dev04_arm_b_env_tims_joint_vs_tier_cal": 0.01073,
+    "dev04_arm_b_judge_lao_noref_np_dnet25": 0.0108,
+    "dev04_arm_b_judge_lao_twins_np_dnet25": 0.0113,
+    "casmi_files_read": 0,
+    "sealed_1_3_reads": 0
+  },
+  "record_path": "pipeline/results/w14_t16_selective_risk_tiers/README.md",
+  "commit": "0a4911c5",
+  "merged": false,
+  "notes": "0 CU, 0 CASMI reads, 0 sealed_1_3 reads. Proposed 9-key graveyard.jsonl line for Arm A DROP (w14-t16-arm-a-place1-closed-05dec) in README.md. Opt-in SelectiveRiskTierGate is ready to re-evaluate once Class 3 generation recall improves (T20/T21/T22/T36)."
+}

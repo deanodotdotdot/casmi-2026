@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "w16_pipeline_perf",
+  "date_utc": "2026-12-09T15:05:00Z",
+  "branch": "w16-pipeline-perf",
+  "track": "other",
+  "title": "W16: Production Pipeline Performance (fast_chem 5-Scorer Wiring, FP16 Autocast, 2x T4 Multi-GPU)",
+  "verdict": "INFRA",
+  "hypothesis": "Wiring pipeline/fast_chem into all 5 production scorers, enabling hardware-aware FP16/BF16 autocast on GLACIER v2 and FLARE with FP32 sensitive reductions, and adding 2x T4 multi-GPU dispatch for F7-AnaCross/W13-C1/Big 1D will substantially cut end-to-end inference wall time with verified parity and zero regressions.",
+  "outcome": "Wired pipeline/fast_chem into GLACIER v2 (166.19x on 500 dev04 SMILES), FLARE v1+v2 (21.68x on 1,000), W13-C1 (4.19x on 1,000), F7-AnaCross (2.19x cand / 5.89x rel on 1,000), ens4 (3.62x on 1,000), and competition_key (7.87x on 400) with 0 parity mismatches across all 6 paths, plus worktree INPUTS discovery and Kaggle ranker dataset bundling. Enabled hardware-aware FP16/BF16 autocast (pipeline/amp_utils.py) on GLACIER v2, FLARE v1+v2, and PairModel with FP16 attention-mask overflow guards and FP32 sensitive reductions. Added pipeline/multi_gpu.py, 2x T4 checkpoint-parallel and job-sharded execution for F7-AnaCross (0.0 diff Case A, <1e-6 Case B), 2x T4 checkpoint-parallel W13-C1, and a tested Big 1D sharded decode adapter and patch. 0.0 CU spent, 0 CASMI/sealed reads, +0 lines in stage.py and config.py.",
+  "metrics": {
+    "compute_units": 0.0,
+    "casmi_files_read": 0,
+    "sealed_1_3_read": 0,
+    "bench_n_smiles": 1000,
+    "bench_n_threads": 4,
+    "bench_total_mismatches": 0,
+    "speedup_glacier_v2_4c": 166.19,
+    "speedup_flare_v1_v2_4c": 21.68,
+    "speedup_w13c1_fp5286_4c": 4.19,
+    "speedup_anacross_cand_4c": 2.19,
+    "speedup_anacross_rel_4c": 5.89,
+    "speedup_ens4_fp_4c": 3.62,
+    "speedup_compkey_4c": 7.87,
+    "peak_rss_mb": 1496.8
+  },
+  "record_path": "pipeline/results/w16_pipeline_perf/README.md",
+  "commit": "eff6fb96",
+  "merged": false,
+  "notes": "CPU-only verification (0.0 CU); optional <0.5 CU T4 smoke check documented in README.md."
+}

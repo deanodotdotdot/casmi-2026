@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_diff_reranker",
+  "date_utc": "2026-12-02T07:08:00Z",
+  "branch": "exp-w2-diff-reranker",
+  "track": "Track 3",
+  "title": "Anti-memorization differential listwise cross-candidate Set-Transformer over GLACIER v2 disagreement peaks (Idea #12)",
+  "verdict": "DROP",
+  "hypothesis": "A compact (1.13M-param) zero-identity 2D Axial Cross-Candidate Set-Transformer attending over the top-48 highest-variance GLACIER v2 pos+neg disagreement peaks across top-25 candidates lifts np_cho >= +0.020 on dev04_cube without hurting Enveda or TIMS Bench.",
+  "outcome": "NOT KEPT (DROP on official judge.py cube --tier dev04 vs wave_d_s4_t1a). Trained cleanly on Colab T4 (all ML/DL health gates passed: rel_l2 8-222%, alpha=0.0580, logit_scale=11.10, 0 leaks, 0 dead features, 7,934 dual-polarity GLACIER v2 shortlists). Unseen real val gained only +0.0008 (val_cho -0.0010), and strict 5-fold OOF stacking at 0.0% shrinkage onto wave_d_s4_t1a (w={0:0.02,1:0,2:0.05,3:0,4:0}) regressed noref np_0_4 -0.0022 [-0.0053, +0.0005], np_cho -0.0030 [-0.0073, +0.0010], enveda_0_4 -0.0035 [-0.0099, +0.0000], timsbench +0.0000. Confirms neither linear nor non-linear cross-candidate attention over existing GLACIER v2 simulated peaks separates the remaining CHO regioisomer near-misses.",
+  "metrics": {
+    "delta_np_0_4_noref": -0.0022,
+    "delta_np_cho_noref": -0.0030,
+    "delta_np_chno_noref": -0.0007,
+    "delta_enveda_0_4_noref": -0.0035,
+    "delta_timsbench_noref": 0.0000,
+    "delta_dev_pubchem_only_noref": 0.0000,
+    "delta_np_0_4_twins": -0.0017,
+    "delta_np_0_4_nolib": -0.0022,
+    "delta_np_cho_nolib": -0.0028,
+    "val_mrr25": 0.8152,
+    "val_base_mrr25": 0.8144,
+    "blind_twin_val_mrr25": 0.5548
+  },
+  "record_path": "pipeline/results/track3_diff_reranker/judge_cube_dev04.json",
+  "commit": "7252f8fb",
+  "merged": false,
+  "graveyard_id": "diff-reranker-glacier-v2-02dec",
+  "profile": null,
+  "submission_id": null
+}

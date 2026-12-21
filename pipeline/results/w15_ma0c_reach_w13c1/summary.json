@@ -1,0 +1,71 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "w15_ma0c_reach_w13c1",
+  "date_utc": "2026-12-06",
+  "title": "Wave 15 MA-0C: W13-C1 v2 scores on Stage-2 Reach novel and #78 vouched rows as per-row T15 specialist features (nested OOF vs w14_full)",
+  "track": "track2",
+  "branch": "rex-swarm/6-513da9/ma0c-reach-w13",
+  "commit": "13218993",
+  "verdict": "DROP",
+  "merged": false,
+  "record_path": "pipeline/results/w15_ma0c_reach_w13c1/judge_lao_ma0c_vs_w14_full_noref_dev04.json",
+  "hypothesis": "Giving the T15 MultiCondSpecialist the row's own W13-C1 v2 scores (T07 flags) for Stage-2 Reach novel and #78 vouched rows improves w14_full on dev_2_3 and on Enveda natural products plus TIMS Bench plant standards, under a strict nested 5-fold OOF with the T35 allocator refit on inner-OOF probabilities.",
+  "outcome": "DROP; MA-1A GPU signal No-Go. vs w14_full: dev_2_3 m6_sub1_calibrated +0.001245 [+0.000123,+0.004627] (pass), H_top1 +0.000806 (pass); Enveda+TIMS Joint noref -0.001277 [-0.006338,+0.002891], twins +0.000439 [-0.002707,+0.003545] (fail); 1 TIMS Bench Cond A regression in noref (ev-24df19549f14a8ca 1.0 -> 0.5); judge noref DROP, twins KEEP. Cond B gains off the anchor sets (dev04 all +0.003154 [+0.001648,+0.004747]). Live wiring stays default OFF and bit-exact, and rejects extra W13-C1 checkpoints. 0 CU, 0 CASMI or sealed_1_3 reads. Guard v1 of the full nested run let pandas load the external_check rows of the dev answers, population and spectra files before they were dropped by id (no number uses them); guard v2 fixes this, and the six judge records rerun under it are byte-identical.",
+  "metrics": {
+    "dev23_vs_w14_full_default_delta": 0.0014033369408369316,
+    "dev23_vs_w14_full_default_ci": [
+      0.00018755390883944218,
+      0.004935008398320545
+    ],
+    "dev23_vs_w14_full_m6_joint_delta": 0.0012188921672077711,
+    "dev23_vs_w14_full_m6_joint_ci": [
+      0.00010962638022084367,
+      0.004597129270726243
+    ],
+    "dev23_vs_w14_full_m6_sub1_calibrated_delta": 0.001245477637986994,
+    "dev23_vs_w14_full_m6_sub1_calibrated_ci": [
+      0.00012301065495857468,
+      0.004627055676032845
+    ],
+    "dev23_vs_w14_full_h_top1_delta": 0.0008064516129032257,
+    "dev23_vs_0492_m6_sub1_calibrated_delta": 0.00736504806085532,
+    "dev23_vs_0492_m6_sub1_calibrated_ci": [
+      0.003303415003334635,
+      0.019159804761821202
+    ],
+    "dev04_noref_enveda_tims_joint_vs_w14_full_delta": -0.00127745748995749,
+    "dev04_noref_enveda_tims_joint_vs_w14_full_ci": [
+      -0.006337914692289693,
+      0.0028909125277875266
+    ],
+    "dev04_twins_enveda_tims_joint_vs_w14_full_delta": 0.0004387587262587263,
+    "dev04_twins_enveda_tims_joint_vs_w14_full_ci": [
+      -0.002707429422116922,
+      0.0035447916788541767
+    ],
+    "dev04_noref_enveda_tims_joint_vs_0492_delta": 0.04437515553250847,
+    "dev04_noref_enveda_tims_joint_vs_0492_ci": [
+      0.033242182647428974,
+      0.05620925160445013
+    ],
+    "dev04_noref_enveda_tims_cond_a_regressions": 1,
+    "dev04_twins_enveda_tims_cond_a_regressions": 0,
+    "dev04_noref_all_cond_b_vs_w14_full_delta": 0.003153812944899255,
+    "dev04_noref_all_cond_b_vs_w14_full_ci": [
+      0.0016482871559593314,
+      0.004746599060945479
+    ],
+    "dev04_noref_public_np_joint_vs_w14_full_delta": 0.0016324210720302743,
+    "dev04_noref_judge_vs_w14_full": "DROP",
+    "dev04_twins_judge_vs_w14_full": "KEEP",
+    "reach_rows_scored": 160511,
+    "vouched_rows_max_abs_h2_diff_vs_t07": 1.233816146850586e-05,
+    "compute_units": 0.0,
+    "casmi_files_read": 0,
+    "sealed_1_3_read": false,
+    "external_check_read": true,
+    "external_check_rows_dropped_before_use": true,
+    "judge_records_identical_under_guard_v2": true
+  },
+  "notes": "Graveyard line appended to pipeline/docs/graveyard.jsonl on this branch. Read-lock correction: README section Evaluation lock and read guards. Cache build/w15_ma0c_reach_w13c1/reach_w13c1_scores.parquet sha256 a9ec6206a0a40983d9f848cadb7d7a74b959853082a1e9ab3a34fbfd1f4d08c7 (8,212,566 bytes) is outside git."
+}

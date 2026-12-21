@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "name": "competition-judge-panels",
+  "target": "judge",
+  "stages": {
+    "enroll": {
+      "producer": "labtools.stages.competition:enroll",
+      "inputs": {
+        "selection": {
+          "file": "suites/competition-natural-products-smoke-v1.json",
+          "contract": "competition-selection/v1"
+        },
+        "raw_source": {
+          "file": "data/competition/train.parquet",
+          "contract": "raw-spectra-source/v1"
+        },
+        "answers": {
+          "file": "build/benchmark/tier1_answers.parquet",
+          "contract": "answer-metadata/v1"
+        },
+        "metadata": {
+          "file": "build/benchmark/tier1_meta.parquet",
+          "contract": "spectrum-provenance/v1"
+        },
+        "exclude_ids": {
+          "file": "benchmark/frozen/final_slice_t1.txt",
+          "contract": "molecule-ids/v1"
+        }
+      },
+      "outputs": {
+        "enrollment": {
+          "path": "enrollment.json",
+          "contract": "competition-enrollment/v1"
+        }
+      },
+      "code": [
+        "benchmark/competition",
+        "predict",
+        "ranker",
+        "pool",
+        "clean"
+      ]
+    },
+    "panel": {
+      "producer": "labtools.stages.competition:panel",
+      "inputs": {
+        "enrollment": {
+          "stage": "enroll",
+          "output": "enrollment",
+          "contract": "competition-enrollment/v1"
+        },
+        "raw_source": {
+          "file": "data/competition/train.parquet",
+          "contract": "raw-spectra-source/v1"
+        },
+        "library": {
+          "file": "build/clean/combined.parquet",
+          "contract": "spectral-library/v1"
+        },
+        "pool": {
+          "file": "build/pool/pool.parquet",
+          "contract": "structure-pool/v1"
+        },
+        "alias_map": {
+          "file": "benchmark/frozen/alias_keys_t1.json",
+          "contract": "identity-aliases/v1"
+        },
+        "exclude_ids": {
+          "file": "benchmark/frozen/final_slice_t1.txt",
+          "contract": "molecule-ids/v1"
+        }
+      },
+      "parameters": {
+        "scope": {
+          "library_sources": [
+            "enveda-np-examples"
+          ],
+          "pool_window_ppm": 25
+        }
+      },
+      "outputs": {
+        "serving": {
+          "path": "serving",
+          "contract": "competition-serving/v1"
+        },
+        "judge": {
+          "path": "judge",
+          "contract": "competition-judge/v1"
+        }
+      },
+      "code": [
+        "benchmark/competition",
+        "predict",
+        "ranker",
+        "pool",
+        "clean"
+      ]
+    },
+    "baseline": {
+      "producer": "labtools.stages.competition:predict",
+      "inputs": {
+        "serving": {
+          "stage": "panel",
+          "output": "serving",
+          "contract": "competition-serving/v1"
+        },
+        "merge_params": {
+          "file": "predict/merge_params.json",
+          "contract": "merge-parameters/v1"
+        },
+        "checkpoint": {
+          "file": "build/ranker/checkpoints/final/best.pt",
+          "contract": "ranker-checkpoint/v1"
+        },
+        "glacier": {
+          "file": "build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt",
+          "contract": "glacier-checkpoint/v1"
+        }
+      },
+      "parameters": {
+        "method": "merge_rerank_combined3_regroup_top300_poolstruct",
+        "processes": 4,
+        "threads": 4
+      },
+      "outputs": {
+        "prediction": {
+          "path": "prediction",
+          "contract": "competition-prediction/v1"
+        }
+      },
+      "code": [
+        "benchmark/competition",
+        "predict",
+        "ranker",
+        "pool",
+        "clean"
+      ]
+    },
+    "candidate": {
+      "producer": "labtools.stages.competition:predict",
+      "inputs": {
+        "serving": {
+          "stage": "panel",
+          "output": "serving",
+          "contract": "competition-serving/v1"
+        },
+        "merge_params": {
+          "file": "predict/merge_params.json",
+          "contract": "merge-parameters/v1"
+        },
+        "checkpoint": {
+          "file": "build/ranker/checkpoints/final/best.pt",
+          "contract": "ranker-checkpoint/v1"
+        },
+        "glacier": {
+          "file": "build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt",
+          "contract": "glacier-checkpoint/v1"
+        }
+      },
+      "parameters": {
+        "method": "merge_rerank_combined3_regroup_top300_poolstruct_class3_c3",
+        "processes": 4,
+        "threads": 4
+      },
+      "outputs": {
+        "prediction": {
+          "path": "prediction",
+          "contract": "competition-prediction/v1"
+        }
+      },
+      "code": [
+        "benchmark/competition",
+        "predict",
+        "ranker",
+        "pool",
+        "clean"
+      ]
+    },
+    "judge": {
+      "producer": "labtools.stages.competition:judge",
+      "inputs": {
+        "judge": {
+          "stage": "panel",
+          "output": "judge",
+          "contract": "competition-judge/v1"
+        },
+        "baseline": {
+          "stage": "baseline",
+          "output": "prediction",
+          "contract": "competition-prediction/v1"
+        },
+        "candidate": {
+          "stage": "candidate",
+          "output": "prediction",
+          "contract": "competition-prediction/v1"
+        }
+      },
+      "parameters": {
+        "bootstrap": 2000,
+        "seed": 0
+      },
+      "outputs": {
+        "evaluation": {
+          "path": "evaluation",
+          "contract": "competition-evaluation/v1"
+        }
+      },
+      "code": [
+        "benchmark/competition",
+        "predict",
+        "ranker",
+        "pool",
+        "clean"
+      ]
+    }
+  }
+}

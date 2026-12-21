@@ -1,0 +1,293 @@
+{
+ "experiment": "pc-isoweights",
+ "what": "quick screen of per-molecule training weights (2.0 on isomer-crowded tier-2 lists) against the shared base arm",
+ "base_arm": "/home/dean/mass-spec/build/quickscreen/base",
+ "candidate_fit": "build/quickscreen/isoweights (deleted tables after the record)",
+ "settings": {
+  "rounds": 720,
+  "threads": 8,
+  "seed": 0,
+  "molecule_weights": {
+   "file": "build/pc_isoweights/weights.parquet",
+   "max": 2.0,
+   "min": 1.0,
+   "molecules_named": 699,
+   "sha256": "7af4540ea3cad85d2524bb0a96c4df2025673d35a6b0391b8f01e5297eb0d2e6"
+  }
+ },
+ "weights": {
+  "training_molecules": 699,
+  "weight_2": 588,
+  "weight_1": 111,
+  "molecules_without_answer_row": 23,
+  "share_of_training_weight_molecule_level": 0.9138,
+  "isomers_top10_histogram": {
+   "0": 40,
+   "1": 20,
+   "2": 13,
+   "3": 18,
+   "4": 20,
+   "5": 25,
+   "6": 29,
+   "7": 32,
+   "8": 51,
+   "9": 354,
+   "10": 97
+  },
+  "rule": "weight 2.0 if >= 5 non-answer candidates of the answer's composition with s4_rank <= 10 in the class2 ordinary list, else 1.0"
+ },
+ "groups": {
+  "class1_refs": {
+   "base_mrr": 0.9068,
+   "better": 15,
+   "candidate_mrr": 0.91,
+   "ci95": [
+    -0.0034,
+    0.0105
+   ],
+   "delta": 0.0032,
+   "n": 485,
+   "worse": 15
+  },
+  "class2_A": {
+   "base_mrr": 0.8364,
+   "better": 18,
+   "candidate_mrr": 0.8412,
+   "ci95": [
+    -0.0063,
+    0.0162
+   ],
+   "delta": 0.0048,
+   "n": 379,
+   "worse": 23
+  },
+  "class2_B": {
+   "base_mrr": 0.7556,
+   "better": 12,
+   "candidate_mrr": 0.7451,
+   "ci95": [
+    -0.0269,
+    0.0055
+   ],
+   "delta": -0.0105,
+   "n": 230,
+   "worse": 19
+  },
+  "regrouped_kept": {
+   "base_mrr": 0.5868,
+   "better": 16,
+   "candidate_mrr": 0.5791,
+   "ci95": [
+    -0.0232,
+    0.0073
+   ],
+   "delta": -0.0077,
+   "n": 230,
+   "worse": 24
+  },
+  "regrouped_resampled": {
+   "base_mrr": 0.5602,
+   "better": 20,
+   "candidate_mrr": 0.5595,
+   "ci95": [
+    -0.0149,
+    0.0122
+   ],
+   "delta": -0.0007,
+   "n": 230,
+   "worse": 18
+  }
+ },
+ "expected_board_mean": {
+  "0": {
+   "ci95": [
+    -0.0016,
+    0.006
+   ],
+   "delta": 0.0019
+  },
+  "0.1": {
+   "ci95": [
+    -0.0022,
+    0.0061
+   ],
+   "delta": 0.0015
+  },
+  "0.2": {
+   "ci95": [
+    -0.0033,
+    0.0063
+   ],
+   "delta": 0.0011
+  },
+  "0.3": {
+   "ci95": [
+    -0.0047,
+    0.0067
+   ],
+   "delta": 0.0007
+  }
+ },
+ "test_like": {
+  "board": {
+   "ci95": [
+    -0.0086,
+    0.009
+   ],
+   "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+   "delta": 0.0001
+  },
+  "class2_A_refs0": {
+   "base_mrr": 0.6505,
+   "better": 4,
+   "candidate_mrr": 0.648,
+   "ci95": [
+    -0.0336,
+    0.0247
+   ],
+   "delta": -0.0026,
+   "n": 51,
+   "worse": 5
+  },
+  "class2_B_refs0": {
+   "base_mrr": 0.6157,
+   "better": 6,
+   "candidate_mrr": 0.5965,
+   "ci95": [
+    -0.0518,
+    0.0092
+   ],
+   "delta": -0.0192,
+   "n": 78,
+   "worse": 7
+  },
+  "regrouped_kept_refs0": {
+   "base_mrr": 0.4032,
+   "better": 4,
+   "candidate_mrr": 0.4024,
+   "ci95": [
+    -0.0128,
+    0.0153
+   ],
+   "delta": -0.0008,
+   "n": 78,
+   "worse": 8
+  },
+  "regrouped_resampled_refs0": {
+   "base_mrr": 0.3862,
+   "better": 7,
+   "candidate_mrr": 0.3904,
+   "ci95": [
+    -0.0088,
+    0.0201
+   ],
+   "delta": 0.0042,
+   "n": 78,
+   "worse": 6
+  }
+ },
+ "public_compare_groups": {
+  "both 1st": {
+   "n": 328,
+   "base_mrr": 0.9934,
+   "candidate_mrr": 0.9893,
+   "delta": -0.0041,
+   "ci95": [
+    -0.0122,
+    0.0046
+   ],
+   "better": 2,
+   "worse": 5,
+   "base_first": 324,
+   "candidate_first": 321
+  },
+  "neither 1st": {
+   "n": 106,
+   "base_mrr": 0.2899,
+   "candidate_mrr": 0.271,
+   "delta": -0.019,
+   "ci95": [
+    -0.0426,
+    0.0068
+   ],
+   "better": 12,
+   "worse": 24,
+   "base_first": 5,
+   "candidate_first": 4
+  },
+  "ours 1st only": {
+   "n": 123,
+   "base_mrr": 0.9424,
+   "candidate_mrr": 0.9607,
+   "delta": 0.0183,
+   "ci95": [
+    -0.0122,
+    0.0481
+   ],
+   "better": 10,
+   "worse": 4,
+   "base_first": 110,
+   "candidate_first": 114
+  },
+  "theirs 1st only": {
+   "n": 52,
+   "base_mrr": 0.352,
+   "candidate_mrr": 0.3615,
+   "delta": 0.0095,
+   "ci95": [
+    -0.0207,
+    0.0441
+   ],
+   "better": 6,
+   "worse": 9,
+   "base_first": 2,
+   "candidate_first": 4
+  },
+  "refs 0 (all groups)": {
+   "n": 129,
+   "base_mrr": 0.6295,
+   "candidate_mrr": 0.6168,
+   "delta": -0.0127,
+   "ci95": [
+    -0.0363,
+    0.0092
+   ],
+   "better": 10,
+   "worse": 12,
+   "base_first": 69,
+   "candidate_first": 66
+  }
+ },
+ "control": {
+  "file": "/home/dean/mass-spec/build/quickscreen/null_random_r720/screen.md",
+  "test_like": {
+   "delta": 0.0029,
+   "ci95": [
+    -0.0074,
+    0.0136
+   ]
+  },
+  "expected_board_p2B_0.1": {
+   "delta": 0.0022,
+   "ci95": [
+    -0.0008,
+    0.0056
+   ]
+  }
+ },
+ "seed_floor": {
+  "source": "results/gap/bag/README.md",
+  "group": 0.017,
+  "refs0_subset": 0.032,
+  "expected_board": 0.0013,
+  "test_like": 0.003
+ },
+ "files": [
+  "counts.json",
+  "fit.json",
+  "screen.json",
+  "screen.md",
+  "groups.json",
+  "candidate.md"
+ ]
+}

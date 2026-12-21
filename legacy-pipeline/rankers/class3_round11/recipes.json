@@ -1,0 +1,93 @@
+{
+  "conjugate_exchange": {
+    "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_conjugate_exchange",
+    "base": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+    "class3": {
+      "model": "class3/channel_c3.json",
+      "slots": [
+        2,
+        5,
+        10
+      ],
+      "threshold": 0.02,
+      "gate_library": false,
+      "relatives": 20,
+      "max_candidates": 300,
+      "pairs": true,
+      "edit_combinations": "conjugate_exchange"
+    }
+  },
+  "mass_exchange": {
+    "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_exchange",
+    "base": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+    "class3": {
+      "model": "class3/channel_c3.json",
+      "slots": [
+        2,
+        5,
+        10
+      ],
+      "threshold": 0.02,
+      "gate_library": false,
+      "relatives": 20,
+      "max_candidates": 300,
+      "pairs": true,
+      "relative_selection": "mass_feasible",
+      "edit_combinations": "conjugate_exchange"
+    }
+  },
+  "mass_backfill": {
+    "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_backfill",
+    "base": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+    "class3": {
+      "model": "class3/channel_c3.json",
+      "slots": [
+        2,
+        5,
+        10
+      ],
+      "threshold": 0.02,
+      "gate_library": false,
+      "relatives": 20,
+      "max_candidates": 300,
+      "pairs": true,
+      "relative_selection": "mass_feasible_if_empty"
+    }
+  },
+  "mass_exchange_backfill": {
+    "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_exchange_backfill",
+    "base": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+    "class3": {
+      "model": "class3/channel_c3.json",
+      "slots": [
+        2,
+        5,
+        10
+      ],
+      "threshold": 0.02,
+      "gate_library": false,
+      "relatives": 20,
+      "max_candidates": 300,
+      "pairs": true,
+      "relative_selection": "mass_feasible_if_empty",
+      "edit_combinations": "conjugate_exchange"
+    }
+  },
+  "mass_exchange_single": {
+    "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_exchange_single",
+    "base": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+    "class3": {
+      "model": "class3/channel_c3.json",
+      "slots": [
+        2
+      ],
+      "threshold": 0.02,
+      "gate_library": false,
+      "relatives": 20,
+      "max_candidates": 300,
+      "pairs": true,
+      "relative_selection": "mass_feasible",
+      "edit_combinations": "conjugate_exchange"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "c3_placer_live/v1",
+ "description": "Submission #1 two-hop candidate: W16 Big 1C C3Placer, p2_twohop v2 checkpoint (policy grid v2, nested OOF m6_sub1 +0.0178, held-out H_top1 0), rank23_strict deployment policy from the checkpoint (slot 1 never moves); one-hop Reach rows plus live condition-symmetric two-hop rows (MA-1A pre-ranks the two-hop rows only).",
+ "checkpoint": "$INPUTS/w16_c3_sub1_live/c3_placer_gpu_p2_twohop_v2.pt",
+ "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+ "policy": {
+  "from_checkpoint": "rank23_strict",
+  "mode": "rank23_strict",
+  "theta": 0.2,
+  "gamma": 1.5,
+  "kmax_top": 2,
+  "admit_gate": 0.0
+ },
+ "episode": {
+  "m_reach": 12,
+  "m_other": 12,
+  "n_known": 5,
+  "reach_order": "sp_neural"
+ },
+ "generators": {
+  "twohop": {
+   "enabled": true,
+   "h2_checkpoint_file": "$INPUTS/w15_ma1a_joint_rxn/w15_ma1a_joint_rxn_ema.pt",
+   "top_k": 25,
+   "formula_weight": 2.0887,
+   "n_parents": 25,
+   "top_keep": 100,
+   "workers": 4
+  }
+ },
+ "anacross": true,
+ "w13c1": true,
+ "fail_open": true
+}

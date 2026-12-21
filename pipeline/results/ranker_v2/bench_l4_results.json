@@ -1,0 +1,509 @@
+{
+  "hardware": {
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu_name": "NVIDIA L4",
+    "vram_total_gb": 22.03,
+    "cpu_count": 12
+  },
+  "median_peaks": 35.0,
+  "sdpa_probe": {
+    "bias_grad=False_aligned=False": {
+      "mem_efficient": "ok",
+      "cudnn": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "flash": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "math": "ok"
+    },
+    "bias_grad=False_aligned=True": {
+      "mem_efficient": "ok",
+      "cudnn": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "flash": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "math": "ok"
+    },
+    "bias_grad=True_aligned=False": {
+      "mem_efficient": "ok",
+      "cudnn": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "flash": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "math": "ok"
+    },
+    "bias_grad=True_aligned=True": {
+      "mem_efficient": "ok",
+      "cudnn": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "flash": "no (RuntimeError: No available kernel. Aborting execution.)",
+      "math": "ok"
+    }
+  },
+  "parity": {
+    "baseline_bf16_eager": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999969,
+        "cosine_min": 0.999924,
+        "cosine_p01": 0.999935,
+        "max_abs_diff": 0.002305,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 1.0,
+        "cosine_min": 1.0,
+        "cosine_p01": 1.0,
+        "max_abs_diff": 0.0,
+        "has_nan": false
+      }
+    },
+    "sparse_tf32_eager": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999969,
+        "cosine_min": 0.999918,
+        "cosine_p01": 0.999933,
+        "max_abs_diff": 0.00229,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 0.999977,
+        "cosine_min": 0.999945,
+        "cosine_p01": 0.999959,
+        "max_abs_diff": 0.002695,
+        "has_nan": false
+      }
+    },
+    "sparse_tf32_sdpa": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999971,
+        "cosine_min": 0.999911,
+        "cosine_p01": 0.999933,
+        "max_abs_diff": 0.002428,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 0.999976,
+        "cosine_min": 0.999951,
+        "cosine_p01": 0.999956,
+        "max_abs_diff": 0.003097,
+        "has_nan": false
+      }
+    },
+    "sparse_tail_tf32_sdpa": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999971,
+        "cosine_min": 0.999911,
+        "cosine_p01": 0.999933,
+        "max_abs_diff": 0.002428,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 0.999976,
+        "cosine_min": 0.999951,
+        "cosine_p01": 0.999956,
+        "max_abs_diff": 0.003097,
+        "has_nan": false
+      }
+    },
+    "sparse_bf16ff_sdpa": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999969,
+        "cosine_min": 0.999921,
+        "cosine_p01": 0.999938,
+        "max_abs_diff": 0.002291,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 0.999973,
+        "cosine_min": 0.999947,
+        "cosine_p01": 0.999948,
+        "max_abs_diff": 0.002696,
+        "has_nan": false
+      }
+    },
+    "sparse_tf32_sdpa_compile": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999978,
+        "cosine_min": 0.999931,
+        "cosine_p01": 0.99995,
+        "max_abs_diff": 0.001703,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 0.999978,
+        "cosine_min": 0.999953,
+        "cosine_p01": 0.999957,
+        "max_abs_diff": 0.002351,
+        "has_nan": false
+      }
+    },
+    "sparse_bf16ff_sdpa_compile": {
+      "vs_strict_fp32": {
+        "cosine_mean": 0.999977,
+        "cosine_min": 0.999931,
+        "cosine_p01": 0.999945,
+        "max_abs_diff": 0.001794,
+        "has_nan": false
+      },
+      "vs_baseline_bf16": {
+        "cosine_mean": 0.999976,
+        "cosine_min": 0.999938,
+        "cosine_p01": 0.99995,
+        "max_abs_diff": 0.00225,
+        "has_nan": false
+      }
+    }
+  },
+  "bf16_ff_passes_parity_gate": true,
+  "normal_b256": [
+    {
+      "name": "A_baseline_eager",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.6574,
+      "samples_per_sec": 389.4,
+      "warmup_s": 6.69,
+      "peak_vram_gb": 12.05,
+      "stage_ms_per_step": {
+        "data_wait": 6.17,
+        "h2d": 1.28,
+        "front_end": 60.69,
+        "transformer": 197.75,
+        "struct_enc": 0.47,
+        "neg_enc": 0.0,
+        "loss": 0.08,
+        "backward": 367.45,
+        "opt_step": 23.21
+      }
+    },
+    {
+      "name": "B1_tf32_sparse_fe",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.6022,
+      "samples_per_sec": 425.1,
+      "warmup_s": 5.99,
+      "peak_vram_gb": 11.28
+    },
+    {
+      "name": "B2_tf32_sparse_fe_tail",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.5987,
+      "samples_per_sec": 427.6,
+      "warmup_s": 5.95,
+      "peak_vram_gb": 11.06
+    },
+    {
+      "name": "B3_bf16ff_sparse_fe",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.6023,
+      "samples_per_sec": 425.0,
+      "warmup_s": 5.99,
+      "peak_vram_gb": 10.88
+    },
+    {
+      "name": "C1_plus_sdpa_unaligned",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.5542,
+      "samples_per_sec": 461.9,
+      "warmup_s": 5.5,
+      "peak_vram_gb": 10.63
+    },
+    {
+      "name": "C2_plus_sdpa_aligned",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.5588,
+      "samples_per_sec": 458.1,
+      "warmup_s": 5.54,
+      "peak_vram_gb": 10.6
+    },
+    {
+      "name": "D_plus_fused_prefetch_defer",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.5464,
+      "samples_per_sec": 468.5,
+      "warmup_s": 5.44,
+      "peak_vram_gb": 10.6
+    },
+    {
+      "name": "E1_plus_compile_tf32ff",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.4514,
+      "samples_per_sec": 567.1,
+      "warmup_s": 48.12,
+      "peak_vram_gb": 9.24,
+      "dynamo_after_warmup": {
+        "frames_total": 3,
+        "frames_ok": 3,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 3,
+        "frames_ok": 3,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0,
+      "stage_ms_per_step": {
+        "data_wait": -8.31,
+        "h2d": 0.73,
+        "front_end": 25.85,
+        "transformer": 136.27,
+        "struct_enc": 0.5,
+        "neg_enc": 0.0,
+        "loss": 0.08,
+        "backward": 274.6,
+        "opt_step": 12.82
+      }
+    },
+    {
+      "name": "E2_plus_compile_bf16ff",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.4372,
+      "samples_per_sec": 585.6,
+      "warmup_s": 16.56,
+      "peak_vram_gb": 8.85,
+      "dynamo_after_warmup": {
+        "frames_total": 5,
+        "frames_ok": 5,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 5,
+        "frames_ok": 5,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0,
+      "stage_ms_per_step": {
+        "data_wait": -8.1,
+        "h2d": 0.73,
+        "front_end": 22.96,
+        "transformer": 135.79,
+        "struct_enc": 0.49,
+        "neg_enc": 0.0,
+        "loss": 0.07,
+        "backward": 263.74,
+        "opt_step": 12.83
+      }
+    },
+    {
+      "name": "E3_plus_compile_bf16ff_tail",
+      "batch_size": 256,
+      "curriculum": false,
+      "s_per_step": 0.4318,
+      "samples_per_sec": 592.8,
+      "warmup_s": 16.42,
+      "peak_vram_gb": 8.58,
+      "dynamo_after_warmup": {
+        "frames_total": 7,
+        "frames_ok": 7,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 7,
+        "frames_ok": 7,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0
+    }
+  ],
+  "curriculum_k16_b256": [
+    {
+      "name": "A_baseline_eager",
+      "batch_size": 256,
+      "curriculum": true,
+      "s_per_step": 0.7124,
+      "samples_per_sec": 359.3,
+      "warmup_s": 7.09,
+      "peak_vram_gb": 12.12,
+      "stage_ms_per_step": {
+        "data_wait": 21.7,
+        "h2d": 11.89,
+        "front_end": 61.73,
+        "transformer": 206.83,
+        "struct_enc": 0.48,
+        "neg_enc": 1.55,
+        "loss": 0.31,
+        "backward": 384.32,
+        "opt_step": 23.27
+      }
+    },
+    {
+      "name": "D_plus_fused_prefetch_defer",
+      "batch_size": 256,
+      "curriculum": true,
+      "s_per_step": 0.5519,
+      "samples_per_sec": 463.8,
+      "warmup_s": 5.53,
+      "peak_vram_gb": 10.67
+    },
+    {
+      "name": "E1_plus_compile_tf32ff",
+      "batch_size": 256,
+      "curriculum": true,
+      "s_per_step": 0.4654,
+      "samples_per_sec": 550.1,
+      "warmup_s": 16.81,
+      "peak_vram_gb": 9.31,
+      "dynamo_after_warmup": {
+        "frames_total": 9,
+        "frames_ok": 9,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 9,
+        "frames_ok": 9,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0,
+      "stage_ms_per_step": {
+        "data_wait": -8.46,
+        "h2d": 4.77,
+        "front_end": 25.07,
+        "transformer": 138.83,
+        "struct_enc": 0.5,
+        "neg_enc": 2.16,
+        "loss": 0.23,
+        "backward": 280.35,
+        "opt_step": 12.82
+      }
+    },
+    {
+      "name": "E2_plus_compile_bf16ff",
+      "batch_size": 256,
+      "curriculum": true,
+      "s_per_step": 0.4477,
+      "samples_per_sec": 571.8,
+      "warmup_s": 16.68,
+      "peak_vram_gb": 8.91,
+      "dynamo_after_warmup": {
+        "frames_total": 11,
+        "frames_ok": 11,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 11,
+        "frames_ok": 11,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0,
+      "stage_ms_per_step": {
+        "data_wait": -8.2,
+        "h2d": 4.82,
+        "front_end": 22.43,
+        "transformer": 135.64,
+        "struct_enc": 0.5,
+        "neg_enc": 2.15,
+        "loss": 0.23,
+        "backward": 268.52,
+        "opt_step": 12.84
+      }
+    },
+    {
+      "name": "E3_plus_compile_bf16ff_tail",
+      "batch_size": 256,
+      "curriculum": true,
+      "s_per_step": 0.4397,
+      "samples_per_sec": 582.3,
+      "warmup_s": 16.55,
+      "peak_vram_gb": 8.7,
+      "dynamo_after_warmup": {
+        "frames_total": 13,
+        "frames_ok": 13,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 13,
+        "frames_ok": 13,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0
+    }
+  ],
+  "bonus_b512": {
+    "normal": {
+      "name": "F_b512_normal",
+      "batch_size": 512,
+      "curriculum": false,
+      "s_per_step": 0.862,
+      "samples_per_sec": 594.0,
+      "warmup_s": 20.8,
+      "peak_vram_gb": 15.61,
+      "dynamo_after_warmup": {
+        "frames_total": 15,
+        "frames_ok": 15,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 15,
+        "frames_ok": 15,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0
+    },
+    "curriculum_k16": {
+      "name": "F_b512_curriculum_k16",
+      "batch_size": 512,
+      "curriculum": true,
+      "s_per_step": 0.8838,
+      "samples_per_sec": 579.3,
+      "warmup_s": 21.0,
+      "peak_vram_gb": 15.83,
+      "dynamo_after_warmup": {
+        "frames_total": 17,
+        "frames_ok": 17,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "dynamo_after_timed": {
+        "frames_total": 17,
+        "frames_ok": 17,
+        "graph_breaks": 0,
+        "recompiles": 0
+      },
+      "timed_new_frames": 0,
+      "timed_new_recompiles": 0
+    }
+  },
+  "warmup_transition_compile": {
+    "ok": true,
+    "losses": [
+      5.6722,
+      1.6907,
+      1.2138,
+      0.5096
+    ],
+    "total_frames_across_frozen_all_eval_and_partial": 22,
+    "graph_breaks": 0,
+    "clean_state_dict": true
+  },
+  "elapsed_s": 1236.0,
+  "colab_cu": {
+    "before": 2297.77,
+    "after": 2295.09,
+    "account_delta_cu": 2.68,
+    "vm_wall_s": 1285.7,
+    "vm_l4_cu_est": 0.832,
+    "session": "e2fast-46559"
+  }
+}

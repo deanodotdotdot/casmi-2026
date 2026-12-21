@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<script>
+  try { const t = localStorage.getItem("qd-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Query dashboard</div>
+  <div class="top-set" id="top-set"></div>
+  <div class="top-right">
+    <span class="hint">↑ ↓ guesses · [ ] queries</span>
+    <button id="theme" class="btn ghost" type="button" title="Switch between the system theme, light and dark">Theme: system</button>
+  </div>
+</header>
+
+<main class="cols">
+  <!-- left: the queries -->
+  <section class="col col-left" aria-label="Queries">
+    <div class="pane-head">
+      <label class="field">
+        <span class="field-label">Dataset</span>
+        <select id="dataset"></select>
+      </label>
+      <label class="field">
+        <span class="field-label">Search</span>
+        <input id="search" type="search" placeholder="Molecule ID, key or formula" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="field">
+        <span class="field-label">Answer's place</span>
+        <div class="chips" id="status-chips"></div>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Fold</span>
+          <select id="fold">
+            <option value="all">All folds</option>
+            <option value="dev">Development (0 to 4)</option>
+            <option value="ext">External check</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Ranker and answer</span>
+          <select id="trained">
+            <option value="all">All</option>
+            <option value="never">Never saw it</option>
+            <option value="trained">Trained on it</option>
+          </select>
+        </label>
+      </div>
+      <div class="count" id="query-count"></div>
+    </div>
+    <div class="scroll">
+      <table class="qtable" id="qtable">
+        <thead><tr>
+          <th data-sort="molecule_id">Query</th>
+          <th data-sort="place" class="num">Place</th>
+          <th data-sort="answer_formula">Formula</th>
+          <th data-sort="exact_mass" class="num">Mass</th>
+          <th data-sort="n_candidates" class="num">Cands</th>
+          <th data-sort="answer_gap" class="num" title="The answer's score less the query's highest score">Gap</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- middle: the guesses -->
+  <section class="col col-mid" aria-label="Guesses">
+    <div class="scroll" id="mid-scroll">
+      <div id="query-head" class="query-head"><p class="empty">Choose a query on the left.</p></div>
+      <div id="legend" class="legend"></div>
+      <table class="gtable" id="gtable">
+        <thead><tr>
+          <th class="num">#</th>
+          <th>Structure</th>
+          <th>Guess</th>
+          <th class="num" title="The library cosine: the mean, over the query spectra, of the best match among the candidate's reference spectra, with the query's own spectra hidden. At 0.7 or more the candidate is promoted: it goes first, ordered by this cosine.">Library</th>
+          <th class="num" title="The combined score">Score</th>
+          <th class="num" title="The score less the query's highest score">Gap</th>
+          <th class="num" title="exp(score) over the sum over the query's first 100 candidates">Share</th>
+          <th>Score terms</th>
+          <th>Seen before</th>
+          <th class="num" title="Tanimoto similarity to the answer (Morgan, radius 2, 2,048 bits)">To answer</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- right: the selected guess -->
+  <section class="col col-right" aria-label="Selected guess">
+    <div class="scroll" id="detail"><p class="empty">Choose a guess.</p></div>
+  </section>
+</main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="/vendor/plotly.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

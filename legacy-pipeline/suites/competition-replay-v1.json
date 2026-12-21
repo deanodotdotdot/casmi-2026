@@ -1,0 +1,122 @@
+{
+  "contract": "competition-replay-registry/v1",
+  "entries": [
+    {
+      "id": "library",
+      "evidence": [
+        "results/benchmark/cosine_library_t1_class1.scores.json",
+        "results/benchmark/cosine_library_t1_class2.scores.json"
+      ],
+      "selection_reason": "Historical exact cosine library baseline; no invented matched pre-change library predictions.",
+      "comparability": "summary-only; original library intervention baseline not reconstructed"
+    },
+    {
+      "id": "router",
+      "evidence": [
+        "results/benchmark/router_t1_class1.scores.json",
+        "results/benchmark/router_t1_class2.scores.json"
+      ],
+      "candidate": "router",
+      "baseline": "cosine_padded",
+      "ranked_lists": {
+        "candidate": {
+          "class1": "build/benchmark/submissions/router@poolA_t1_class1.csv",
+          "class2": "build/benchmark/submissions/router@poolA_t1_class2.csv"
+        },
+        "baseline": {
+          "class1": "build/benchmark/submissions/cosine_padded@poolA_t1_class1.csv",
+          "class2": "build/benchmark/submissions/cosine_padded@poolA_t1_class2.csv"
+        }
+      },
+      "selection_reason": "Recorded v3 router versus v2 cosine intervention.",
+      "comparability": "retained matched condition lists; legacy raw masks/lineage unknown"
+    },
+    {
+      "id": "regrouped-B",
+      "evidence": [
+        "results/rankers/regroup2/compare_combined3_regroup_keep_800_vs_combined3_plain_800.json",
+        "results/rankers/regroup2/README.md"
+      ],
+      "selection_reason": "C2 keep_800 was registered by copy per final README; compare against its 800-round control, not best cherry-picked variant.",
+      "comparability": "historical paired table summary; no matched full raw serving lists imported"
+    },
+    {
+      "id": "poolstruct",
+      "evidence": [
+        "results/rankers/poolprior/compare_s1.json",
+        "results/rankers/runs_merge_rerank_combined3_regroup_top300_merge_rerank_combined3_regroup_top300_poolstruct.json"
+      ],
+      "selection_reason": "Registered structure-prior intervention against S1.",
+      "comparability": "historical summary import; raw masks and cross-case source/family dependence not retrospectively established"
+    },
+    {
+      "id": "class3-edits",
+      "evidence": [
+        "results/rankers/class3/read_c3.json",
+        "results/rankers/class3/rule_c3.json",
+        "results/rankers/runs_merge_rerank_combined3_regroup_top300_poolstruct_class3_c3.json"
+      ],
+      "candidate": "class3_c3",
+      "baseline": "poolstruct",
+      "ranked_lists": {
+        "candidate": {
+          "class1": "build/rankers/class3/submissions/class3_c3_t1_class1.csv",
+          "class2": "build/rankers/class3/submissions/class3_c3_t1_class2.csv",
+          "class3": "build/rankers/class3/submissions/class3_c3_t1_class3.csv"
+        },
+        "baseline": {
+          "class1": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class1.csv",
+          "class2": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class2.csv",
+          "class3": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class3.csv"
+        }
+      },
+      "selection_reason": "Recorded c3 selected generator rule. Historical mixture is unnormalized v1; never treated as valid new probability mixture.",
+      "comparability": "retained list insertion/rescoring; historical model outputs, not current raw generation replay"
+    },
+    {
+      "id": "tierC",
+      "evidence": [
+        "results/rankers/tierc/read.json",
+        "results/kaggle/README.md"
+      ],
+      "candidate": "poolstruct_tierc",
+      "baseline": "poolstruct",
+      "ranked_lists": {
+        "candidate": {
+          "class1": "build/rankers/tierc/e2e/submissions/merge_rerank_combined3_regroup_top300_poolstruct_tierc@poolAB_tierc_t1_class1.csv",
+          "class2": "build/rankers/tierc/e2e/submissions/merge_rerank_combined3_regroup_top300_poolstruct_tierc@poolAB_tierc_t1_class2.csv",
+          "class3": "build/rankers/tierc/e2e/submissions/merge_rerank_combined3_regroup_top300_poolstruct_tierc@poolAB_tierc_t1_class3.csv"
+        },
+        "baseline": {
+          "class1": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class1.csv",
+          "class2": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class2.csv",
+          "class3": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class3.csv"
+        }
+      },
+      "selection_reason": "Recorded tier-C transfer probe v17 versus v16; public -0.003 unresolved at 0.03 resolution.",
+      "comparability": "retained matched lists; proxy gain is seen calibration, not independent transfer"
+    },
+    {
+      "id": "no-change",
+      "evidence": [
+        "results/rankers/tierc/read.json"
+      ],
+      "candidate": "poolstruct",
+      "baseline": "poolstruct",
+      "ranked_lists": {
+        "candidate": {
+          "class1": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class1.csv",
+          "class2": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class2.csv",
+          "class3": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class3.csv"
+        },
+        "baseline": {
+          "class1": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class1.csv",
+          "class2": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class2.csv",
+          "class3": "build/benchmark/submissions/merge_rerank_combined3_regroup_top300_poolstruct@poolAB_pp_t1_class3.csv"
+        }
+      },
+      "selection_reason": "Same retained baseline lists on both sides, mechanical null intervention.",
+      "comparability": "exact paired null; does not add fresh generalization evidence"
+    }
+  ]
+}

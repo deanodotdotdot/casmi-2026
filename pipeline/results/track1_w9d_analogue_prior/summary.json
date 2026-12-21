@@ -1,0 +1,28 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track1_w9d_analogue_prior",
+  "date_utc": "2026-12-03",
+  "branch": "exp-w9d-analogue-prior-clean",
+  "track": "track1",
+  "title": "W9-D Track 1 Order Hygiene (Ideas #49 and #50)",
+  "verdict": "DROP",
+  "hypothesis": "Masking synthetic e180 + tautomer-canonicalized Morgan FPs in AnalogueIndex, OOF t1a_v2 cutoff check (#49), and patent-spam/in_norman prior hygiene (#50) lift dev04 order on top of wave_d_s4_t1a_v2_t1c.",
+  "outcome": "No sub-idea passes an incremental natural-product dev04 order gate on top of wave_d_s4_t1a_v2_t1c (0 GPU CUs, 0 CASMI reads). 49a (e180_exclude) is INCONCLUSIVE/optional index hygiene: np_0_4 noref -0.0000, enveda_0_4 +0.0000, dev_0_4 noref +0.0006 [+0.0001, +0.0014], dev_pubchem_only +0.0027, beating matched random controls (-0.0037/-0.0023) while removing 42.39% of AnalogueIndex spectra. 49b (tautomer FP) DROP (+0.0007 [-0.0009, +0.0022] on np_0_4, ~16 ms/SMILES). 49c (OOF t1a_v2 cutoff) DROP (4/5 folds select 0.75; OOF env_tw -0.0060; fixed 0.78/0.79 fail np_hrt and env_tw). 50a (patent hygiene) DROP (global discounting harms np_0_4 -0.0031, 5/5 OOF folds pick baseline; pmid==0 is +0.0000). 50b (in_norman/drugbank removal) DROP (exact +0.0000 no-op; only 2/786,615 enveda candidates flip). 50c (npobt_before_shortlist) DIAGNOSTIC (neutral +0.0000 real dev04 recall, -0.0019 pseudo-rare).",
+  "metrics": {
+    "49a_e180_exclude_dev04_noref_vs_t1a_v2_t1c": 0.0006,
+    "49a_e180_exclude_np04_noref_vs_t1a_v2_t1c": 0.0,
+    "49a_rand_ctrl_s0_dev04_noref_vs_t1a_v2_t1c": -0.0037,
+    "49b_taut_only_np04_noref_vs_t1a_v2_t1c": 0.0007,
+    "49c_oof_np04_noref_vs_t1a_v2_t1c": 0.001,
+    "49c_oof_enveda04_twins_vs_t1a_v2_t1c": -0.006,
+    "50a_patent_w0_np04_noref_vs_t1a_v2_t1c": -0.0031,
+    "50b_drop_norman_np04_noref_vs_t1a_v2_t1c": 0.0,
+    "50c_npobt_shortlist_recall_diff_np04_real": 0.0,
+    "50c_npobt_shortlist_recall_diff_np04_pseudo_rare": -0.0019
+  },
+  "record_path": "pipeline/results/track1_w9d_analogue_prior/README.md",
+  "commit": "fbedf184",
+  "merged": false,
+  "graveyard_id": "w9d-patent-norman-prior-hygiene-03dec",
+  "notes": "Zero production files modified; 49a (e180_exclude in AnalogueIndex) available as optional pure-hygiene/42%-index-shrinkage change if coordinator approves."
+}

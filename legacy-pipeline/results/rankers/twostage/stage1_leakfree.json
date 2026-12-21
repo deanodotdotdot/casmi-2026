@@ -1,0 +1,226 @@
+{
+ "label": "leakfree",
+ "plain_twin": false,
+ "git_commit": "e4ccc51-dirty",
+ "scorers": [
+  "frag2",
+  "analogue"
+ ],
+ "features": 63,
+ "procedure": {
+  "objective": "rank:ndcg",
+  "setting": {
+   "max_depth": 4,
+   "min_child_weight": 10
+  },
+  "weighting": "2:1",
+  "variant": "A",
+  "fixed": {
+   "eta": 0.05,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "tree_method": "hist",
+   "seed": 0,
+   "nthread": 12
+  },
+  "max_rounds": 800,
+  "regrouped": {
+   "table": "build/merge/rerank_t2_retier_resample.parquet",
+   "trained": true,
+   "weight_share": 0.2,
+   "query_weight": 0.5
+  },
+  "frag2_fold_losses": {
+   "used": true,
+   "folds_are_the_loss_tables_folds": true
+  }
+ },
+ "molecules": {
+  "tier2": 3172,
+  "regrouped": 3077,
+  "tier2_clean": 699,
+  "regrouped_clean": 682
+ },
+ "rows": {
+  "tier2": 1577538,
+  "regrouped": 306383
+ },
+ "rounds": {
+  "refit": 792,
+  "folds": [
+   689,
+   782,
+   791,
+   800,
+   645
+  ],
+  "inner_metric": 0.909094,
+  "cap_reached": true
+ },
+ "export": {
+  "path": "predict/rerank_model_leakfree.json",
+  "max_abs_difference_margin_tier2": 0.0
+ },
+ "oof_margins": "build/rankers/twostage/oof_margins_leakfree.parquet",
+ "tier2_out_of_fold": {
+  "all": {
+   "n": 3172,
+   "conditions": {
+    "class1": {
+     "mrr": 0.8847,
+     "ci95": [
+      0.8754,
+      0.8942
+     ]
+    },
+    "class1_k1": {
+     "mrr": 0.802,
+     "ci95": [
+      0.7908,
+      0.8134
+     ]
+    },
+    "class1_k3": {
+     "mrr": 0.826,
+     "ci95": [
+      0.8151,
+      0.8375
+     ]
+    },
+    "class1_k10": {
+     "mrr": 0.8588,
+     "ci95": [
+      0.8483,
+      0.8696
+     ]
+    },
+    "class2": {
+     "mrr": 0.7682,
+     "ci95": [
+      0.7552,
+      0.781
+     ]
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.551,
+     "ci95": [
+      0.5447,
+      0.5573
+     ]
+    },
+    "50/30/20": {
+     "mrr": 0.6728,
+     "ci95": [
+      0.6658,
+      0.6802
+     ]
+    },
+    "20/40/40": {
+     "mrr": 0.4842,
+     "ci95": [
+      0.4781,
+      0.4905
+     ]
+    },
+    "60/40/0": {
+     "mrr": 0.8381,
+     "ci95": [
+      0.8294,
+      0.8474
+     ]
+    }
+   }
+  },
+  "clean": {
+   "n": 699,
+   "conditions": {
+    "class1": {
+     "mrr": 0.8372,
+     "ci95": [
+      0.8153,
+      0.8603
+     ]
+    },
+    "class1_k1": {
+     "mrr": 0.7717,
+     "ci95": [
+      0.7464,
+      0.7976
+     ]
+    },
+    "class1_k3": {
+     "mrr": 0.8012,
+     "ci95": [
+      0.7796,
+      0.825
+     ]
+    },
+    "class1_k10": {
+     "mrr": 0.8278,
+     "ci95": [
+      0.8056,
+      0.8512
+     ]
+    },
+    "class2": {
+     "mrr": 0.7196,
+     "ci95": [
+      0.6912,
+      0.7496
+     ]
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.5189,
+     "ci95": [
+      0.5042,
+      0.5334
+     ]
+    },
+    "50/30/20": {
+     "mrr": 0.6345,
+     "ci95": [
+      0.6179,
+      0.6509
+     ]
+    },
+    "20/40/40": {
+     "mrr": 0.4553,
+     "ci95": [
+      0.4413,
+      0.4691
+     ]
+    },
+    "60/40/0": {
+     "mrr": 0.7902,
+     "ci95": [
+      0.7696,
+      0.8107
+     ]
+    }
+   }
+  }
+ },
+ "tier2_out_of_fold_regrouped_class2": {
+  "all": {
+   "n": 3077,
+   "mrr": 0.3588,
+   "ci95": [
+    0.3461,
+    0.3719
+   ]
+  },
+  "clean": {
+   "n": 682,
+   "mrr": 0.3106,
+   "ci95": [
+    0.2817,
+    0.3382
+   ]
+  }
+ },
+ "seconds": 296.8
+}

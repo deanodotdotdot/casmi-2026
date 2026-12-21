@@ -1,0 +1,328 @@
+{
+  "schema_version": "w24a_live_smoke/v1",
+  "timestamp_utc": "2026-12-12T23:19:21Z",
+  "env": {
+    "MASS_SPEC_DISABLE_FAST_CHEM": "1"
+  },
+  "chosen_mids": {
+    "enveda_natural_products": [
+      "ev-9e90a5499f0f0c88",
+      "ev-094a8dcf313cf975"
+    ]
+  },
+  "selftest_mids": [
+    "ev-bae9a025e3b61a5f",
+    "ev-0676489579f48737"
+  ],
+  "n_jobs": 5,
+  "total_seconds": 590.83,
+  "off_parity": {
+    "all_equal": true,
+    "rows": 200,
+    "max_abs_diff": 0.0,
+    "mismatches": {}
+  },
+  "runs": {
+    "parity_main_A": {
+      "profile": "w18_0500_lse_fiora_v2",
+      "cond": "A_noref",
+      "seconds": 197.64,
+      "peak_rss_gb": 13.84
+    },
+    "parity_branch_A": {
+      "profile": "w18_0500_lse_fiora_v2",
+      "cond": "A_noref",
+      "seconds": 197.96,
+      "peak_rss_gb": 14.2
+    },
+    "armA_k1_A": {
+      "profile": "w24a_0506_libguard_mvnp_v2_ana_k1",
+      "cond": "A_noref",
+      "seconds": 258.3,
+      "peak_rss_gb": 16.05
+    },
+    "armA_calr1_B": {
+      "profile": "w24a_0506_libguard_mvnp_v2_ana_calr1",
+      "cond": "B_tier3a",
+      "seconds": 257.58,
+      "peak_rss_gb": 16.05
+    },
+    "commit_selftest_live": {
+      "profile": "w24a_0506_libguard_mvnp_v2_ana_k1",
+      "cond": "A_unhidden_selftest_libge95",
+      "seconds": 135.27,
+      "peak_rss_gb": 16.05
+    }
+  },
+  "scores": {
+    "enveda_natural_products:A_noref": {
+      "base_w18_0501": {
+        "n": 2,
+        "mrr": 0.25,
+        "hit1": 0.0,
+        "hit3": 0.5,
+        "hit25": 0.5,
+        "per_mol": {
+          "ev-9e90a5499f0f0c88": {
+            "rank": null,
+            "rr": 0.0,
+            "source": null
+          },
+          "ev-094a8dcf313cf975": {
+            "rank": 2,
+            "rr": 0.5,
+            "source": "index"
+          }
+        }
+      },
+      "armA_k1_libguard": {
+        "n": 2,
+        "mrr": 0.5,
+        "hit1": 0.0,
+        "hit3": 1.0,
+        "hit25": 1.0,
+        "per_mol": {
+          "ev-9e90a5499f0f0c88": {
+            "rank": 2,
+            "rr": 0.5,
+            "source": "mass_vnp"
+          },
+          "ev-094a8dcf313cf975": {
+            "rank": 2,
+            "rr": 0.5,
+            "source": "index"
+          }
+        }
+      },
+      "rank1_harm_count": 0
+    },
+    "enveda_natural_products:B_tier3a": {
+      "armA_calr1_libguard": {
+        "n": 2,
+        "mrr": 0.5,
+        "hit1": 0.5,
+        "hit3": 0.5,
+        "hit25": 0.5,
+        "per_mol": {
+          "ev-9e90a5499f0f0c88": {
+            "rank": 1,
+            "rr": 1.0,
+            "source": "mass_vnp"
+          },
+          "ev-094a8dcf313cf975": {
+            "rank": null,
+            "rr": 0.0,
+            "source": null
+          }
+        }
+      }
+    }
+  },
+  "mass_vnp_telemetry": {
+    "armA_k1_A": {
+      "active": true,
+      "mode": "v2_k1_ana_r2r3_t40_k25",
+      "v2_enabled": true,
+      "v2_r1a_enabled": true,
+      "allow_rank1": false,
+      "alpha_ana": 1.5,
+      "ana_veto": 0.0,
+      "k_stage2": 25,
+      "k2": 2,
+      "tau2": 4.0,
+      "k3": 1,
+      "tau3": 4.0,
+      "lib_gate": 0.8,
+      "mass_vnp_dir": "/home/dean/mass-spec/build/w20c_mass_vnp_v2",
+      "assets_sha256": {
+        "clean_parents.parquet": "e40130a19812756ca817d54bc6f6bbecc5f963168485cab7499d4703294525c2",
+        "lib_consensus.npz": "eb7b3a1ff2734d6cd5f768a0d2986a73f28012f1c518869411d2fa378b6a3d31",
+        "rxn_logodds.json": "d3110e2a4779fa3ad1d515f520eca413b8c404abc16aab45898ee9e57c937eb2",
+        "cascades_2step.json": "21513acdec9805653bba31b9c29be70d238a3805d99ca981a57093a34b260178"
+      },
+      "has_parent_tier": true,
+      "has_cascades_2step": true,
+      "fast_chem_tier1_native": false,
+      "fast_chem_available": false,
+      "stage1_chunk_size": 64,
+      "stage1_chunks": 1,
+      "molecules_total": 2,
+      "molecules_eligible": 2,
+      "molecules_lib_gated": 0,
+      "molecules_inserted": 1,
+      "total_inserted": 3,
+      "inserted_r1": 0,
+      "inserted_r2": 2,
+      "inserted_r3": 1,
+      "n_r1_swaps": 0,
+      "rank1_changed_frac": 0.0,
+      "n_mol_errors": 0,
+      "rank1_locked_verified": true,
+      "stage1_candidates_total": 9651,
+      "e1_candidates_total": 0,
+      "e3_candidates_total": 320,
+      "stage2_candidates_scored": 50,
+      "reused_models": {
+        "ens4": true,
+        "w13c1": true,
+        "glacier_pos": true,
+        "glacier_neg": true,
+        "fiora_v2": true,
+        "flare_v1": false,
+        "flare_v2": false,
+        "anacross": true
+      },
+      "stage1_s": 17.1,
+      "stage2_s": 42.32,
+      "elapsed_s": 61.3,
+      "seconds": 61.3
+    },
+    "armA_calr1_B": {
+      "active": true,
+      "mode": "v2_cal_r1_ana_r2r3_t40_k25",
+      "v2_enabled": true,
+      "v2_r1a_enabled": true,
+      "allow_rank1": true,
+      "alpha_ana": 1.25,
+      "ana_veto": 0.0,
+      "k_stage2": 25,
+      "k2": 2,
+      "tau2": 4.0,
+      "k3": 1,
+      "tau3": 4.0,
+      "lib_gate": 0.8,
+      "mass_vnp_dir": "/home/dean/mass-spec/build/w20c_mass_vnp_v2",
+      "assets_sha256": {
+        "clean_parents.parquet": "e40130a19812756ca817d54bc6f6bbecc5f963168485cab7499d4703294525c2",
+        "lib_consensus.npz": "eb7b3a1ff2734d6cd5f768a0d2986a73f28012f1c518869411d2fa378b6a3d31",
+        "rxn_logodds.json": "d3110e2a4779fa3ad1d515f520eca413b8c404abc16aab45898ee9e57c937eb2",
+        "cascades_2step.json": "21513acdec9805653bba31b9c29be70d238a3805d99ca981a57093a34b260178"
+      },
+      "has_parent_tier": true,
+      "has_cascades_2step": true,
+      "fast_chem_tier1_native": false,
+      "fast_chem_available": false,
+      "stage1_chunk_size": 64,
+      "stage1_chunks": 1,
+      "molecules_total": 2,
+      "molecules_eligible": 2,
+      "molecules_lib_gated": 0,
+      "molecules_inserted": 1,
+      "total_inserted": 3,
+      "inserted_r1": 1,
+      "inserted_r2": 1,
+      "inserted_r3": 1,
+      "n_r1_swaps": 1,
+      "rank1_changed_frac": 0.5,
+      "n_mol_errors": 0,
+      "rank1_locked_verified": false,
+      "stage1_candidates_total": 9651,
+      "e1_candidates_total": 0,
+      "e3_candidates_total": 320,
+      "stage2_candidates_scored": 50,
+      "reused_models": {
+        "ens4": true,
+        "w13c1": true,
+        "glacier_pos": true,
+        "glacier_neg": true,
+        "fiora_v2": true,
+        "flare_v1": true,
+        "flare_v2": true,
+        "anacross": true
+      },
+      "stage1_s": 18.16,
+      "stage2_s": 41.96,
+      "elapsed_s": 62.24,
+      "seconds": 62.24
+    },
+    "commit_selftest_live": {
+      "active": true,
+      "mode": "v2_k1_ana_r2r3_t40_k25",
+      "v2_enabled": true,
+      "v2_r1a_enabled": true,
+      "allow_rank1": false,
+      "alpha_ana": 1.5,
+      "ana_veto": 0.0,
+      "k_stage2": 25,
+      "k2": 2,
+      "tau2": 4.0,
+      "k3": 1,
+      "tau3": 4.0,
+      "lib_gate": 0.8,
+      "mass_vnp_dir": "/home/dean/mass-spec/build/w20c_mass_vnp_v2",
+      "assets_sha256": {
+        "clean_parents.parquet": "e40130a19812756ca817d54bc6f6bbecc5f963168485cab7499d4703294525c2",
+        "lib_consensus.npz": "eb7b3a1ff2734d6cd5f768a0d2986a73f28012f1c518869411d2fa378b6a3d31",
+        "rxn_logodds.json": "d3110e2a4779fa3ad1d515f520eca413b8c404abc16aab45898ee9e57c937eb2",
+        "cascades_2step.json": "21513acdec9805653bba31b9c29be70d238a3805d99ca981a57093a34b260178"
+      },
+      "has_parent_tier": true,
+      "has_cascades_2step": true,
+      "fast_chem_tier1_native": false,
+      "fast_chem_available": false,
+      "stage1_chunk_size": 64,
+      "stage1_chunks": 0,
+      "molecules_total": 2,
+      "molecules_eligible": 0,
+      "molecules_lib_gated": 2,
+      "molecules_inserted": 0,
+      "total_inserted": 0,
+      "inserted_r1": 0,
+      "inserted_r2": 0,
+      "inserted_r3": 0,
+      "n_r1_swaps": 0,
+      "rank1_changed_frac": 0.0,
+      "n_mol_errors": 0,
+      "rank1_locked_verified": true,
+      "stage1_candidates_total": 0,
+      "e1_candidates_total": 0,
+      "e3_candidates_total": 0,
+      "stage2_candidates_scored": 0,
+      "reused_models": {
+        "ens4": false,
+        "w13c1": false,
+        "glacier_pos": false,
+        "glacier_neg": false,
+        "fiora_v2": false,
+        "flare_v1": false,
+        "flare_v2": false,
+        "anacross": false
+      },
+      "stage1_s": 0.0,
+      "stage2_s": 0.0,
+      "elapsed_s": 22.65,
+      "seconds": 22.65,
+      "commit_selftest": {
+        "triggered": true,
+        "kaggle_run_type": "Batch",
+        "selftest_mol_indices": [
+          0,
+          1
+        ],
+        "v2_r1a_enabled": true,
+        "fast_chem_tier1_native": false,
+        "fast_chem_available": false,
+        "stage1_candidates_total": 6330,
+        "stage2_candidates_scored": 50,
+        "dry_run_inserted": 0,
+        "n_mol_errors": 0,
+        "rank1_locked_verified": true,
+        "reused_models": {
+          "ens4": true,
+          "w13c1": true,
+          "glacier_pos": true,
+          "glacier_neg": false,
+          "fiora_v2": true,
+          "flare_v1": true,
+          "flare_v2": true,
+          "anacross": true
+        },
+        "stage1_s": 7.31,
+        "stage2_s": 12.99,
+        "elapsed_s": 20.33,
+        "output_discarded_unchanged": true
+      }
+    }
+  },
+  "commit_selftest_passed": true
+}

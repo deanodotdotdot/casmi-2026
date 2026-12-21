@@ -1,0 +1,174 @@
+{
+  "baseline": "da6408d",
+  "analogue": {
+    "selection": {
+      "20000": {
+        "exact_equal": true,
+        "values": 10000,
+        "before_ms": 1.1361250071786344,
+        "after_ms": 0.7394999847747386,
+        "speedup": 1.5363421643946524,
+        "repeats": 11
+      },
+      "100000": {
+        "exact_equal": true,
+        "values": 10000,
+        "before_ms": 6.292208970990032,
+        "after_ms": 1.01666699629277,
+        "speedup": 6.189055997621922,
+        "repeats": 11
+      },
+      "500000": {
+        "exact_equal": true,
+        "values": 10000,
+        "before_ms": 32.79879200272262,
+        "after_ms": 4.426791972946376,
+        "speedup": 7.409155931240307,
+        "repeats": 11
+      }
+    },
+    "full_search": {
+      "0.0": {
+        "exact_equal": true,
+        "values": 40000,
+        "before_ms": 7.211666030343622,
+        "after_ms": 5.665707984007895,
+        "speedup": 1.2728622884729268,
+        "repeats": 5
+      },
+      "14.01565": {
+        "exact_equal": true,
+        "values": 40000,
+        "before_ms": 5.456666985992342,
+        "after_ms": 5.757040984462947,
+        "speedup": 0.9478249331069118,
+        "repeats": 5
+      },
+      "-14.01565": {
+        "exact_equal": true,
+        "values": 40000,
+        "before_ms": 5.559084005653858,
+        "after_ms": 5.751250020693988,
+        "speedup": 0.9665870872682142,
+        "repeats": 5
+      }
+    },
+    "library_rows": 36000,
+    "selected_rows": 10000
+  },
+  "note": "small samples on one process, concurrent jobs affect timings; not a full-pipeline forecast",
+  "frag2": {
+    "t2_top300_b75": {
+      "values_checked_against_saved_tables": 2620200,
+      "folds": {
+        "0": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 40,
+          "full_seconds": 1.538381957972888,
+          "reuse_seconds": 0.42524549999507144,
+          "speedup": 3.6176325392995756
+        },
+        "1": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 40,
+          "full_seconds": 1.21327166701667,
+          "reuse_seconds": 0.38836983300279826,
+          "speedup": 3.1240110943630586
+        },
+        "2": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 40,
+          "full_seconds": 1.7948747499613091,
+          "reuse_seconds": 0.45492104202276096,
+          "speedup": 3.945464342516622
+        },
+        "3": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 40,
+          "full_seconds": 1.2436947079841048,
+          "reuse_seconds": 0.3724249160150066,
+          "speedup": 3.339450865134896
+        },
+        "4": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 40,
+          "full_seconds": 1.6320427499595098,
+          "reuse_seconds": 0.514651374949608,
+          "speedup": 3.1711617405458425
+        }
+      }
+    },
+    "t2_retier_resample_top300_b75": {
+      "values_checked_against_saved_tables": 524040,
+      "folds": {
+        "0": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 8,
+          "full_seconds": 1.4710936659830622,
+          "reuse_seconds": 0.3323556249961257,
+          "speedup": 4.426263782959024
+        },
+        "1": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 8,
+          "full_seconds": 1.1162248749751598,
+          "reuse_seconds": 0.2827958749840036,
+          "speedup": 3.94710451500857
+        },
+        "2": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 8,
+          "full_seconds": 1.719355417008046,
+          "reuse_seconds": 0.35385149996727705,
+          "speedup": 4.8589745053138
+        },
+        "3": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 8,
+          "full_seconds": 1.1736131670186296,
+          "reuse_seconds": 0.26300166599685326,
+          "speedup": 4.46237921182093
+        },
+        "4": {
+          "molecules": 8,
+          "exact_equal": true,
+          "reused_groups": 8,
+          "full_seconds": 1.512434917036444,
+          "reuse_seconds": 0.4067777500022203,
+          "speedup": 3.718086638288817
+        }
+      }
+    }
+  },
+  "date": "2026-11-03",
+  "command": "python -B -I scripts/benchmark_fold_topk.py --baseline da6408d --sample-root /Users/dean/dev/mass-spec",
+  "validation": {
+    "tests": "tests/test_analogue.py tests/test_frag2.py tests/test_frag2_reuse.py tests/test_hygiene.py tests/test_rankers.py tests/test_scope.py",
+    "passed": 142,
+    "skipped": 1,
+    "real_frag2_values_checked": 3144240,
+    "scope": "Eight tier-2 molecules from each of all five folds, both plain and regrouped b75 tables. Full tables and accelerated fold tables exactly match existing float32 score tables; fold tables also exactly match full recomputation through the driver.",
+    "analogue": "Stable selected indices and all search return arrays exactly equal to da6408d on 36,000 synthetic library rows with three query shifts; cutoff ties and edge cases also tested."
+  },
+  "behavior": [
+    "Full frag2 jobs write prepared-input fingerprints and a SHA-256 of their score table in the existing manifest. Fold jobs reuse complete matching groups, recomputing only the three loss columns.",
+    "Missing, old, corrupt, stale, or incomplete provenance causes full computation for the affected groups. Existing score tables were not rewritten to enable reuse.",
+    "Loss-only structure preparation computes the same functional groups and composition without fragment enumeration. Its cache is separate from the full structure cache.",
+    "Analogue partitions to find the cutoff, retains the first ties in original order, and stably sorts the winners. Near-full selections retain the original full sort.",
+    "The active worktree, jobs, shared score tables and simulation caches were not modified."
+  ],
+  "limits": [
+    "Fold timings are small one-process samples, including preparation and file handling, and are not a full-dataset runtime forecast.",
+    "The top-selection speedup does not describe all of analogue search. Full-search samples range from approximately 0.95x to 1.27x; exact matching remains unchanged.",
+    "Full source tables need the new input provenance for automatic reuse; legacy manifests safely fall back."
+  ]
+}

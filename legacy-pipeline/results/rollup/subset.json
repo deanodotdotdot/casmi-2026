@@ -1,0 +1,97 @@
+{
+ "subset": {
+  "file": "build/gap_final/subset_40.parquet",
+  "molecules": 40,
+  "sha256": "49ff15aa10ca5a53c86bd055d92cd2eb452e288797499cb7a0e8fc1976657083",
+  "equals_the_earlier_records": true
+ },
+ "settings": "rankers/gap_final/subset_run.sh: predict/run.py, --processes 24, --threads 4, GLACIER_WORKERS=6x4, an empty GLACIER cache per run (the subset build of this checkout, lab/rollup)",
+ "variant": {
+  "submission": "The rollup (the user's instruction of 6 November 2026: everything with a positive dev board delta in one submission): the champion's variant (kernel v20, public 0.420) with the trees rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json (rankers/rollup/fit.py): its recipe (tier 2 plus the 609 GLACIER-clean would-be A and B dev molecules, the regrouped lists at 0.2 of the class-2 weight, 720 rounds, 8 threads) on its 92 columns plus glacier2's 17, isdb's 7 and adductfit's 23, with monotone constraints on the columns whose direction tier 2 supports, five seeds averaged. No dev reading of its own (it trained on the dev molecules); results/rollup/crossfit.json (the same recipe cross-fitted on gap-crossfit2's folds, against gap-crossfit2) is its estimate.",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json",
+   "top": 300,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct",
+    "glacier2",
+    "isdb",
+    "adductfit"
+   ],
+   "keep": 350,
+   "scorer_extra": {
+    "glacier_top_positions": 100
+   }
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-isdb",
+     "local": "build/rankers/isdb/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "runs": {
+  "t1_before": {
+   "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+   "commit": "fa198d3",
+   "wall_s": 138,
+   "sha256": "6cf45127435fe3afa40b9c1c2294efc1731935150c3cb48be946ab87e999c661",
+   "valid_molecules": 40,
+   "all_subset_molecules": true,
+   "guesses_min": 25,
+   "guesses_max": 25,
+   "placeholder_over_the_40": {
+    "n": 40,
+    "mrr": 1.0,
+    "hit@1": 1.0,
+    "hit@25": 1.0
+   }
+  },
+  "rollup": {
+   "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup",
+   "commit": "bdd2bfe",
+   "wall_s": 102,
+   "sha256": "9e7d1e97efb41929594732b399c290df0ad898a76558a058df32364b9d4e2e0f",
+   "valid_molecules": 40,
+   "all_subset_molecules": true,
+   "guesses_min": 25,
+   "guesses_max": 25,
+   "placeholder_over_the_40": {
+    "n": 40,
+    "mrr": 1.0,
+    "hit@1": 1.0,
+    "hit@25": 1.0
+   }
+  }
+ },
+ "champion_unchanged": {
+  "sha256_here": "6cf45127435fe3afa40b9c1c2294efc1731935150c3cb48be946ab87e999c661",
+  "sha256_v20_record": "6cf45127435fe3afa40b9c1c2294efc1731935150c3cb48be946ab87e999c661",
+  "identical": true,
+  "earlier_record": "results/gap/final/subset.json, runs.t1 (the v20 submission build)"
+ },
+ "rollup_completes": true,
+ "rollup_lists_differing_from_champion": 40,
+ "rollup_first_guess_differing_from_champion": 0,
+ "model_sha256": "127ba6470316433dd876c187812b6cd32bce11e7610f4e834a9704b491310691"
+}

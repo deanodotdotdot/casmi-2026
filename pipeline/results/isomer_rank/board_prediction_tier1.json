@@ -1,0 +1,103 @@
+{
+ "written_utc": "2026-11-11T05:50:00+00:00",
+ "written_before_the_submission": true,
+ "git_commit": "f0203eb",
+ "what": "tier 1 of pipeline/isomer_rank: tier 0 (the class prior at q = 1/3, the literature counts, the formula score, library hits at a mean cosine of 0.7 first) plus b x the archived contrastive ranker's cosine; a = 1.592, lambda = 0.0119, b = 24.43. Submitted with --tier 1; tier 0 is still the default in code because bar D of the design's first experiment does not hold",
+ "dev_readings_mrr@25": {
+  "source": "pipeline/results/isomer_rank/tier1_readings.json, configuration t1",
+  "with_public_spectra": {
+   "tier1_test_like": 0.8107,
+   "tier1_gnps_in_a_database": 0.7426,
+   "tier2_all": 0.812
+  },
+  "annotated_without_a_public_spectrum": {
+   "the test-like slice as it is": 0.5036,
+   "tier 2 as it is": 0.5117,
+   "tier 2 re-weighted to COCONUT's mix": 0.5264,
+   "annotated GNPS uploads as they are": 0.5639,
+   "annotated GNPS uploads re-weighted": 0.57
+  },
+  "pubchem_only_without_a_public_spectrum": 0.1828,
+  "in_no_database": 0.0
+ },
+ "assumed_class_shares": {
+  "with_public_spectra": 0.19,
+  "annotated_without": 0.28,
+  "pubchem_only_without": 0.15,
+  "in_no_database": 0.38,
+  "source": "the archived pipeline's inferences from its own board differences (legacy-pipeline/results/kaggle/README.md); not measured. The same shares as the tier-0 prediction"
+ },
+ "three_estimates": {
+  "1_dev_arithmetic": {
+   "sum": "0.19 x tier 2's reading with public spectra + 0.28 x the annotated reading + 0.15 x the PubChem-only reading + 0.38 x 0",
+   "by_the_annotated_reading": {
+    "the test-like slice as it is": 0.3227,
+    "tier 2 as it is": 0.325,
+    "tier 2 re-weighted to COCONUT's mix": 0.3291,
+    "annotated GNPS uploads as they are": 0.3396,
+    "annotated GNPS uploads re-weighted": 0.3413
+   },
+   "note": "unlike tier 0's, this hardly moves with how documented the answers are"
+  },
+  "2_dev_arithmetic_discounted_by_tier_0s_miss": {
+   "tier_0": "the same sum at the COCONUT end gave 0.1988 (0.1515 from molecules with public spectra, 0.0472 from the rest); the board gave 0.188",
+   "if_the_miss_is_in_the_part_without_public_spectra": {
+    "factor": 0.772,
+    "tier_1": 0.2892
+   },
+   "if_the_miss_is_in_the_part_with_public_spectra": {
+    "factor": 0.929,
+    "tier_1": 0.3181
+   }
+  },
+  "3_the_archives_board_scores_for_the_same_checkpoint": {
+   "source": "legacy-pipeline/results/kaggle/submissions.csv",
+   "library hits at a mean cosine of 0.7, then final30 on the annotated pool and PubChem with a prior of 0.6 (S0)": 0.243,
+   "the same with the literature counts in the order (S4)": 0.253,
+   "the annotated pool only (S1)": 0.233,
+   "final30 without the library (S3)": 0.225,
+   "the same library rule over a random order (S2)": 0.104,
+   "what differs here": "candidates are the known isomers of the 20 best formulas, not a 5 ppm mass window; the formula score is a term; PubChem-only candidates are handled by the class prior, not by a factor on the ranker's score; the literature counts have almost no weight"
+  }
+ },
+ "predicted_public_score": {
+  "central": 0.27,
+  "central_rule": "midway between the archive's board score for the same checkpoint with a prior (0.253) and the lower discounted dev arithmetic (0.289)",
+  "range": [
+   0.23,
+   0.33
+  ],
+  "range_rule": "low: the archive's annotated-pool-only submission (0.233), should the PubChem-only crowd and the cut to 20 formulas cost what the archive's PubChem tier gained; high: the dev arithmetic undiscounted (0.329)",
+  "against_tier_0": "tier 0 scored 0.188; the prediction is a gain of 0.08, between 0.04 and 0.14"
+ },
+ "notebook_run_on_the_public_test_file": {
+  "notebook_version": 4,
+  "datasets": "mass-spec-ranker version 1 (new, private), mass-spec-pipeline-code version 3 (commit f0203eb), the index and the reference spectra as before",
+  "image": "python 3.13.18, torch 2.11.0+cpu, rdkit 2026.3.3 from the dataset's cp313 wheel (installed offline in 4 s)",
+  "seconds": {
+   "whole_run": 1434,
+   "pipeline": 1308.6,
+   "isomer_rank": 1278.7,
+   "query_spectra_embedded": 193.2,
+   "candidates": 1256
+  },
+  "candidates": 4175112,
+  "distinct_keys": 3651861,
+  "molecules": 400,
+  "fallback_guesses": 0,
+  "submission_sha256": "76c191cf71ac4f786d899374cfaef6f091f996a17721968b4d488b6b77338d6f",
+  "against_the_local_dry_run": "4a6def3d... locally (torch 2.14); 399 of 400 molecules have the same 25 guesses in the same order, and the other differs from the sixth place on, its first guess the same"
+ },
+ "why_the_central_is_below_the_dev_arithmetic": "the same arithmetic over-predicted tier 0 at its lowest end, and the archive's board scores for this checkpoint are 0.07 to 0.09 below what this arithmetic gives; the archive's own board reading of the library rule (0.104 over a random order, where the dev reading with public spectra would give 0.15 alone) says the dev sets flatter the molecules with public spectra",
+ "outcome": {
+  "public_score": 0.264,
+  "submission_ref": 58227709,
+  "notebook_version": 4,
+  "submitted_utc": "2026-11-11T06:12:28",
+  "against_the_prediction": "inside the range (0.23 to 0.33), 0.006 below the central 0.27",
+  "against_tier_0": "+0.076 over tier 0's 0.188",
+  "against_the_archive": "0.011 above the archive's score for the same checkpoint with a prior (0.253, S4); the archive's best was 0.420",
+  "against_the_dev_arithmetic": "0.065 below the undiscounted dev arithmetic (0.329), as tier 0 was 0.011 below its lowest",
+  "note": "the score was read from the submissions listing ten hours after the submission: the CLI's login lapsed while it waited"
+ }
+}

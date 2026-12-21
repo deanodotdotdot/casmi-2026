@@ -1,0 +1,625 @@
+{
+ "git_commit": "9aa00db",
+ "note": "information only, read after the decision of read.json; no decision depends on it",
+ "keep_ids": "build/rankers/regroup/dev_glacier_clean.txt",
+ "models": {
+  "stage 1": "predict/rerank_model_leakfree.json",
+  "plain twin": "predict/rerank_model_leakfree_plain.json",
+  "combined3": "predict/rerank_model_combined3.json",
+  "frag2_analogue_regroup": "predict/rerank_model_frag2_analogue_regroup.json",
+  "frag2_analogue_plain_dev": "predict/rerank_model_frag2_analogue_plain_dev.json"
+ },
+ "rounds": {
+  "stage 1": 792,
+  "plain twin": 739,
+  "combined3": 321,
+  "frag2_analogue_regroup": 400,
+  "frag2_analogue_plain_dev": 397
+ },
+ "realistic": {
+  "set": "dev set: tier 1 without the final slice (benchmark/frozen/final_slice_t1.txt)",
+  "n": {
+   "class1, refs >= 1": 485,
+   "class2, would-be A": 379,
+   "class2, would-be B": 230,
+   "class2, regrouped would-be B": 220
+  },
+  "mrr": {
+   "class1, refs >= 1": {
+    "stage 1": {
+     "mrr": 0.9054,
+     "ci95": [
+      0.8833,
+      0.9252
+     ]
+    },
+    "plain twin": {
+     "mrr": 0.914,
+     "ci95": [
+      0.8913,
+      0.9337
+     ]
+    },
+    "combined3": {
+     "mrr": 0.926,
+     "ci95": [
+      0.9046,
+      0.9433
+     ]
+    },
+    "frag2_analogue_regroup": {
+     "mrr": 0.9107,
+     "ci95": [
+      0.8891,
+      0.9303
+     ]
+    },
+    "frag2_analogue_plain_dev": {
+     "mrr": 0.9138,
+     "ci95": [
+      0.892,
+      0.9332
+     ]
+    }
+   },
+   "class2, would-be A": {
+    "stage 1": {
+     "mrr": 0.8112,
+     "ci95": [
+      0.7775,
+      0.8434
+     ]
+    },
+    "plain twin": {
+     "mrr": 0.8326,
+     "ci95": [
+      0.7987,
+      0.8634
+     ]
+    },
+    "combined3": {
+     "mrr": 0.8529,
+     "ci95": [
+      0.8185,
+      0.8811
+     ]
+    },
+    "frag2_analogue_regroup": {
+     "mrr": 0.8277,
+     "ci95": [
+      0.7934,
+      0.8588
+     ]
+    },
+    "frag2_analogue_plain_dev": {
+     "mrr": 0.8326,
+     "ci95": [
+      0.7984,
+      0.8634
+     ]
+    }
+   },
+   "class2, would-be B": {
+    "stage 1": {
+     "mrr": 0.7552,
+     "ci95": [
+      0.7041,
+      0.8012
+     ]
+    },
+    "plain twin": {
+     "mrr": 0.789,
+     "ci95": [
+      0.7418,
+      0.8317
+     ]
+    },
+    "combined3": {
+     "mrr": 0.8152,
+     "ci95": [
+      0.7675,
+      0.8529
+     ]
+    },
+    "frag2_analogue_regroup": {
+     "mrr": 0.7604,
+     "ci95": [
+      0.7098,
+      0.8052
+     ]
+    },
+    "frag2_analogue_plain_dev": {
+     "mrr": 0.7733,
+     "ci95": [
+      0.7244,
+      0.8149
+     ]
+    }
+   },
+   "class2, regrouped would-be B": {
+    "stage 1": {
+     "mrr": 0.4837,
+     "ci95": [
+      0.4299,
+      0.5367
+     ]
+    },
+    "plain twin": {
+     "mrr": 0.3184,
+     "ci95": [
+      0.2745,
+      0.3621
+     ]
+    },
+    "combined3": {
+     "mrr": 0.3744,
+     "ci95": [
+      0.3254,
+      0.4262
+     ]
+    },
+    "frag2_analogue_regroup": {
+     "mrr": 0.4752,
+     "ci95": [
+      0.4204,
+      0.5265
+     ]
+    },
+    "frag2_analogue_plain_dev": {
+     "mrr": 0.3102,
+     "ci95": [
+      0.266,
+      0.3546
+     ]
+    }
+   }
+  },
+  "paired": {
+   "frag2_analogue_regroup - stage 1": {
+    "class1, refs >= 1": {
+     "n": 485,
+     "difference": 0.0053,
+     "ci95": [
+      -0.0023,
+      0.0122
+     ],
+     "share_positive": 0.915,
+     "width": 0.0145
+    },
+    "class2, would-be A": {
+     "n": 379,
+     "difference": 0.0164,
+     "ci95": [
+      0.0056,
+      0.0275
+     ],
+     "share_positive": 1.0,
+     "width": 0.0219
+    },
+    "class2, would-be B": {
+     "n": 230,
+     "difference": 0.0051,
+     "ci95": [
+      -0.0125,
+      0.0213
+     ],
+     "share_positive": 0.707,
+     "width": 0.0338
+    },
+    "class2, regrouped would-be B": {
+     "n": 220,
+     "difference": -0.0085,
+     "ci95": [
+      -0.0225,
+      0.0037
+     ],
+     "share_positive": 0.111,
+     "width": 0.0262
+    }
+   },
+   "frag2_analogue_regroup - plain twin": {
+    "class1, refs >= 1": {
+     "n": 485,
+     "difference": -0.0033,
+     "ci95": [
+      -0.0122,
+      0.005
+     ],
+     "share_positive": 0.206,
+     "width": 0.0172
+    },
+    "class2, would-be A": {
+     "n": 379,
+     "difference": -0.0049,
+     "ci95": [
+      -0.0159,
+      0.0061
+     ],
+     "share_positive": 0.184,
+     "width": 0.022
+    },
+    "class2, would-be B": {
+     "n": 230,
+     "difference": -0.0286,
+     "ci95": [
+      -0.0495,
+      -0.01
+     ],
+     "share_positive": 0.0,
+     "width": 0.0395
+    },
+    "class2, regrouped would-be B": {
+     "n": 220,
+     "difference": 0.1568,
+     "ci95": [
+      0.119,
+      0.1955
+     ],
+     "share_positive": 1.0,
+     "width": 0.0765
+    }
+   },
+   "frag2_analogue_regroup - combined3": {
+    "class1, refs >= 1": {
+     "n": 485,
+     "difference": -0.0153,
+     "ci95": [
+      -0.0274,
+      -0.0036
+     ],
+     "share_positive": 0.004,
+     "width": 0.0238
+    },
+    "class2, would-be A": {
+     "n": 379,
+     "difference": -0.0252,
+     "ci95": [
+      -0.0459,
+      -0.0082
+     ],
+     "share_positive": 0.0,
+     "width": 0.0377
+    },
+    "class2, would-be B": {
+     "n": 230,
+     "difference": -0.0549,
+     "ci95": [
+      -0.0807,
+      -0.0291
+     ],
+     "share_positive": 0.0,
+     "width": 0.0516
+    },
+    "class2, regrouped would-be B": {
+     "n": 220,
+     "difference": 0.1008,
+     "ci95": [
+      0.0612,
+      0.1384
+     ],
+     "share_positive": 1.0,
+     "width": 0.0772
+    }
+   },
+   "frag2_analogue_plain_dev - stage 1": {
+    "class1, refs >= 1": {
+     "n": 485,
+     "difference": 0.0084,
+     "ci95": [
+      -0.0007,
+      0.0189
+     ],
+     "share_positive": 0.962,
+     "width": 0.0196
+    },
+    "class2, would-be A": {
+     "n": 379,
+     "difference": 0.0213,
+     "ci95": [
+      0.0083,
+      0.0334
+     ],
+     "share_positive": 1.0,
+     "width": 0.0251
+    },
+    "class2, would-be B": {
+     "n": 230,
+     "difference": 0.0181,
+     "ci95": [
+      -0.0068,
+      0.0446
+     ],
+     "share_positive": 0.911,
+     "width": 0.0514
+    },
+    "class2, regrouped would-be B": {
+     "n": 220,
+     "difference": -0.1735,
+     "ci95": [
+      -0.2152,
+      -0.1358
+     ],
+     "share_positive": 0.0,
+     "width": 0.0794
+    }
+   },
+   "frag2_analogue_plain_dev - plain twin": {
+    "class1, refs >= 1": {
+     "n": 485,
+     "difference": -0.0002,
+     "ci95": [
+      -0.0057,
+      0.0056
+     ],
+     "share_positive": 0.472,
+     "width": 0.0113
+    },
+    "class2, would-be A": {
+     "n": 379,
+     "difference": 0.0,
+     "ci95": [
+      -0.0089,
+      0.0094
+     ],
+     "share_positive": 0.511,
+     "width": 0.0183
+    },
+    "class2, would-be B": {
+     "n": 230,
+     "difference": -0.0157,
+     "ci95": [
+      -0.0306,
+      -0.0016
+     ],
+     "share_positive": 0.017,
+     "width": 0.029
+    },
+    "class2, regrouped would-be B": {
+     "n": 220,
+     "difference": -0.0081,
+     "ci95": [
+      -0.0287,
+      0.0104
+     ],
+     "share_positive": 0.185,
+     "width": 0.0391
+    }
+   },
+   "frag2_analogue_plain_dev - combined3": {
+    "class1, refs >= 1": {
+     "n": 485,
+     "difference": -0.0122,
+     "ci95": [
+      -0.0229,
+      -0.0018
+     ],
+     "share_positive": 0.012,
+     "width": 0.0211
+    },
+    "class2, would-be A": {
+     "n": 379,
+     "difference": -0.0203,
+     "ci95": [
+      -0.0394,
+      -0.0049
+     ],
+     "share_positive": 0.004,
+     "width": 0.0345
+    },
+    "class2, would-be B": {
+     "n": 230,
+     "difference": -0.0419,
+     "ci95": [
+      -0.0655,
+      -0.0204
+     ],
+     "share_positive": 0.0,
+     "width": 0.0451
+    },
+    "class2, regrouped would-be B": {
+     "n": 220,
+     "difference": -0.0641,
+     "ci95": [
+      -0.0922,
+      -0.0387
+     ],
+     "share_positive": 0.0,
+     "width": 0.0535
+    }
+   }
+  },
+  "expected_board": {
+   "frag2_analogue_regroup - stage 1": {
+    "0": {
+     "delta": 0.0056,
+     "ci95": [
+      0.0024,
+      0.0093
+     ]
+    },
+    "0.1": {
+     "delta": 0.0048,
+     "ci95": [
+      0.0011,
+      0.0087
+     ]
+    },
+    "0.2": {
+     "delta": 0.0039,
+     "ci95": [
+      -0.0006,
+      0.0082
+     ]
+    },
+    "0.3": {
+     "delta": 0.003,
+     "ci95": [
+      -0.0024,
+      0.0083
+     ]
+    }
+   },
+   "frag2_analogue_regroup - plain twin": {
+    "0": {
+     "delta": -0.002,
+     "ci95": [
+      -0.0058,
+      0.0019
+     ]
+    },
+    "0.1": {
+     "delta": 0.0137,
+     "ci95": [
+      0.008,
+      0.0192
+     ]
+    },
+    "0.2": {
+     "delta": 0.0294,
+     "ci95": [
+      0.0203,
+      0.0379
+     ]
+    },
+    "0.3": {
+     "delta": 0.0451,
+     "ci95": [
+      0.0324,
+      0.057
+     ]
+    }
+   },
+   "frag2_analogue_regroup - combined3": {
+    "0": {
+     "delta": -0.01,
+     "ci95": [
+      -0.0158,
+      -0.0042
+     ]
+    },
+    "0.1": {
+     "delta": 0.0001,
+     "ci95": [
+      -0.0069,
+      0.0071
+     ]
+    },
+    "0.2": {
+     "delta": 0.0102,
+     "ci95": [
+      0.0008,
+      0.0197
+     ]
+    },
+    "0.3": {
+     "delta": 0.0203,
+     "ci95": [
+      0.0074,
+      0.0329
+     ]
+    }
+   },
+   "frag2_analogue_plain_dev - stage 1": {
+    "0": {
+     "delta": 0.0076,
+     "ci95": [
+      0.0039,
+      0.0117
+     ]
+    },
+    "0.1": {
+     "delta": -0.0098,
+     "ci95": [
+      -0.0149,
+      -0.0036
+     ]
+    },
+    "0.2": {
+     "delta": -0.0271,
+     "ci95": [
+      -0.0353,
+      -0.0179
+     ]
+    },
+    "0.3": {
+     "delta": -0.0445,
+     "ci95": [
+      -0.0561,
+      -0.0318
+     ]
+    }
+   },
+   "frag2_analogue_plain_dev - plain twin": {
+    "0": {
+     "delta": -0.0,
+     "ci95": [
+      -0.0029,
+      0.0029
+     ]
+    },
+    "0.1": {
+     "delta": -0.0009,
+     "ci95": [
+      -0.0042,
+      0.0027
+     ]
+    },
+    "0.2": {
+     "delta": -0.0017,
+     "ci95": [
+      -0.0062,
+      0.0033
+     ]
+    },
+    "0.3": {
+     "delta": -0.0025,
+     "ci95": [
+      -0.0085,
+      0.0042
+     ]
+    }
+   },
+   "frag2_analogue_plain_dev - combined3": {
+    "0": {
+     "delta": -0.008,
+     "ci95": [
+      -0.0134,
+      -0.0027
+     ]
+    },
+    "0.1": {
+     "delta": -0.0144,
+     "ci95": [
+      -0.0203,
+      -0.0084
+     ]
+    },
+    "0.2": {
+     "delta": -0.0208,
+     "ci95": [
+      -0.0284,
+      -0.0133
+     ]
+    },
+    "0.3": {
+     "delta": -0.0273,
+     "ci95": [
+      -0.037,
+      -0.0177
+     ]
+    }
+   }
+  },
+  "shares": {
+   "p1": 0.19,
+   "p2A": 0.28,
+   "p2B": [
+    0.0,
+    0.1,
+    0.2,
+    0.3
+   ],
+   "source": "results/kaggle/README.md, The readings of 29 October 2026"
+  }
+ }
+}

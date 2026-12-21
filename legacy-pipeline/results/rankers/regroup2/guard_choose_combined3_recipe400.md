@@ -1,0 +1,14 @@
+# The class-1 guard: combined3_recipe400
+
+Code 1b7d800; tier-2 out-of-fold margins build/rankers/regroup2/oof_margins_combined3_recipe400.parquet (699 molecules). Rule: results/rankers/regroup2/README.md, Part G.
+
+| tier 2 out of fold | 20/40/40 | class1 | class1_k1 | class2 | B - A 20/40/40 | B - A class1 | forced leads | first guesses changed |
+|---|---|---|---|---|---|---|---|---|
+| A | 0.4563 | 0.8608 | 0.7937 | 0.7104 | | | | |
+| B(0.7) | 0.4426 | 0.8635 | 0.7917 | 0.6748 | -0.0137 [-0.0184, -0.0093] | +0.0027 [-0.0073, +0.0139] | 1934 | 353 |
+| B(0.8) | 0.4498 | 0.8661 | 0.7942 | 0.6914 | -0.0065 [-0.0101, -0.0029] | +0.0053 [-0.0032, +0.0151] | 1535 | 228 |
+| B(0.9) | 0.4537 | 0.8628 | 0.795 | 0.7029 | -0.0026 [-0.0049, -0.0004] | +0.0020 [-0.0047, +0.0093] | 874 | 118 |
+| B(0.95) | 0.4565 | 0.8648 | 0.7966 | 0.7088 | +0.0001 [-0.0014, +0.0017] | +0.0040 [-0.0011, +0.0098] | 476 | 55 |
+| B(1) | 0.4563 | 0.8608 | 0.7937 | 0.7104 | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | 0 | 0 |
+
+Chosen: t* = 0.95 (the highest tier-2 out-of-fold 20/40/40 under B(t); ties at four decimals to the higher class 1, then the higher t).

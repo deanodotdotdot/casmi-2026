@@ -1,0 +1,66 @@
+{
+  "full_suite_runs": 1,
+  "full_suite": {
+    "command": [
+      "/home/dean/mass-spec/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "--continue-on-collection-errors",
+      "--basetemp=build/dn15_learned/pytest_tmp_full_final",
+      "-o",
+      "cache_dir=build/dn15_learned/pytest_cache_full_final"
+    ],
+    "start_utc": "2026-11-07T21:36:29.869925+00:00",
+    "end_utc": "2026-11-07T21:39:19.565186+00:00",
+    "elapsed_seconds": 169.69527645409107,
+    "exit_code": 1,
+    "MASS_SPEC_INPUT_ROOT": "/home/dean/mass-spec",
+    "affinity": [
+      6,
+      7,
+      8
+    ],
+    "OMP_NUM_THREADS": "3",
+    "torch_numerical_pin_unchanged": true,
+    "log_sha256": "7802373467b7d336c29910d3b0b9e14db3600eebdb113736660cc248d5cce3be"
+  },
+  "summary": {
+    "passed": 1067,
+    "skipped": 26,
+    "failed": 7,
+    "collection_errors": 2,
+    "warnings": 11
+  },
+  "learned_targeted_tests": {
+    "passed": 18,
+    "log": "targeted_tests_recovery.log"
+  },
+  "full_suite_clean": false,
+  "known_environment_failure": {
+    "test": "tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity",
+    "cause": "Inherited OMP_NUM_THREADS=3 equals the test-assigned value, so the expected identity change does not occur.",
+    "manager_fix_commit": "f6413aa",
+    "shared_test_changed_here": false
+  },
+  "test_harness_location_failures": {
+    "count": 6,
+    "cause": "The chosen basetemp was inside repository build/, changing path-normalization and cache eligibility expected by these tests.",
+    "diagnostic": "test_path_diagnostic.json",
+    "diagnostic_passed": 6,
+    "diagnostic_failed": 0,
+    "source_or_threads_changed": false,
+    "private_temp_artifacts_moved_after_completion_to": "build/dn15_learned/pytest_path_diagnostic_artifacts"
+  },
+  "collection_errors": [
+    "tests/test_casmi2022.py: missing raw MoNA archive",
+    "tests/test_readers_convert.py: missing raw MoNA archive"
+  ],
+  "research_panel_boundary": "Repository final-record unit tests use synthetic ranks/stand-ins and ID metadata; they are not a real final-slice model evaluation. No research final/CASMI/confirmation score read.",
+  "logs": {
+    "full_tests.log": "7802373467b7d336c29910d3b0b9e14db3600eebdb113736660cc248d5cce3be",
+    "targeted_tests_recovery.log": "12623eb317a4cce9d5129d699c87e1f54e8eee65544719cf1d942e381c4b98d3",
+    "test_path_diagnostic.log": "2719b16b7f131f422ed94dd4fe854305137b8d1717d2ebac648c46f0c4fe938e"
+  }
+}

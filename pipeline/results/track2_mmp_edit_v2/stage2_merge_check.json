@@ -1,0 +1,224 @@
+{
+  "after_the_run": "cd /home/dean/mass-spec-exp-w5-mmp-edit-v2 && .venv/bin/python -I pipeline/results/track2_mmp_edit_v2/stage2_merge_plan.py verify-split",
+  "cases": [
+    "noref_B",
+    "noref_A",
+    "twins_B",
+    "twins_A"
+  ],
+  "casmi_files_read": 0,
+  "checks": {
+    "candidates_split_back_lossless": true,
+    "every_candidate_molecule_has_a_spectrum": true,
+    "every_case_pool_pair_scored_or_to_score": true,
+    "molecule_ids_unique_across_datasets": true,
+    "no_pair_to_score_is_already_scored": true,
+    "no_reviewed_row_lost": true,
+    "pairs_unique": true,
+    "sessions_partition_the_union_by_molecule": true,
+    "spectra_split_back_lossless": true,
+    "table_is_union_minus_installed": true
+  },
+  "estimate_assumptions": {
+    "cu_per_hour": {
+      "L4": 2.33,
+      "T4": 1.2
+    },
+    "remote_fixed_seconds": 60,
+    "setup_seconds_expected": 180,
+    "setup_seconds_worst": 360,
+    "t4_seconds_per_pair": 0.047,
+    "upload_mb_per_s_expected": 15.0,
+    "upload_mb_per_s_worst": 3.0
+  },
+  "estimate_total_by_gpu": {
+    "L4": {
+      "expected_cu": 1.152,
+      "worst_case_cu": 2.919,
+      "worst_case_cu_remote_only": 2.136
+    },
+    "T4": {
+      "expected_cu": 0.594,
+      "worst_case_cu": 1.504,
+      "worst_case_cu_remote_only": 1.1
+    }
+  },
+  "fallback_gpu": "T4",
+  "files": {
+    "candidates": {
+      "bytes": 725296,
+      "path": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/candidates.parquet",
+      "sha256": "5f6e923d11e931b129cc4993faae790ff82d881c7be776612ea818e19fac39dd"
+    },
+    "molecule_dataset": {
+      "bytes": 35738,
+      "path": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/molecule_dataset.parquet",
+      "sha256": "0fbbaae68da2be2a84692c16d712522c6d469128a54ad2171e9da98fa0ca6add"
+    },
+    "spectra": {
+      "bytes": 7824040,
+      "path": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/spectra.parquet",
+      "sha256": "96425fcbe6dde19a1e2efa7b2342b49e770d00777be78453b5cfa623aa94cb81"
+    }
+  },
+  "gpu": "L4",
+  "installed_baseline": {
+    "enveda_natural_products": {
+      "dropped_already_scored": 242,
+      "installed_sha256": "07b8433842a5ea78186896e90ed315d3fa91bebd48ba5d0fcab577b4906ed74a",
+      "installed_table": "/home/dean/mass-spec/build/track2_reach_v2/score_cache/enveda_natural_products_stage2_scores.parquet",
+      "to_score": 1340,
+      "union_pairs": 1582
+    },
+    "gnps_timstof_stress": {
+      "dropped_already_scored": 2162,
+      "installed_sha256": "fbd4e6d856c5786a1060542d329bf01e37f56372ecb0833fce4d0fdd48c930f2",
+      "installed_table": "/home/dean/mass-spec/build/track2_reach_v2/score_cache/gnps_timstof_stress_stage2_scores.parquet",
+      "to_score": 20616,
+      "union_pairs": 22778
+    },
+    "public_natural_products": {
+      "dropped_already_scored": 1128,
+      "installed_sha256": "18f04078c9c24ff275ab12631456f24290d6c271ed37032c0cbf96c1d0ee8079",
+      "installed_table": "/home/dean/mass-spec/build/track2_reach_v2/score_cache/public_natural_products_stage2_scores.parquet",
+      "to_score": 7090,
+      "union_pairs": 8218
+    },
+    "timsbench_plant_standards": {
+      "dropped_already_scored": 21,
+      "installed_sha256": "637cdd3ea3eb30ad6bdca3e44d7820276237c5e20b0be4b09fc661ba5256c8cc",
+      "installed_table": "/home/dean/mass-spec/build/track2_reach_v2/score_cache/timsbench_plant_standards_stage2_scores.parquet",
+      "to_score": 113,
+      "union_pairs": 134
+    }
+  },
+  "max_cu_budget": 2.2,
+  "max_pairs_per_session": 60000,
+  "molecules_by_dataset": {
+    "enveda_natural_products": 165,
+    "gnps_timstof_stress": 2275,
+    "public_natural_products": 830,
+    "timsbench_plant_standards": 16
+  },
+  "n_molecules": 3286,
+  "n_rows": 29159,
+  "n_sessions": 1,
+  "n_unique_smiles": 27500,
+  "pairs_by_dataset": {
+    "enveda_natural_products": 1340,
+    "gnps_timstof_stress": 20616,
+    "public_natural_products": 7090,
+    "timsbench_plant_standards": 113
+  },
+  "pairs_dropped_already_scored_total": 3553,
+  "pool_rows_by_table": {
+    "enveda_natural_products_noref_mmp_v2.parquet": {
+      "A": 1250,
+      "B": 1257
+    },
+    "enveda_natural_products_twins_mmp_v2.parquet": {
+      "A": 1250,
+      "B": 1257
+    },
+    "gnps_timstof_stress_noref_mmp_v2.parquet": {
+      "A": 17821,
+      "B": 17848
+    },
+    "gnps_timstof_stress_twins_mmp_v2.parquet": {
+      "A": 17821,
+      "B": 17848
+    },
+    "public_natural_products_noref_mmp_v2.parquet": {
+      "A": 6404,
+      "B": 6436
+    },
+    "public_natural_products_twins_mmp_v2.parquet": {
+      "A": 6404,
+      "B": 6436
+    },
+    "timsbench_plant_standards_noref_mmp_v2.parquet": {
+      "A": 107,
+      "B": 108
+    },
+    "timsbench_plant_standards_twins_mmp_v2.parquet": {
+      "A": 107,
+      "B": 108
+    }
+  },
+  "profile": "wave_d_s4_t1a",
+  "reviewed_rows": {
+    "already_scored_installed": 4314,
+    "exact_subset_of_table_to_score": {
+      "found_with_same_smiles": 17359,
+      "is_exact_subset": false,
+      "missing": 8095,
+      "old_rows": 25455,
+      "old_rows_unique": 25455,
+      "pairs_found": 17360,
+      "pairs_found_with_other_smiles": 1
+    },
+    "lost": 0,
+    "not_selected": 3781,
+    "reviewed_sha256": "1f4d6ca0c1713bad4e406d08328037011abfe3938f15945f5f2004403b85ab93",
+    "reviewed_table": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged/candidates.parquet",
+    "rows": 25455,
+    "to_score": 17360
+  },
+  "sessions": [
+    {
+      "candidates": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/candidates.parquet",
+      "candidates_bytes": 725296,
+      "candidates_sha256": "5f6e923d11e931b129cc4993faae790ff82d881c7be776612ea818e19fac39dd",
+      "coordinator_command": "cd /home/dean/mass-spec-exp-w5-mmp-edit-v2 && .venv/bin/python -I pipeline/isomer_rank/colab_batch_score.py --mode colab --candidates /home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/candidates.parquet --spectra /home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/spectra.parquet --out /home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_scores_all --profile wave_d_s4_t1a --session mmp-v2-all --gpu L4 --fallback-gpu T4 --timeout-seconds 3300 --max-cu-budget 2.2",
+      "estimate": {
+        "by_gpu": {
+          "L4": {
+            "expected_cu": 1.152,
+            "worst_case_cu": 2.919,
+            "worst_case_cu_remote_only": 2.136
+          },
+          "T4": {
+            "expected_cu": 0.594,
+            "worst_case_cu": 1.504,
+            "worst_case_cu_remote_only": 1.1
+          }
+        },
+        "n_pairs": 29159,
+        "overhead_seconds_expected": 350.1,
+        "overhead_seconds_worst": 1210.5,
+        "remote_expected_fits_timeout_on_t4": true,
+        "remote_seconds_bound": 3300,
+        "remote_seconds_expected_t4": 1430.5,
+        "remote_t4_margin": 2.31
+      },
+      "n_molecules": 3286,
+      "n_rows": 29159,
+      "n_unique_smiles": 27500,
+      "plan_worst_case_cu_by_gpu": {
+        "L4": 2.136,
+        "T4": 1.1
+      },
+      "scores_out": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_scores_all",
+      "session": "mmp-v2-all",
+      "spectra": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/spectra.parquet",
+      "spectra_bytes": 7824040,
+      "spectra_rows_by_dataset": {
+        "enveda_natural_products": 417,
+        "gnps_timstof_stress": 4219,
+        "public_natural_products": 2117,
+        "timsbench_plant_standards": 41
+      },
+      "spectra_sha256": "96425fcbe6dde19a1e2efa7b2342b49e770d00777be78453b5cfa623aa94cb81",
+      "total_upload_mb": 2551.62
+    }
+  ],
+  "spectra_rows_by_dataset": {
+    "enveda_natural_products": 417,
+    "gnps_timstof_stress": 4219,
+    "public_natural_products": 2117,
+    "timsbench_plant_standards": 41
+  },
+  "status": "PRE_RUN_REVIEW_NEEDED",
+  "timeout_seconds": 3300,
+  "union_pairs_total": 32712
+}

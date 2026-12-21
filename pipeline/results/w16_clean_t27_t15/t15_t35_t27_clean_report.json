@@ -1,0 +1,5017 @@
+{
+  "schema_version": "w16_clean_t15_t35_t27/v1",
+  "timestamp_utc": "2026-12-07T20:07:58Z",
+  "elapsed_seconds": 4126.2,
+  "casmi_files_read": 0,
+  "sealed_1_3_scope": "boardsim_ac dev_2_3 only; dev04 evaluation scored all fold 0-4 molecules incl. sealed_1_3-cluster molecules (excluded from T15 training only). Field corrected after archive review #71 (was sealed_1_3_reads=0).",
+  "t35_strictly_nested": false,
+  "t35_nesting_note": "T35 outer fold f reads T15 predictions from shared 5-fold T15 models whose fold-g model (g != f) saw fold f labels; T35 numbers unsuitable for selection.",
+  "p_shipped_used_in_t35": false,
+  "inputs": {
+    "cv2_scores": "/home/dean/mass-spec-w15-ma1a-combiner-v2/build/w15_ma1a_combiner_v2/oof_neural_scores.parquet",
+    "cv2_cfgs": "/home/dean/mass-spec-w15-ma1a-combiner-v2/build/w15_ma1a_combiner_v2/combiner_v2_arms_configs.json",
+    "ma1a_scores": "/home/dean/mass-spec-6-513da9-ma1a-joint-rxn/build/w15_ma1a_lite/eval/ma1a_dev_scores.parquet",
+    "extlib": "/home/dean/mass-spec/build/w14_t27_extlib_gapfill/extlib_gapfill_0iso.parquet"
+  },
+  "clean_base_construction": {
+    "dev04_swap": {
+      "sl_rows": 334208,
+      "matched": 334208,
+      "parity_abs_err_max": 0.0
+    },
+    "dev04_novels": {
+      "novel_rows": 294436,
+      "rescored": 294436,
+      "molecules": 3358
+    },
+    "boardsim_swap": {
+      "sl_rows": 1588818,
+      "matched": 1585290
+    },
+    "boardsim_novels": {
+      "novel_rows": 93870,
+      "rescored": 93870,
+      "molecules": 1175
+    }
+  },
+  "t27_hit_molecules": {
+    "boardsim_dev_2_3": 3,
+    "dev04": 115
+  },
+  "t35_oof_head_auroc": {
+    "k_head_auroc": 0.93553,
+    "n_head_auroc": 0.84581,
+    "v_head_auroc": 0.92545
+  },
+  "boardsim_dev_2_3_abs": {
+    "clean_base": {
+      "default": 0.43018466216117385,
+      "m6": 0.49388493133933203,
+      "per_stratum": {
+        "Class1_twins": 0.9024776874715198,
+        "Class2A_coconut": 0.7600299605555134,
+        "Class2B_unannot": 0.37943014230326017,
+        "Class3A_1hop": 0.01934308143547274,
+        "Class3B_cluster": 0.014317307692307692
+      },
+      "mean_gen_in_top25": 1.13075
+    },
+    "T27": {
+      "default": 0.4304346621611739,
+      "m6": 0.4940285377329384,
+      "per_stratum": {
+        "Class1_twins": 0.9024776874715198,
+        "Class2A_coconut": 0.7600299605555134,
+        "Class2B_unannot": 0.38068014230326014,
+        "Class3A_1hop": 0.01934308143547274,
+        "Class3B_cluster": 0.014317307692307692
+      },
+      "mean_gen_in_top25": 1.13075
+    },
+    "T15_armA_pure": {
+      "default": 0.43137823712765905,
+      "m6": 0.4950211823569796,
+      "per_stratum": {
+        "Class1_twins": 0.9025160646645023,
+        "Class2A_coconut": 0.7601113969288158,
+        "Class2B_unannot": 0.3795844295901906,
+        "Class3A_1hop": 0.020417960662525884,
+        "Class3B_cluster": 0.02025
+      },
+      "mean_gen_in_top25": 0.729125
+    },
+    "T15_armA_blend50_as_shipped": {
+      "default": 0.4321426459628254,
+      "m6": 0.4957917393067387,
+      "per_stratum": {
+        "Class1_twins": 0.9025160646645023,
+        "Class2A_coconut": 0.7599242986735357,
+        "Class2B_unannot": 0.3791782540690528,
+        "Class3A_1hop": 0.02326367322291235,
+        "Class3B_cluster": 0.02179861111111111
+      },
+      "mean_gen_in_top25": 1.09925
+    },
+    "T15_armB_pure": {
+      "default": 0.4289628227446779,
+      "m6": 0.4932659374504372,
+      "per_stratum": {
+        "Class1_twins": 0.9008047551406926,
+        "Class2A_coconut": 0.7488424575348764,
+        "Class2B_unannot": 0.37342997672290396,
+        "Class3A_1hop": 0.02470108695652174,
+        "Class3B_cluster": 0.024595238095238094
+      },
+      "mean_gen_in_top25": 0.999875
+    },
+    "T35_rk15": {
+      "default": 0.43635712112400393,
+      "m6": 0.4994914995040691,
+      "per_stratum": {
+        "Class1_twins": 0.9016428915565428,
+        "Class2A_coconut": 0.7557850401706042,
+        "Class2B_unannot": 0.3836063158657872,
+        "Class3A_1hop": 0.03700654489484581,
+        "Class3B_cluster": 0.030153769841269842
+      },
+      "mean_gen_in_top25": 2.05975
+    },
+    "T35_lockr1": {
+      "default": 0.43667795445733726,
+      "m6": 0.4994350297057515,
+      "per_stratum": {
+        "Class1_twins": 0.9016428915565428,
+        "Class2A_coconut": 0.7557850401706042,
+        "Class2B_unannot": 0.3883354825324538,
+        "Class3A_1hop": 0.03510437098180233,
+        "Class3B_cluster": 0.02890376984126984
+      },
+      "mean_gen_in_top25": 2.05975
+    },
+    "T27+T15_armA_pure": {
+      "default": 0.431628237127659,
+      "m6": 0.495164788750586,
+      "per_stratum": {
+        "Class1_twins": 0.9025160646645023,
+        "Class2A_coconut": 0.7601113969288158,
+        "Class2B_unannot": 0.3808344295901906,
+        "Class3A_1hop": 0.020417960662525884,
+        "Class3B_cluster": 0.02025
+      },
+      "mean_gen_in_top25": 0.729125
+    },
+    "0492": {
+      "default": 0.4252722820610118,
+      "m6": 0.4893621420693272,
+      "per_stratum": {
+        "Class1_twins": 0.8954221450118509,
+        "Class2A_coconut": 0.7579497447182942,
+        "Class2B_unannot": 0.3642363272386154,
+        "Class3A_1hop": 0.019577294685990336,
+        "Class3B_cluster": 0.013925773300773301
+      },
+      "mean_gen_in_top25": 1.085
+    }
+  },
+  "boardsim_dev_2_3": {
+    "clean_base_vs_0492 (parity with w15 record)": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.430185,
+          "base": 0.425272,
+          "delta": 0.004912,
+          "ci95": [
+            0.000814,
+            0.009089
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.493853,
+          "base": 0.489332,
+          "delta": 0.004521,
+          "ci95": [
+            0.000457,
+            0.009242
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.485606,
+          "base": 0.480914,
+          "delta": 0.004692,
+          "ci95": [
+            0.000693,
+            0.009315
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.902478,
+          "base": 0.895422,
+          "delta": 0.007056,
+          "ci95": [
+            0.000452,
+            0.016144
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.76003,
+          "base": 0.75795,
+          "delta": 0.00208,
+          "ci95": [
+            -0.010472,
+            0.01424
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.37943,
+          "base": 0.364236,
+          "delta": 0.015194,
+          "ci95": [
+            0.007355,
+            0.022643
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.019343,
+          "base": 0.019577,
+          "delta": -0.000234,
+          "ci95": [
+            -0.003345,
+            0.002494
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.014317,
+          "base": 0.013926,
+          "delta": 0.000392,
+          "ci95": [
+            -0.001422,
+            0.001565
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 1.1307,
+      "overall": {
+        "delta_exact": 0.004912380100162061,
+        "delta": 0.004912,
+        "ci95": [
+          0.000992,
+          0.009838
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 31,
+        "gained": 87,
+        "n_indb": 4960,
+        "net_rate": 0.01129
+      },
+      "exact_per_stratum": {
+        "Class1_twins": 0.007055542459668813,
+        "Class2A_coconut": 0.002080215837219258,
+        "Class2B_unannot": 0.015193815064644754,
+        "Class3A_1hop": -0.0002342132505175984,
+        "Class3B_cluster": 0.0003915343915343916
+      }
+    },
+    "T27_on_0492_vs_0492": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.425522,
+          "base": 0.425272,
+          "delta": 0.00025,
+          "ci95": [
+            0.0,
+            0.000965
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.489475,
+          "base": 0.489332,
+          "delta": 0.000143,
+          "ci95": [
+            0.0,
+            0.000554
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.481079,
+          "base": 0.480914,
+          "delta": 0.000165,
+          "ci95": [
+            0.0,
+            0.000638
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.895422,
+          "base": 0.895422,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.75795,
+          "base": 0.75795,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.365486,
+          "base": 0.364236,
+          "delta": 0.00125,
+          "ci95": [
+            0.0,
+            0.004827
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.019577,
+          "base": 0.019577,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.013926,
+          "base": 0.013926,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 1.085,
+      "overall": {
+        "delta_exact": 0.00025,
+        "delta": 0.00025,
+        "ci95": [
+          0.0,
+          0.000997
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 0,
+        "gained": 3,
+        "n_indb": 4960,
+        "net_rate": 0.000605
+      },
+      "exact_per_stratum": {
+        "Class1_twins": 0.0,
+        "Class2A_coconut": 0.0,
+        "Class2B_unannot": 0.00125,
+        "Class3A_1hop": 0.0,
+        "Class3B_cluster": 0.0
+      }
+    },
+    "T27_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.430435,
+          "base": 0.430185,
+          "delta": 0.00025,
+          "ci95": [
+            0.0,
+            0.000965
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.493996,
+          "base": 0.493853,
+          "delta": 0.000143,
+          "ci95": [
+            0.0,
+            0.000554
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.485771,
+          "base": 0.485606,
+          "delta": 0.000165,
+          "ci95": [
+            0.0,
+            0.000638
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.902478,
+          "base": 0.902478,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.76003,
+          "base": 0.76003,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.38068,
+          "base": 0.37943,
+          "delta": 0.00125,
+          "ci95": [
+            0.0,
+            0.004827
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.019343,
+          "base": 0.019343,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.014317,
+          "base": 0.014317,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 1.1307,
+      "overall": {
+        "delta_exact": 0.00025,
+        "delta": 0.00025,
+        "ci95": [
+          0.0,
+          0.000997
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 0,
+        "gained": 3,
+        "n_indb": 4960,
+        "net_rate": 0.000605
+      },
+      "exact_per_stratum": {
+        "Class1_twins": 0.0,
+        "Class2A_coconut": 0.0,
+        "Class2B_unannot": 0.00125,
+        "Class3A_1hop": 0.0,
+        "Class3B_cluster": 0.0
+      }
+    },
+    "T15_armA_pure_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.431378,
+          "base": 0.430185,
+          "delta": 0.001194,
+          "ci95": [
+            -0.00046,
+            0.006816
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.49499,
+          "base": 0.493853,
+          "delta": 0.001137,
+          "ci95": [
+            -0.00046,
+            0.006539
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.486745,
+          "base": 0.485606,
+          "delta": 0.001139,
+          "ci95": [
+            -0.000456,
+            0.006539
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.902516,
+          "base": 0.902478,
+          "delta": 3.8e-05,
+          "ci95": [
+            0.0,
+            0.000117
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.760111,
+          "base": 0.76003,
+          "delta": 8.1e-05,
+          "ci95": [
+            -9.3e-05,
+            0.00027
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.379584,
+          "base": 0.37943,
+          "delta": 0.000154,
+          "ci95": [
+            -0.000408,
+            0.000513
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.020418,
+          "base": 0.019343,
+          "delta": 0.001075,
+          "ci95": [
+            -0.002621,
+            0.014212
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.02025,
+          "base": 0.014317,
+          "delta": 0.005933,
+          "ci95": [
+            -0.000128,
+            0.024954
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 0.7291,
+      "overall": {
+        "delta_exact": 0.001193574966485183,
+        "delta": 0.001194,
+        "ci95": [
+          -0.0006,
+          0.00457
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 0,
+        "gained": 0,
+        "n_indb": 4960,
+        "net_rate": 0.0
+      },
+      "exact_per_stratum": {
+        "Class1_twins": 3.83771929824561e-05,
+        "Class2A_coconut": 8.143637330240191e-05,
+        "Class2B_unannot": 0.00015428728693047596,
+        "Class3A_1hop": 0.0010748792270531403,
+        "Class3B_cluster": 0.005932692307692308
+      }
+    },
+    "T15_armA_blend50_as_shipped_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.432143,
+          "base": 0.430185,
+          "delta": 0.001958,
+          "ci95": [
+            0.000352,
+            0.007401
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.495761,
+          "base": 0.493853,
+          "delta": 0.001908,
+          "ci95": [
+            0.000366,
+            0.007135
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.48751,
+          "base": 0.485606,
+          "delta": 0.001904,
+          "ci95": [
+            0.000362,
+            0.007135
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.902516,
+          "base": 0.902478,
+          "delta": 3.8e-05,
+          "ci95": [
+            0.0,
+            0.000117
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.759924,
+          "base": 0.76003,
+          "delta": -0.000106,
+          "ci95": [
+            -0.000557,
+            0.000186
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.379178,
+          "base": 0.37943,
+          "delta": -0.000252,
+          "ci95": [
+            -0.000759,
+            6.4e-05
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.023264,
+          "base": 0.019343,
+          "delta": 0.003921,
+          "ci95": [
+            0.000433,
+            0.016428
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.021799,
+          "base": 0.014317,
+          "delta": 0.007481,
+          "ci95": [
+            0.001567,
+            0.026224
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 1.0993,
+      "overall": {
+        "delta_exact": 0.001957983801651565,
+        "delta": 0.001958,
+        "ci95": [
+          0.000389,
+          0.004988
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 0,
+        "gained": 0,
+        "n_indb": 4960,
+        "net_rate": 0.0
+      },
+      "exact_per_stratum": {
+        "Class1_twins": 3.83771929824561e-05,
+        "Class2A_coconut": -0.00010566188197767151,
+        "Class2B_unannot": -0.0002518882342073131,
+        "Class3A_1hop": 0.003920591787439614,
+        "Class3B_cluster": 0.007481303418803418
+      }
+    },
+    "T15_armB_pure_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.428963,
+          "base": 0.430185,
+          "delta": -0.001222,
+          "ci95": [
+            -0.004929,
+            0.005995
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.493237,
+          "base": 0.493853,
+          "delta": -0.000615,
+          "ci95": [
+            -0.004156,
+            0.006265
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.484973,
+          "base": 0.485606,
+          "delta": -0.000633,
+          "ci95": [
+            -0.004127,
+            0.006234
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.900805,
+          "base": 0.902478,
+          "delta": -0.001673,
+          "ci95": [
+            -0.005259,
+            7.2e-05
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.748842,
+          "base": 0.76003,
+          "delta": -0.011188,
+          "ci95": [
+            -0.021386,
+            -0.003532
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.37343,
+          "base": 0.37943,
+          "delta": -0.006,
+          "ci95": [
+            -0.013679,
+            -0.00164
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.024701,
+          "base": 0.019343,
+          "delta": 0.005358,
+          "ci95": [
+            0.000605,
+            0.021335
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.024595,
+          "base": 0.014317,
+          "delta": 0.010278,
+          "ci95": [
+            0.002605,
+            0.033504
+          ]
+        }
+      },
+      "h_top1_indb": -0.012097,
+      "mean_gen_in_top25": 0.9999,
+      "overall": {
+        "delta_exact": -0.0012218394164959566,
+        "delta": -0.001222,
+        "ci95": [
+          -0.005724,
+          0.00244
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 60,
+        "gained": 0,
+        "n_indb": 4960,
+        "net_rate": -0.012097
+      },
+      "exact_per_stratum": {
+        "Class1_twins": -0.0016729323308270678,
+        "Class2A_coconut": -0.011187503020636992,
+        "Class2B_unannot": -0.006000165580356176,
+        "Class3A_1hop": 0.005358005521049,
+        "Class3B_cluster": 0.010277930402930402
+      }
+    },
+    "T35_rk15_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.436357,
+          "base": 0.430185,
+          "delta": 0.006172,
+          "ci95": [
+            0.00259,
+            0.01534
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.499461,
+          "base": 0.493853,
+          "delta": 0.005609,
+          "ci95": [
+            0.00258,
+            0.014031
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.491323,
+          "base": 0.485606,
+          "delta": 0.005716,
+          "ci95": [
+            0.002636,
+            0.014217
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.901643,
+          "base": 0.902478,
+          "delta": -0.000835,
+          "ci95": [
+            -0.002096,
+            -1.5e-05
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.755785,
+          "base": 0.76003,
+          "delta": -0.004245,
+          "ci95": [
+            -0.008167,
+            -0.001445
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.383606,
+          "base": 0.37943,
+          "delta": 0.004176,
+          "ci95": [
+            -0.005426,
+            0.016444
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.037007,
+          "base": 0.019343,
+          "delta": 0.017663,
+          "ci95": [
+            0.009647,
+            0.044423
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.030154,
+          "base": 0.014317,
+          "delta": 0.015836,
+          "ci95": [
+            0.009749,
+            0.035554
+          ]
+        }
+      },
+      "h_top1_indb": -0.002621,
+      "mean_gen_in_top25": 2.0598,
+      "overall": {
+        "delta_exact": 0.006172458962830143,
+        "delta": 0.006172,
+        "ci95": [
+          0.003149,
+          0.00967
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 13,
+        "gained": 0,
+        "n_indb": 4960,
+        "net_rate": -0.002621
+      },
+      "exact_per_stratum": {
+        "Class1_twins": -0.0008347959149768361,
+        "Class2A_coconut": -0.0042449203849092496,
+        "Class2B_unannot": 0.004176173562527085,
+        "Class3A_1hop": 0.01766346345937307,
+        "Class3B_cluster": 0.01583646214896215
+      }
+    },
+    "T35_lockr1_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.436678,
+          "base": 0.430185,
+          "delta": 0.006493,
+          "ci95": [
+            0.003056,
+            0.015677
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.499404,
+          "base": 0.493853,
+          "delta": 0.005551,
+          "ci95": [
+            0.002615,
+            0.013757
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.491347,
+          "base": 0.485606,
+          "delta": 0.005741,
+          "ci95": [
+            0.002706,
+            0.014087
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.901643,
+          "base": 0.902478,
+          "delta": -0.000835,
+          "ci95": [
+            -0.002096,
+            -1.5e-05
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.755785,
+          "base": 0.76003,
+          "delta": -0.004245,
+          "ci95": [
+            -0.008167,
+            -0.001445
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.388335,
+          "base": 0.37943,
+          "delta": 0.008905,
+          "ci95": [
+            0.000514,
+            0.021148
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.035104,
+          "base": 0.019343,
+          "delta": 0.015761,
+          "ci95": [
+            0.009021,
+            0.037676
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.028904,
+          "base": 0.014317,
+          "delta": 0.014586,
+          "ci95": [
+            0.008199,
+            0.035554
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 2.0598,
+      "overall": {
+        "delta_exact": 0.006493292296163476,
+        "delta": 0.006493,
+        "ci95": [
+          0.003918,
+          0.009854
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 0,
+        "gained": 0,
+        "n_indb": 4960,
+        "net_rate": 0.0
+      },
+      "exact_per_stratum": {
+        "Class1_twins": -0.0008347959149768361,
+        "Class2A_coconut": -0.0042449203849092496,
+        "Class2B_unannot": 0.008905340229193752,
+        "Class3A_1hop": 0.01576128954632959,
+        "Class3B_cluster": 0.014586462148962151
+      }
+    },
+    "T27+T15_armA_pure_vs_clean_base": {
+      "n_clusters": 468,
+      "expected_board_mrr": {
+        "default": {
+          "cand": 0.431628,
+          "base": 0.430185,
+          "delta": 0.001444,
+          "ci95": [
+            -0.000312,
+            0.007381
+          ]
+        },
+        "m6_joint": {
+          "cand": 0.495133,
+          "base": 0.493853,
+          "delta": 0.00128,
+          "ci95": [
+            -0.000347,
+            0.006971
+          ]
+        },
+        "m6_sub1_calibrated": {
+          "cand": 0.48691,
+          "base": 0.485606,
+          "delta": 0.001304,
+          "ci95": [
+            -0.000341,
+            0.007048
+          ]
+        }
+      },
+      "per_stratum": {
+        "Class1_twins": {
+          "cand": 0.902516,
+          "base": 0.902478,
+          "delta": 3.8e-05,
+          "ci95": [
+            0.0,
+            0.000117
+          ]
+        },
+        "Class2A_coconut": {
+          "cand": 0.760111,
+          "base": 0.76003,
+          "delta": 8.1e-05,
+          "ci95": [
+            -9.3e-05,
+            0.00027
+          ]
+        },
+        "Class2B_unannot": {
+          "cand": 0.380834,
+          "base": 0.37943,
+          "delta": 0.001404,
+          "ci95": [
+            -0.000237,
+            0.004986
+          ]
+        },
+        "Class3A_1hop": {
+          "cand": 0.020418,
+          "base": 0.019343,
+          "delta": 0.001075,
+          "ci95": [
+            -0.002621,
+            0.014212
+          ]
+        },
+        "Class3B_cluster": {
+          "cand": 0.02025,
+          "base": 0.014317,
+          "delta": 0.005933,
+          "ci95": [
+            -0.000128,
+            0.024954
+          ]
+        }
+      },
+      "h_top1_indb": 0.0,
+      "mean_gen_in_top25": 0.7291,
+      "overall": {
+        "delta_exact": 0.0014435749664851833,
+        "delta": 0.001444,
+        "ci95": [
+          -0.000436,
+          0.004916
+        ]
+      },
+      "H_top1_paired_indb": {
+        "lost": 0,
+        "gained": 3,
+        "n_indb": 4960,
+        "net_rate": 0.000605
+      },
+      "exact_per_stratum": {
+        "Class1_twins": 3.83771929824561e-05,
+        "Class2A_coconut": 8.143637330240191e-05,
+        "Class2B_unannot": 0.0014042872869304758,
+        "Class3A_1hop": 0.0010748792270531403,
+        "Class3B_cluster": 0.005932692307692308
+      }
+    }
+  },
+  "dev04": {
+    "noref": {
+      "T27": {
+        "judge_lao_verdict": "INCONCLUSIVE",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0000 (95% CI [+0.0000, +0.0000]) does not clear CI > 0 (guards passed)"
+        ],
+        "judge_lao_json": "judge_lao_w16_T27_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": 0.001072961373390558,
+              "ci95": [
+                0.000215,
+                0.002146
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0006813304721030042,
+              "ci95": [
+                0.000136,
+                0.001226
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 5
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": 0.0007444907683144729,
+              "ci95": [
+                0.000149,
+                0.001489
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.00047275163787969024,
+              "ci95": [
+                9.5e-05,
+                0.000946
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 5
+            }
+          }
+        }
+      },
+      "T15_armA_pure": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0066 (95% CI [+0.0047, +0.0085] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T15_armA_pure_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0003150236702868281,
+              "ci95": [
+                0.0,
+                0.000928
+              ],
+              "wins": 2,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.032260208376279804,
+              "ci95": [
+                0.01491,
+                0.052767
+              ],
+              "wins": 33,
+              "losses": 13
+            },
+            "joint": {
+              "delta_exact": 0.011975016087974265,
+              "ci95": [
+                0.005448,
+                0.019558
+              ],
+              "wins": 35,
+              "losses": 13
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.02142857142857143,
+              "ci95": [
+                -0.006936,
+                0.057913
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "joint": {
+              "delta_exact": 0.007821428571428573,
+              "ci95": [
+                -0.00271,
+                0.021345
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0002860755492334439,
+              "ci95": [
+                0.0,
+                0.000843
+              ],
+              "wins": 2,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.03126486876486876,
+              "ci95": [
+                0.014719,
+                0.049616
+              ],
+              "wins": 38,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.011593335072940338,
+              "ci95": [
+                0.00548,
+                0.018077
+              ],
+              "wins": 40,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.00027378024466595796,
+              "ci95": [
+                -0.001063,
+                0.00035
+              ],
+              "wins": 22,
+              "losses": 8
+            },
+            "cond_b": {
+              "delta_exact": 0.02583188093115046,
+              "ci95": [
+                0.017841,
+                0.033975
+              ],
+              "wins": 109,
+              "losses": 53
+            },
+            "joint": {
+              "delta_exact": 0.009254786084507034,
+              "ci95": [
+                0.006351,
+                0.012253
+              ],
+              "wins": 130,
+              "losses": 60
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.00017302798603620182,
+              "ci95": [
+                -0.000798,
+                0.000333
+              ],
+              "wins": 24,
+              "losses": 8
+            },
+            "cond_b": {
+              "delta_exact": 0.02680960734091494,
+              "ci95": [
+                0.019822,
+                0.034154
+              ],
+              "wins": 147,
+              "losses": 67
+            },
+            "joint": {
+              "delta_exact": 0.009675633908300963,
+              "ci95": [
+                0.00714,
+                0.012388
+              ],
+              "wins": 170,
+              "losses": 74
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": 0.0001562453957663538,
+              "ci95": [
+                4.8e-05,
+                0.000299
+              ],
+              "wins": 8,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.01170350496697802,
+              "ci95": [
+                0.005758,
+                0.018415
+              ],
+              "wins": 35,
+              "losses": 15
+            },
+            "joint": {
+              "delta_exact": 0.0043709951392586115,
+              "ci95": [
+                0.002139,
+                0.006834
+              ],
+              "wins": 43,
+              "losses": 15
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": 9.148165503883757e-05,
+              "ci95": [
+                -0.000428,
+                0.000432
+              ],
+              "wins": 49,
+              "losses": 7
+            },
+            "cond_b": {
+              "delta_exact": 0.008779018255160644,
+              "ci95": [
+                0.005793,
+                0.012085
+              ],
+              "wins": 153,
+              "losses": 96
+            },
+            "joint": {
+              "delta_exact": 0.0032624325140832968,
+              "ci95": [
+                0.002081,
+                0.004473
+              ],
+              "wins": 201,
+              "losses": 103
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": 1.0506100832422877e-05,
+              "ci95": [
+                -0.000414,
+                0.000305
+              ],
+              "wins": 73,
+              "losses": 15
+            },
+            "cond_b": {
+              "delta_exact": 0.014298805503569047,
+              "ci95": [
+                0.01125,
+                0.017411
+              ],
+              "wins": 300,
+              "losses": 163
+            },
+            "joint": {
+              "delta_exact": 0.00522573538283129,
+              "ci95": [
+                0.004072,
+                0.006395
+              ],
+              "wins": 371,
+              "losses": 177
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T15_armA_blend50_as_shipped": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0098 (95% CI [+0.0078, +0.0119] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T15_armA_blend50_as_shipped_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.00029761904761904754,
+              "ci95": [
+                0.0,
+                0.000893
+              ],
+              "wins": 1,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0511739417989418,
+              "ci95": [
+                0.031828,
+                0.074557
+              ],
+              "wins": 33,
+              "losses": 4
+            },
+            "joint": {
+              "delta_exact": 0.018867476851851854,
+              "ci95": [
+                0.011362,
+                0.027144
+              ],
+              "wins": 34,
+              "losses": 4
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.027240896358543414,
+              "ci95": [
+                0.00056,
+                0.061555
+              ],
+              "wins": 4,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.009942927170868346,
+              "ci95": [
+                0.000204,
+                0.02247
+              ],
+              "wins": 4,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0002702702702702702,
+              "ci95": [
+                0.0,
+                0.000811
+              ],
+              "wins": 1,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.04897468897468897,
+              "ci95": [
+                0.031034,
+                0.069583
+              ],
+              "wins": 37,
+              "losses": 4
+            },
+            "joint": {
+              "delta_exact": 0.0180473830973831,
+              "ci95": [
+                0.011297,
+                0.025202
+              ],
+              "wins": 38,
+              "losses": 4
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.0008619362711889403,
+              "ci95": [
+                -0.00174,
+                -0.000152
+              ],
+              "wins": 3,
+              "losses": 11
+            },
+            "cond_b": {
+              "delta_exact": 0.039498411829372686,
+              "ci95": [
+                0.031407,
+                0.047995
+              ],
+              "wins": 123,
+              "losses": 8
+            },
+            "joint": {
+              "delta_exact": 0.013869590785516054,
+              "ci95": [
+                0.010833,
+                0.017011
+              ],
+              "wins": 124,
+              "losses": 19
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.000658183148455522,
+              "ci95": [
+                -0.001372,
+                -8e-05
+              ],
+              "wins": 4,
+              "losses": 11
+            },
+            "cond_b": {
+              "delta_exact": 0.04120377298879244,
+              "ci95": [
+                0.033367,
+                0.049132
+              ],
+              "wins": 160,
+              "losses": 12
+            },
+            "joint": {
+              "delta_exact": 0.014621430841639985,
+              "ci95": [
+                0.011964,
+                0.017515
+              ],
+              "wins": 162,
+              "losses": 23
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.0006683602491985727,
+              "ci95": [
+                -0.001666,
+                1.5e-05
+              ],
+              "wins": 1,
+              "losses": 3
+            },
+            "cond_b": {
+              "delta_exact": 0.014519445956571704,
+              "ci95": [
+                0.008814,
+                0.021208
+              ],
+              "wins": 30,
+              "losses": 2
+            },
+            "joint": {
+              "delta_exact": 0.004875189015907579,
+              "ci95": [
+                0.002637,
+                0.007386
+              ],
+              "wins": 31,
+              "losses": 5
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0005738290521606919,
+              "ci95": [
+                -0.001142,
+                -0.000142
+              ],
+              "wins": 10,
+              "losses": 16
+            },
+            "cond_b": {
+              "delta_exact": 0.01483707262330085,
+              "ci95": [
+                0.011688,
+                0.018273
+              ],
+              "wins": 147,
+              "losses": 17
+            },
+            "joint": {
+              "delta_exact": 0.00505115005938277,
+              "ci95": [
+                0.003876,
+                0.006306
+              ],
+              "wins": 157,
+              "losses": 32
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.0005996527600198597,
+              "ci95": [
+                -0.001054,
+                -0.000248
+              ],
+              "wins": 14,
+              "losses": 27
+            },
+            "cond_b": {
+              "delta_exact": 0.02290883199665563,
+              "ci95": [
+                0.019538,
+                0.026152
+              ],
+              "wins": 307,
+              "losses": 29
+            },
+            "joint": {
+              "delta_exact": 0.007980944176166694,
+              "ci95": [
+                0.006804,
+                0.009241
+              ],
+              "wins": 319,
+              "losses": 55
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T15_armB_pure": {
+        "judge_lao_verdict": "DROP",
+        "judge_lao_reasons": [
+          "Enveda Place-1 harm detected (enveda_0_4 H_top1=-0.0179 < 0.0000)",
+          "np_annotated Place-1 harm -0.0107 < -0.0015"
+        ],
+        "judge_lao_json": "judge_lao_w16_T15_armB_pure_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": -0.009747334606357164,
+              "ci95": [
+                -0.020975,
+                -0.001116
+              ],
+              "wins": 2,
+              "losses": 5
+            },
+            "cond_b": {
+              "delta_exact": 0.12496650175221606,
+              "ci95": [
+                0.093036,
+                0.159117
+              ],
+              "wins": 60,
+              "losses": 6
+            },
+            "joint": {
+              "delta_exact": 0.03942321566452206,
+              "ci95": [
+                0.025539,
+                0.05304
+              ],
+              "wins": 60,
+              "losses": 10
+            },
+            "cond_a_top1": {
+              "lost": 3,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.05084033613445378,
+              "ci95": [
+                0.01295,
+                0.093354
+              ],
+              "wins": 7,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.018556722689075628,
+              "ci95": [
+                0.005725,
+                0.03387
+              ],
+              "wins": 7,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": -0.008851633588475695,
+              "ci95": [
+                -0.018888,
+                -0.000596
+              ],
+              "wins": 2,
+              "losses": 5
+            },
+            "cond_b": {
+              "delta_exact": 0.11815490815490817,
+              "ci95": [
+                0.088927,
+                0.149223
+              ],
+              "wins": 67,
+              "losses": 6
+            },
+            "joint": {
+              "delta_exact": 0.037505754147859414,
+              "ci95": [
+                0.024781,
+                0.050436
+              ],
+              "wins": 67,
+              "losses": 10
+            },
+            "cond_a_top1": {
+              "lost": 3,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.006813724489401802,
+              "ci95": [
+                -0.010542,
+                -0.003623
+              ],
+              "wins": 9,
+              "losses": 32
+            },
+            "cond_b": {
+              "delta_exact": 0.08156533829880898,
+              "ci95": [
+                0.068416,
+                0.094934
+              ],
+              "wins": 220,
+              "losses": 32
+            },
+            "joint": {
+              "delta_exact": 0.025444633428295137,
+              "ci95": [
+                0.020422,
+                0.030332
+              ],
+              "wins": 218,
+              "losses": 62
+            },
+            "cond_a_top1": {
+              "lost": 8,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.007180468831161209,
+              "ci95": [
+                -0.010588,
+                -0.004082
+              ],
+              "wins": 11,
+              "losses": 37
+            },
+            "cond_b": {
+              "delta_exact": 0.0881500371542354,
+              "ci95": [
+                0.075988,
+                0.099515
+              ],
+              "wins": 287,
+              "losses": 38
+            },
+            "joint": {
+              "delta_exact": 0.02761516585350855,
+              "ci95": [
+                0.022921,
+                0.032587
+              ],
+              "wins": 285,
+              "losses": 72
+            },
+            "cond_a_top1": {
+              "lost": 11,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.0028062057702776264,
+              "ci95": [
+                -0.006237,
+                -0.000289
+              ],
+              "wins": 4,
+              "losses": 7
+            },
+            "cond_b": {
+              "delta_exact": 0.03084149161993473,
+              "ci95": [
+                0.02092,
+                0.041638
+              ],
+              "wins": 66,
+              "losses": 7
+            },
+            "joint": {
+              "delta_exact": 0.009475203777149884,
+              "ci95": [
+                0.005162,
+                0.013924
+              ],
+              "wins": 70,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 2,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.003648838022537513,
+              "ci95": [
+                -0.005402,
+                -0.002087
+              ],
+              "wins": 35,
+              "losses": 53
+            },
+            "cond_b": {
+              "delta_exact": 0.02993533846783956,
+              "ci95": [
+                0.02511,
+                0.035138
+              ],
+              "wins": 303,
+              "losses": 47
+            },
+            "joint": {
+              "delta_exact": 0.00860938639645012,
+              "ci95": [
+                0.006666,
+                0.010626
+              ],
+              "wins": 334,
+              "losses": 96
+            },
+            "cond_a_top1": {
+              "lost": 14,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.004729992421365733,
+              "ci95": [
+                -0.006287,
+                -0.003284
+              ],
+              "wins": 46,
+              "losses": 90
+            },
+            "cond_b": {
+              "delta_exact": 0.04775687219315669,
+              "ci95": [
+                0.042591,
+                0.052968
+              ],
+              "wins": 590,
+              "losses": 85
+            },
+            "joint": {
+              "delta_exact": 0.01442771316293495,
+              "ci95": [
+                0.01239,
+                0.016439
+              ],
+              "wins": 619,
+              "losses": 168
+            },
+            "cond_a_top1": {
+              "lost": 25,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T35_rk15": {
+        "judge_lao_verdict": "DROP",
+        "judge_lao_reasons": [
+          "np_annotated Place-1 harm -0.0019 < -0.0015"
+        ],
+        "judge_lao_json": "judge_lao_w16_T35_rk15_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": -0.0010077276524644947,
+              "ci95": [
+                -0.00362,
+                0.000613
+              ],
+              "wins": 2,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.1126030302369588,
+              "ci95": [
+                0.079095,
+                0.146239
+              ],
+              "wins": 72,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.040460198977175,
+              "ci95": [
+                0.028334,
+                0.053
+              ],
+              "wins": 74,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": -0.01764705882352941,
+              "ci95": [
+                -0.052941,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 1
+            },
+            "cond_b": {
+              "delta_exact": 0.17364400305576774,
+              "ci95": [
+                0.067711,
+                0.302498
+              ],
+              "wins": 11,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.05217417876241405,
+              "ci95": [
+                -0.000577,
+                0.109062
+              ],
+              "wins": 11,
+              "losses": 1
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": -0.002536747273589379,
+              "ci95": [
+                -0.006742,
+                0.000318
+              ],
+              "wins": 2,
+              "losses": 3
+            },
+            "cond_b": {
+              "delta_exact": 0.1182122007122007,
+              "ci95": [
+                0.086379,
+                0.151711
+              ],
+              "wins": 83,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.041536618741224,
+              "ci95": [
+                0.029121,
+                0.054175
+              ],
+              "wins": 85,
+              "losses": 15
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.005923948827279479,
+              "ci95": [
+                -0.00837,
+                -0.003788
+              ],
+              "wins": 14,
+              "losses": 60
+            },
+            "cond_b": {
+              "delta_exact": 0.08956180349756619,
+              "ci95": [
+                0.076294,
+                0.102771
+              ],
+              "wins": 274,
+              "losses": 50
+            },
+            "joint": {
+              "delta_exact": 0.028928350771289194,
+              "ci95": [
+                0.023907,
+                0.034251
+              ],
+              "wins": 276,
+              "losses": 100
+            },
+            "cond_a_top1": {
+              "lost": 2,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.005314384345341086,
+              "ci95": [
+                -0.007571,
+                -0.003489
+              ],
+              "wins": 16,
+              "losses": 63
+            },
+            "cond_b": {
+              "delta_exact": 0.09471776019475238,
+              "ci95": [
+                0.082327,
+                0.107236
+              ],
+              "wins": 357,
+              "losses": 64
+            },
+            "joint": {
+              "delta_exact": 0.03119734841179302,
+              "ci95": [
+                0.026628,
+                0.035873
+              ],
+              "wins": 361,
+              "losses": 115
+            },
+            "cond_a_top1": {
+              "lost": 2,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.002135577330188109,
+              "ci95": [
+                -0.005604,
+                0.001484
+              ],
+              "wins": 7,
+              "losses": 30
+            },
+            "cond_b": {
+              "delta_exact": 0.05498795015025712,
+              "ci95": [
+                0.043303,
+                0.067825
+              ],
+              "wins": 104,
+              "losses": 7
+            },
+            "joint": {
+              "delta_exact": 0.018714510200174398,
+              "ci95": [
+                0.013272,
+                0.024216
+              ],
+              "wins": 108,
+              "losses": 34
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0029858330758026712,
+              "ci95": [
+                -0.004692,
+                -0.001393
+              ],
+              "wins": 49,
+              "losses": 133
+            },
+            "cond_b": {
+              "delta_exact": 0.04634659271300375,
+              "ci95": [
+                0.040835,
+                0.052075
+              ],
+              "wins": 441,
+              "losses": 61
+            },
+            "joint": {
+              "delta_exact": 0.015020502337111672,
+              "ci95": [
+                0.012776,
+                0.017137
+              ],
+              "wins": 476,
+              "losses": 185
+            },
+            "cond_a_top1": {
+              "lost": 5,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.003698683196435634,
+              "ci95": [
+                -0.005051,
+                -0.002335
+              ],
+              "wins": 65,
+              "losses": 196
+            },
+            "cond_b": {
+              "delta_exact": 0.06115468091170464,
+              "ci95": [
+                0.05571,
+                0.066456
+              ],
+              "wins": 798,
+              "losses": 125
+            },
+            "joint": {
+              "delta_exact": 0.019972794703035566,
+              "ci95": [
+                0.017598,
+                0.02225
+              ],
+              "wins": 837,
+              "losses": 300
+            },
+            "cond_a_top1": {
+              "lost": 7,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T35_lockr1": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0070 (95% CI [+0.0045, +0.0093] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T35_lockr1_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": -0.0010077276524644947,
+              "ci95": [
+                -0.00362,
+                0.000613
+              ],
+              "wins": 2,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.04067842706235564,
+              "ci95": [
+                0.017841,
+                0.062979
+              ],
+              "wins": 62,
+              "losses": 20
+            },
+            "joint": {
+              "delta_exact": 0.014207718818444851,
+              "ci95": [
+                0.005863,
+                0.022535
+              ],
+              "wins": 64,
+              "losses": 21
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": -0.01764705882352941,
+              "ci95": [
+                -0.052941,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 1
+            },
+            "cond_b": {
+              "delta_exact": 0.11482047364400305,
+              "ci95": [
+                0.056513,
+                0.180113
+              ],
+              "wins": 11,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.030703590527119934,
+              "ci95": [
+                -0.008304,
+                0.063043
+              ],
+              "wins": 11,
+              "losses": 1
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": -0.002536747273589379,
+              "ci95": [
+                -0.006742,
+                0.000318
+              ],
+              "wins": 2,
+              "losses": 3
+            },
+            "cond_b": {
+              "delta_exact": 0.04749147999147999,
+              "ci95": [
+                0.026248,
+                0.067634
+              ],
+              "wins": 73,
+              "losses": 20
+            },
+            "joint": {
+              "delta_exact": 0.01572355567816094,
+              "ci95": [
+                0.007416,
+                0.023967
+              ],
+              "wins": 75,
+              "losses": 22
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.004737709206876158,
+              "ci95": [
+                -0.006575,
+                -0.00308
+              ],
+              "wins": 14,
+              "losses": 58
+            },
+            "cond_b": {
+              "delta_exact": 0.03948272085620599,
+              "ci95": [
+                0.030881,
+                0.048503
+              ],
+              "wins": 235,
+              "losses": 64
+            },
+            "joint": {
+              "delta_exact": 0.011402747766148821,
+              "ci95": [
+                0.007904,
+                0.01472
+              ],
+              "wins": 238,
+              "losses": 113
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.004341621699426689,
+              "ci95": [
+                -0.005988,
+                -0.002827
+              ],
+              "wins": 16,
+              "losses": 61
+            },
+            "cond_b": {
+              "delta_exact": 0.04092398587568623,
+              "ci95": [
+                0.032817,
+                0.048971
+              ],
+              "wins": 308,
+              "losses": 84
+            },
+            "joint": {
+              "delta_exact": 0.012180325065489524,
+              "ci95": [
+                0.009086,
+                0.015412
+              ],
+              "wins": 313,
+              "losses": 135
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.0016365753341801247,
+              "ci95": [
+                -0.004978,
+                0.001835
+              ],
+              "wins": 7,
+              "losses": 29
+            },
+            "cond_b": {
+              "delta_exact": 0.04084956026336423,
+              "ci95": [
+                0.032882,
+                0.049395
+              ],
+              "wins": 102,
+              "losses": 8
+            },
+            "joint": {
+              "delta_exact": 0.013870864158923565,
+              "ci95": [
+                0.010097,
+                0.017864
+              ],
+              "wins": 106,
+              "losses": 34
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0016625140486209826,
+              "ci95": [
+                -0.003002,
+                -0.000307
+              ],
+              "wins": 49,
+              "losses": 127
+            },
+            "cond_b": {
+              "delta_exact": 0.03114630658997085,
+              "ci95": [
+                0.027454,
+                0.035054
+              ],
+              "wins": 419,
+              "losses": 71
+            },
+            "joint": {
+              "delta_exact": 0.010312705484465034,
+              "ci95": [
+                0.008709,
+                0.011956
+              ],
+              "wins": 453,
+              "losses": 192
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.0024826816081886614,
+              "ci95": [
+                -0.003506,
+                -0.001443
+              ],
+              "wins": 65,
+              "losses": 188
+            },
+            "cond_b": {
+              "delta_exact": 0.0341395925654668,
+              "ci95": [
+                0.030381,
+                0.03783
+              ],
+              "wins": 727,
+              "losses": 155
+            },
+            "joint": {
+              "delta_exact": 0.01088444846519558,
+              "ci95": [
+                0.009317,
+                0.01234
+              ],
+              "wins": 766,
+              "losses": 327
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T27+T15_armA_pure": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0066 (95% CI [+0.0047, +0.0085] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T27_T15_armA_pure_noref_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0003150236702868281,
+              "ci95": [
+                0.0,
+                0.000928
+              ],
+              "wins": 2,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.032260208376279804,
+              "ci95": [
+                0.01491,
+                0.052767
+              ],
+              "wins": 33,
+              "losses": 13
+            },
+            "joint": {
+              "delta_exact": 0.011975016087974265,
+              "ci95": [
+                0.005448,
+                0.019558
+              ],
+              "wins": 35,
+              "losses": 13
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.02142857142857143,
+              "ci95": [
+                -0.006936,
+                0.057913
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "joint": {
+              "delta_exact": 0.007821428571428573,
+              "ci95": [
+                -0.00271,
+                0.021345
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0002860755492334439,
+              "ci95": [
+                0.0,
+                0.000843
+              ],
+              "wins": 2,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.03126486876486876,
+              "ci95": [
+                0.014719,
+                0.049616
+              ],
+              "wins": 38,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.011593335072940338,
+              "ci95": [
+                0.00548,
+                0.018077
+              ],
+              "wins": 40,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.00027378024466595796,
+              "ci95": [
+                -0.001063,
+                0.00035
+              ],
+              "wins": 22,
+              "losses": 8
+            },
+            "cond_b": {
+              "delta_exact": 0.02583188093115046,
+              "ci95": [
+                0.017841,
+                0.033975
+              ],
+              "wins": 109,
+              "losses": 53
+            },
+            "joint": {
+              "delta_exact": 0.009254786084507034,
+              "ci95": [
+                0.006351,
+                0.012253
+              ],
+              "wins": 130,
+              "losses": 60
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.00017302798603620182,
+              "ci95": [
+                -0.000798,
+                0.000333
+              ],
+              "wins": 24,
+              "losses": 8
+            },
+            "cond_b": {
+              "delta_exact": 0.02680960734091494,
+              "ci95": [
+                0.019822,
+                0.034154
+              ],
+              "wins": 147,
+              "losses": 67
+            },
+            "joint": {
+              "delta_exact": 0.009675633908300963,
+              "ci95": [
+                0.00714,
+                0.012388
+              ],
+              "wins": 170,
+              "losses": 74
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": 0.0001562453957663538,
+              "ci95": [
+                4.8e-05,
+                0.000299
+              ],
+              "wins": 8,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.01170350496697802,
+              "ci95": [
+                0.005758,
+                0.018415
+              ],
+              "wins": 35,
+              "losses": 15
+            },
+            "joint": {
+              "delta_exact": 0.0043709951392586115,
+              "ci95": [
+                0.002139,
+                0.006834
+              ],
+              "wins": 43,
+              "losses": 15
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": 0.0011644430284293956,
+              "ci95": [
+                0.000225,
+                0.00231
+              ],
+              "wins": 54,
+              "losses": 7
+            },
+            "cond_b": {
+              "delta_exact": 0.008779018255160644,
+              "ci95": [
+                0.005793,
+                0.012085
+              ],
+              "wins": 153,
+              "losses": 96
+            },
+            "joint": {
+              "delta_exact": 0.003943762986186301,
+              "ci95": [
+                0.002652,
+                0.005293
+              ],
+              "wins": 206,
+              "losses": 101
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 5
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": 0.0007549968691468958,
+              "ci95": [
+                1.4e-05,
+                0.001536
+              ],
+              "wins": 78,
+              "losses": 15
+            },
+            "cond_b": {
+              "delta_exact": 0.014298805503569047,
+              "ci95": [
+                0.01125,
+                0.017411
+              ],
+              "wins": 300,
+              "losses": 163
+            },
+            "joint": {
+              "delta_exact": 0.00569848702071098,
+              "ci95": [
+                0.004516,
+                0.006954
+              ],
+              "wins": 376,
+              "losses": 175
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 5
+            }
+          }
+        }
+      }
+    },
+    "twins": {
+      "T27": {
+        "judge_lao_verdict": "INCONCLUSIVE",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0000 (95% CI [+0.0000, +0.0000]) does not clear CI > 0 (guards passed)"
+        ],
+        "judge_lao_json": "judge_lao_w16_T27_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": 0.001072961373390558,
+              "ci95": [
+                0.000215,
+                0.002146
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.0006813304721030042,
+              "ci95": [
+                0.000136,
+                0.001226
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 5
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": 0.0007444907683144729,
+              "ci95": [
+                0.000149,
+                0.001489
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.00047275163787969024,
+              "ci95": [
+                9.5e-05,
+                0.000946
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 5
+            }
+          }
+        }
+      },
+      "T15_armA_pure": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0068 (95% CI [+0.0050, +0.0087] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T15_armA_pure_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.032260208376279804,
+              "ci95": [
+                0.01491,
+                0.052767
+              ],
+              "wins": 33,
+              "losses": 13
+            },
+            "joint": {
+              "delta_exact": 0.011774976057342129,
+              "ci95": [
+                0.00516,
+                0.019394
+              ],
+              "wins": 33,
+              "losses": 13
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.02142857142857143,
+              "ci95": [
+                -0.006936,
+                0.057913
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "joint": {
+              "delta_exact": 0.007821428571428573,
+              "ci95": [
+                -0.00271,
+                0.021345
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.03126486876486876,
+              "ci95": [
+                0.014719,
+                0.049616
+              ],
+              "wins": 38,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.0114116770991771,
+              "ci95": [
+                0.005338,
+                0.017882
+              ],
+              "wins": 38,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": 0.00016456353887355505,
+              "ci95": [
+                -8.6e-05,
+                0.000399
+              ],
+              "wins": 19,
+              "losses": 5
+            },
+            "cond_b": {
+              "delta_exact": 0.02583188093115046,
+              "ci95": [
+                0.017841,
+                0.033975
+              ],
+              "wins": 109,
+              "losses": 53
+            },
+            "joint": {
+              "delta_exact": 0.009533134387054625,
+              "ci95": [
+                0.006631,
+                0.012519
+              ],
+              "wins": 128,
+              "losses": 58
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": 0.00013494850512685497,
+              "ci95": [
+                -6.8e-05,
+                0.000329
+              ],
+              "wins": 19,
+              "losses": 5
+            },
+            "cond_b": {
+              "delta_exact": 0.02680960734091494,
+              "ci95": [
+                0.019822,
+                0.034154
+              ],
+              "wins": 147,
+              "losses": 67
+            },
+            "joint": {
+              "delta_exact": 0.009871198980189504,
+              "ci95": [
+                0.007392,
+                0.012628
+              ],
+              "wins": 166,
+              "losses": 72
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": 0.00010641720222558545,
+              "ci95": [
+                1.3e-05,
+                0.000246
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.01170350496697802,
+              "ci95": [
+                0.005758,
+                0.018415
+              ],
+              "wins": 35,
+              "losses": 15
+            },
+            "joint": {
+              "delta_exact": 0.004339354236360224,
+              "ci95": [
+                0.002111,
+                0.006806
+              ],
+              "wins": 40,
+              "losses": 15
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": 7.599880693796374e-05,
+              "ci95": [
+                -0.000442,
+                0.000419
+              ],
+              "wins": 45,
+              "losses": 7
+            },
+            "cond_b": {
+              "delta_exact": 0.008779018255160644,
+              "ci95": [
+                0.005793,
+                0.012085
+              ],
+              "wins": 153,
+              "losses": 96
+            },
+            "joint": {
+              "delta_exact": 0.003252600905539242,
+              "ci95": [
+                0.002071,
+                0.004467
+              ],
+              "wins": 197,
+              "losses": 103
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": 9.404534944486669e-05,
+              "ci95": [
+                -0.00029,
+                0.000344
+              ],
+              "wins": 64,
+              "losses": 12
+            },
+            "cond_b": {
+              "delta_exact": 0.014298805503569047,
+              "ci95": [
+                0.01125,
+                0.017411
+              ],
+              "wins": 300,
+              "losses": 163
+            },
+            "joint": {
+              "delta_exact": 0.005278782805700192,
+              "ci95": [
+                0.004141,
+                0.006471
+              ],
+              "wins": 363,
+              "losses": 175
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T15_armA_blend50_as_shipped": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0101 (95% CI [+0.0082, +0.0122] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T15_armA_blend50_as_shipped_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.0511739417989418,
+              "ci95": [
+                0.031828,
+                0.074557
+              ],
+              "wins": 33,
+              "losses": 4
+            },
+            "joint": {
+              "delta_exact": 0.018678488756613758,
+              "ci95": [
+                0.01114,
+                0.026916
+              ],
+              "wins": 33,
+              "losses": 4
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.027240896358543414,
+              "ci95": [
+                0.00056,
+                0.061555
+              ],
+              "wins": 4,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.009942927170868346,
+              "ci95": [
+                0.000204,
+                0.02247
+              ],
+              "wins": 4,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.04897468897468897,
+              "ci95": [
+                0.031034,
+                0.069583
+              ],
+              "wins": 37,
+              "losses": 4
+            },
+            "joint": {
+              "delta_exact": 0.017875761475761476,
+              "ci95": [
+                0.011091,
+                0.025099
+              ],
+              "wins": 37,
+              "losses": 4
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.00030835778166739025,
+              "ci95": [
+                -0.000897,
+                7.2e-05
+              ],
+              "wins": 3,
+              "losses": 8
+            },
+            "cond_b": {
+              "delta_exact": 0.039498411829372686,
+              "ci95": [
+                0.031407,
+                0.047995
+              ],
+              "wins": 123,
+              "losses": 8
+            },
+            "joint": {
+              "delta_exact": 0.014221113126362237,
+              "ci95": [
+                0.011227,
+                0.017397
+              ],
+              "wins": 126,
+              "losses": 16
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.00025286537932452336,
+              "ci95": [
+                -0.000708,
+                5.7e-05
+              ],
+              "wins": 3,
+              "losses": 8
+            },
+            "cond_b": {
+              "delta_exact": 0.04120377298879244,
+              "ci95": [
+                0.033367,
+                0.049132
+              ],
+              "wins": 160,
+              "losses": 12
+            },
+            "joint": {
+              "delta_exact": 0.014878807625038168,
+              "ci95": [
+                0.012207,
+                0.017833
+              ],
+              "wins": 163,
+              "losses": 20
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.00031754672473235354,
+              "ci95": [
+                -0.000998,
+                4.5e-05
+              ],
+              "wins": 1,
+              "losses": 1
+            },
+            "cond_b": {
+              "delta_exact": 0.014519445956571704,
+              "ci95": [
+                0.008814,
+                0.021208
+              ],
+              "wins": 30,
+              "losses": 2
+            },
+            "joint": {
+              "delta_exact": 0.005097955603943628,
+              "ci95": [
+                0.002944,
+                0.007606
+              ],
+              "wins": 31,
+              "losses": 3
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0004268658579871972,
+              "ci95": [
+                -0.00096,
+                -6.5e-05
+              ],
+              "wins": 10,
+              "losses": 13
+            },
+            "cond_b": {
+              "delta_exact": 0.01483707262330085,
+              "ci95": [
+                0.011688,
+                0.018273
+              ],
+              "wins": 147,
+              "losses": 17
+            },
+            "joint": {
+              "delta_exact": 0.0051444716876829395,
+              "ci95": [
+                0.003972,
+                0.006386
+              ],
+              "wins": 157,
+              "losses": 30
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.0003735982903680105,
+              "ci95": [
+                -0.000777,
+                -8.4e-05
+              ],
+              "wins": 13,
+              "losses": 21
+            },
+            "cond_b": {
+              "delta_exact": 0.02290883199665563,
+              "ci95": [
+                0.019538,
+                0.026152
+              ],
+              "wins": 307,
+              "losses": 29
+            },
+            "joint": {
+              "delta_exact": 0.008124488764395619,
+              "ci95": [
+                0.006943,
+                0.009373
+              ],
+              "wins": 320,
+              "losses": 50
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T15_armB_pure": {
+        "judge_lao_verdict": "DROP",
+        "judge_lao_reasons": [
+          "np_annotated Place-1 harm -0.0029 < -0.0015"
+        ],
+        "judge_lao_json": "judge_lao_w16_T15_armB_pure_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": -0.0011337868480725624,
+              "ci95": [
+                -0.003263,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.12496650175221606,
+              "ci95": [
+                0.093036,
+                0.159117
+              ],
+              "wins": 60,
+              "losses": 6
+            },
+            "joint": {
+              "delta_exact": 0.04489281849103278,
+              "ci95": [
+                0.033452,
+                0.057339
+              ],
+              "wins": 60,
+              "losses": 7
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.05084033613445378,
+              "ci95": [
+                0.01295,
+                0.093354
+              ],
+              "wins": 7,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.018556722689075628,
+              "ci95": [
+                0.005725,
+                0.03387
+              ],
+              "wins": 7,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": -0.0010296010296010297,
+              "ci95": [
+                -0.00296,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.11815490815490817,
+              "ci95": [
+                0.088927,
+                0.149223
+              ],
+              "wins": 67,
+              "losses": 6
+            },
+            "joint": {
+              "delta_exact": 0.04247274482274482,
+              "ci95": [
+                0.031228,
+                0.053504
+              ],
+              "wins": 67,
+              "losses": 7
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.0026072811370509773,
+              "ci95": [
+                -0.005304,
+                -0.000731
+              ],
+              "wins": 9,
+              "losses": 19
+            },
+            "cond_b": {
+              "delta_exact": 0.08156533829880898,
+              "ci95": [
+                0.068416,
+                0.094934
+              ],
+              "wins": 220,
+              "losses": 32
+            },
+            "joint": {
+              "delta_exact": 0.02811572495703791,
+              "ci95": [
+                0.023231,
+                0.032931
+              ],
+              "wins": 227,
+              "losses": 49
+            },
+            "cond_a_top1": {
+              "lost": 3,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.0023233601060410163,
+              "ci95": [
+                -0.004279,
+                -0.000778
+              ],
+              "wins": 9,
+              "losses": 21
+            },
+            "cond_b": {
+              "delta_exact": 0.0881500371542354,
+              "ci95": [
+                0.075988,
+                0.099515
+              ],
+              "wins": 287,
+              "losses": 38
+            },
+            "joint": {
+              "delta_exact": 0.030699429893959875,
+              "ci95": [
+                0.026216,
+                0.035629
+              ],
+              "wins": 294,
+              "losses": 56
+            },
+            "cond_a_top1": {
+              "lost": 3,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.001296404859279111,
+              "ci95": [
+                -0.00366,
+                7e-05
+              ],
+              "wins": 3,
+              "losses": 3
+            },
+            "cond_b": {
+              "delta_exact": 0.03084149161993473,
+              "ci95": [
+                0.02092,
+                0.041638
+              ],
+              "wins": 66,
+              "losses": 7
+            },
+            "joint": {
+              "delta_exact": 0.010433927355633943,
+              "ci95": [
+                0.006346,
+                0.014792
+              ],
+              "wins": 69,
+              "losses": 10
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0018983519802059773,
+              "ci95": [
+                -0.003131,
+                -0.00083
+              ],
+              "wins": 33,
+              "losses": 41
+            },
+            "cond_b": {
+              "delta_exact": 0.02993533846783956,
+              "ci95": [
+                0.02511,
+                0.035138
+              ],
+              "wins": 303,
+              "losses": 47
+            },
+            "joint": {
+              "delta_exact": 0.009720945033330644,
+              "ci95": [
+                0.007844,
+                0.011633
+              ],
+              "wins": 334,
+              "losses": 86
+            },
+            "cond_a_top1": {
+              "lost": 7,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.0020284616744759057,
+              "ci95": [
+                -0.003069,
+                -0.001092
+              ],
+              "wins": 42,
+              "losses": 62
+            },
+            "cond_b": {
+              "delta_exact": 0.04775687219315669,
+              "ci95": [
+                0.042591,
+                0.052968
+              ],
+              "wins": 590,
+              "losses": 85
+            },
+            "joint": {
+              "delta_exact": 0.01614318518720999,
+              "ci95": [
+                0.014289,
+                0.018083
+              ],
+              "wins": 628,
+              "losses": 142
+            },
+            "cond_a_top1": {
+              "lost": 10,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T35_rk15": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0214 (95% CI [+0.0181, +0.0248] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T35_rk15_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": -0.001322751322751323,
+              "ci95": [
+                -0.003646,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.1126030302369588,
+              "ci95": [
+                0.079095,
+                0.146239
+              ],
+              "wins": 72,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.040260158946542876,
+              "ci95": [
+                0.028124,
+                0.052874
+              ],
+              "wins": 72,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.17364400305576774,
+              "ci95": [
+                0.067711,
+                0.302498
+              ],
+              "wins": 11,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.06338006111535523,
+              "ci95": [
+                0.022798,
+                0.114157
+              ],
+              "wins": 11,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": -0.0012012012012012014,
+              "ci95": [
+                -0.003303,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.1182122007122007,
+              "ci95": [
+                0.086379,
+                0.151711
+              ],
+              "wins": 83,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.04238469049719049,
+              "ci95": [
+                0.030577,
+                0.054602
+              ],
+              "wins": 83,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.0034623770099404443,
+              "ci95": [
+                -0.005361,
+                -0.001885
+              ],
+              "wins": 12,
+              "losses": 42
+            },
+            "cond_b": {
+              "delta_exact": 0.08956180349756619,
+              "ci95": [
+                0.076294,
+                0.102771
+              ],
+              "wins": 274,
+              "losses": 50
+            },
+            "joint": {
+              "delta_exact": 0.03049144887529948,
+              "ci95": [
+                0.0254,
+                0.035589
+              ],
+              "wins": 280,
+              "losses": 87
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.0030554533478618843,
+              "ci95": [
+                -0.00464,
+                -0.001722
+              ],
+              "wins": 12,
+              "losses": 44
+            },
+            "cond_b": {
+              "delta_exact": 0.09471776019475238,
+              "ci95": [
+                0.082327,
+                0.107236
+              ],
+              "wins": 357,
+              "losses": 64
+            },
+            "joint": {
+              "delta_exact": 0.03263176959519232,
+              "ci95": [
+                0.028047,
+                0.037144
+              ],
+              "wins": 363,
+              "losses": 101
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.0003940747653322502,
+              "ci95": [
+                -0.003449,
+                0.00285
+              ],
+              "wins": 5,
+              "losses": 19
+            },
+            "cond_b": {
+              "delta_exact": 0.05498795015025712,
+              "ci95": [
+                0.043303,
+                0.067825
+              ],
+              "wins": 104,
+              "losses": 7
+            },
+            "joint": {
+              "delta_exact": 0.019820364328857868,
+              "ci95": [
+                0.014688,
+                0.025078
+              ],
+              "wins": 106,
+              "losses": 24
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0019473287808606074,
+              "ci95": [
+                -0.003565,
+                -0.000428
+              ],
+              "wins": 46,
+              "losses": 113
+            },
+            "cond_b": {
+              "delta_exact": 0.04634659271300375,
+              "ci95": [
+                0.040835,
+                0.052075
+              ],
+              "wins": 441,
+              "losses": 61
+            },
+            "joint": {
+              "delta_exact": 0.01567995256439988,
+              "ci95": [
+                0.013454,
+                0.017776
+              ],
+              "wins": 474,
+              "losses": 167
+            },
+            "cond_a_top1": {
+              "lost": 4,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.002286564056285656,
+              "ci95": [
+                -0.003429,
+                -0.001109
+              ],
+              "wins": 58,
+              "losses": 157
+            },
+            "cond_b": {
+              "delta_exact": 0.06115468091170464,
+              "ci95": [
+                0.05571,
+                0.066456
+              ],
+              "wins": 798,
+              "losses": 125
+            },
+            "joint": {
+              "delta_exact": 0.0208694903570308,
+              "ci95": [
+                0.018594,
+                0.023039
+              ],
+              "wins": 837,
+              "losses": 268
+            },
+            "cond_a_top1": {
+              "lost": 5,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T35_lockr1": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0083 (95% CI [+0.0060, +0.0105] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T35_lockr1_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": -0.001322751322751323,
+              "ci95": [
+                -0.003646,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.04067842706235564,
+              "ci95": [
+                0.017841,
+                0.062979
+              ],
+              "wins": 62,
+              "losses": 20
+            },
+            "joint": {
+              "delta_exact": 0.014007678787812717,
+              "ci95": [
+                0.005577,
+                0.022441
+              ],
+              "wins": 62,
+              "losses": 21
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.11482047364400305,
+              "ci95": [
+                0.056513,
+                0.180113
+              ],
+              "wins": 11,
+              "losses": 0
+            },
+            "joint": {
+              "delta_exact": 0.04190947288006111,
+              "ci95": [
+                0.02026,
+                0.066269
+              ],
+              "wins": 11,
+              "losses": 0
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": -0.0012012012012012014,
+              "ci95": [
+                -0.003303,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 2
+            },
+            "cond_b": {
+              "delta_exact": 0.04749147999147999,
+              "ci95": [
+                0.026248,
+                0.067634
+              ],
+              "wins": 73,
+              "losses": 20
+            },
+            "joint": {
+              "delta_exact": 0.016571627434127434,
+              "ci95": [
+                0.008538,
+                0.024323
+              ],
+              "wins": 73,
+              "losses": 21
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": -0.0028692571997387837,
+              "ci95": [
+                -0.004194,
+                -0.001647
+              ],
+              "wins": 12,
+              "losses": 41
+            },
+            "cond_b": {
+              "delta_exact": 0.03948272085620599,
+              "ci95": [
+                0.030881,
+                0.048503
+              ],
+              "wins": 235,
+              "losses": 64
+            },
+            "joint": {
+              "delta_exact": 0.012589214790681055,
+              "ci95": [
+                0.009217,
+                0.015888
+              ],
+              "wins": 241,
+              "losses": 101
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": -0.002569072024904686,
+              "ci95": [
+                -0.003679,
+                -0.001511
+              ],
+              "wins": 12,
+              "losses": 43
+            },
+            "cond_b": {
+              "delta_exact": 0.04092398587568623,
+              "ci95": [
+                0.032817,
+                0.048971
+              ],
+              "wins": 308,
+              "losses": 84
+            },
+            "joint": {
+              "delta_exact": 0.013305894108810997,
+              "ci95": [
+                0.010317,
+                0.016526
+              ],
+              "wins": 314,
+              "losses": 122
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": -0.0003940747653322502,
+              "ci95": [
+                -0.003449,
+                0.00285
+              ],
+              "wins": 5,
+              "losses": 19
+            },
+            "cond_b": {
+              "delta_exact": 0.04084956026336423,
+              "ci95": [
+                0.032882,
+                0.049395
+              ],
+              "wins": 102,
+              "losses": 8
+            },
+            "joint": {
+              "delta_exact": 0.014659852020141964,
+              "ci95": [
+                0.011056,
+                0.018608
+              ],
+              "wins": 104,
+              "losses": 25
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": -0.0009458981656960868,
+              "ci95": [
+                -0.002195,
+                0.000345
+              ],
+              "wins": 46,
+              "losses": 109
+            },
+            "cond_b": {
+              "delta_exact": 0.03114630658997085,
+              "ci95": [
+                0.027454,
+                0.035054
+              ],
+              "wins": 419,
+              "losses": 71
+            },
+            "joint": {
+              "delta_exact": 0.010767756570122343,
+              "ci95": [
+                0.009214,
+                0.012416
+              ],
+              "wins": 452,
+              "losses": 175
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": -0.00144280785219592,
+              "ci95": [
+                -0.00239,
+                -0.000472
+              ],
+              "wins": 58,
+              "losses": 152
+            },
+            "cond_b": {
+              "delta_exact": 0.0341395925654668,
+              "ci95": [
+                0.030381,
+                0.03783
+              ],
+              "wins": 727,
+              "losses": 155
+            },
+            "joint": {
+              "delta_exact": 0.011544768300250972,
+              "ci95": [
+                0.010014,
+                0.013013
+              ],
+              "wins": 766,
+              "losses": 297
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          }
+        }
+      },
+      "T27+T15_armA_pure": {
+        "judge_lao_verdict": "KEEP",
+        "judge_lao_reasons": [
+          "Incremental np_annotated \u0394Net@25%=+0.0068 (95% CI [+0.0050, +0.0087] > 0) and all 4 Dec 2026 guards pass"
+        ],
+        "judge_lao_json": "judge_lao_w16_T27_T15_armA_pure_twins_dev04.json",
+        "slices": {
+          "enveda_0_4": {
+            "n": 168,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.032260208376279804,
+              "ci95": [
+                0.01491,
+                0.052767
+              ],
+              "wins": 33,
+              "losses": 13
+            },
+            "joint": {
+              "delta_exact": 0.011774976057342129,
+              "ci95": [
+                0.00516,
+                0.019394
+              ],
+              "wins": 33,
+              "losses": 13
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "timsbench": {
+            "n": 17,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.02142857142857143,
+              "ci95": [
+                -0.006936,
+                0.057913
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "joint": {
+              "delta_exact": 0.007821428571428573,
+              "ci95": [
+                -0.00271,
+                0.021345
+              ],
+              "wins": 5,
+              "losses": 1
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "enveda+timsbench": {
+            "n": 185,
+            "cond_a": {
+              "delta_exact": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.03126486876486876,
+              "ci95": [
+                0.014719,
+                0.049616
+              ],
+              "wins": 38,
+              "losses": 14
+            },
+            "joint": {
+              "delta_exact": 0.0114116770991771,
+              "ci95": [
+                0.005338,
+                0.017882
+              ],
+              "wins": 38,
+              "losses": 14
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "public_np_0_4": {
+            "n": 843,
+            "cond_a": {
+              "delta_exact": 0.00016456353887355505,
+              "ci95": [
+                -8.6e-05,
+                0.000399
+              ],
+              "wins": 19,
+              "losses": 5
+            },
+            "cond_b": {
+              "delta_exact": 0.02583188093115046,
+              "ci95": [
+                0.017841,
+                0.033975
+              ],
+              "wins": 109,
+              "losses": 53
+            },
+            "joint": {
+              "delta_exact": 0.009533134387054625,
+              "ci95": [
+                0.006631,
+                0.012519
+              ],
+              "wins": 128,
+              "losses": 58
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "np_0_4": {
+            "n": 1028,
+            "cond_a": {
+              "delta_exact": 0.00013494850512685497,
+              "ci95": [
+                -6.8e-05,
+                0.000329
+              ],
+              "wins": 19,
+              "losses": 5
+            },
+            "cond_b": {
+              "delta_exact": 0.02680960734091494,
+              "ci95": [
+                0.019822,
+                0.034154
+              ],
+              "wins": 147,
+              "losses": 67
+            },
+            "joint": {
+              "delta_exact": 0.009871198980189504,
+              "ci95": [
+                0.007392,
+                0.012628
+              ],
+              "wins": 166,
+              "losses": 72
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "dev_pubchem_only": {
+            "n": 501,
+            "cond_a": {
+              "delta_exact": 0.00010641720222558545,
+              "ci95": [
+                1.3e-05,
+                0.000246
+              ],
+              "wins": 5,
+              "losses": 0
+            },
+            "cond_b": {
+              "delta_exact": 0.01170350496697802,
+              "ci95": [
+                0.005758,
+                0.018415
+              ],
+              "wins": 35,
+              "losses": 15
+            },
+            "joint": {
+              "delta_exact": 0.004339354236360224,
+              "ci95": [
+                0.002111,
+                0.006806
+              ],
+              "wins": 40,
+              "losses": 15
+            },
+            "cond_a_top1": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "gnps_0_4": {
+            "n": 2330,
+            "cond_a": {
+              "delta_exact": 0.0011489601803285215,
+              "ci95": [
+                0.000206,
+                0.002296
+              ],
+              "wins": 50,
+              "losses": 7
+            },
+            "cond_b": {
+              "delta_exact": 0.008779018255160644,
+              "ci95": [
+                0.005793,
+                0.012085
+              ],
+              "wins": 153,
+              "losses": 96
+            },
+            "joint": {
+              "delta_exact": 0.0039339313776422455,
+              "ci95": [
+                0.002644,
+                0.005283
+              ],
+              "wins": 202,
+              "losses": 101
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 5
+            }
+          },
+          "dev_0_4": {
+            "n": 3358,
+            "cond_a": {
+              "delta_exact": 0.0008385361177593397,
+              "ci95": [
+                0.000122,
+                0.0016
+              ],
+              "wins": 69,
+              "losses": 12
+            },
+            "cond_b": {
+              "delta_exact": 0.014298805503569047,
+              "ci95": [
+                0.01125,
+                0.017411
+              ],
+              "wins": 300,
+              "losses": 163
+            },
+            "joint": {
+              "delta_exact": 0.005751534443579882,
+              "ci95": [
+                0.004606,
+                0.006991
+              ],
+              "wins": 368,
+              "losses": 173
+            },
+            "cond_a_top1": {
+              "lost": 1,
+              "gained": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

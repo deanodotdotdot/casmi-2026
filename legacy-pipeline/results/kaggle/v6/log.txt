@@ -1,0 +1,127 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[   0.0 s] python 3.13.15 on Linux-6.18.55+-x86_64-with-glibc2.39, 4 cpus, method merge_nolib
+[   0.0 s] numpy 2.1.3
+[   1.4 s] pandas 2.3.3
+[   1.4 s] pyarrow 23.0.1
+[   1.5 s] scipy 1.16.3
+[   3.3 s] numba 0.61.2
+[   3.3 s] rdkit missing
+[   8.0 s] torch 2.11.0+cpu
+[  10.2 s] dataset /kaggle/input/datasets/deanodotdotdot/mass-spec-pipeline (built 2026-10-29T23:06:48+00:00, commit 85ab34b); competition files /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+[  10.2 s] /usr/bin/python3 -m pip install --no-index --no-deps --quiet --find-links /kaggle/input/datasets/deanodotdotdot/mass-spec-pipeline rdkit
+[  15.2 s] rdkit 2026.03.3
+[  18.8 s] code: ['clean', 'pool', 'predict', 'ranker']
+[  18.8 s] copying 6.30 GB to /tmp/mass-spec-data (1,126.0 GB free there)
+[  43.2 s] copied library.parquet (1,320 MB) in 24 s
+[  88.8 s] copied pool.parquet (2,169 MB) in 46 s
+[  89.8 s] copied pool_A.parquet (29 MB) in 1 s
+[  97.3 s] copied ranker.pt (425 MB) in 7 s
+[ 142.5 s] copied pool_A_embeddings.npy (2,336 MB) in 45 s
+[ 143.1 s] copied pool_A_embeddings_keys.parquet (18 MB) in 1 s
+[ 143.1 s] /usr/bin/python3 -m predict.run --spectra /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet --library /tmp/mass-spec-data/library.parquet --pool /tmp/mass-spec-data/pool.parquet --method merge_nolib --out /kaggle/working/submission.csv --timing-json /kaggle/working/timing.json --checkpoint /tmp/mass-spec-data/ranker.pt --pool-embeddings /tmp/mass-spec-data/pool_A_embeddings --pool-cache-dir /tmp/mass-spec-data --processes 4 --threads 4
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (1.2 s); method merge_nolib: tiers AB, library False, order ranker
+ranker /tmp/mass-spec-data/ranker.pt: tier-A pool 1,140,414 rows (13.0 s)
+embedded 1,213 query spectra (241.1 s)
+pool windows: 2,793,335 rows within 5 ppm of 400 masses, tiers B (53 of 89 row groups opened, 55,574,528 rows scanned, 16.9 s)
+fingerprinting 2,793,335 structures (0 from no cache, 4 processes)
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (1.2 s); method merge_nolib: tiers AB, library False, order ranker
+ranker /tmp/mass-spec-data/ranker.pt: tier-A pool 1,140,414 rows (13.0 s)
+embedded 1,213 query spectra (241.1 s)
+pool windows: 2,793,335 rows within 5 ppm of 400 masses, tiers B (53 of 89 row groups opened, 55,574,528 rows scanned, 16.9 s)
+fingerprinting 2,793,335 structures (0 from no cache, 4 processes)
+merge windows (AB): 400 molecules, 5 ppm window size median 6692.5, empty 0; 0 fill windows at 10 ppm (1118.7 s)
+wrote /kaggle/working/submission.csv: 400 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 0 with a promoted hit; 1374.1 s
+merge windows (AB): 400 molecules, 5 ppm window size median 6692.5, empty 0; 0 fill windows at 10 ppm (1118.7 s)
+wrote /kaggle/working/submission.csv: 400 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 0 with a promoted hit; 1374.1 s
+[1522.6 s] wrote /kaggle/working/submission.csv: 400 molecules, 25-25 guesses each (mean 25.0)
+  molecule_id                                                                           smiles
+0    m_005e53  O=C(O)c1cccnc1CN1CCC(c2ccccc2Br)CC1;CC1CC(c2ccc(Br)cc2)CN1Cc1ncccc1C(=O)O;Cc...
+1    m_006153  COc1ccc(N2CC(C(=O)Nc3nncn3C3CC3)CC2=O)cc1;COc1ccc(N2CC(C(=O)N3CCCn4ncnc43)CC...
+2    m_00b5aa  COc1ccnc(CN2CCOCC3(CCCC3)C2)c1OC;CC(C)Oc1cncc(C(=O)NCC(O)C2CCCCC2)c1;CC(C)Oc...
+{
+ "method": "merge_nolib",
+ "spectra": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+ "library": null,
+ "pool": "/tmp/mass-spec-data/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/tmp/mass-spec-data/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "S3",
+  "tiers": "AB",
+  "library": false,
+  "order": "ranker"
+ },
+ "n_spectra": 1213,
+ "spectra_counts": {
+  "spectra": 1213,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 400,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 0,
+ "guesses_min": 25,
+ "guesses_mean": 25.0,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_B_rows": 2793335,
+  "tier_B_rows_without_fingerprint": 162,
+  "tier_B_rows_embedded": 2793173,
+  "molecules": 400,
+  "fill_windows": 0
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.4,
+  "tier_B_read_s": 22.9,
+  "tier_B_fingerprints_s": 510.8,
+  "tier_B_embed_s": 575.3,
+  "tier_B_score_s": 8.8,
+  "prepare_s": 1118.7
+ },
+ "stages_s": {
+  "load": 1.2,
+  "ranker_load": 13.0,
+  "embed_queries": 241.1,
+  "windows": 1118.7,
+  "lists": 0.0
+ },
+ "total_s": 1374.1
+}
+[1522.6 s] done
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 14397 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 308860 bytes to __results__.html

@@ -1,0 +1,194 @@
+{
+ "git_commit": "1b62c5b",
+ "geometry": "opt",
+ "table": "build/merge/rerank_t2.parquet class2 (rankers/stab/sample.py)",
+ "molecules": 400,
+ "structures": 4290,
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0,
+  "unit": "molecule",
+  "interval": "percentile 2.5-97.5"
+ },
+ "primary": {
+  "column": "stab_rel (lower = more stable = better), read as auc_within of -stab_rel",
+  "n": 400,
+  "auc": 0.5042,
+  "lo": 0.4723,
+  "hi": 0.5365,
+  "auc_within_explore_py": 0.5042
+ },
+ "gate": {
+  "rule": "interval excludes 0.5 and point >= 0.55 or <= 0.45",
+  "passes": false,
+  "direction": "answer more stable"
+ },
+ "complete_pairs": {
+  "n": 400,
+  "auc": 0.5031,
+  "lo": 0.4711,
+  "hi": 0.5354
+ },
+ "splits": {
+  "group_size": {
+   "1 rival": {
+    "n": 3,
+    "auc": 0.3333,
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "10 rivals (cap)": {
+    "n": 376,
+    "auc": 0.5051,
+    "lo": 0.4723,
+    "hi": 0.5383
+   },
+   "2-5 rivals": {
+    "n": 9,
+    "auc": 0.5,
+    "lo": 0.3611,
+    "hi": 0.6574
+   },
+   "6-9 rivals": {
+    "n": 12,
+    "auc": 0.5233,
+    "lo": 0.3254,
+    "hi": 0.7208
+   }
+  },
+  "answer_mass": {
+   "below 348 Da": {
+    "n": 183,
+    "auc": 0.5179,
+    "lo": 0.4712,
+    "hi": 0.5632
+   },
+   "at or above 348 Da": {
+    "n": 217,
+    "auc": 0.4926,
+    "lo": 0.4476,
+    "hi": 0.5365
+   }
+  },
+  "answer_coconut": {
+   "coconut": {
+    "n": 396,
+    "auc": 0.5078,
+    "lo": 0.4765,
+    "hi": 0.5404
+   },
+   "not coconut": {
+    "n": 4,
+    "auc": 0.15,
+    "lo": 0.0,
+    "hi": 0.3
+   }
+  }
+ },
+ "aromatic_ring_count": {
+  "differs": {
+   "n": 199,
+   "auc": 0.5215,
+   "lo": 0.4623,
+   "hi": 0.5823
+  },
+  "same": {
+   "n": 384,
+   "auc": 0.5144,
+   "lo": 0.4798,
+   "hi": 0.5495
+  },
+  "note": "complete pairs only; aromatic rings = poolstruct_arom_rings of the SMILES as given"
+ },
+ "answer_stab_rel_kcal": {
+  "n": 400,
+  "mean": 23.6275,
+  "p10": 0.0,
+  "p25": 4.9879,
+  "p50": 14.6432,
+  "p75": 33.1085,
+  "p90": 56.647
+ },
+ "rival_stab_rel_kcal": {
+  "n": 3864,
+  "mean": 22.9324,
+  "p10": 0.3139,
+  "p25": 5.2905,
+  "p50": 15.0599,
+  "p75": 32.7711,
+  "p90": 54.4935
+ },
+ "answer_stab_gap_kcal": {
+  "n": 400,
+  "mean": 22.7556,
+  "p10": -0.0164,
+  "p25": 4.9879,
+  "p50": 14.6432,
+  "p75": 33.1085,
+  "p90": 56.647
+ },
+ "answer_most_stable_share": 0.1025,
+ "answer_most_stable_expected_by_chance": 0.0986,
+ "answer_stab_rank": {
+  "1": 41,
+  "2": 46,
+  "3": 44,
+  "4": 29,
+  "5": 34,
+  "6": 35,
+  "7": 27,
+  "8": 39,
+  "9": 31,
+  "10": 39,
+  "11": 35
+ },
+ "same_information": {
+  "poolstruct_np": {
+   "groups": 397,
+   "mean_spearman_energy": 0.0096,
+   "median": 0.0
+  },
+  "poolstruct_sa": {
+   "groups": 397,
+   "mean_spearman_energy": 0.0305,
+   "median": 0.0273
+  },
+  "auc_within_same_groups": {
+   "poolstruct_np": {
+    "higher_is_better": true,
+    "n": 400,
+    "auc": 0.5652,
+    "lo": 0.5348,
+    "hi": 0.5971
+   },
+   "poolstruct_sa": {
+    "higher_is_better": false,
+    "n": 400,
+    "auc": 0.4787,
+    "lo": 0.4482,
+    "hi": 0.5111
+   }
+  }
+ },
+ "failures": {
+  "nan_share": 0.0021,
+  "nan_share_answers": 0.0,
+  "nan_share_rivals": 0.0023,
+  "status": {
+   "ok": 4281,
+   "rdkit-timeout": 6,
+   "embed": 2,
+   "xtb": 1
+  },
+  "molecules_answer_nan": 0
+ },
+ "seconds_per_structure": {
+  "n": 4222,
+  "mean": 5.0511,
+  "p10": 0.4366,
+  "p25": 0.7725,
+  "p50": 1.7039,
+  "p75": 4.2304,
+  "p90": 10.1511
+ }
+}

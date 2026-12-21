@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "name": "stage-representations",
+  "target": "features",
+  "stages": {
+    "requests": {
+      "producer": "labtools.representations.stage:requests",
+      "parameters": {
+        "kind": "glacier",
+        "top_positions": 100
+      },
+      "inputs": {
+        "candidates": {
+          "stage": "candidates_ordinary",
+          "output": "candidates",
+          "contract": "candidates/v1"
+        },
+        "queries": {
+          "stage": "queries_t1",
+          "output": "queries",
+          "contract": "clean-queries/v1"
+        },
+        "structures": {
+          "file": "build/pool/pool.parquet",
+          "contract": "structures/v1"
+        }
+      },
+      "outputs": {
+        "requests": {
+          "path": "requests.parquet",
+          "contract": "representation-requests/v1"
+        }
+      }
+    },
+    "simulations": {
+      "producer": "labtools.representations.stage:run",
+      "parameters": {
+        "kind": "glacier"
+      },
+      "inputs": {
+        "requests": {
+          "stage": "requests",
+          "output": "requests",
+          "contract": "representation-requests/v1"
+        },
+        "checkpoint": {
+          "file": "build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt",
+          "contract": "checkpoint/v1"
+        }
+      },
+      "outputs": {
+        "representations": {
+          "path": "simulations.json",
+          "contract": "molecular-representations/v1"
+        }
+      }
+    },
+    "features": {
+      "producer": "score",
+      "parameters": {
+        "scorer": "glacier",
+        "processes": 4,
+        "extra": {
+          "glacier_top_positions": 100
+        },
+        "representations": {
+          "glacier": "simulations"
+        },
+        "assets": {
+          "build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt": "checkpoint"
+        }
+      },
+      "inputs": {
+        "candidates": {
+          "stage": "candidates_ordinary",
+          "output": "candidates",
+          "contract": "candidates/v1"
+        },
+        "queries": {
+          "stage": "queries_t1",
+          "output": "queries",
+          "contract": "clean-queries/v1"
+        },
+        "structures": {
+          "file": "build/pool/pool.parquet",
+          "contract": "structures/v1"
+        },
+        "checkpoint": {
+          "file": "build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt",
+          "contract": "checkpoint/v1"
+        },
+        "simulations": {
+          "stage": "simulations",
+          "output": "representations",
+          "contract": "molecular-representations/v1"
+        }
+      },
+      "outputs": {
+        "features": {
+          "path": "features.parquet",
+          "contract": "features/v1"
+        }
+      }
+    }
+  },
+  "bundle": "champion-baseline"
+}

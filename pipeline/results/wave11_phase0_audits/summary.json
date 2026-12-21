@@ -1,0 +1,30 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "wave11_phase0_audits",
+  "date_utc": "2026-12-03T23:41:00Z",
+  "branch": "exp-w10f-wave11-audits",
+  "track": "Track 3",
+  "title": "W10-F: 0-CU Phase-0 kill-tests & feasibility audits for Wave 11 ideas (#60 IIMN timsTOF, #61 stepped-ramp merge, #63 MSnLib trees, #66 MULTIPLEX 0-isomer)",
+  "verdict": "INFRA",
+  "hypothesis": "Zero-CU Phase-0 feasibility audits with strict leak-free guards (15,330 banned keys, zero CASMI reads) will cleanly separate viable Wave 11 GPU pilots (#61, #66) from data-starved dead ends (#60, #63) before any GPU allocation.",
+  "outcome": "Completed all four 0-CU Phase-0 kill-tests: #60 KILL (0 locked Piper spectra at entropy>=0.88; 42 CHO/NP keys & 54 propagated spectra even at entropy>=0.75 vs >=400/>=1,500 gate), #61 PASS (empirical (0.64,0.24,0.12) lifts dev04 GLACIER v2 affected MRR +0.00417 vs equal and +0.00642 vs shipped ENVEDA_MERGE_WEIGHTS; 2,876 leak-free CHO stepped/multi-CE keys & 5,088 same-formula isomer pairs ready), #63 KILL (1,416 leak-free CHO MS2->MS3 trees in MassSpecGymMSn and <=2,360 CHO keys in MSnLib v8 vs >=3,000 gate), #66 PASS (15,711 clean 0-isomer spectra, 92.2% novel vs combined.parquet, 4,537 Na/NH4 + 2,625 water-loss spectra in Partition 1 vs >=15,000/>=3,000 gate; VF-NPL has 0 leak-free spectra).",
+  "metrics": {
+    "compute_units": 0.0,
+    "casmi_files_read": 0,
+    "idea60_locked_ent088": 0,
+    "idea60_cho_np_keys_ent075": 42,
+    "idea61_dev04_delta_emp_vs_shipped_mrr": 0.00642,
+    "idea61_cho_stepped_isomer_pairs": 5088,
+    "idea63_msg_msn_lf_cho_trees": 1416,
+    "idea63_msnlib_v8_lf_cho_keys": 2360,
+    "idea66_part1_clean_0iso_spectra": 15711,
+    "idea66_part1_na_nh4_spectra": 4537
+  },
+  "record_path": "pipeline/results/wave11_phase0_audits/README.md",
+  "commit": "444ce2cf",
+  "merged": false,
+  "graveyard_id": null,
+  "profile": null,
+  "submission_id": null,
+  "notes": "Verdicts: #60=KILL, #61=PASS, #63=KILL, #66=PASS. Zero production files touched; all temp downloads cleaned."
+}

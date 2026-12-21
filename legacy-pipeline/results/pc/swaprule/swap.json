@@ -1,0 +1,327 @@
+{
+ "what": "pc-swaprule: P's lists with the fixed rank-1/2 isomer swap minus P's lists (rankers/pc_swaprule/swap.py)",
+ "rule": "swap ranks 1 and 2 when same composition, B wins >= 3 of ranker_z, glacier_cos, analogue_ap, frag2_weighted (NaN in B: A's; NaN in A: B's; ties: A's), pop(A) > pop(B)",
+ "model": "predict/rerank_model_combined3_regroup_top300_poolstruct.json",
+ "record": "/home/dean/mass-spec/build/lab/stage-store/objects/ac5658eb60c3ca0d1c2d9fde65af255c2f648a3dcda136ca5bf6a8d5a637ef26/outputs/evaluation/result.json",
+ "molecules": 609,
+ "groups": {
+  "class1_refs": {
+   "n": 480,
+   "p_mrr": 0.9169,
+   "rule_mrr": 0.9096,
+   "delta": -0.0073,
+   "ci95": [
+    -0.0135,
+    -0.0021
+   ],
+   "swapped": 10,
+   "gained": 1,
+   "lost": 8,
+   "swapped_answer_at_1_or_2": 9
+  },
+  "class2_A": {
+   "n": 379,
+   "p_mrr": 0.847,
+   "rule_mrr": 0.8166,
+   "delta": -0.0303,
+   "ci95": [
+    -0.0435,
+    -0.0185
+   ],
+   "swapped": 32,
+   "gained": 2,
+   "lost": 25,
+   "swapped_answer_at_1_or_2": 27
+  },
+  "class2_B": {
+   "n": 230,
+   "p_mrr": 0.7567,
+   "rule_mrr": 0.7632,
+   "delta": 0.0065,
+   "ci95": [
+    0.0,
+    0.0152
+   ],
+   "swapped": 4,
+   "gained": 3,
+   "lost": 0,
+   "swapped_answer_at_1_or_2": 3
+  },
+  "regrouped_kept": {
+   "n": 230,
+   "p_mrr": 0.5782,
+   "rule_mrr": 0.5717,
+   "delta": -0.0065,
+   "ci95": [
+    -0.0152,
+    0.0
+   ],
+   "swapped": 11,
+   "gained": 0,
+   "lost": 3,
+   "swapped_answer_at_1_or_2": 3
+  },
+  "regrouped_resampled": {
+   "n": 230,
+   "p_mrr": 0.5559,
+   "rule_mrr": 0.5559,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "swapped": 8,
+   "gained": 0,
+   "lost": 0,
+   "swapped_answer_at_1_or_2": 0
+  }
+ },
+ "test_like": {
+  "class2_A_refs0": {
+   "n": 51,
+   "p_mrr": 0.6423,
+   "rule_mrr": 0.6129,
+   "delta": -0.0294,
+   "ci95": [
+    -0.0588,
+    0.0
+   ],
+   "swapped": 4,
+   "gained": 0,
+   "lost": 3,
+   "swapped_answer_at_1_or_2": 3
+  },
+  "class2_B_refs0": {
+   "n": 78,
+   "p_mrr": 0.6149,
+   "rule_mrr": 0.6278,
+   "delta": 0.0128,
+   "ci95": [
+    0.0,
+    0.0321
+   ],
+   "swapped": 3,
+   "gained": 2,
+   "lost": 0,
+   "swapped_answer_at_1_or_2": 2
+  },
+  "regrouped_kept_refs0": {
+   "n": 78,
+   "p_mrr": 0.4042,
+   "rule_mrr": 0.4042,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "swapped": 6,
+   "gained": 0,
+   "lost": 0,
+   "swapped_answer_at_1_or_2": 0
+  },
+  "regrouped_resampled_refs0": {
+   "n": 78,
+   "p_mrr": 0.3821,
+   "rule_mrr": 0.3821,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "swapped": 6,
+   "gained": 0,
+   "lost": 0,
+   "swapped_answer_at_1_or_2": 0
+  },
+  "board": {
+   "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+   "delta": -0.0096,
+   "ci95": [
+    -0.0198,
+    -0.0014
+   ]
+  }
+ },
+ "reproduction": {
+  "class1_refs": {
+   "n": 480,
+   "mismatches": 0,
+   "lists_absent_from_table": 0
+  },
+  "class2_A": {
+   "n": 379,
+   "mismatches": 0,
+   "lists_absent_from_table": 0
+  },
+  "class2_B": {
+   "n": 230,
+   "mismatches": 0,
+   "lists_absent_from_table": 0
+  },
+  "regrouped_kept": {
+   "n": 230,
+   "mismatches": 0,
+   "lists_absent_from_table": 10
+  },
+  "regrouped_resampled": {
+   "n": 230,
+   "mismatches": 0,
+   "lists_absent_from_table": 10
+  }
+ },
+ "condition_counts": {
+  "class1_refs": {
+   "lists_with_two": 480,
+   "same_composition": 438,
+   "same_and_votes_ge3": 16,
+   "swapped": 10
+  },
+  "class2_A": {
+   "lists_with_two": 379,
+   "same_composition": 327,
+   "same_and_votes_ge3": 35,
+   "swapped": 32
+  },
+  "class2_B": {
+   "lists_with_two": 230,
+   "same_composition": 189,
+   "same_and_votes_ge3": 9,
+   "swapped": 4
+  },
+  "regrouped_kept": {
+   "lists_with_two": 220,
+   "same_composition": 186,
+   "same_and_votes_ge3": 17,
+   "swapped": 11
+  },
+  "regrouped_resampled": {
+   "lists_with_two": 220,
+   "same_composition": 185,
+   "same_and_votes_ge3": 13,
+   "swapped": 8
+  }
+ },
+ "expected_board": {
+  "kept": {
+   "0": {
+    "delta": -0.0099,
+    "ci95": [
+     -0.0143,
+     -0.0057
+    ]
+   },
+   "0.1": {
+    "delta": -0.0105,
+    "ci95": [
+     -0.015,
+     -0.0064
+    ]
+   },
+   "0.2": {
+    "delta": -0.0112,
+    "ci95": [
+     -0.0158,
+     -0.0069
+    ]
+   },
+   "0.3": {
+    "delta": -0.0118,
+    "ci95": [
+     -0.0168,
+     -0.0075
+    ]
+   }
+  },
+  "resampled": {
+   "0": {
+    "delta": -0.0099,
+    "ci95": [
+     -0.0143,
+     -0.0057
+    ]
+   },
+   "0.1": {
+    "delta": -0.0099,
+    "ci95": [
+     -0.0143,
+     -0.0057
+    ]
+   },
+   "0.2": {
+    "delta": -0.0099,
+    "ci95": [
+     -0.0143,
+     -0.0057
+    ]
+   },
+   "0.3": {
+    "delta": -0.0099,
+    "ci95": [
+     -0.0143,
+     -0.0057
+    ]
+   }
+  },
+  "mean": {
+   "0": {
+    "delta": -0.0099,
+    "ci95": [
+     -0.0143,
+     -0.0057
+    ]
+   },
+   "0.1": {
+    "delta": -0.0102,
+    "ci95": [
+     -0.0148,
+     -0.0061
+    ]
+   },
+   "0.2": {
+    "delta": -0.0105,
+    "ci95": [
+     -0.015,
+     -0.0064
+    ]
+   },
+   "0.3": {
+    "delta": -0.0109,
+    "ci95": [
+     -0.0154,
+     -0.0067
+    ]
+   }
+  }
+ },
+ "their_first": {
+  "definition": "results/gap/public/per_molecule.csv, their first (class 2, ordinary table)",
+  "n": 52,
+  "p_mrr": 0.316,
+  "rule_mrr": 0.3353,
+  "delta": 0.0192,
+  "ci95": [
+   0.0,
+   0.0481
+  ],
+  "swapped": 3,
+  "gained": 2,
+  "lost": 0,
+  "swapped_answer_at_1_or_2": 2
+ },
+ "ours_first": {
+  "definition": "results/gap/public/per_molecule.csv, ours first (class 2, ordinary table)",
+  "n": 123,
+  "p_mrr": 1.0,
+  "rule_mrr": 0.9634,
+  "delta": -0.0366,
+  "ci95": [
+   -0.061,
+   -0.0163
+  ],
+  "swapped": 9,
+  "gained": 0,
+  "lost": 9,
+  "swapped_answer_at_1_or_2": 9
+ },
+ "seconds": 97.3
+}

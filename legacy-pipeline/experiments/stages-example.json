@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "example-feature-stages",
+  "target": "features_ordinary",
+  "stages": {
+    "candidates_ordinary": {
+      "producer": "snapshot",
+      "inputs": {
+        "candidates": {
+          "file": "build/merge/rerank_t1_top300.parquet",
+          "contract": "candidates/v1"
+        }
+      },
+      "outputs": {
+        "candidates": {
+          "path": "candidates.parquet",
+          "contract": "candidates/v1"
+        }
+      }
+    },
+    "features_ordinary": {
+      "producer": "score",
+      "parameters": {
+        "scorer": "example"
+      },
+      "inputs": {
+        "candidates": {
+          "stage": "candidates_ordinary",
+          "output": "candidates",
+          "contract": "candidates/v1"
+        },
+        "queries": {
+          "file": "build/benchmark/tier1_queries.parquet",
+          "contract": "clean-queries/v1"
+        },
+        "structures": {
+          "file": "build/pool/pool.parquet",
+          "contract": "structures/v1"
+        }
+      },
+      "outputs": {
+        "features": {
+          "path": "features.parquet",
+          "contract": "features/v1"
+        }
+      }
+    },
+    "candidates_kept": {
+      "producer": "snapshot",
+      "inputs": {
+        "candidates": {
+          "file": "build/merge/rerank_t1_retier_top300.parquet",
+          "contract": "candidates/v1"
+        }
+      },
+      "outputs": {
+        "candidates": {
+          "path": "candidates.parquet",
+          "contract": "candidates/v1"
+        }
+      }
+    },
+    "features_kept": {
+      "producer": "score",
+      "parameters": {
+        "scorer": "example"
+      },
+      "inputs": {
+        "candidates": {
+          "stage": "candidates_kept",
+          "output": "candidates",
+          "contract": "candidates/v1"
+        },
+        "queries": {
+          "file": "build/benchmark/tier1_queries.parquet",
+          "contract": "clean-queries/v1"
+        },
+        "structures": {
+          "file": "build/pool/pool.parquet",
+          "contract": "structures/v1"
+        }
+      },
+      "outputs": {
+        "features": {
+          "path": "features.parquet",
+          "contract": "features/v1"
+        }
+      }
+    },
+    "candidates_resampled": {
+      "producer": "snapshot",
+      "inputs": {
+        "candidates": {
+          "file": "build/merge/rerank_t1_retier_resample_top300.parquet",
+          "contract": "candidates/v1"
+        }
+      },
+      "outputs": {
+        "candidates": {
+          "path": "candidates.parquet",
+          "contract": "candidates/v1"
+        }
+      }
+    },
+    "features_resampled": {
+      "producer": "score",
+      "parameters": {
+        "scorer": "example"
+      },
+      "inputs": {
+        "candidates": {
+          "stage": "candidates_resampled",
+          "output": "candidates",
+          "contract": "candidates/v1"
+        },
+        "queries": {
+          "file": "build/benchmark/tier1_queries.parquet",
+          "contract": "clean-queries/v1"
+        },
+        "structures": {
+          "file": "build/pool/pool.parquet",
+          "contract": "structures/v1"
+        }
+      },
+      "outputs": {
+        "features": {
+          "path": "features.parquet",
+          "contract": "features/v1"
+        }
+      }
+    }
+  }
+}

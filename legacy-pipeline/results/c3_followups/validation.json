@@ -1,0 +1,79 @@
+{
+  "original_screen": {
+    "generator_rows": 4800,
+    "count_disagreements": 0,
+    "reach_disagreements": 0,
+    "probability_rows": 23303,
+    "max_absolute_probability_difference": 0.0,
+    "rr_rows": 2400,
+    "rr_disagreements": 0
+  },
+  "subset": {
+    "base_before_revision": "1053220",
+    "base_byte_identical": true,
+    "runs": {
+      "base_before": {
+        "sha256": "6cf45127435fe3afa40b9c1c2294efc1731935150c3cb48be946ab87e999c661",
+        "n": 40,
+        "min_length": 25,
+        "max_length": 25,
+        "valid_smiles": true,
+        "unique_metric_keys": true
+      },
+      "base_after": {
+        "sha256": "6cf45127435fe3afa40b9c1c2294efc1731935150c3cb48be946ab87e999c661",
+        "n": 40,
+        "min_length": 25,
+        "max_length": 25,
+        "valid_smiles": true,
+        "unique_metric_keys": true
+      },
+      "mass_feasible": {
+        "sha256": "d310e1bf376e3b07301b4d20de53180b08c21894422753818ddfe2af43e7c836",
+        "n": 40,
+        "min_length": 25,
+        "max_length": 25,
+        "valid_smiles": true,
+        "unique_metric_keys": true
+      }
+    },
+    "torch_threads": 4,
+    "processes": 32,
+    "glacier_workers": "8x4",
+    "independent_empty_sim_caches": true,
+    "failed_attempt": {
+      "exit_code": 137,
+      "stage": "tier-B fingerprint preprocessing",
+      "cause": "system kill; kernel log unavailable",
+      "log_sha256": "a3d01822e8e43be209ccd9c0ba0a363900158dc772c831c59d4d50d12784ab6d",
+      "retry": "unchanged settings, separate output/cache after base check completed"
+    }
+  },
+  "tests": {
+    "targeted": "77 passed, 1 skipped",
+    "full_available": "985 passed, 26 skipped, 11 warnings, 2 errors in 142.94s (0:02:22)",
+    "initial_failure": "1 registration-ordering test failed; insertion beside the base variant fixed it; affected checks then passed 4/4",
+    "initial_log_sha256": "3b142beebe6182da91b6dde3c85c087e15cf50033588687290f9a2e55f460e18",
+    "command": "MASS_SPEC_INPUT_ROOT=/home/dean/mass-spec /home/dean/mass-spec/.venv/bin/python -m pytest -q tests --continue-on-collection-errors",
+    "collection_errors": [
+      "tests/test_casmi2022.py: missing raw MoNA archive",
+      "tests/test_readers_convert.py: missing raw MoNA archive"
+    ]
+  },
+  "source_sha256": {
+    "predict/class3/channel.py": "890ce8ab8efaafa09adb672ac76c1a7fc784255350424c1b57dc76d892357957",
+    "predict/class3/generate.py": "2147402c5528b4bd1907998fc3dc38f19126b2533173954ce5db6c827a86844f",
+    "predict/scorers/analogue.py": "e686c5e0b4bea9bf6f9785d3ed4e971bf8e11b03de767bcddc44018f52a83433",
+    "predict/merge_params.json": "5a1e7fdebacb6def8cac2d304e51a08ac0523834c5c8edac69c766f3351e9731",
+    "rankers/class3_followups/run.py": "a6e78d0294833b0544a448ee328eb724c7a7cf31c7b73cd62d663b9cd7470f25",
+    "rankers/class3_followups/register.py": "53001039801a6197514f05fb6b061414211d45b39808a4c99b588f05da81c18a",
+    "rankers/class3_followups/verify.py": "708280db945d1b0b4f23c0ebd84e8a8c9b631167452e95b0958c95462deaefc1"
+  },
+  "input_sha256": {
+    "build/ranker/checkpoints/final/best.pt": "00120a542f2c2d2de96dbda0c70532f0d71c3515c90cf2bca4c82927ae1821b1",
+    "build/merge/query_embeddings_t1.npy": "cb04436a5a6b449028624cb47937be9317b271ab5fab31d32cffedaaaab941cc",
+    "build/ranker/pool_A.parquet": "6af70fb0f7b607d7bff95317f852442b7d1a3808f8a1595b88dff3afc1e17156"
+  },
+  "champion_changed": false,
+  "kaggle_submitted": false
+}

@@ -1,0 +1,169 @@
+{
+ "finding": "F1 (c): duplicate metric keys among S5's first 25",
+ "order": "S5 shipped (predict/rerank_model.json), ties by S4's position",
+ "tables": {
+  "t1": {
+   "molecules": 2634,
+   "rows": 1313002,
+   "keys": {
+    "smiles": 220397,
+    "from_shared_cache": 220397,
+    "from_own_cache": 0,
+    "computed": 0,
+    "compute_s": 0.0
+   },
+   "conditions": {
+    "class1": {
+     "dev": {
+      "n": 2146,
+      "molecules_with_a_duplicate_key_in_the_first_25": 133,
+      "share": 0.0505,
+      "mrr": 0.6232,
+      "mrr_deduplicated": 0.6233,
+      "gain": 4e-05,
+      "molecules_whose_rr_changes": 6
+     }
+    },
+    "class1_k1": {
+     "dev": {
+      "n": 2146,
+      "molecules_with_a_duplicate_key_in_the_first_25": 132,
+      "share": 0.0501,
+      "mrr": 0.6126,
+      "mrr_deduplicated": 0.6126,
+      "gain": 4e-05,
+      "molecules_whose_rr_changes": 6
+     }
+    },
+    "class1_k3": {
+     "dev": {
+      "n": 2146,
+      "molecules_with_a_duplicate_key_in_the_first_25": 132,
+      "share": 0.0501,
+      "mrr": 0.6068,
+      "mrr_deduplicated": 0.6069,
+      "gain": 4e-05,
+      "molecules_whose_rr_changes": 6
+     }
+    },
+    "class1_k10": {
+     "dev": {
+      "n": 2146,
+      "molecules_with_a_duplicate_key_in_the_first_25": 133,
+      "share": 0.0505,
+      "mrr": 0.6141,
+      "mrr_deduplicated": 0.6141,
+      "gain": 2e-05,
+      "molecules_whose_rr_changes": 5
+     }
+    },
+    "class2": {
+     "dev": {
+      "n": 2146,
+      "molecules_with_a_duplicate_key_in_the_first_25": 133,
+      "share": 0.0505,
+      "mrr": 0.6147,
+      "mrr_deduplicated": 0.6148,
+      "gain": 0.0001,
+      "molecules_whose_rr_changes": 6
+     }
+    }
+   }
+  },
+  "t2": {
+   "molecules": 3172,
+   "rows": 1577538,
+   "keys": {
+    "smiles": 271453,
+    "from_shared_cache": 271453,
+    "from_own_cache": 0,
+    "computed": 0,
+    "compute_s": 0.0
+   },
+   "conditions": {
+    "class1": {
+     "all": {
+      "n": 3172,
+      "molecules_with_a_duplicate_key_in_the_first_25": 276,
+      "share": 0.087,
+      "mrr": 0.8861,
+      "mrr_deduplicated": 0.8865,
+      "gain": 0.00039,
+      "molecules_whose_rr_changes": 12
+     }
+    },
+    "class1_k1": {
+     "all": {
+      "n": 3172,
+      "molecules_with_a_duplicate_key_in_the_first_25": 276,
+      "share": 0.087,
+      "mrr": 0.7628,
+      "mrr_deduplicated": 0.763,
+      "gain": 0.00024,
+      "molecules_whose_rr_changes": 10
+     }
+    },
+    "class1_k3": {
+     "all": {
+      "n": 3172,
+      "molecules_with_a_duplicate_key_in_the_first_25": 276,
+      "share": 0.087,
+      "mrr": 0.7966,
+      "mrr_deduplicated": 0.7968,
+      "gain": 0.00022,
+      "molecules_whose_rr_changes": 12
+     }
+    },
+    "class1_k10": {
+     "all": {
+      "n": 3172,
+      "molecules_with_a_duplicate_key_in_the_first_25": 277,
+      "share": 0.0873,
+      "mrr": 0.8437,
+      "mrr_deduplicated": 0.844,
+      "gain": 0.0003,
+      "molecules_whose_rr_changes": 15
+     }
+    },
+    "class2": {
+     "all": {
+      "n": 3172,
+      "molecules_with_a_duplicate_key_in_the_first_25": 274,
+      "share": 0.0864,
+      "mrr": 0.7458,
+      "mrr_deduplicated": 0.746,
+      "gain": 0.00021,
+      "molecules_whose_rr_changes": 12
+     }
+    }
+   }
+  },
+  "t1_retier": {
+   "molecules": 334,
+   "rows": 33400,
+   "keys": {
+    "smiles": 32134,
+    "from_shared_cache": 32134,
+    "from_own_cache": 0,
+    "computed": 0,
+    "compute_s": 0.0
+   },
+   "conditions": {
+    "class2": {
+     "dev": {
+      "n": 232,
+      "molecules_with_a_duplicate_key_in_the_first_25": 11,
+      "share": 0.0329,
+      "mrr": 0.187,
+      "mrr_deduplicated": 0.1872,
+      "gain": 0.00016,
+      "molecules_whose_rr_changes": 4
+     }
+    }
+   }
+  }
+ },
+ "largest_share": 0.0873,
+ "rule": "implement the dedup in predict/merge.py only if more than 1 % of molecules have a duplicate key in the first 25",
+ "decision": "implement"
+}

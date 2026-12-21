@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-03",
+  "base_commit": "566ec3c",
+  "isolated_worktree": "/Users/dean/dev/mass-spec-perf-audit",
+  "active_pipeline_modified": false,
+  "measurements": {
+    "baseline": "566ec3c",
+    "note": "synthetic microbenchmarks; concurrent jobs affect timings",
+    "tanimoto_300x100": {
+      "exact_equal": true,
+      "values": 30000,
+      "before_ms": 7.695832988247275,
+      "after_ms": 2.2867919760756195,
+      "speedup": 3.3653402096740566,
+      "repeats": 21
+    },
+    "analogue_features_300x100": {
+      "exact_equal": true,
+      "values": 3600,
+      "before_ms": 8.026333001907915,
+      "after_ms": 2.5509579572826624,
+      "speedup": 3.146399562953889,
+      "repeats": 21
+    },
+    "frag2_features_300x3": {
+      "exact_equal": true,
+      "values": 6600,
+      "before_ms": 16.84091700008139,
+      "after_ms": 16.402875015046448,
+      "speedup": 1.026705195560725,
+      "repeats": 21
+    },
+    "frag2_repeated_score_300x3": {
+      "exact_equal": true,
+      "values": 6600,
+      "before_ms": 16.685582988429815,
+      "after_ms": 0.30708295525982976,
+      "speedup": 54.33575098400291,
+      "repeats": 21
+    },
+    "frag2_real_sample": {
+      "source_root": "/Users/dean/dev/mass-spec",
+      "molecules": 16,
+      "groups": 80,
+      "cache_hits": 126,
+      "cached_matrix_bytes": 727760,
+      "checks": {
+        "full_losses": {
+          "exact_equal_float64": true,
+          "exact_equal_saved_float32": true,
+          "values": 454850,
+          "before_seconds": 2.4510813750093803,
+          "after_seconds": 0.5284993330133148,
+          "speedup": 4.637813563612632
+        },
+        "fold0_losses": {
+          "exact_equal_float64": true,
+          "exact_equal_saved_float32": true,
+          "values": 454850,
+          "before_seconds": 2.442123332992196,
+          "after_seconds": 0.5161335419979878,
+          "speedup": 4.731572614983657
+        }
+      }
+    }
+  },
+  "candidate_set_repetition": {
+    "tier1": {
+      "groups": 13170,
+      "distinct_molecule_candidate_sets": 2661,
+      "repeated_groups": 10509,
+      "repeat_fraction": 0.7979498861047836,
+      "source": "/Users/dean/dev/mass-spec/build/merge/rerank_t1_top300_b75.parquet"
+    },
+    "tier2": {
+      "groups": 15860,
+      "distinct_molecule_candidate_sets": 3245,
+      "repeated_groups": 12615,
+      "repeat_fraction": 0.7953972257250945,
+      "source": "/Users/dean/dev/mass-spec/build/merge/rerank_t2_top300_b75.parquet"
+    }
+  },
+  "repetition_method": "Stream only condition, molecule_id, candidate_key from completed b75 tier-1 and tier-2 plain tables; count distinct sorted candidate-key multisets per molecule across conditions. No labels read.",
+  "validation": {
+    "command": "python -m pytest tests/test_analogue.py tests/test_frag2.py -q",
+    "passed": 35,
+    "real_feature_values_compared": 909700,
+    "equality": "Exact, including NaNs; fresh original float64 and existing stored float32; full and fold-0 loss tables.",
+    "benchmark_command": "python -B -I scripts/benchmark_scorer_hotspots.py --baseline 566ec3c --sample-root /Users/dean/dev/mass-spec"
+  },
+  "changes": [
+    "Frag2 reuses a matrix only when sorted candidate SMILES, every prepared spectral input and loss-table values match exactly. At most 4096 entries and 256 MiB of matrices, plus input signatures. Returned matrices are separate copies.",
+    "Frag2 composition group sizes are counted once instead of scanning the candidate list for each candidate.",
+    "Analogue fingerprint intersections use integer loops compiled by the existing numba dependency, avoiding large broadcast temporaries. The original float64 division and feature arithmetic are unchanged; the NumPy fallback remains.",
+    "Analogue honours requested search workers up to 12 instead of silently capping at 4. No increase in threads was used for a full-library benchmark during the active run."
+  ],
+  "limits": [
+    "Timings are small feature-stage measurements, not a full-pipeline wall-time forecast; other jobs were running.",
+    "The real frag2 timing excludes structure preparation and I/O. The cache helps repeated complete candidate sets across conditions; it does not reuse different candidate sets or loss values.",
+    "No GLACIER arithmetic, simulation batch size or thread count changed.",
+    "Reusing whole score rows solely by candidate key is unsafe: relative ranks, gaps, and frag2 discrimination depend on the full candidate group; analogue searches also depend on visible library rows.",
+    "Separate analogue CLI invocations still reload the library and repeat searches; cross-run cache provenance is a larger follow-up, not included here."
+  ]
+}

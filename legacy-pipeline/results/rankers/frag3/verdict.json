@@ -1,0 +1,197 @@
+{
+ "compare": "rankers/scope.py compare --pair combined3_regroup_top300_frag3 300 combined3_regroup_top300 300 --no-rule --name compare_s1 --out-dir results/rankers/frag3",
+ "git_commit": "9b025ff-dirty",
+ "pair": "combined3_regroup_top300_frag3@top300 - combined3_regroup_top300@top300",
+ "a": {
+  "label": "combined3_regroup_top300_frag3",
+  "top": 300,
+  "scorers": [
+   "frag2",
+   "glacier",
+   "analogue",
+   "frag3"
+  ],
+  "model": "predict/rerank_model_combined3_regroup_top300_frag3.json",
+  "md5": "ecdc4b1f633dd03008e28d3df102e9ad"
+ },
+ "b": {
+  "label": "combined3_regroup_top300",
+  "top": 300,
+  "scorers": [
+   "frag2",
+   "glacier",
+   "analogue"
+  ],
+  "model": "predict/rerank_model_combined3_regroup_top300.json",
+  "md5": "df7fe8ef0e253916777e1e92dc8cae2c"
+ },
+ "rule": {
+  "board at p2B 0.2 > 0, interval above 0": {
+   "delta": -0.0009,
+   "ci95": [
+    -0.0064,
+    0.0049
+   ],
+   "holds": false
+  },
+  "would-be A class2 >= -0.03": {
+   "difference": -0.0109,
+   "ci95": [
+    -0.0232,
+    -0.0005
+   ],
+   "holds": true
+  },
+  "class 1 (refs >= 1) >= -0.03": {
+   "difference": -0.0078,
+   "ci95": [
+    -0.0141,
+    -0.0022
+   ],
+   "holds": true
+  }
+ },
+ "adopted": false,
+ "readings": {
+  "class1, refs >= 1": {
+   "n": 485,
+   "difference": -0.0078,
+   "ci95": [
+    -0.0141,
+    -0.0022
+   ],
+   "share_positive": 0.002,
+   "width": 0.0119
+  },
+  "class2, would-be A": {
+   "n": 379,
+   "difference": -0.0109,
+   "ci95": [
+    -0.0232,
+    -0.0005
+   ],
+   "share_positive": 0.018,
+   "width": 0.0227
+  },
+  "class2, would-be B": {
+   "n": 230,
+   "difference": -0.0098,
+   "ci95": [
+    -0.0268,
+    0.0062
+   ],
+   "share_positive": 0.143,
+   "width": 0.033
+  },
+  "class2, regrouped would-be B": {
+   "n": 220,
+   "difference": 0.0137,
+   "ci95": [
+    -0.0049,
+    0.0354
+   ],
+   "share_positive": 0.926,
+   "width": 0.0403
+  },
+  "regrouped, resampled": {
+   "n": 220,
+   "difference": 0.0229,
+   "ci95": [
+    0.0039,
+    0.0443
+   ],
+   "share_positive": 0.989,
+   "width": 0.0404
+  }
+ },
+ "boards": {
+  "0": {
+   "delta": -0.0045,
+   "ci95": [
+    -0.0083,
+    -0.0009
+   ]
+  },
+  "0.1": {
+   "delta": -0.0027,
+   "ci95": [
+    -0.0071,
+    0.0017
+   ]
+  },
+  "0.2": {
+   "delta": -0.0009,
+   "ci95": [
+    -0.0064,
+    0.0049
+   ]
+  },
+  "0.3": {
+   "delta": 0.001,
+   "ci95": [
+    -0.0061,
+    0.0082
+   ]
+  }
+ },
+ "boards_kept": {
+  "0": {
+   "delta": -0.0045,
+   "ci95": [
+    -0.0083,
+    -0.0009
+   ]
+  },
+  "0.1": {
+   "delta": -0.0032,
+   "ci95": [
+    -0.0076,
+    0.0013
+   ]
+  },
+  "0.2": {
+   "delta": -0.0018,
+   "ci95": [
+    -0.0074,
+    0.0041
+   ]
+  },
+  "0.3": {
+   "delta": -0.0004,
+   "ci95": [
+    -0.0077,
+    0.0072
+   ]
+  }
+ },
+ "boards_resampled": {
+  "0": {
+   "delta": -0.0045,
+   "ci95": [
+    -0.0083,
+    -0.0009
+   ]
+  },
+  "0.1": {
+   "delta": -0.0022,
+   "ci95": [
+    -0.0065,
+    0.0022
+   ]
+  },
+  "0.2": {
+   "delta": 0.0,
+   "ci95": [
+    -0.0055,
+    0.0059
+   ]
+  },
+  "0.3": {
+   "delta": 0.0023,
+   "ci95": [
+    -0.0049,
+    0.0098
+   ]
+  }
+ }
+}

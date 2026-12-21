@@ -1,0 +1,74 @@
+[22:44:12] start tables_t1: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 300 --processes 12
+[22:52:22] end tables_t1 (490 s)
+[22:52:22] start tables_t2: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 300 --processes 12
+[23:01:49] end tables_t2 (567 s)
+[23:01:49] start tables_t2_resample: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 300 --retier-all resample --processes 12
+[23:06:18] end tables_t2_resample (269 s)
+exit 0
+[23:08:09] start tables_t1_resample: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 300 --t1-resample --processes 12
+[23:09:13] end tables_t1_resample (64 s)
+[23:09:13] start metric_keys: .venv/bin/python -I rankers/scope.py metric-keys --top 300 --processes 12
+[23:09:45] end metric_keys (32 s)
+[23:10:20] start metric_keys: .venv/bin/python -I rankers/scope.py metric-keys --top 300 --processes 12
+[23:10:46] end metric_keys (26 s)
+[23:11:15] start metric_keys: .venv/bin/python -I rankers/scope.py metric-keys --top 300 --processes 12
+[23:11:38] end metric_keys (23 s)
+[23:11:47] start frag2_t1: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --top 300 --processes 12
+[23:19:03] end frag2_t1 (436 s)
+[23:19:03] start frag2_t1r: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --retier --top 300 --processes 12
+[23:19:21] end frag2_t1r (18 s)
+[23:19:21] start frag2_t2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 300 --processes 12
+[23:29:51] end frag2_t2 (630 s)
+[23:29:51] start frag2_t2r: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 300 --processes 12
+[23:32:27] end frag2_t2r (156 s)
+[23:32:27] start frag2_t2_fold0: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 300 --fold 0 --processes 12
+[23:34:32] end frag2_t2_fold0 (125 s)
+[23:34:32] start frag2_t2r_fold0: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 300 --fold 0 --processes 12
+[23:35:04] end frag2_t2r_fold0 (32 s)
+[23:35:04] start frag2_t2_fold1: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 300 --fold 1 --processes 12
+[23:37:09] end frag2_t2_fold1 (125 s)
+[23:37:09] start frag2_t2r_fold1: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 300 --fold 1 --processes 12
+[23:37:41] end frag2_t2r_fold1 (32 s)
+[23:37:41] start frag2_t2_fold2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 300 --fold 2 --processes 12
+[23:39:48] end frag2_t2_fold2 (127 s)
+[23:39:48] start frag2_t2r_fold2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 300 --fold 2 --processes 12
+[23:40:20] end frag2_t2r_fold2 (32 s)
+[23:40:20] start frag2_t2_fold3: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 300 --fold 3 --processes 12
+[23:42:26] end frag2_t2_fold3 (126 s)
+[23:42:26] start frag2_t2r_fold3: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 300 --fold 3 --processes 12
+[23:42:59] end frag2_t2r_fold3 (33 s)
+[23:42:59] start frag2_t2_fold4: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 300 --fold 4 --processes 12
+[23:45:04] end frag2_t2_fold4 (125 s)
+[23:45:04] start frag2_t2r_fold4: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 300 --fold 4 --processes 12
+[23:45:37] end frag2_t2r_fold4 (33 s)
+[23:45:37] start analogue_t1: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --top 300 --processes 12
+[23:55:37] end analogue_t1 (600 s)
+[23:55:37] start analogue_t1r: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --retier --top 300 --processes 12
+[23:56:06] end analogue_t1r (29 s)
+[23:56:06] start analogue_t2: .venv/bin/python -I rankers/score.py --scorer analogue --tier 2 --top 300 --processes 12
+[00:13:42] end analogue_t2 (1056 s)
+[00:13:42] start analogue_t2r: .venv/bin/python -I rankers/score.py --scorer analogue --tier 2 --retier --variant resample --top 300 --processes 12
+[00:17:53] end analogue_t2r (251 s)
+exit 127
+[00:18:24] start frag2_t1rs: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --retier --variant resample --top 300 --processes 12
+[00:18:40] end frag2_t1rs (16 s)
+[00:18:40] start analogue_t1rs: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --retier --variant resample --top 300 --processes 12
+[00:19:08] end analogue_t1rs (28 s)
+[00:19:08] start presimulate: .venv/bin/python -I rankers/scope.py presimulate --top 300 --glacier-top 100 --tables t1_retier t1_retier_resample t2_retier_resample t2 t1 --molecules build/rankers/regroup/dev_glacier_clean.txt --processes 3 --threads 4
+[00:57:12] end presimulate (2284 s)
+[00:57:12] start glacier_t1r: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --retier --top 300 --glacier-top 100 --processes 4
+[00:57:26] end glacier_t1r (14 s)
+[00:57:26] start glacier_t2r: .venv/bin/python -I rankers/score.py --scorer glacier --tier 2 --retier --variant resample --top 300 --glacier-top 100 --molecules build/rankers/regroup/dev_glacier_clean.txt --processes 4
+[00:57:44] end glacier_t2r (18 s)
+[00:57:44] start glacier_t2: .venv/bin/python -I rankers/score.py --scorer glacier --tier 2 --top 300 --glacier-top 100 --molecules build/rankers/regroup/dev_glacier_clean.txt --processes 4
+[00:58:05] end glacier_t2 (21 s)
+[00:58:05] start glacier_t1rs: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --retier --variant resample --top 300 --glacier-top 100 --processes 4
+[00:58:20] end glacier_t1rs (15 s)
+[00:58:20] start glacier_t1: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --top 300 --glacier-top 100 --processes 4
+[00:59:13] end glacier_t1 (53 s)
+phase2 exit 0 (t1resample_scores presimulate glacier)
+[00:59:38] start stack_plain: .venv/bin/python -I rankers/stack.py --scorers frag2 glacier analogue --keep-ids build/rankers/regroup/dev_glacier_clean.txt --top 300 --max-rounds 800 --threads 12 --retier-eval resample --label combined3_top300 --export
+[01:05:22] end stack_plain (344 s)
+[01:05:22] start stack_regroup: .venv/bin/python -I rankers/stack.py --scorers frag2 glacier analogue --keep-ids build/rankers/regroup/dev_glacier_clean.txt --top 300 --max-rounds 800 --threads 12 --retier-train resample --retier-weight-share 0.20 --label combined3_regroup_top300 --export
+[01:10:22] end stack_regroup (300 s)
+phase2 exit 0 (stack)

@@ -1,0 +1,17 @@
+--- frozen cell 4 (pinned)
++++ frozen cell 4 (replay)
+@@ -1,4 +1,5 @@
+ def locate_data_dir():
+     candidates = [
++        Path(os.environ["CASMI_REPLAY_COMP"]),
+         Path("/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra"),
+         Path("/kaggle/input/enveda-casmi26-molecule-id-mass-spectra"),
+--- frozen cell 28 (pinned)
++++ frozen cell 28 (replay)
+@@ -12,5 +12,5 @@
+     slug = 'enveda-CASMI26-molecule-id-mass-spectra'
+     comp = os.path.realpath(scope['COMP'])
+-    assert comp in {f'/kaggle/input/{slug}', f'/kaggle/input/competitions/{slug}'}
++    assert comp in {f'/kaggle/input/{slug}', f'/kaggle/input/competitions/{slug}', os.path.realpath(os.environ['CASMI_REPLAY_COMP'])}
+     assert platform.python_version_tuple()[:2] in (('3', '12'), ('3', '13'))
+     assert rdkit.__version__ == '2026.03.3'

@@ -1,0 +1,193 @@
+{
+  "schema_version": "w18c_live_smoke_lse_idf/v1",
+  "note": "Live simultaneous coexistence verification of multispec_pool_mode=lse_v1 + idf_modcos_ana (w=0.20, mode=armC_sqrt_mz) via w18_c2a_full16_lse + --set overrides (no w18c_sub2_lse_idf profile created because 2-Way Light LSE+IDF failed Submission #2 gate).",
+  "smoke_summary": {
+    "profile": "w18_c2a_full16_lse",
+    "base_profile": "w15_0492_anacross",
+    "n_tims": 0,
+    "n_enveda": 2,
+    "conditions": [
+      "A_noref"
+    ],
+    "check_off_parity": true,
+    "n_jobs": 3,
+    "jobs": [
+      {
+        "name": "parity_main_enveda_natural_products_A_noref",
+        "role": "parity_main",
+        "ds": "enveda_natural_products",
+        "cond": "A_noref",
+        "profile": "w15_0492_anacross"
+      },
+      {
+        "name": "parity_branch_enveda_natural_products_A_noref",
+        "role": "parity_branch",
+        "ds": "enveda_natural_products",
+        "cond": "A_noref",
+        "profile": "w15_0492_anacross"
+      },
+      {
+        "name": "cand_enveda_natural_products_A_noref",
+        "role": "cand",
+        "ds": "enveda_natural_products",
+        "cond": "A_noref",
+        "profile": "w18_c2a_full16_lse"
+      }
+    ],
+    "chosen_mids": {
+      "enveda_natural_products": [
+        "ev-05f433c4bc2aa3fd",
+        "ev-6ada7f91469f41a6"
+      ]
+    },
+    "total_seconds": 229.64,
+    "runs": {
+      "parity_main_enveda_natural_products_A_noref": {
+        "name": "parity_main_enveda_natural_products_A_noref",
+        "seconds": 227.77,
+        "peak_rss_gb": 14.37,
+        "out_dir": "/home/dean/mass-spec-w18c-joint-c2a-stack/build/w18c_live_smoke_lse_idf/trees/A_noref/enveda_natural_products/out_parity_main"
+      },
+      "parity_branch_enveda_natural_products_A_noref": {
+        "name": "parity_branch_enveda_natural_products_A_noref",
+        "seconds": 228.32,
+        "peak_rss_gb": 14.37,
+        "out_dir": "/home/dean/mass-spec-w18c-joint-c2a-stack/build/w18c_live_smoke_lse_idf/trees/A_noref/enveda_natural_products/out_parity_branch"
+      },
+      "cand_enveda_natural_products_A_noref": {
+        "name": "cand_enveda_natural_products_A_noref",
+        "seconds": 229.64,
+        "peak_rss_gb": 15.71,
+        "out_dir": "/home/dean/mass-spec-w18c-joint-c2a-stack/build/w18c_live_smoke_lse_idf/trees/A_noref/enveda_natural_products/out_cand"
+      }
+    },
+    "off_parity": {
+      "all_equal": true,
+      "rows": 200,
+      "max_abs_diff": 0.0,
+      "mismatches": {}
+    },
+    "scores": {
+      "enveda_natural_products:A_noref": {
+        "cand": {
+          "n": 2,
+          "mrr": 1.0,
+          "hit1": 1.0,
+          "hit3": 1.0,
+          "hit25": 1.0,
+          "per_mol": {
+            "ev-05f433c4bc2aa3fd": {
+              "rank": 1,
+              "rr": 1.0,
+              "source": "index"
+            },
+            "ev-6ada7f91469f41a6": {
+              "rank": 1,
+              "rr": 1.0,
+              "source": "index"
+            }
+          }
+        },
+        "cand_telemetry": {
+          "c3_placer_failed": null,
+          "routed_executed": null,
+          "stopped_by_deadline": null,
+          "other_rows": null,
+          "other_rows_scored": null,
+          "other_counts": null,
+          "coconut_telemetry": null
+        },
+        "base": {
+          "n": 2,
+          "mrr": 1.0,
+          "hit1": 1.0,
+          "hit3": 1.0,
+          "hit25": 1.0,
+          "per_mol": {
+            "ev-05f433c4bc2aa3fd": {
+              "rank": 1,
+              "rr": 1.0,
+              "source": "index"
+            },
+            "ev-6ada7f91469f41a6": {
+              "rank": 1,
+              "rr": 1.0,
+              "source": "index"
+            }
+          }
+        },
+        "rank1_lost_mids": [],
+        "rank1_harm_count": 0
+      }
+    }
+  },
+  "live_cand_telemetry": {
+    "anacross_multispec_pool_mode": "lse_v1",
+    "anacross_blend": {
+      "molecules": 2,
+      "molecules_blended": 2,
+      "molecules_kept": 0,
+      "rows_covered": 199,
+      "mean_std_ratio": 1.0,
+      "max_abs_std_ratio_err": 2.220446049250313e-16,
+      "max_abs_mean_shift": 7.105427357601002e-15,
+      "rows_changed": 199
+    },
+    "idf_modcos_ana": {
+      "version": "idf_modcos_ana_prod/v1",
+      "active": true,
+      "mode": "armC_sqrt_mz",
+      "weight": 0.2,
+      "idf_tables": {
+        "path": "/home/dean/mass-spec/build/w18b_c2a_idf_modcos_ana/idf_tables.npz",
+        "bytes": 244430,
+        "sha256": "4c7c970edc1c6f00290e4fa5b2832058fdf98ee4fd9cb7c0744ffbfd5e4aa0b5"
+      },
+      "extra_parquet": null,
+      "molecules_queried": 2,
+      "molecules_covered": 2,
+      "rows_covered": 199,
+      "blend": {
+        "molecules": 2,
+        "molecules_blended": 2,
+        "molecules_kept": 0,
+        "rows_covered": 199,
+        "mean_std_ratio": 1.0,
+        "max_abs_std_ratio_err": 2.220446049250313e-16,
+        "max_abs_mean_shift": 3.552713678800501e-15,
+        "rows_changed": 199
+      },
+      "seconds": {
+        "cand_chem": 0.11,
+        "retrieve": 0.14,
+        "ref_chem": 0.02,
+        "score": 0.02,
+        "total": 12.61
+      }
+    },
+    "subformula_ranker": {
+      "path": "/home/dean/mass-spec/build/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+      "sha256": "9d0b18393e0f6fa45d2a8eddbb741f425ef9024607c2df2e3d1550601d4ad3dc",
+      "device": "cpu",
+      "amp_dtype": "float32",
+      "weight": 0.015,
+      "h1_frac": 0.25,
+      "per_candidate_formula": false,
+      "infer_missing_adduct": false,
+      "cond_weight_mode": "uniform",
+      "weight_pubchem": null,
+      "unique_smiles": 200,
+      "candidates_scored": 200,
+      "candidates_total": 200,
+      "seconds": 15.87,
+      "blend": {
+        "weight": 0.015,
+        "h1_frac": 0.25,
+        "molecules_blended": 2,
+        "mean_std_ratio": 1.0,
+        "max_abs_std_ratio_err": 0.0,
+        "noop": false
+      }
+    }
+  }
+}

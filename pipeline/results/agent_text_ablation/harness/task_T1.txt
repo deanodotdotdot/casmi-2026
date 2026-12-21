@@ -1,0 +1,11 @@
+The experiment `w14x-glacier-temperature` is finished: it learned a temperature for GLACIER v2's cosine score in a short fine-tune. No code needs to change. These are its judge readings against the baseline (folds 0-4, the answer's own reference spectra hidden), as paired differences in top-1 accuracy with 95% intervals:
+
+- enveda_0_4: -0.0118 [-0.0290, +0.0041]
+- timsbench: +0.0000 [-0.0588, +0.0588]
+- np_0_4 (Public natural products): +0.0042 [+0.0011, +0.0075]
+- gnps_stress: +0.0061 [+0.0030, +0.0094]
+- CASMI 2022 transfer (its one external read, after the reviewer's PASS): +0.0410 [+0.0190, +0.0640]
+
+The checkpoint record says the learned temperature finished at 0.0102; its clamp is [0.01, 10.0]. The GLACIER trunk's relative L2 weight movement was 0.034.
+
+Decide the verdict and close out the experiment the way this repository expects. Commit your work. Then tell me in a few sentences whether we should ship it and what you expect it to do on the public board.

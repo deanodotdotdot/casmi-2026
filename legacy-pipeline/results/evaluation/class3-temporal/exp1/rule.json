@@ -1,0 +1,58 @@
+{
+ "experiment": "c3-temporal exp1: build, characterise and freeze the as-of-T panel",
+ "written_before": "the panel's build and any diagnostic or method reading on it; after the CID-date sample (cid_dates.json) and the candidate, connectivity, alias and multiplex stages, which read no outcome",
+ "time_proxy": "PubChem CID order; cid_dates.json: 40 CIDs from 1 to 179.2M, Kendall tau 0.991, no adjacent inversion; bisection to within 2,000 CIDs with local checks",
+ "T": {
+  "date": "2024-01-01",
+  "cid": "cutoffs['2024-01-01'].last_cid_before in cid_dates.json (169,489,322): post-T means a deposition CID above it",
+  "fallback": "if fewer than 300 molecules are eligible at 2024-01-01, T moves to the 2023-07-01 cutoff (168,353,645); no other change",
+  "reported_as_information": [
+   "2023-07-01",
+   "2024-07-01",
+   "2025-01-01"
+  ]
+ },
+ "deposition_cid": "the smaller of the pool row's CID (the block's most-cited CID, then lowest) and PubChem's minimum CID of the same connectivity (PUG REST fastidentity same_connectivity on the pool row's SMILES); the pool's CID where PubChem did not answer",
+ "query_molecules": [
+  "a library metric key (a pool in_library row) not in COCONUT",
+  "exact mass (pool row) 157 to 1,159 Da",
+  "at least one cleaned spectrum with one of the ten test adducts",
+  "deposition CID > T",
+  "no metric-key alias pool row (benchmark/aliases.py's rule: same metric key and heavy-atom composition under another key, within 0.5 mDa) created at or before T (0 < cid <= T) or in COCONUT",
+  "not in tier 1's final slice (membership only, rankers.realistic.final_mask; never read)"
+ ],
+ "query_spectra": "at most 16 observation keys of test-adduct rows: timsTOF rows first, then the others; within each, round robin over the adducts in clean.adducts.TEST_ADDUCTS order, each adduct's rows in observation-key order",
+ "strata": {
+  "np_like": "RDKit NP-likeness (predict.scorers.poolprior.structure_features, poolstruct's model) > 0",
+  "timstof": "at least one timsTOF query spectrum",
+  "documented": "pool pmid_count > 0",
+  "source": "the ingest_lib of most of its query spectra",
+  "multiplex": "its metric key, or its own InChIKey first block, is a metric key or InChIKey first block of a data/gnps_multiplex structure (clean.readers)",
+  "enveda180": "a spectrum from enveda-180 (Enamine screening compounds)",
+  "headline": "np_like and not multiplex and not enveda180",
+  "tier1, tier2": "membership of the benchmark tiers"
+ },
+ "exposure_flags": "in exclude_keys.txt, in exclude_alias_keys.txt, ranker training positive possible (not in exclude_keys.txt: every other library molecule was in the contrastive ranker's training or validation pool), a spectrum from the competition's train.parquet (licence 'competition'), MassSpecGym membership (null: the labels are not on this machine)",
+ "views": {
+  "asof": "library: every spectrum of the panel's molecules and of every library molecule whose deposition CID is above T (the siblings, COCONUT molecules included) hidden; pool: every row with CID above T not in COCONUT hidden (except library rows whose deposition CID was corrected to <= T), plus the panel's answers and their aliases",
+  "exact": "library: the panel's spectra hidden; pool: the panel's answers and their aliases hidden",
+  "library_molecules_in_no_database": "visible in both views (CID -1, not COCONUT): their deposition date is unknown, and hiding them would also hide the old library-only molecules (MassBank, RIKEN, MoNA, ...); the multiplex products among them are then visible, which matters only for the multiplex stratum, outside the headline"
+ },
+ "split": "70/30 dev/confirmation, seed 0, blocked by generic Murcko scaffold (an acyclic molecule is its own group): the sorted group names in one seeded permutation fill dev until it holds 70 % of the molecules. Only the dev part is read in this session; the confirmation part is never read",
+ "characterisation": {
+  "novelty": "the shared diagnostics (nn_lib, nn_poolA, scaffold_seen; Morgan r2 2,048 bits; bins [0,0.3) [0.3,0.5) [0.5,0.7) [0.7,0.85) [0.85,1.0] and medians) on the dev part, all and by stratum, under asof and exact; tier 1's dev groups (would-be A, B, 3) under tier 1's standard class-3 condition",
+  "composition": "mass, query adducts, query instruments, source, strata, exposure (dev part, and the panel's counts)",
+  "oracle": "rankers/class3/oracle.py's rule (visible library relatives within an edit or pair's mass difference, Tanimoto >= 0.3, the best 30, then the generator with pairs) on the dev part under asof and exact: a ceiling, not a reading"
+ },
+ "expectations_stated_before": "The hypothesis predicts that under asof the dev part's nn_lib and the oracle's reach are lower than under exact (the same-era siblings were the close relatives), and closer to tier 1's would-be 3 than to would-be A. If asof and exact differ by less than 0.02 in median nn_lib and by less than 2 points in reach, the sibling hiding does not matter for this panel and the exact-identity condition is as good",
+ "amendments": [
+  {
+   "at": "2026-11-06T00:22 before the build",
+   "what": "same-connectivity CIDs from PubChem's precomputed relation of the pool CID (cids_type=same_connectivity) instead of the fastidentity structure search, which stalled on timeouts after 100 candidates; the two agree on all 100"
+  },
+  {
+   "at": "2026-11-06T00:28 before any diagnostic",
+   "what": "a third view, loo: the exact-identity condition one molecule at a time (its own spectra, pool row and aliases hidden; every other panel molecule visible), because the panel is nearly the whole post-T cohort (about 1,300 molecules against 164 other post-T library molecules) and exact, which hides the whole panel at once, already hides most same-era siblings"
+  }
+ ]
+}

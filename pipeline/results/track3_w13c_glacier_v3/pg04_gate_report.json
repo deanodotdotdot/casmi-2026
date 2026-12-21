@@ -1,0 +1,70 @@
+{
+  "schema_version": "w13c3_pg04_fast_gate/v1",
+  "base_ckpt": "/home/dean/mass-spec/build/glacier/s3_arm3_v2.pt",
+  "v3_ckpt": "build/w13c3_glacier_v3/run1/best.pt",
+  "n_library_cho_pairs_all": 626,
+  "n_library_cho_pairs_heldout_ik14_disjoint": 8,
+  "train_ik14_excluded": 32752,
+  "gate_evaluated_on": "heldout_ik14_disjoint",
+  "dev04_touched": false,
+  "casmi_files_read": 0,
+  "base": {
+    "n_pair_decisions": 16,
+    "sim_wins": 0.8125,
+    "sim_isomer_cos_mean": 0.7805,
+    "n_diff_subgraph_active_pairs": 286,
+    "token_in_active_median_cos": 0.9692,
+    "post_decoder_active_median_cos": 0.8315,
+    "hidden_active_median_cos": 0.9447,
+    "both_pred_active_rate": 0.5909
+  },
+  "v3": {
+    "n_pair_decisions": 16,
+    "sim_wins": 0.75,
+    "sim_isomer_cos_mean": 0.7845,
+    "n_diff_subgraph_active_pairs": 243,
+    "token_in_active_median_cos": 0.9627,
+    "post_decoder_active_median_cos": 0.8299,
+    "hidden_active_median_cos": 0.934,
+    "both_pred_active_rate": 0.3992
+  },
+  "pg04_full_library_parity": {
+    "base": {
+      "n_pair_decisions": 1102,
+      "sim_wins": 0.7273,
+      "sim_isomer_cos_mean": 0.7405,
+      "n_diff_subgraph_active_pairs": 3170,
+      "token_in_active_median_cos": 0.9927,
+      "post_decoder_active_median_cos": 0.8412,
+      "hidden_active_median_cos": 0.9396,
+      "both_pred_active_rate": 0.5454
+    },
+    "v3": {
+      "n_pair_decisions": 1065,
+      "sim_wins": 0.7399,
+      "sim_isomer_cos_mean": 0.6729,
+      "n_diff_subgraph_active_pairs": 2444,
+      "token_in_active_median_cos": 0.9731,
+      "post_decoder_active_median_cos": 0.8189,
+      "hidden_active_median_cos": 0.9216,
+      "both_pred_active_rate": 0.4816
+    }
+  },
+  "val_timstof_cos": {
+    "base": 0.68062,
+    "v3": 0.71538,
+    "delta": 0.03476
+  },
+  "deltas": {
+    "sim_wins_delta": -0.0625,
+    "hidden_active_median_cos_delta": -0.0107,
+    "token_in_active_median_cos_delta": -0.0065
+  },
+  "gate_checks": {
+    "hidden_cos_lt_0_91": false,
+    "sim_wins_gain_ge_0_025": false,
+    "val_timstof_no_regress": true
+  },
+  "verdict": "KILL",
+  "seconds": 243.43
+}

@@ -1,0 +1,392 @@
+{
+ "what": "the first test of the ranking stage's evidence model (pipeline/docs/ranking-evidence-model.md, section 9; pipeline/results/isomer_rank/scripts/evidence_trees_test.py)",
+ "date": "2026-11-13",
+ "git_commit": "fed21c26061bbbf264d2f59a0a6dc0e6808ac16e-dirty",
+ "evidence": [
+  "formula_llr",
+  "cos",
+  "frag",
+  "loss",
+  "ana"
+ ],
+ "context": [
+  "peaks",
+  "spectra",
+  "precursor",
+  "positive",
+  "best_analogue",
+  "best_fragment_fit",
+  "formula_confidence"
+ ],
+ "models": {
+  "linear": {
+   "what": "a weighted sum of the five evidence features"
+  },
+  "curves": {
+   "what": "XGBoost, depth 1, the five evidence features monotone rising, no context",
+   "max_depth": 1,
+   "context": false
+  },
+  "curves_with_context": {
+   "what": "XGBoost, depth 3, the evidence features monotone rising with the seven context features, each tree one evidence feature with any context features",
+   "max_depth": 3,
+   "context": true
+  }
+ },
+ "xgboost": {
+  "eta": 0.05,
+  "min_child_weight": 20.0,
+  "subsample": 1.0,
+  "lambda": 1.0,
+  "tree_method": "hist",
+  "base_score": 0.0,
+  "nthread": 8,
+  "seed": 0,
+  "disable_default_eval_metric": 1,
+  "max_rounds": 400
+ },
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0
+ },
+ "groups": {
+  "natural_products": {
+   "groups": 977,
+   "rows": 41738,
+   "by_dataset": {
+    "enveda_natural_products": 166,
+    "timsbench_plant_standards": 17,
+    "public_natural_products": 794
+   }
+  },
+  "gnps_timstof_stress": {
+   "groups": 1898,
+   "rows": 91739,
+   "by_dataset": {
+    "gnps_timstof_stress": 1898
+   }
+  }
+ },
+ "out_of_fold": {
+  "natural_products": {
+   "tier1_alone": {
+    "mrr": 0.5425,
+    "first": 0.39,
+    "by_dataset": {
+     "enveda_natural_products": 0.6669,
+     "timsbench_plant_standards": 0.6912,
+     "public_natural_products": 0.5133
+    }
+   },
+   "linear": {
+    "mrr": 0.6258,
+    "first": 0.4708,
+    "by_dataset": {
+     "enveda_natural_products": 0.7393,
+     "timsbench_plant_standards": 0.7451,
+     "public_natural_products": 0.5995
+    }
+   },
+   "curves": {
+    "mrr": 0.6245,
+    "first": 0.4811,
+    "by_dataset": {
+     "enveda_natural_products": 0.7174,
+     "timsbench_plant_standards": 0.7373,
+     "public_natural_products": 0.6026
+    }
+   },
+   "curves_with_context": {
+    "mrr": 0.6259,
+    "first": 0.4821,
+    "by_dataset": {
+     "enveda_natural_products": 0.7332,
+     "timsbench_plant_standards": 0.7451,
+     "public_natural_products": 0.6009
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "tier1_alone": {
+    "mrr": 0.6008,
+    "first": 0.4826,
+    "by_dataset": {
+     "gnps_timstof_stress": 0.6008
+    }
+   },
+   "linear": {
+    "mrr": 0.7473,
+    "first": 0.6296,
+    "by_dataset": {
+     "gnps_timstof_stress": 0.7473
+    }
+   },
+   "curves": {
+    "mrr": 0.7399,
+    "first": 0.6201,
+    "by_dataset": {
+     "gnps_timstof_stress": 0.7399
+    }
+   },
+   "curves_with_context": {
+    "mrr": 0.749,
+    "first": 0.6312,
+    "by_dataset": {
+     "gnps_timstof_stress": 0.749
+    }
+   }
+  }
+ },
+ "rounds": {
+  "natural_products": {
+   "linear": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "curves": [
+    399,
+    400,
+    400,
+    400,
+    400
+   ],
+   "curves_with_context": [
+    394,
+    291,
+    295,
+    349,
+    396
+   ]
+  },
+  "gnps_timstof_stress": {
+   "linear": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "curves": [
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "curves_with_context": [
+    400,
+    400,
+    400,
+    400,
+    399
+   ]
+  }
+ },
+ "paired_natural_products": {
+  "curves_with_context - linear": {
+   "mean": 0.0001,
+   "interval": [
+    -0.0109,
+    0.011
+   ],
+   "higher": 164,
+   "lower": 179
+  },
+  "curves - linear": {
+   "mean": -0.0013,
+   "interval": [
+    -0.0121,
+    0.0097
+   ],
+   "higher": 162,
+   "lower": 190
+  },
+  "curves_with_context - curves": {
+   "mean": 0.0014,
+   "interval": [
+    -0.0061,
+    0.0093
+   ],
+   "higher": 128,
+   "lower": 110
+  },
+  "linear - tier1_alone": {
+   "mean": 0.0833,
+   "interval": [
+    0.0646,
+    0.1019
+   ],
+   "higher": 387,
+   "lower": 170
+  }
+ },
+ "transfer": {
+  "linear": {
+   "directions": {
+    "natural_products -> gnps_timstof_stress": {
+     "own_out_of_fold": 0.7473,
+     "with_the_other_model": 0.7397,
+     "loss": 0.0076
+    },
+    "gnps_timstof_stress -> natural_products": {
+     "own_out_of_fold": 0.6258,
+     "with_the_other_model": 0.6226,
+     "loss": 0.0032
+    }
+   },
+   "largest_loss": 0.0076,
+   "rounds_of_the_full_models": {
+    "natural_products": null,
+    "gnps_timstof_stress": null
+   }
+  },
+  "curves": {
+   "directions": {
+    "natural_products -> gnps_timstof_stress": {
+     "own_out_of_fold": 0.7399,
+     "with_the_other_model": 0.6989,
+     "loss": 0.041
+    },
+    "gnps_timstof_stress -> natural_products": {
+     "own_out_of_fold": 0.6245,
+     "with_the_other_model": 0.6186,
+     "loss": 0.0059
+    }
+   },
+   "largest_loss": 0.041,
+   "rounds_of_the_full_models": {
+    "natural_products": 400,
+    "gnps_timstof_stress": 400
+   }
+  },
+  "curves_with_context": {
+   "directions": {
+    "natural_products -> gnps_timstof_stress": {
+     "own_out_of_fold": 0.749,
+     "with_the_other_model": 0.7083,
+     "loss": 0.0407
+    },
+    "gnps_timstof_stress -> natural_products": {
+     "own_out_of_fold": 0.6259,
+     "with_the_other_model": 0.6176,
+     "loss": 0.0083
+    }
+   },
+   "largest_loss": 0.0407,
+   "rounds_of_the_full_models": {
+    "natural_products": 360,
+    "gnps_timstof_stress": 400
+   }
+  }
+ },
+ "extra": {
+  "both_populations_read_on_natural_products": {
+   "mrr": 0.6174,
+   "rounds": [
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "against_natural_products_alone": {
+    "mean": -0.0085,
+    "interval": [
+     -0.0181,
+     0.0015
+    ],
+    "higher": 163,
+    "lower": 152
+   }
+  },
+  "enveda_natural_products": {
+   "groups": 166,
+   "out_of_fold": {
+    "tier1_alone": 0.6669,
+    "linear": 0.7393,
+    "curves": 0.7174,
+    "curves_with_context": 0.7332
+   },
+   "curves_with_context - linear, out of fold": {
+    "mean": -0.0061,
+    "interval": [
+     -0.0313,
+     0.0181
+    ],
+    "higher": 20,
+    "lower": 19
+   },
+   "trained_elsewhere": {
+    "public_natural_products": {
+     "linear": 0.7393,
+     "curves": 0.7258,
+     "curves_with_context": 0.7331
+    },
+    "gnps_timstof_stress": {
+     "linear": 0.7419,
+     "curves": 0.7213,
+     "curves_with_context": 0.7158
+    }
+   }
+  },
+  "analogue_curve_by_best_analogue": {
+   "tertile_cuts": [
+    0.7169,
+    0.8593
+   ],
+   "change_of_E_for_ana_plus_half": {
+    "natural_products": {
+     "linear_model": 1.7254,
+     "best_analogue_low": 1.8647,
+     "best_analogue_middle": 1.5406,
+     "best_analogue_high": 1.459
+    },
+    "gnps_timstof_stress": {
+     "linear_model": 2.7999,
+     "best_analogue_low": 3.1231,
+     "best_analogue_middle": 2.3594,
+     "best_analogue_high": 2.0972
+    }
+   }
+  },
+  "total_gain_share_curves_with_context": {
+   "natural_products": {
+    "ana": 0.4564,
+    "cos": 0.407,
+    "frag": 0.0507,
+    "formula_confidence": 0.026,
+    "best_fragment_fit": 0.0216,
+    "precursor": 0.0152,
+    "best_analogue": 0.0103,
+    "positive": 0.0065,
+    "loss": 0.0029,
+    "peaks": 0.0023,
+    "spectra": 0.0011
+   },
+   "gnps_timstof_stress": {
+    "ana": 0.421,
+    "cos": 0.4191,
+    "frag": 0.0797,
+    "precursor": 0.0453,
+    "spectra": 0.0081,
+    "best_analogue": 0.0068,
+    "best_fragment_fit": 0.0067,
+    "peaks": 0.0056,
+    "formula_confidence": 0.0044,
+    "loss": 0.0018,
+    "formula_llr": 0.0014
+   }
+  }
+ },
+ "rule": {
+  "a_curves_with_context_beat_linear_on_natural_products": false,
+  "b_transfer_loss_halved": false,
+  "linear_largest_transfer_loss": 0.0076,
+  "curves_with_context_largest_transfer_loss": 0.0407,
+  "trees_go_into_the_stage": false
+ },
+ "seconds": 71.2
+}

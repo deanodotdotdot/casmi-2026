@@ -1,0 +1,29 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "w16_perf_verifiers_gpu",
+  "date_utc": "2026-12-09",
+  "branch": "w16-perf-verifiers-gpu",
+  "track": "w16-perf",
+  "title": "Stage-2 Neural Verifier GPU Acceleration (GLACIER v2, FLARE v1+v2, F7-AnaCross, W13-C1)",
+  "verdict": "INFRA",
+  "hypothesis": "Length-sorted micro-batching, larger GPU batches (64-128), validated TF32/AMP defaults, runtime-guarded torch.compile, signature-validated CUDA Graphs, pinned async H2D prefetch, and whole-batch multi-GPU sharding accelerate all 4 Stage-2 neural verifiers on CUDA while preserving strict 0.0 bit-exactness under MASS_SPEC_BIT_EXACT=1.",
+  "outcome": "Implemented pipeline/gpu_accel.py, thread-safe reference-counted strict bit-exact guards in pipeline/amp_utils.py, whole-batch multi-GPU sharding for GLACIER v2, FLARE, and W13-C1 in pipeline/multi_gpu.py, and wired all 4 Stage-2 verifiers with validated fast defaults (FP32+TF32 on F7, FP32 length-bucketed on GLACIER v2). Benchmarked all 4 real production checkpoints on reserved NVIDIA L4 (256 real dev04 mols): FLARE v2 1.967x BF16 / 2.299x TF32+compile (max_abs_diff 9.64e-4 / 6.32e-5 <= 1e-3, CUDAGraph 0.0), W13-C1 2.489x (max_abs_diff 9.74e-4 <= 1e-3), F7-AnaCross 3.457x (max_abs_diff 4.29e-4 <= 1e-3), GLACIER v2 1.858x (within_1e3_tol=false: 0.034925 raw peak-bin diff from 1 discrete topk tie flip, min_sqrt_cosine=0.999468; 0.0 under strict length-sorted batching). Benchmark rank metrics use diagnostic proxy comparators, not production dataset ranking.",
+  "metrics": {
+    "compute_units": 0.0,
+    "glacier_v2_l4_speedup": 1.858,
+    "glacier_v2_l4_max_abs_diff_vs_fp32": 0.034925,
+    "glacier_v2_l4_within_1e3_tol": false,
+    "glacier_v2_l4_min_sqrt_cosine": 0.999468,
+    "flare_v2_l4_speedup_bf16": 1.967,
+    "flare_v2_l4_speedup_tf32_compile": 2.299,
+    "flare_v2_l4_max_abs_diff_tf32_compile": 6.32e-05,
+    "w13c1_l4_speedup": 2.489,
+    "w13c1_l4_max_abs_diff": 0.000974,
+    "anacross_l4_speedup": 3.457,
+    "anacross_l4_max_abs_diff": 0.000429
+  },
+  "record_path": "pipeline/results/w16_perf_verifiers_gpu/README.md",
+  "commit": "7d2ac12d",
+  "merged": false,
+  "notes": "All 4 real production checkpoints (s3_arm3_v2.pt, flare_v2_ema.pt, w13c1_subformula_v2_last.pt, anacross_seed1.pt) benchmarked on user-authorized pre-reserved shared NVIDIA L4 session w16-perf-gpu-dev (0.0 new CU allocated by this branch); 2-shard exact 0.0 parity verified on CPU; real 2x T4 hardware timing not run locally."
+}

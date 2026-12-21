@@ -1,0 +1,356 @@
+{
+  "code_tar": {
+    "bytes": 75820,
+    "path": "/home/dean/mass-spec-w33a-fiora-g3-stage2-timstof/build/w33a_fiora_g3_stage2_timstof/w33a_code.tar.gz",
+    "sha256": "107188f26b5ac0862086c202ac7f4a4a21ab13ddf0c5f97fa16cfce41d436781"
+  },
+  "cu_budget": {
+    "A100": {
+      "approved_max_cu": 35.0,
+      "cu_per_hr": 12.0,
+      "expected_cu_observed": "5.6-7.2",
+      "expected_wall_clock_min": "35-45",
+      "grace_and_transfer_buffer_seconds": 1140,
+      "raw_stage_seconds": 6900,
+      "stage_timeouts_s": {
+        "s2a_eval": 2400,
+        "s2b_eval": 2400,
+        "s2b_train": 2100
+      },
+      "within_approved_ceiling": true,
+      "worst_case_cu": 26.8,
+      "worst_case_cu_observed_9_59_rate": 21.42,
+      "worst_case_seconds": 8040
+    },
+    "L4": {
+      "approved_max_cu": 11.0,
+      "cu_per_hr": 2.73,
+      "expected_cu": "3.9-4.3",
+      "expected_wall_clock_min": "85-95",
+      "grace_and_transfer_buffer_seconds": 1140,
+      "raw_stage_seconds": 9300,
+      "stage_timeouts_s": {
+        "s2a_eval": 3000,
+        "s2b_eval": 3000,
+        "s2b_train": 3300
+      },
+      "within_approved_ceiling": true,
+      "worst_case_cu": 7.92,
+      "worst_case_seconds": 10440
+    }
+  },
+  "gpus": [
+    "A100"
+  ],
+  "hyperparams": {
+    "batch_size": 128,
+    "cond_emb_lr_mult": 16.0,
+    "cond_mlp_lr_mult": 2.5,
+    "e180_frac": 0.22,
+    "ema_decay": 0.995,
+    "epoch_samples": 192000,
+    "epochs": 3,
+    "eval_batch_size": 64,
+    "heavy_weight": 1.35,
+    "lr": 0.00012,
+    "min_lr": 1.5e-05,
+    "nak_weight": 2.0,
+    "node_edge_lr_mult": 6.0,
+    "null_ce_policy": "merge204060",
+    "slow_emb_lr_mult": 45.0,
+    "timstof_np_inst_remap": "QTOF"
+  },
+  "init_s15_ckpt": {
+    "bytes": 221102061,
+    "path": "/home/dean/mass-spec/build/w29a_fiora_g3_graphormer/fiora_g3_s15_best.pt",
+    "sha256": "3c03c33b875a753face7bec225bed2402079c66ed0b6dfebddd7450eb407ae85"
+  },
+  "resume_s2a_ckpt": {
+    "bytes": 221104707,
+    "model_health_rc": 0,
+    "path": "build/w33a_fiora_g3_stage2_timstof/colab_out/s2a/fiora_g3_s2a_leakfree_best.pt",
+    "record": "build/w33a_fiora_g3_stage2_timstof/colab_out/s2a/fiora_g3_s2a_leakfree_best.record.json",
+    "sha256": "326daf1b6b14895bfc0bfe31e7a459ed1888f96035e347c099552a893e3ef5dc"
+  },
+  "s15_dev04_scores": {
+    "bytes": 19097472,
+    "path": "/home/dean/mass-spec-w29a-fiora-g3-graphormer/build/w29a_fiora_g3_graphormer/colab_out_s15_s2/stage15/dev04_scores_full_s15.parquet",
+    "sha256": "5de54d15a588129ca13b759bf6a4322673e094d79636a27f75e833a1c29fcc04"
+  },
+  "schema_version": "w33a_colab_launch_plan/v1",
+  "session": "w33a-fiora-g3-s2",
+  "stage15_calibrated_lr_projections": {
+    "calibration_source": "w29a Stage-1.5 fiora_g3_s15_best.record.json (ep7=14,000/16,000 steps, lr=1.5e-4->2e-6)",
+    "modules": {
+      "cond_enc.adduct_emb": {
+        "proj_rel_l2_ep1": 0.00811,
+        "proj_rel_l2_ep_final": 0.0156,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.015591,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 2.5152,
+        "w33a_ep_final_summed_lr": 4.8348,
+        "w33a_lr_mult": 16.0,
+        "w33a_peak_lr": 0.00192
+      },
+      "cond_enc.ce_cont_mlp": {
+        "proj_rel_l2_ep1": 0.00848,
+        "proj_rel_l2_ep_final": 0.0163,
+        "s15_lr_mult": 2.0,
+        "s15_measured_rel_l2": 0.052135,
+        "s15_summed_lr": 2.4162,
+        "w33a_ep1_summed_lr": 0.393,
+        "w33a_ep_final_summed_lr": 0.7554,
+        "w33a_lr_mult": 2.5,
+        "w33a_peak_lr": 0.0003
+      },
+      "cond_enc.ce_kind_emb": {
+        "proj_rel_l2_ep1": 0.01835,
+        "proj_rel_l2_ep_final": 0.03527,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.012533,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 7.0739,
+        "w33a_ep_final_summed_lr": 13.5979,
+        "w33a_lr_mult": 45.0,
+        "w33a_peak_lr": 0.0054
+      },
+      "cond_enc.instrument_emb": {
+        "proj_rel_l2_ep1": 0.00996,
+        "proj_rel_l2_ep_final": 0.01915,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.019144,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 2.5152,
+        "w33a_ep_final_summed_lr": 4.8348,
+        "w33a_lr_mult": 16.0,
+        "w33a_peak_lr": 0.00192
+      },
+      "cond_enc.polarity_emb": {
+        "proj_rel_l2_ep1": 0.013,
+        "proj_rel_l2_ep_final": 0.02499,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.00888,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 7.0739,
+        "w33a_ep_final_summed_lr": 13.5979,
+        "w33a_lr_mult": 45.0,
+        "w33a_peak_lr": 0.0054
+      },
+      "cond_enc.proj": {
+        "proj_rel_l2_ep1": 0.01931,
+        "proj_rel_l2_ep_final": 0.03712,
+        "s15_lr_mult": 2.0,
+        "s15_measured_rel_l2": 0.118736,
+        "s15_summed_lr": 2.4162,
+        "w33a_ep1_summed_lr": 0.393,
+        "w33a_ep_final_summed_lr": 0.7554,
+        "w33a_lr_mult": 2.5,
+        "w33a_peak_lr": 0.0003
+      },
+      "edge_enc": {
+        "proj_rel_l2_ep1": 0.01163,
+        "proj_rel_l2_ep_final": 0.02236,
+        "s15_lr_mult": 1.0,
+        "s15_measured_rel_l2": 0.014902,
+        "s15_summed_lr": 1.2081,
+        "w33a_ep1_summed_lr": 0.9432,
+        "w33a_ep_final_summed_lr": 1.813,
+        "w33a_lr_mult": 6.0,
+        "w33a_peak_lr": 0.00072
+      },
+      "frag_type_emb": {
+        "proj_rel_l2_ep1": 0.01371,
+        "proj_rel_l2_ep_final": 0.02636,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.009368,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 7.0739,
+        "w33a_ep_final_summed_lr": 13.5979,
+        "w33a_lr_mult": 45.0,
+        "w33a_peak_lr": 0.0054
+      },
+      "gt_layers": {
+        "proj_rel_l2_ep1": 0.01617,
+        "proj_rel_l2_ep_final": 0.03108,
+        "s15_lr_mult": 1.0,
+        "s15_measured_rel_l2": 0.124267,
+        "s15_summed_lr": 1.2081,
+        "w33a_ep1_summed_lr": 0.1572,
+        "w33a_ep_final_summed_lr": 0.3022,
+        "w33a_lr_mult": 1.0,
+        "w33a_peak_lr": 0.00012
+      },
+      "loss_id_emb": {
+        "proj_rel_l2_ep1": 0.0274,
+        "proj_rel_l2_ep_final": 0.05267,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.052643,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 2.5152,
+        "w33a_ep_final_summed_lr": 4.8348,
+        "w33a_lr_mult": 16.0,
+        "w33a_peak_lr": 0.00192
+      },
+      "node_enc": {
+        "proj_rel_l2_ep1": 0.01315,
+        "proj_rel_l2_ep_final": 0.02528,
+        "s15_lr_mult": 1.0,
+        "s15_measured_rel_l2": 0.016844,
+        "s15_summed_lr": 1.2081,
+        "w33a_ep1_summed_lr": 0.9432,
+        "w33a_ep_final_summed_lr": 1.813,
+        "w33a_lr_mult": 6.0,
+        "w33a_peak_lr": 0.00072
+      },
+      "spd_bias": {
+        "proj_rel_l2_ep1": 0.01218,
+        "proj_rel_l2_ep_final": 0.02341,
+        "s15_lr_mult": 4.0,
+        "s15_measured_rel_l2": 0.023393,
+        "s15_summed_lr": 4.8323,
+        "w33a_ep1_summed_lr": 2.5152,
+        "w33a_ep_final_summed_lr": 4.8348,
+        "w33a_lr_mult": 16.0,
+        "w33a_peak_lr": 0.00192
+      }
+    },
+    "s15_base_summed_lr": 1.2081,
+    "w33a_ep1_base_summed_lr": 0.1572,
+    "w33a_ep_final_base_summed_lr": 0.3022,
+    "w33a_steps_per_epoch": 1500,
+    "w33a_total_steps": 4500,
+    "w33a_warmup_steps": 225
+  },
+  "step_a_to_step_b_gate": {
+    "require_enveda168_and_timsbench17_hold_or_gain_same_variant_no_metric_cherrypick": true,
+    "require_gpu_cpu_parity_pass": true,
+    "require_p3_blind_and_stereo_zero": true,
+    "require_s0_2_did_le_0_10_z": true,
+    "require_s2a_model_health_rc_zero": true,
+    "require_two_sided_spread_ratio_le_1_25": true
+  },
+  "verified_inputs": {
+    "casmi_files_read": 0,
+    "dev04_bundle_pinned": {
+      "bundle_info.json": {
+        "bytes": 140,
+        "sha256": "4372809268a355db6d9cb9ceb37d615aca5617e0b509cc7a5d188efa02071f21"
+      },
+      "candidates.parquet": {
+        "bytes": 20342284,
+        "sha256": "97d524f69d7254f7c20083148c887709bb111777e9c960069f0a7c325c06b970"
+      },
+      "molecules.parquet": {
+        "bytes": 120791,
+        "sha256": "57e82a225ebbcd25817f3bd68223c1c20887c9d09baece4e79fe737615d8bac0"
+      },
+      "queries_up_to_16_spectra.parquet": {
+        "bytes": 40102730,
+        "sha256": "21a451ed4fb6fe31a333f0d24fb7df1e0be38adc578a481f1515a49695286b70"
+      },
+      "queries_up_to_3_spectra.parquet": {
+        "bytes": 15321911,
+        "sha256": "42aab77c8d82f2290894b011254e2d232dc2c572ef0d213e08b27baad0301cec"
+      },
+      "s_sel_p1_donors.parquet": {
+        "bytes": 78413,
+        "sha256": "6d97836b27c48f514cb98e737203df5ec2982a0275f12152fbbba9b0dd049c2f"
+      },
+      "s_sel_rows.parquet": {
+        "bytes": 1890945,
+        "sha256": "eec2c1f3737c9c357c30b761c87895faf5676e73bdf55b68d1068a8e1110624a"
+      }
+    },
+    "metasci45_pinned": {
+      "metasci_cands_top50.parquet": {
+        "bytes": 175729,
+        "sha256": "8097cc797f8a42b9361ac8aa86efc7fd36dc0d5f5ed20a302012f97be1a019e6"
+      },
+      "metasci_mols.parquet": {
+        "bytes": 22833,
+        "sha256": "9e952c601a18b169d2935bed8768bdcad7a9b4e6b19485403eb91e7750de9709"
+      },
+      "metasci_scans.parquet": {
+        "bytes": 54716,
+        "sha256": "eb0832d8d2098aa2dea1fae8250ba1a886b2e999ec9421ca820f9562d4af657c"
+      }
+    },
+    "pack_s2a_anti_leakage": {
+      "casmi_files_read": 0,
+      "dropped_invalid_rdkit": 69,
+      "dropped_rdkit_ik14_recheck": 0,
+      "enveda_eval_ik14": 186,
+      "enveda_np_examples_all_ik14": 266,
+      "exclude_alias_keys.txt": 683,
+      "exclude_keys.txt": 5806,
+      "final_ik14_overlap_with_enveda_all": 0,
+      "final_ik14_overlap_with_exclude_keys": 0,
+      "final_ik14_overlap_with_final_slice_t1": 0,
+      "final_ik14_overlap_with_full_ban": 0,
+      "final_ik14_overlap_with_metasci_zs": 0,
+      "final_ik14_overlap_with_timsbench_all": 0,
+      "final_slice_t1_keys": 579,
+      "holdout_metasci_unseen": true,
+      "metasci_zs_holdout_ik14": 111,
+      "metasci_zs_holdout_spectra": 154,
+      "protected_final_slice_t1_keys": 579,
+      "stage1_full_ban_ik14": 6631,
+      "timsbench_all_ik14": 40,
+      "timsbench_eval_ik14": 29,
+      "total_banned_keys": 6489,
+      "train_val_ik14_overlap": 0,
+      "val_vs_w18b_train_ik14_overlap": 0
+    },
+    "pack_s2a_pinned": {
+      "manifest.json": {
+        "bytes": 7512,
+        "sha256": "79716e050baff738d5c7ee949a135f8f1b0353f5ea671c9b2124ebb108b57d13"
+      },
+      "metasci_zs.npz": {
+        "bytes": 26726,
+        "sha256": "9dc53558d4e1da8b3d49b24ab9afb2656f724e4d6ac87a141c8f7b941392a49f"
+      },
+      "metasci_zs_molecules.parquet": {
+        "bytes": 6634,
+        "sha256": "b582e48b9e385efbb753ee341b42a50c3f3d1d8c5f315448bf9312b6174a296f"
+      },
+      "molecules.parquet": {
+        "bytes": 8594289,
+        "sha256": "e5ed0fee26deb2b0690798e2e179226d3798411f0db47df64a4a422c5990860a"
+      },
+      "spectra.npz": {
+        "bytes": 203087841,
+        "sha256": "caf51d2283b91097726c99f2bd4d386cf358d4bd60091610aa10c343a2754d1e"
+      }
+    },
+    "pack_s2b_anti_leakage": {
+      "casmi_files_read": 0,
+      "dropped_invalid_rdkit": 69,
+      "dropped_rdkit_ik14_recheck": 0,
+      "final_ik14_overlap_with_final_slice_t1": 0,
+      "final_ik14_overlap_with_non_enveda_exclude_keys": 0,
+      "final_ik14_overlap_with_stage2_ban": 0,
+      "final_ik14_overlap_with_timsbench_all": 0,
+      "non_enveda_exclude_keys_ik14": 6260,
+      "protected_final_slice_t1_keys": 579,
+      "stage2_ban_ik14": 6271,
+      "timsbench_all_ik14": 40,
+      "train_val_ik14_overlap": 0
+    },
+    "pack_s2b_pinned": {
+      "manifest.json": {
+        "bytes": 6303,
+        "sha256": "1b74eca3f060edaeab2e223f2cd643bb1fb30903ec4c9af7747a700d711cef7b"
+      },
+      "molecules.parquet": {
+        "bytes": 8584658,
+        "sha256": "d73340e5dc6435c7417b8e31ec5254329f3d3a08ee7d917a88861d8431a9888d"
+      },
+      "spectra.npz": {
+        "bytes": 204598784,
+        "sha256": "9f8f0f0d713f4ce35939938feec27b9af054d19a7111ddd47e86f5b14a258396"
+      }
+    }
+  }
+}

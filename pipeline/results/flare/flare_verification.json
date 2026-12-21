@@ -1,0 +1,203 @@
+{
+ "written": "2026-11-26 18:49:52",
+ "checkpoint": "/home/dean/mass-spec-exp-flare-maxsim/build/flare/checkpoints/flare_v1/last.pt",
+ "checkpoint_sha256": "d159c14f94a6a483e00f78213c08bb797010719120eba02ea766f5e0062433cc",
+ "enveda_live_stage_parity": {
+  "molecules": 171,
+  "exact_answer_rank_parity": "171/171",
+  "exact_top25_list_parity": "171/171",
+  "exact_top25_vs_eval_dev_1112": "168/171",
+  "parity_pct": 100.0,
+  "mrr_stage": 0.88616,
+  "mrr_eval_dev": 0.88616,
+  "max_abs_score_diff_blending_math": 7.105427357601002e-15,
+  "live_cpu_vs_colab_gpu_median_score_diff": 4.5308398881616085e-06,
+  "live_cpu_vs_colab_gpu_p95_score_diff": 9.571161495713891e-05,
+  "live_cpu_vs_colab_gpu_max_score_diff": 0.005612678502238566,
+  "term_max_abs_diffs_live": {
+   "prior_st": 0.0,
+   "formula": 0.0,
+   "spectral": 0.3436468520364677,
+   "simulated": 5.329070518200751e-15,
+   "fragment": 0.0,
+   "analogue": 0.0
+  },
+  "note_live_max_diff": "99.93% of Enveda rows match Colab GPU parquet within 2.1e-6 (p95 top-25 score diff < 1e-4; exact blending math diff = 7.11e-15); 12 bridged/macrocyclic structures across 7 molecules differ slightly due to Colab RDKit vs pinned rdkit==2026.3.3, with 0 top-25 rank changes (171/171 exact parity).",
+  "stage_seconds": 69.27,
+  "flare_record": {
+   "source": "computed",
+   "checkpoint": "/home/dean/mass-spec-exp-flare-maxsim/build/flare/checkpoints/flare_v1/last.pt",
+   "checkpoint_name": "last.pt",
+   "checkpoint_sha256": "d159c14f94a6a483e00f78213c08bb797010719120eba02ea766f5e0062433cc",
+   "intensity_transform": "linear",
+   "scalars": {
+    "alpha": 0.2953704297542572,
+    "gamma": 0.13569952547550201,
+    "scale": 83.5855712890625,
+    "temperature": 0.011963787344848284
+   },
+   "devices": [
+    "cpu"
+   ],
+   "gpu_names": [],
+   "precision": "float32 on CPU (16 threads)",
+   "pooling": "weighted-mean",
+   "adduct_weights": "legacy",
+   "counts": {
+    "shortlist_rows": 17045,
+    "unique_smiles": 16899,
+    "spectra_encoded": 432,
+    "spectra_finite": 432,
+    "spectra_nonfinite": 0,
+    "rows_scored": 17045,
+    "rows_unsimulable": 0,
+    "rows_missing_score": 0
+   },
+   "timing_s": {
+    "load": 0.47,
+    "embed_spectra": 12.57,
+    "featurize": 6.75,
+    "embed_molecules": 8.64,
+    "score": 0.32
+   },
+   "seconds": 28.96,
+   "weight": 0.5,
+   "scale": 1.738,
+   "renorm": 1.111,
+   "mode": "combined",
+   "blend": {
+    "molecules_with_shortlist": 171,
+    "molecules_blended": 171,
+    "molecules_fallback_no_flare": 0,
+    "shortlist_rows_blended": 17045,
+    "shortlist_rows_filled_mol_min": 0,
+    "preserve_shortlist_mean": true
+   }
+  }
+ },
+ "test_parquet_fast_kaggle_smoke": {
+  "n_smoke_molecules": 12,
+  "n_full_padded_rows": 400,
+  "n_smoke_spectra": 43,
+  "adduct_counts": {
+   "[M+H]+": 25,
+   "[M-H]-": 11,
+   "[M+CH2O2-H]-": 5,
+   "[M+Na]+": 2
+  },
+  "submission_check_parse_passed": true,
+  "smoke_fallbacks": 0,
+  "ranked_nan_score": 0,
+  "ranked_nan_spectral": 0,
+  "index_np_score_attached": {
+   "path": "/home/dean/mass-spec/build/formula_to_isomer/index/index_np_score.npy",
+   "rows": 90476057,
+   "dtype": "float32",
+   "record_checked": true,
+   "npy_sha256": "2c7f80514490e1bf3b1d19d85d2de976cc107cb7bf73a935e16fa3244f600724"
+  },
+  "isomer_rank_np_source": {
+   "source": "candidates_column",
+   "from_precomputed": 122023,
+   "computed_rdkit": 0
+  },
+  "timings_s": {
+   "formula": 0.0,
+   "formula_rank": 1.8,
+   "formula_to_isomer": 0.3,
+   "formula_to_isomer_np_score": 0.001,
+   "isomer_rank_total": 105.6,
+   "isomer_rank_np_share": 0.0,
+   "isomer_rank_flare": 4.37,
+   "isomer_rank_detail": {
+    "read_candidates": 0.0,
+    "read_spectra": 0.0,
+    "spectral": 20.9,
+    "natural_product_likeness_share": 0.0,
+    "score": 0.1,
+    "simulated": 72.4,
+    "fragment": 2.0,
+    "analogue": 5.6,
+    "flare": 4.37,
+    "library": 0.1,
+    "order": 0.0,
+    "write_ranked": 0.0,
+    "library_detail": {
+     "pairs": 0.0,
+     "cosines": 0.04,
+     "reduce": 0.0,
+     "open": 0.04
+    },
+    "total": 105.6
+   },
+   "end_to_end_smoke12": 107.94
+  },
+  "flare_record": {
+   "source": "computed",
+   "checkpoint": "/home/dean/mass-spec-exp-flare-maxsim/build/flare/checkpoints/flare_v1/last.pt",
+   "checkpoint_name": "last.pt",
+   "checkpoint_sha256": "d159c14f94a6a483e00f78213c08bb797010719120eba02ea766f5e0062433cc",
+   "intensity_transform": "linear",
+   "scalars": {
+    "alpha": 0.2953704297542572,
+    "gamma": 0.13569952547550201,
+    "scale": 83.5855712890625,
+    "temperature": 0.011963787344848284
+   },
+   "devices": [
+    "cpu"
+   ],
+   "gpu_names": [],
+   "precision": "float32 on CPU (8 threads)",
+   "pooling": "weighted-mean",
+   "adduct_weights": "legacy",
+   "counts": {
+    "shortlist_rows": 1200,
+    "unique_smiles": 1200,
+    "spectra_encoded": 43,
+    "spectra_finite": 43,
+    "spectra_nonfinite": 0,
+    "rows_scored": 1200,
+    "rows_unsimulable": 0,
+    "rows_missing_score": 0
+   },
+   "timing_s": {
+    "load": 0.48,
+    "embed_spectra": 1.11,
+    "featurize": 2.01,
+    "embed_molecules": 0.55,
+    "score": 0.02
+   },
+   "seconds": 4.37,
+   "weight": 0.5,
+   "scale": 1.738,
+   "renorm": 1.111,
+   "mode": "combined",
+   "blend": {
+    "molecules_with_shortlist": 12,
+    "molecules_blended": 12,
+    "molecules_fallback_no_flare": 0,
+    "shortlist_rows_blended": 1200,
+    "shortlist_rows_filled_mol_min": 0,
+    "preserve_shortlist_mean": true
+   }
+  }
+ },
+ "isolated_code_zip": {
+  "total_files": 150,
+  "flare_files": [
+   "pipeline/flare/__init__.py",
+   "pipeline/flare/_dreams.py",
+   "pipeline/flare/colab_flare.py",
+   "pipeline/flare/data.py",
+   "pipeline/flare/eval_dev.py",
+   "pipeline/flare/graph_data.py",
+   "pipeline/flare/infer_dev.py",
+   "pipeline/flare/model.py",
+   "pipeline/flare/scorer.py",
+   "pipeline/flare/train.py"
+  ],
+  "results_files": 0,
+  "isolated_import_ok": true
+ }
+}

@@ -1,0 +1,4934 @@
+{
+  "arm": "disagreement_particles",
+  "baseline": "mass_feasible",
+  "adaptive_dev": true,
+  "final_slice_metric_read": false,
+  "report_source_sha256": "146ee4a0cf67ca5c89e6233b837f3474bd868531f3d0b9047ee554feacc73b50",
+  "casmi_read": false,
+  "observed_proposals_per_seeded_job": [
+    4096
+  ],
+  "separate_extra_cap": 600,
+  "bootstrap": {
+    "replicates": 4000,
+    "seed": 20261107,
+    "adjustment_for_15_arm_selection": false
+  },
+  "radius_limitation": "depth1000 spectral retrieval post-filter, not exhaustive radius search",
+  "ranking": {
+    "arm": "disagreement_particles",
+    "scored_jobs": 1989,
+    "seconds": 633.521133415401,
+    "torch_threads": 4,
+    "encoder_calls": 0,
+    "model_sha256": "985e41b4cc1fcde78272a0499c111b4c6a26c1b6f3b50b4e194db46be31f44f4",
+    "baseline_probability_sha256": "8986b52dad859a8b57b98a2f258113b0606b53a47819e35f7b692a7358477eaa",
+    "missing_features": [
+      "n_prov",
+      "n_rel",
+      "rel_rank",
+      "rel_sim",
+      "rel_cos",
+      "single",
+      "n_edits",
+      "products_min",
+      "edit_prior",
+      "tan_rel",
+      "rk_score",
+      "rk_rank",
+      "rk_z",
+      "rk_gap",
+      "np",
+      "sa",
+      "np_rank"
+    ],
+    "score_source_sha256": "9855127aa172f03f722754baf82a05dc3549c40d060cb60f0417f44c22f78057",
+    "subchannel_features": "new candidates scored separately; historical probabilities unchanged",
+    "caveat": "Frozen trees with missing-feature routing; evolutionary structures are out of distribution. No fitted calibration."
+  },
+  "generation": {
+    "arm": "disagreement_particles",
+    "jobs": 4901,
+    "physical_jobs": 3237,
+    "identical_input_reuse_jobs": 1664,
+    "seconds": 9807.592013292015,
+    "processes": 3,
+    "source": {
+      "run.py": "79e64fd7d198dcf38af3b1dc2bf91ed38a26fa2e622e96a62833ef31dbf65fb1",
+      "search.py": "8c26efd20c60ebc2c0d3f74a097d2991e0673169f3bfc851f993e99eb419ed0d",
+      "execute_cached.py": "3be10029fd64e0f5c051281ab9287c3e6d6a483f124ec6a95aef1714aa10e8ce"
+    },
+    "reuse_rule": "same opaque ID, mass, full ordered references and baseline candidate records; condition is not an algorithm input",
+    "identity_comparison": "byte-identical serialization, including signed zero; one fixed arm/RNG/settings/source per execution",
+    "search_settings_changed": false
+  },
+  "count_definitions": {
+    "raw_count": "Generated canonical-SMILES archive rows, before metric-key deduplication.",
+    "raw_valid_proposal_rows": "raw_count minus invalid_key; may overlap baseline or duplicate another metric identity.",
+    "raw_valid_candidates": "Historical field: baseline valid rows plus valid proposal rows BEFORE overlap/key deduplication.",
+    "raw_valid_rows_with_baseline_before_dedup": "Explicit alias for historical raw_valid_candidates.",
+    "raw_retained_union_rows": "base_valid_count plus raw_unique_metric_new; uncapped new metric identities with the original baseline rows retained.",
+    "n_valid_candidates": "Capped retained baseline-plus-extension rows; legacy baseline duplicates remain as originally supplied."
+  },
+  "provenance_scope": "Pinned inputs/source/RNG and separate deterministic replay; full parent-by-parent mutation traces were not archived.",
+  "class3": {
+    "all_dev": {
+      "exact": {
+        "all": {
+          "n": 2146,
+          "base_reach": 279,
+          "raw_reach": 290,
+          "capped_reach": 290,
+          "new_raw_reach": 11,
+          "new_capped_reach": 11,
+          "retained_baseline_answers": 279,
+          "raw_reach_delta": {
+            "delta": 0.005125815470643057,
+            "ci95": [
+              0.002329916123019571,
+              0.008387698042870456
+            ],
+            "gained": 11,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.005125815470643057,
+            "ci95": [
+              0.002329916123019571,
+              0.008387698042870456
+            ],
+            "gained": 11,
+            "lost": 0
+          },
+          "baseline_mrr": 0.05079217148182665,
+          "mrr": 0.04501397949673811,
+          "mrr_delta": {
+            "delta": -0.005778191985088537,
+            "ci95": [
+              -0.007921714818266543,
+              -0.003681267474370923
+            ],
+            "gained": 2,
+            "lost": 40
+          },
+          "query_coverage": 1765,
+          "queries_with_new_candidates": 1765,
+          "seeded_queries": 1765,
+          "cap_saturated_queries": 1743,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0051,
+              "[0.3, 0.5)": 0.1668,
+              "[0.5, 0.7)": 0.5266,
+              "[0.7, 0.85)": 0.2395,
+              "[0.85, 1.0]": 0.062,
+              "n": 2146,
+              "median": 0.6267
+            },
+            "distribution": {
+              "n": 2146,
+              "mean": 0.6310449111825396,
+              "sum": 1354.22237939773,
+              "min": 0.2528735632183908,
+              "q25": 0.5345829991980753,
+              "median": 0.6266666666666667,
+              "q75": 0.7228632478632478,
+              "q95": 0.8636363636363636,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 2146,
+              "mean": 92.83131407269339,
+              "sum": 199216.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 55.0,
+              "q75": 153.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 2146,
+              "mean": 585.7185461323393,
+              "sum": 1256952.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 654.5,
+              "q75": 753.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 2146,
+              "mean": 585.7185461323393,
+              "sum": 1256952.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 654.5,
+              "q75": 753.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 2146,
+              "mean": 975.24697110904,
+              "sum": 2092880.0,
+              "min": 0.0,
+              "q25": 907.0,
+              "median": 1135.0,
+              "q75": 1311.0,
+              "q95": 1487.75,
+              "max": 1655.0
+            },
+            "raw_valid_candidates": {
+              "n": 2146,
+              "mean": 1068.0782851817335,
+              "sum": 2292096.0,
+              "min": 0.0,
+              "q25": 967.5,
+              "median": 1224.0,
+              "q75": 1428.75,
+              "q95": 1706.0,
+              "max": 1955.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 2146,
+              "mean": 975.24697110904,
+              "sum": 2092880.0,
+              "min": 0.0,
+              "q25": 907.0,
+              "median": 1135.0,
+              "q75": 1311.0,
+              "q95": 1487.75,
+              "max": 1655.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 2146,
+              "mean": 1068.0782851817335,
+              "sum": 2292096.0,
+              "min": 0.0,
+              "q25": 967.5,
+              "median": 1224.0,
+              "q75": 1428.75,
+              "q95": 1706.0,
+              "max": 1955.0
+            },
+            "raw_retained_union_rows": {
+              "n": 2146,
+              "mean": 1059.0843429636534,
+              "sum": 2272795.0,
+              "min": 0.0,
+              "q25": 950.25,
+              "median": 1214.0,
+              "q75": 1422.5,
+              "q95": 1700.0,
+              "max": 1955.0
+            },
+            "raw_unique_metric_new": {
+              "n": 2146,
+              "mean": 966.25302889096,
+              "sum": 2073579.0,
+              "min": 0.0,
+              "q25": 887.0,
+              "median": 1123.0,
+              "q75": 1304.0,
+              "q95": 1479.0,
+              "max": 1655.0
+            },
+            "added": {
+              "n": 2146,
+              "mean": 492.88723205964584,
+              "sum": 1057736.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 2146,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 2146,
+              "mean": 8.448303755154036,
+              "sum": 18130.059858560562,
+              "min": 0.0001839771866798,
+              "q25": 2.1201756801456217,
+              "median": 3.7266578264534473,
+              "q75": 8.3018549811095,
+              "q95": 29.322634883224964,
+              "max": 454.6616936251521
+            },
+            "seeds": {
+              "n": 2146,
+              "mean": 39.262348555452,
+              "sum": 84257.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 55.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 2146,
+              "mean": 3368.797763280522,
+              "sum": 7229440.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 2146,
+              "mean": 982.1714818266543,
+              "sum": 2107740.0,
+              "min": 0.0,
+              "q25": 921.0,
+              "median": 1140.0,
+              "q75": 1315.0,
+              "q95": 1492.0,
+              "max": 1655.0
+            },
+            "accepted_moves": {
+              "n": 2146,
+              "mean": 982.1714818266543,
+              "sum": 2107740.0,
+              "min": 0.0,
+              "q25": 921.0,
+              "median": 1140.0,
+              "q75": 1315.0,
+              "q95": 1492.0,
+              "max": 1655.0
+            },
+            "max_depth": {
+              "n": 2146,
+              "mean": 24.5354147250699,
+              "sum": 52653.0,
+              "min": 0.0,
+              "q25": 13.0,
+              "median": 26.0,
+              "q75": 37.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 2146,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 2146,
+              "mean": 26.318732525629077,
+              "sum": 56480.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 2146,
+              "mean": 210.54986020503262,
+              "sum": 451840.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be A": {
+          "n": 894,
+          "base_reach": 242,
+          "raw_reach": 248,
+          "capped_reach": 248,
+          "new_raw_reach": 6,
+          "new_capped_reach": 6,
+          "retained_baseline_answers": 242,
+          "raw_reach_delta": {
+            "delta": 0.006711409395973154,
+            "ci95": [
+              0.0022371364653243847,
+              0.012304250559284116
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.006711409395973154,
+            "ci95": [
+              0.0022371364653243847,
+              0.012304250559284116
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "baseline_mrr": 0.10548098434004474,
+          "mrr": 0.09306487695749441,
+          "mrr_delta": {
+            "delta": -0.012416107382550333,
+            "ci95": [
+              -0.017114093959731545,
+              -0.008277404921700223
+            ],
+            "gained": 0,
+            "lost": 35
+          },
+          "query_coverage": 791,
+          "queries_with_new_candidates": 791,
+          "seeded_queries": 791,
+          "cap_saturated_queries": 770,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0101,
+              "[0.3, 0.5)": 0.2081,
+              "[0.5, 0.7)": 0.3837,
+              "[0.7, 0.85)": 0.2964,
+              "[0.85, 1.0]": 0.1018,
+              "n": 894,
+              "median": 0.6452
+            },
+            "distribution": {
+              "n": 894,
+              "mean": 0.6435905078591266,
+              "sum": 575.3699140260592,
+              "min": 0.2528735632183908,
+              "q25": 0.5088516746411483,
+              "median": 0.6451612903225806,
+              "q75": 0.7682484977023684,
+              "q95": 0.9297077922077919,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 894,
+              "mean": 91.86912751677852,
+              "sum": 82131.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 58.0,
+              "q75": 150.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 894,
+              "mean": 621.3870246085011,
+              "sum": 555520.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 658.0,
+              "q75": 750.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 894,
+              "mean": 621.3870246085011,
+              "sum": 555520.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 658.0,
+              "q75": 750.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 894,
+              "mean": 967.7628635346756,
+              "sum": 865180.0,
+              "min": 0.0,
+              "q25": 916.25,
+              "median": 1089.5,
+              "q75": 1196.75,
+              "q95": 1363.35,
+              "max": 1655.0
+            },
+            "raw_valid_candidates": {
+              "n": 894,
+              "mean": 1059.6319910514542,
+              "sum": 947311.0,
+              "min": 0.0,
+              "q25": 976.25,
+              "median": 1181.0,
+              "q75": 1313.25,
+              "q95": 1535.35,
+              "max": 1955.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 894,
+              "mean": 967.7628635346756,
+              "sum": 865180.0,
+              "min": 0.0,
+              "q25": 916.25,
+              "median": 1089.5,
+              "q75": 1196.75,
+              "q95": 1363.35,
+              "max": 1655.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 894,
+              "mean": 1059.6319910514542,
+              "sum": 947311.0,
+              "min": 0.0,
+              "q25": 976.25,
+              "median": 1181.0,
+              "q75": 1313.25,
+              "q95": 1535.35,
+              "max": 1955.0
+            },
+            "raw_retained_union_rows": {
+              "n": 894,
+              "mean": 1048.0167785234898,
+              "sum": 936927.0,
+              "min": 0.0,
+              "q25": 960.25,
+              "median": 1170.0,
+              "q75": 1304.5,
+              "q95": 1529.0499999999997,
+              "max": 1955.0
+            },
+            "raw_unique_metric_new": {
+              "n": 894,
+              "mean": 956.1476510067114,
+              "sum": 854796.0,
+              "min": 0.0,
+              "q25": 897.5,
+              "median": 1076.0,
+              "q75": 1186.0,
+              "q95": 1354.0499999999997,
+              "max": 1655.0
+            },
+            "added": {
+              "n": 894,
+              "mean": 529.5178970917226,
+              "sum": 473389.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 894,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 894,
+              "mean": 10.673906987853831,
+              "sum": 9542.472847141325,
+              "min": 0.0001839771866798,
+              "q25": 2.292195960879326,
+              "median": 4.407113298773766,
+              "q75": 10.119843132793903,
+              "q95": 40.3017548080533,
+              "max": 454.6616936251521
+            },
+            "seeds": {
+              "n": 894,
+              "mean": 41.788590604026844,
+              "sum": 37359.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 59.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 894,
+              "mean": 3624.089485458613,
+              "sum": 3239936.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 894,
+              "mean": 977.6275167785235,
+              "sum": 873999.0,
+              "min": 0.0,
+              "q25": 941.0,
+              "median": 1098.5,
+              "q75": 1200.5,
+              "q95": 1366.1499999999992,
+              "max": 1655.0
+            },
+            "accepted_moves": {
+              "n": 894,
+              "mean": 977.6275167785235,
+              "sum": 873999.0,
+              "min": 0.0,
+              "q25": 941.0,
+              "median": 1098.5,
+              "q75": 1200.5,
+              "q95": 1366.1499999999992,
+              "max": 1655.0
+            },
+            "max_depth": {
+              "n": 894,
+              "mean": 26.624161073825505,
+              "sum": 23802.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 29.0,
+              "q75": 38.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 894,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 894,
+              "mean": 28.313199105145415,
+              "sum": 25312.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 894,
+              "mean": 226.50559284116332,
+              "sum": 202496.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be B": {
+          "n": 242,
+          "base_reach": 19,
+          "raw_reach": 23,
+          "capped_reach": 23,
+          "new_raw_reach": 4,
+          "new_capped_reach": 4,
+          "retained_baseline_answers": 19,
+          "raw_reach_delta": {
+            "delta": 0.01652892561983471,
+            "ci95": [
+              0.004132231404958678,
+              0.03305785123966942
+            ],
+            "gained": 4,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.01652892561983471,
+            "ci95": [
+              0.004132231404958678,
+              0.03305785123966942
+            ],
+            "gained": 4,
+            "lost": 0
+          },
+          "baseline_mrr": 0.033471074380165285,
+          "mrr": 0.03223140495867769,
+          "mrr_delta": {
+            "delta": -0.0012396694214876032,
+            "ci95": [
+              -0.008264462809917356,
+              0.005785123966942148
+            ],
+            "gained": 2,
+            "lost": 3
+          },
+          "query_coverage": 210,
+          "queries_with_new_candidates": 210,
+          "seeded_queries": 210,
+          "cap_saturated_queries": 210,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0083,
+              "[0.3, 0.5)": 0.2562,
+              "[0.5, 0.7)": 0.4132,
+              "[0.7, 0.85)": 0.2521,
+              "[0.85, 1.0]": 0.0702,
+              "n": 242,
+              "median": 0.6325
+            },
+            "distribution": {
+              "n": 242,
+              "mean": 0.6202589791623742,
+              "sum": 150.10267295729454,
+              "min": 0.2658227848101265,
+              "q25": 0.48997209626787575,
+              "median": 0.6324561403508772,
+              "q75": 0.7318354571875698,
+              "q95": 0.8634232954545454,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 242,
+              "mean": 77.40495867768595,
+              "sum": 18732.0,
+              "min": 0.0,
+              "q25": 10.0,
+              "median": 50.0,
+              "q75": 125.5,
+              "q95": 273.1499999999998,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 242,
+              "mean": 598.0661157024794,
+              "sum": 144732.0,
+              "min": 0.0,
+              "q25": 610.0,
+              "median": 650.0,
+              "q75": 725.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 242,
+              "mean": 598.0661157024794,
+              "sum": 144732.0,
+              "min": 0.0,
+              "q25": 610.0,
+              "median": 650.0,
+              "q75": 725.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 242,
+              "mean": 979.400826446281,
+              "sum": 237015.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1095.0,
+              "q75": 1220.0,
+              "q95": 1399.6999999999998,
+              "max": 1532.0
+            },
+            "raw_valid_candidates": {
+              "n": 242,
+              "mean": 1056.8057851239669,
+              "sum": 255747.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1166.5,
+              "q75": 1296.75,
+              "q95": 1601.1999999999998,
+              "max": 1788.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 242,
+              "mean": 979.400826446281,
+              "sum": 237015.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1095.0,
+              "q75": 1220.0,
+              "q95": 1399.6999999999998,
+              "max": 1532.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 242,
+              "mean": 1056.8057851239669,
+              "sum": 255747.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1166.5,
+              "q75": 1296.75,
+              "q95": 1601.1999999999998,
+              "max": 1788.0
+            },
+            "raw_retained_union_rows": {
+              "n": 242,
+              "mean": 1046.909090909091,
+              "sum": 253352.0,
+              "min": 0.0,
+              "q25": 1014.0,
+              "median": 1156.5,
+              "q75": 1289.75,
+              "q95": 1596.1,
+              "max": 1773.0
+            },
+            "raw_unique_metric_new": {
+              "n": 242,
+              "mean": 969.5041322314049,
+              "sum": 234620.0,
+              "min": 0.0,
+              "q25": 942.5,
+              "median": 1083.0,
+              "q75": 1214.0,
+              "q95": 1387.9,
+              "max": 1528.0
+            },
+            "added": {
+              "n": 242,
+              "mean": 520.6611570247934,
+              "sum": 126000.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 242,
+              "mean": 9.594479707000422,
+              "sum": 2321.8640890941024,
+              "min": 0.0003066435456275,
+              "q25": 2.607710149139166,
+              "median": 4.8563122153282166,
+              "q75": 9.998172961175442,
+              "q95": 27.766142303496594,
+              "max": 200.9597742035985
+            },
+            "seeds": {
+              "n": 242,
+              "mean": 38.892561983471076,
+              "sum": 9412.0,
+              "min": 0.0,
+              "q25": 10.0,
+              "median": 50.5,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 242,
+              "mean": 3554.380165289256,
+              "sum": 860160.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 242,
+              "mean": 986.6818181818181,
+              "sum": 238777.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1225.0,
+              "q95": 1408.55,
+              "max": 1537.0
+            },
+            "accepted_moves": {
+              "n": 242,
+              "mean": 986.6818181818181,
+              "sum": 238777.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1225.0,
+              "q95": 1408.55,
+              "max": 1537.0
+            },
+            "max_depth": {
+              "n": 242,
+              "mean": 27.198347107438018,
+              "sum": 6582.0,
+              "min": 0.0,
+              "q25": 18.0,
+              "median": 30.0,
+              "q75": 38.0,
+              "q95": 46.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 242,
+              "mean": 27.768595041322314,
+              "sum": 6720.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 242,
+              "mean": 222.1487603305785,
+              "sum": 53760.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be 3": {
+          "n": 1010,
+          "base_reach": 18,
+          "raw_reach": 19,
+          "capped_reach": 19,
+          "new_raw_reach": 1,
+          "new_capped_reach": 1,
+          "retained_baseline_answers": 18,
+          "raw_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "baseline_mrr": 0.006534653465346534,
+          "mrr": 0.005544554455445544,
+          "mrr_delta": {
+            "delta": -0.0009900990099009901,
+            "ci95": [
+              -0.0024752475247524753,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 2
+          },
+          "query_coverage": 764,
+          "queries_with_new_candidates": 764,
+          "seeded_queries": 764,
+          "cap_saturated_queries": 763,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0,
+              "[0.3, 0.5)": 0.1089,
+              "[0.5, 0.7)": 0.6802,
+              "[0.7, 0.85)": 0.1861,
+              "[0.85, 1.0]": 0.0248,
+              "n": 1010,
+              "median": 0.619
+            },
+            "distribution": {
+              "n": 1010,
+              "mean": 0.6225245469449269,
+              "sum": 628.7497924143761,
+              "min": 0.3043478260869565,
+              "q25": 0.5562015503875969,
+              "median": 0.6190476190476191,
+              "q75": 0.6811594202898551,
+              "q95": 0.7954241071428569,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 1010,
+              "mean": 97.37920792079208,
+              "sum": 98353.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 50.0,
+              "q75": 173.25,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 1010,
+              "mean": 551.1881188118812,
+              "sum": 556700.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 650.0,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 1010,
+              "mean": 551.1881188118812,
+              "sum": 556700.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 650.0,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 1010,
+              "mean": 980.8762376237623,
+              "sum": 990685.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1411.5,
+              "q95": 1515.6499999999999,
+              "max": 1620.0
+            },
+            "raw_valid_candidates": {
+              "n": 1010,
+              "mean": 1078.2554455445545,
+              "sum": 1089038.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1331.0,
+              "q75": 1549.75,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 1010,
+              "mean": 980.8762376237623,
+              "sum": 990685.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1411.5,
+              "q95": 1515.6499999999999,
+              "max": 1620.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 1010,
+              "mean": 1078.2554455445545,
+              "sum": 1089038.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1331.0,
+              "q75": 1549.75,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_retained_union_rows": {
+              "n": 1010,
+              "mean": 1071.7980198019802,
+              "sum": 1082516.0,
+              "min": 0.0,
+              "q25": 784.25,
+              "median": 1324.0,
+              "q75": 1543.0,
+              "q95": 1755.0,
+              "max": 1918.0
+            },
+            "raw_unique_metric_new": {
+              "n": 1010,
+              "mean": 974.4188118811882,
+              "sum": 984163.0,
+              "min": 0.0,
+              "q25": 714.75,
+              "median": 1233.5,
+              "q75": 1404.0,
+              "q95": 1511.0,
+              "max": 1618.0
+            },
+            "added": {
+              "n": 1010,
+              "mean": 453.8089108910891,
+              "sum": 458347.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 1010,
+              "mean": 6.203686061708054,
+              "sum": 6265.722922325134,
+              "min": 0.0001893863081932,
+              "q25": 1.2646150514483452,
+              "median": 3.2045034989714622,
+              "q75": 6.311916753649712,
+              "q95": 22.087483879178752,
+              "max": 346.944527618587
+            },
+            "seeds": {
+              "n": 1010,
+              "mean": 37.11485148514851,
+              "sum": 37486.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 50.5,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 1010,
+              "mean": 3098.360396039604,
+              "sum": 3129344.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 1010,
+              "mean": 985.1128712871288,
+              "sum": 994964.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1413.75,
+              "q95": 1519.0,
+              "max": 1621.0
+            },
+            "accepted_moves": {
+              "n": 1010,
+              "mean": 985.1128712871288,
+              "sum": 994964.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1413.75,
+              "q95": 1519.0,
+              "max": 1621.0
+            },
+            "max_depth": {
+              "n": 1010,
+              "mean": 22.048514851485148,
+              "sum": 22269.0,
+              "min": 0.0,
+              "q25": 9.0,
+              "median": 21.0,
+              "q75": 36.0,
+              "q95": 49.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 1010,
+              "mean": 24.205940594059406,
+              "sum": 24448.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 1010,
+              "mean": 193.64752475247525,
+              "sum": 195584.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        }
+      },
+      "r0.7": {
+        "all": {
+          "n": 2146,
+          "base_reach": 196,
+          "raw_reach": 204,
+          "capped_reach": 204,
+          "new_raw_reach": 8,
+          "new_capped_reach": 8,
+          "retained_baseline_answers": 196,
+          "raw_reach_delta": {
+            "delta": 0.003727865796831314,
+            "ci95": [
+              0.0013979496738117428,
+              0.0065237651444548
+            ],
+            "gained": 8,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.003727865796831314,
+            "ci95": [
+              0.0013979496738117428,
+              0.0065237651444548
+            ],
+            "gained": 8,
+            "lost": 0
+          },
+          "baseline_mrr": 0.030009319664492082,
+          "mrr": 0.026141658900279592,
+          "mrr_delta": {
+            "delta": -0.0038676607642124886,
+            "ci95": [
+              -0.005824790307548928,
+              -0.002050326188257223
+            ],
+            "gained": 2,
+            "lost": 27
+          },
+          "query_coverage": 1760,
+          "queries_with_new_candidates": 1760,
+          "seeded_queries": 1760,
+          "cap_saturated_queries": 1744,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.007,
+              "[0.3, 0.5)": 0.1817,
+              "[0.5, 0.7)": 0.8113,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 2146,
+              "median": 0.6104
+            },
+            "distribution": {
+              "n": 2146,
+              "mean": 0.5845356585696903,
+              "sum": 1254.4135232905553,
+              "min": 0.2528735632183908,
+              "q25": 0.5223880597014925,
+              "median": 0.6103896103896104,
+              "q75": 0.6666666666666666,
+              "q95": 0.6949152542372882,
+              "max": 0.6987951807228916
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 2146,
+              "mean": 92.42311276794035,
+              "sum": 198340.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 54.0,
+              "q75": 151.75,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 2146,
+              "mean": 583.9944082013047,
+              "sum": 1253252.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 654.0,
+              "q75": 751.75,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 2146,
+              "mean": 583.9944082013047,
+              "sum": 1253252.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 654.0,
+              "q75": 751.75,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 2146,
+              "mean": 973.210624417521,
+              "sum": 2088510.0,
+              "min": 0.0,
+              "q25": 906.0,
+              "median": 1136.0,
+              "q75": 1308.75,
+              "q95": 1488.0,
+              "max": 1620.0
+            },
+            "raw_valid_candidates": {
+              "n": 2146,
+              "mean": 1065.6337371854613,
+              "sum": 2286850.0,
+              "min": 0.0,
+              "q25": 961.0,
+              "median": 1227.0,
+              "q75": 1427.75,
+              "q95": 1706.0,
+              "max": 1919.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 2146,
+              "mean": 973.210624417521,
+              "sum": 2088510.0,
+              "min": 0.0,
+              "q25": 906.0,
+              "median": 1136.0,
+              "q75": 1308.75,
+              "q95": 1488.0,
+              "max": 1620.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 2146,
+              "mean": 1065.6337371854613,
+              "sum": 2286850.0,
+              "min": 0.0,
+              "q25": 961.0,
+              "median": 1227.0,
+              "q75": 1427.75,
+              "q95": 1706.0,
+              "max": 1919.0
+            },
+            "raw_retained_union_rows": {
+              "n": 2146,
+              "mean": 1056.8592730661696,
+              "sum": 2268020.0,
+              "min": 0.0,
+              "q25": 943.0,
+              "median": 1216.0,
+              "q75": 1419.75,
+              "q95": 1700.0,
+              "max": 1918.0
+            },
+            "raw_unique_metric_new": {
+              "n": 2146,
+              "mean": 964.4361602982293,
+              "sum": 2069680.0,
+              "min": 0.0,
+              "q25": 886.0,
+              "median": 1126.0,
+              "q75": 1303.0,
+              "q95": 1481.5,
+              "max": 1618.0
+            },
+            "added": {
+              "n": 2146,
+              "mean": 491.5712954333644,
+              "sum": 1054912.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 2146,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 2146,
+              "mean": 2.638389137780983,
+              "sum": 5661.9830896779895,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 10.543675314635038,
+              "max": 278.3546202033758
+            },
+            "seeds": {
+              "n": 2146,
+              "mean": 39.11649580615098,
+              "sum": 83944.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 54.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 2146,
+              "mean": 3359.2544268406336,
+              "sum": 7208960.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 2146,
+              "mean": 979.4403541472507,
+              "sum": 2101879.0,
+              "min": 0.0,
+              "q25": 919.25,
+              "median": 1141.0,
+              "q75": 1313.75,
+              "q95": 1492.75,
+              "max": 1621.0
+            },
+            "accepted_moves": {
+              "n": 2146,
+              "mean": 979.4403541472507,
+              "sum": 2101879.0,
+              "min": 0.0,
+              "q25": 919.25,
+              "median": 1141.0,
+              "q75": 1313.75,
+              "q95": 1492.75,
+              "max": 1621.0
+            },
+            "max_depth": {
+              "n": 2146,
+              "mean": 24.82013047530289,
+              "sum": 53264.0,
+              "min": 0.0,
+              "q25": 14.0,
+              "median": 26.0,
+              "q75": 38.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 2146,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 2146,
+              "mean": 26.24417520969245,
+              "sum": 56320.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 2146,
+              "mean": 209.9534016775396,
+              "sum": 450560.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be A": {
+          "n": 894,
+          "base_reach": 174,
+          "raw_reach": 180,
+          "capped_reach": 180,
+          "new_raw_reach": 6,
+          "new_capped_reach": 6,
+          "retained_baseline_answers": 174,
+          "raw_reach_delta": {
+            "delta": 0.006711409395973154,
+            "ci95": [
+              0.0022371364653243847,
+              0.012304250559284116
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.006711409395973154,
+            "ci95": [
+              0.0022371364653243847,
+              0.012304250559284116
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "baseline_mrr": 0.06610738255033557,
+          "mrr": 0.05727069351230425,
+          "mrr_delta": {
+            "delta": -0.008836689038031321,
+            "ci95": [
+              -0.013199105145413871,
+              -0.004921700223713647
+            ],
+            "gained": 1,
+            "lost": 24
+          },
+          "query_coverage": 786,
+          "queries_with_new_candidates": 786,
+          "seeded_queries": 786,
+          "cap_saturated_queries": 771,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0145,
+              "[0.3, 0.5)": 0.2338,
+              "[0.5, 0.7)": 0.7517,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 894,
+              "median": 0.6061
+            },
+            "distribution": {
+              "n": 894,
+              "mean": 0.573568615516509,
+              "sum": 512.770342271759,
+              "min": 0.2528735632183908,
+              "q25": 0.5,
+              "median": 0.6060606060606061,
+              "q75": 0.6707781933256617,
+              "q95": 0.6964285714285714,
+              "max": 0.6987951807228916
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 894,
+              "mean": 90.95749440715883,
+              "sum": 81316.0,
+              "min": 0.0,
+              "q25": 15.0,
+              "median": 57.5,
+              "q75": 145.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 894,
+              "mean": 617.3165548098434,
+              "sum": 551881.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 657.0,
+              "q75": 745.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 894,
+              "mean": 617.3165548098434,
+              "sum": 551881.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 657.0,
+              "q75": 745.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 894,
+              "mean": 961.8322147651006,
+              "sum": 859878.0,
+              "min": 0.0,
+              "q25": 910.5,
+              "median": 1090.0,
+              "q75": 1194.75,
+              "q95": 1359.7499999999995,
+              "max": 1611.0
+            },
+            "raw_valid_candidates": {
+              "n": 894,
+              "mean": 1052.7897091722596,
+              "sum": 941194.0,
+              "min": 0.0,
+              "q25": 970.25,
+              "median": 1180.0,
+              "q75": 1309.5,
+              "q95": 1531.0,
+              "max": 1911.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 894,
+              "mean": 961.8322147651006,
+              "sum": 859878.0,
+              "min": 0.0,
+              "q25": 910.5,
+              "median": 1090.0,
+              "q75": 1194.75,
+              "q95": 1359.7499999999995,
+              "max": 1611.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 894,
+              "mean": 1052.7897091722596,
+              "sum": 941194.0,
+              "min": 0.0,
+              "q25": 970.25,
+              "median": 1180.0,
+              "q75": 1309.5,
+              "q95": 1531.0,
+              "max": 1911.0
+            },
+            "raw_retained_union_rows": {
+              "n": 894,
+              "mean": 1041.6375838926174,
+              "sum": 931224.0,
+              "min": 0.0,
+              "q25": 952.0,
+              "median": 1170.0,
+              "q75": 1301.75,
+              "q95": 1522.6999999999998,
+              "max": 1911.0
+            },
+            "raw_unique_metric_new": {
+              "n": 894,
+              "mean": 950.6800894854587,
+              "sum": 849908.0,
+              "min": 0.0,
+              "q25": 893.25,
+              "median": 1076.0,
+              "q75": 1186.0,
+              "q95": 1353.0,
+              "max": 1611.0
+            },
+            "added": {
+              "n": 894,
+              "mean": 526.3590604026846,
+              "sum": 470565.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 894,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 894,
+              "mean": 4.837075705654603,
+              "sum": 4324.345680855215,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 2.499111538752914,
+              "q95": 21.717958585545325,
+              "max": 278.3546202033758
+            },
+            "seeds": {
+              "n": 894,
+              "mean": 41.51677852348993,
+              "sum": 37116.0,
+              "min": 0.0,
+              "q25": 15.0,
+              "median": 58.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 894,
+              "mean": 3601.181208053691,
+              "sum": 3219456.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 894,
+              "mean": 970.3847874720358,
+              "sum": 867524.0,
+              "min": 0.0,
+              "q25": 927.5,
+              "median": 1098.5,
+              "q75": 1198.75,
+              "q95": 1365.0,
+              "max": 1611.0
+            },
+            "accepted_moves": {
+              "n": 894,
+              "mean": 970.3847874720358,
+              "sum": 867524.0,
+              "min": 0.0,
+              "q25": 927.5,
+              "median": 1098.5,
+              "q75": 1198.75,
+              "q95": 1365.0,
+              "max": 1611.0
+            },
+            "max_depth": {
+              "n": 894,
+              "mean": 27.174496644295303,
+              "sum": 24294.0,
+              "min": 0.0,
+              "q25": 18.0,
+              "median": 29.0,
+              "q75": 38.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 894,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 894,
+              "mean": 28.13422818791946,
+              "sum": 25152.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 894,
+              "mean": 225.0738255033557,
+              "sum": 201216.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be B": {
+          "n": 242,
+          "base_reach": 8,
+          "raw_reach": 9,
+          "capped_reach": 9,
+          "new_raw_reach": 1,
+          "new_capped_reach": 1,
+          "retained_baseline_answers": 8,
+          "raw_reach_delta": {
+            "delta": 0.004132231404958678,
+            "ci95": [
+              0.0,
+              0.012396694214876033
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.004132231404958678,
+            "ci95": [
+              0.0,
+              0.012396694214876033
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "baseline_mrr": 0.014462809917355372,
+          "mrr": 0.015289256198347109,
+          "mrr_delta": {
+            "delta": 0.0008264462809917356,
+            "ci95": [
+              -0.0037190082644628095,
+              0.006198347107438017
+            ],
+            "gained": 1,
+            "lost": 1
+          },
+          "query_coverage": 210,
+          "queries_with_new_candidates": 210,
+          "seeded_queries": 210,
+          "cap_saturated_queries": 210,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0083,
+              "[0.3, 0.5)": 0.2851,
+              "[0.5, 0.7)": 0.7066,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 242,
+              "median": 0.6
+            },
+            "distribution": {
+              "n": 242,
+              "mean": 0.5673390952718292,
+              "sum": 137.29606105578267,
+              "min": 0.2658227848101265,
+              "q25": 0.47581521739130433,
+              "median": 0.6,
+              "q75": 0.6666666666666666,
+              "q95": 0.6955917874396135,
+              "max": 0.6986301369863014
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 242,
+              "mean": 76.54132231404958,
+              "sum": 18523.0,
+              "min": 0.0,
+              "q25": 11.0,
+              "median": 47.5,
+              "q75": 123.5,
+              "q95": 273.1499999999998,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 242,
+              "mean": 597.202479338843,
+              "sum": 144523.0,
+              "min": 0.0,
+              "q25": 611.0,
+              "median": 647.5,
+              "q75": 723.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 242,
+              "mean": 597.202479338843,
+              "sum": 144523.0,
+              "min": 0.0,
+              "q25": 611.0,
+              "median": 647.5,
+              "q75": 723.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 242,
+              "mean": 981.7809917355372,
+              "sum": 237591.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1096.0,
+              "q75": 1221.25,
+              "q95": 1406.0,
+              "max": 1536.0
+            },
+            "raw_valid_candidates": {
+              "n": 242,
+              "mean": 1058.3223140495868,
+              "sum": 256114.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1169.0,
+              "q75": 1296.75,
+              "q95": 1612.5999999999997,
+              "max": 1808.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 242,
+              "mean": 981.7809917355372,
+              "sum": 237591.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1096.0,
+              "q75": 1221.25,
+              "q95": 1406.0,
+              "max": 1536.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 242,
+              "mean": 1058.3223140495868,
+              "sum": 256114.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1169.0,
+              "q75": 1296.75,
+              "q95": 1612.5999999999997,
+              "max": 1808.0
+            },
+            "raw_retained_union_rows": {
+              "n": 242,
+              "mean": 1048.5785123966941,
+              "sum": 253756.0,
+              "min": 0.0,
+              "q25": 1014.0,
+              "median": 1158.5,
+              "q75": 1289.75,
+              "q95": 1609.3999999999996,
+              "max": 1794.0
+            },
+            "raw_unique_metric_new": {
+              "n": 242,
+              "mean": 972.0371900826447,
+              "sum": 235233.0,
+              "min": 0.0,
+              "q25": 942.5,
+              "median": 1083.0,
+              "q75": 1214.75,
+              "q95": 1403.8,
+              "max": 1525.0
+            },
+            "added": {
+              "n": 242,
+              "mean": 520.6611570247934,
+              "sum": 126000.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 242,
+              "mean": 2.8291541220050704,
+              "sum": 684.6552975252271,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.031214039772748874,
+              "q95": 11.063160727173083,
+              "max": 194.8752119988203
+            },
+            "seeds": {
+              "n": 242,
+              "mean": 38.66528925619835,
+              "sum": 9357.0,
+              "min": 0.0,
+              "q25": 11.0,
+              "median": 47.5,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 242,
+              "mean": 3554.380165289256,
+              "sum": 860160.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 242,
+              "mean": 987.9669421487604,
+              "sum": 239088.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1229.5,
+              "q95": 1408.95,
+              "max": 1539.0
+            },
+            "accepted_moves": {
+              "n": 242,
+              "mean": 987.9669421487604,
+              "sum": 239088.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1229.5,
+              "q95": 1408.95,
+              "max": 1539.0
+            },
+            "max_depth": {
+              "n": 242,
+              "mean": 27.52892561983471,
+              "sum": 6662.0,
+              "min": 0.0,
+              "q25": 18.25,
+              "median": 30.0,
+              "q75": 38.0,
+              "q95": 46.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 242,
+              "mean": 27.768595041322314,
+              "sum": 6720.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 242,
+              "mean": 222.1487603305785,
+              "sum": 53760.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be 3": {
+          "n": 1010,
+          "base_reach": 14,
+          "raw_reach": 15,
+          "capped_reach": 15,
+          "new_raw_reach": 1,
+          "new_capped_reach": 1,
+          "retained_baseline_answers": 14,
+          "raw_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "baseline_mrr": 0.0017821782178217825,
+          "mrr": 0.0011881188118811883,
+          "mrr_delta": {
+            "delta": -0.000594059405940594,
+            "ci95": [
+              -0.0017821782178217822,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 2
+          },
+          "query_coverage": 764,
+          "queries_with_new_candidates": 764,
+          "seeded_queries": 764,
+          "cap_saturated_queries": 763,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0,
+              "[0.3, 0.5)": 0.1109,
+              "[0.5, 0.7)": 0.8891,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 1010,
+              "median": 0.6154
+            },
+            "distribution": {
+              "n": 1010,
+              "mean": 0.5983634851118945,
+              "sum": 604.3471199630135,
+              "min": 0.3043478260869565,
+              "q25": 0.5512820512820513,
+              "median": 0.6153846153846154,
+              "q75": 0.6575342465753424,
+              "q95": 0.6934516129032259,
+              "max": 0.6987951807228916
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 1010,
+              "mean": 97.52574257425742,
+              "sum": 98501.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 49.5,
+              "q75": 173.25,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 1010,
+              "mean": 551.3346534653465,
+              "sum": 556848.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 649.5,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 1010,
+              "mean": 551.3346534653465,
+              "sum": 556848.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 649.5,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 1010,
+              "mean": 981.2287128712871,
+              "sum": 991041.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1413.0,
+              "q95": 1516.1,
+              "max": 1620.0
+            },
+            "raw_valid_candidates": {
+              "n": 1010,
+              "mean": 1078.7544554455446,
+              "sum": 1089542.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1330.5,
+              "q75": 1551.0,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 1010,
+              "mean": 981.2287128712871,
+              "sum": 991041.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1413.0,
+              "q95": 1516.1,
+              "max": 1620.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 1010,
+              "mean": 1078.7544554455446,
+              "sum": 1089542.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1330.5,
+              "q75": 1551.0,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_retained_union_rows": {
+              "n": 1010,
+              "mean": 1072.3168316831684,
+              "sum": 1083040.0,
+              "min": 0.0,
+              "q25": 784.25,
+              "median": 1322.5,
+              "q75": 1545.5,
+              "q95": 1754.55,
+              "max": 1918.0
+            },
+            "raw_unique_metric_new": {
+              "n": 1010,
+              "mean": 974.7910891089109,
+              "sum": 984539.0,
+              "min": 0.0,
+              "q25": 714.75,
+              "median": 1233.5,
+              "q75": 1406.0,
+              "q95": 1511.0,
+              "max": 1618.0
+            },
+            "added": {
+              "n": 1010,
+              "mean": 453.8089108910891,
+              "sum": 458347.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 1010,
+              "mean": 0.6465169418787602,
+              "sum": 652.9821112975478,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 3.223736913502216,
+              "max": 47.28418046236038
+            },
+            "seeds": {
+              "n": 1010,
+              "mean": 37.1,
+              "sum": 37471.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 50.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 1010,
+              "mean": 3098.360396039604,
+              "sum": 3129344.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 1010,
+              "mean": 985.4128712871287,
+              "sum": 995267.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1414.75,
+              "q95": 1520.1,
+              "max": 1621.0
+            },
+            "accepted_moves": {
+              "n": 1010,
+              "mean": 985.4128712871287,
+              "sum": 995267.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1414.75,
+              "q95": 1520.1,
+              "max": 1621.0
+            },
+            "max_depth": {
+              "n": 1010,
+              "mean": 22.087128712871287,
+              "sum": 22308.0,
+              "min": 0.0,
+              "q25": 9.25,
+              "median": 21.0,
+              "q75": 36.0,
+              "q95": 49.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 1010,
+              "mean": 24.205940594059406,
+              "sum": 24448.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 1010,
+              "mean": 193.64752475247525,
+              "sum": 195584.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        }
+      }
+    },
+    "historical_encoder_alias_clean": {
+      "exact": {
+        "all": {
+          "n": 2125,
+          "base_reach": 273,
+          "raw_reach": 284,
+          "capped_reach": 284,
+          "new_raw_reach": 11,
+          "new_capped_reach": 11,
+          "retained_baseline_answers": 273,
+          "raw_reach_delta": {
+            "delta": 0.0051764705882352945,
+            "ci95": [
+              0.002352941176470588,
+              0.008470588235294117
+            ],
+            "gained": 11,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.0051764705882352945,
+            "ci95": [
+              0.002352941176470588,
+              0.008470588235294117
+            ],
+            "gained": 11,
+            "lost": 0
+          },
+          "baseline_mrr": 0.04988235294117647,
+          "mrr": 0.044188235294117646,
+          "mrr_delta": {
+            "delta": -0.005694117647058824,
+            "ci95": [
+              -0.007811764705882354,
+              -0.0036235294117647056
+            ],
+            "gained": 2,
+            "lost": 39
+          },
+          "query_coverage": 1745,
+          "queries_with_new_candidates": 1745,
+          "seeded_queries": 1745,
+          "cap_saturated_queries": 1724,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0052,
+              "[0.3, 0.5)": 0.1656,
+              "[0.5, 0.7)": 0.5289,
+              "[0.7, 0.85)": 0.2386,
+              "[0.85, 1.0]": 0.0616,
+              "n": 2125,
+              "median": 0.6267
+            },
+            "distribution": {
+              "n": 2125,
+              "mean": 0.6307125987303608,
+              "sum": 1340.2642723020167,
+              "min": 0.2528735632183908,
+              "q25": 0.5348837209302325,
+              "median": 0.6266666666666667,
+              "q75": 0.7213114754098361,
+              "q95": 0.8636363636363636,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 2125,
+              "mean": 93.08564705882353,
+              "sum": 197807.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 55.0,
+              "q75": 154.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 2125,
+              "mean": 585.216,
+              "sum": 1243584.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 655.0,
+              "q75": 754.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 2125,
+              "mean": 585.216,
+              "sum": 1243584.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 655.0,
+              "q75": 754.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 2125,
+              "mean": 975.4931764705882,
+              "sum": 2072923.0,
+              "min": 0.0,
+              "q25": 910.0,
+              "median": 1135.0,
+              "q75": 1313.0,
+              "q95": 1488.0,
+              "max": 1655.0
+            },
+            "raw_valid_candidates": {
+              "n": 2125,
+              "mean": 1068.5788235294117,
+              "sum": 2270730.0,
+              "min": 0.0,
+              "q25": 969.0,
+              "median": 1225.0,
+              "q75": 1431.0,
+              "q95": 1706.8,
+              "max": 1955.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 2125,
+              "mean": 975.4931764705882,
+              "sum": 2072923.0,
+              "min": 0.0,
+              "q25": 910.0,
+              "median": 1135.0,
+              "q75": 1313.0,
+              "q95": 1488.0,
+              "max": 1655.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 2125,
+              "mean": 1068.5788235294117,
+              "sum": 2270730.0,
+              "min": 0.0,
+              "q25": 969.0,
+              "median": 1225.0,
+              "q75": 1431.0,
+              "q95": 1706.8,
+              "max": 1955.0
+            },
+            "raw_retained_union_rows": {
+              "n": 2125,
+              "mean": 1059.659294117647,
+              "sum": 2251776.0,
+              "min": 0.0,
+              "q25": 951.0,
+              "median": 1214.0,
+              "q75": 1425.0,
+              "q95": 1700.8,
+              "max": 1955.0
+            },
+            "raw_unique_metric_new": {
+              "n": 2125,
+              "mean": 966.5736470588236,
+              "sum": 2053969.0,
+              "min": 0.0,
+              "q25": 888.0,
+              "median": 1125.0,
+              "q75": 1306.0,
+              "q95": 1479.8,
+              "max": 1655.0
+            },
+            "added": {
+              "n": 2125,
+              "mean": 492.13035294117645,
+              "sum": 1045777.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 2125,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 2125,
+              "mean": 8.288050943886532,
+              "sum": 17612.10825575888,
+              "min": 0.0001839771866798,
+              "q25": 2.106899082660675,
+              "median": 3.725502744317055,
+              "q75": 8.27266500890255,
+              "q95": 28.262647269666193,
+              "max": 454.6616936251521
+            },
+            "seeds": {
+              "n": 2125,
+              "mean": 39.324705882352944,
+              "sum": 83565.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 55.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 2125,
+              "mean": 3363.5388235294117,
+              "sum": 7147520.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 2125,
+              "mean": 982.1962352941176,
+              "sum": 2087167.0,
+              "min": 0.0,
+              "q25": 923.0,
+              "median": 1141.0,
+              "q75": 1317.0,
+              "q95": 1492.8,
+              "max": 1655.0
+            },
+            "accepted_moves": {
+              "n": 2125,
+              "mean": 982.1962352941176,
+              "sum": 2087167.0,
+              "min": 0.0,
+              "q25": 923.0,
+              "median": 1141.0,
+              "q75": 1317.0,
+              "q95": 1492.8,
+              "max": 1655.0
+            },
+            "max_depth": {
+              "n": 2125,
+              "mean": 24.520470588235295,
+              "sum": 52106.0,
+              "min": 0.0,
+              "q25": 13.0,
+              "median": 26.0,
+              "q75": 37.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 2125,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 2125,
+              "mean": 26.27764705882353,
+              "sum": 55840.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 2125,
+              "mean": 210.22117647058823,
+              "sum": 446720.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be A": {
+          "n": 873,
+          "base_reach": 236,
+          "raw_reach": 242,
+          "capped_reach": 242,
+          "new_raw_reach": 6,
+          "new_capped_reach": 6,
+          "retained_baseline_answers": 236,
+          "raw_reach_delta": {
+            "delta": 0.006872852233676976,
+            "ci95": [
+              0.002290950744558992,
+              0.012600229095074456
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.006872852233676976,
+            "ci95": [
+              0.002290950744558992,
+              0.012600229095074456
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "baseline_mrr": 0.10458190148911799,
+          "mrr": 0.09221076746849943,
+          "mrr_delta": {
+            "delta": -0.012371134020618558,
+            "ci95": [
+              -0.017067583046964492,
+              -0.00813287514318442
+            ],
+            "gained": 0,
+            "lost": 34
+          },
+          "query_coverage": 771,
+          "queries_with_new_candidates": 771,
+          "seeded_queries": 771,
+          "cap_saturated_queries": 751,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0103,
+              "[0.3, 0.5)": 0.2062,
+              "[0.5, 0.7)": 0.386,
+              "[0.7, 0.85)": 0.2955,
+              "[0.85, 1.0]": 0.1019,
+              "n": 873,
+              "median": 0.6452
+            },
+            "distribution": {
+              "n": 873,
+              "mean": 0.643083398545643,
+              "sum": 561.4118069303463,
+              "min": 0.2528735632183908,
+              "q25": 0.509090909090909,
+              "median": 0.6451612903225806,
+              "q75": 0.7678571428571429,
+              "q95": 0.9275261324041811,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 873,
+              "mean": 92.46506300114548,
+              "sum": 80722.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 59.0,
+              "q75": 151.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 873,
+              "mean": 621.0217640320733,
+              "sum": 542152.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 659.0,
+              "q75": 751.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 873,
+              "mean": 621.0217640320733,
+              "sum": 542152.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 659.0,
+              "q75": 751.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 873,
+              "mean": 968.1821305841925,
+              "sum": 845223.0,
+              "min": 0.0,
+              "q25": 920.0,
+              "median": 1092.0,
+              "q75": 1197.0,
+              "q95": 1367.9999999999998,
+              "max": 1655.0
+            },
+            "raw_valid_candidates": {
+              "n": 873,
+              "mean": 1060.6471935853378,
+              "sum": 925945.0,
+              "min": 0.0,
+              "q25": 978.0,
+              "median": 1181.0,
+              "q75": 1315.0,
+              "q95": 1535.4,
+              "max": 1955.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 873,
+              "mean": 968.1821305841925,
+              "sum": 845223.0,
+              "min": 0.0,
+              "q25": 920.0,
+              "median": 1092.0,
+              "q75": 1197.0,
+              "q95": 1367.9999999999998,
+              "max": 1655.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 873,
+              "mean": 1060.6471935853378,
+              "sum": 925945.0,
+              "min": 0.0,
+              "q25": 978.0,
+              "median": 1181.0,
+              "q75": 1315.0,
+              "q95": 1535.4,
+              "max": 1955.0
+            },
+            "raw_retained_union_rows": {
+              "n": 873,
+              "mean": 1049.1500572737687,
+              "sum": 915908.0,
+              "min": 0.0,
+              "q25": 964.0,
+              "median": 1172.0,
+              "q75": 1306.0,
+              "q95": 1529.1999999999998,
+              "max": 1955.0
+            },
+            "raw_unique_metric_new": {
+              "n": 873,
+              "mean": 956.6849942726232,
+              "sum": 835186.0,
+              "min": 0.0,
+              "q25": 902.0,
+              "median": 1080.0,
+              "q75": 1187.0,
+              "q95": 1357.6,
+              "max": 1655.0
+            },
+            "added": {
+              "n": 873,
+              "mean": 528.5567010309278,
+              "sum": 461430.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 873,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 873,
+              "mean": 10.337366832004175,
+              "sum": 9024.521244339645,
+              "min": 0.0001839771866798,
+              "q25": 2.241704985499382,
+              "median": 4.40911003947258,
+              "q75": 10.028851553797722,
+              "q95": 38.875737150013435,
+              "max": 454.6616936251521
+            },
+            "seeds": {
+              "n": 873,
+              "mean": 42.00114547537228,
+              "sum": 36667.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 60.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 873,
+              "mean": 3617.4295532646047,
+              "sum": 3158016.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 873,
+              "mean": 977.5784650630011,
+              "sum": 853426.0,
+              "min": 0.0,
+              "q25": 941.0,
+              "median": 1100.0,
+              "q75": 1202.0,
+              "q95": 1374.0,
+              "max": 1655.0
+            },
+            "accepted_moves": {
+              "n": 873,
+              "mean": 977.5784650630011,
+              "sum": 853426.0,
+              "min": 0.0,
+              "q25": 941.0,
+              "median": 1100.0,
+              "q75": 1202.0,
+              "q95": 1374.0,
+              "max": 1655.0
+            },
+            "max_depth": {
+              "n": 873,
+              "mean": 26.63802978235968,
+              "sum": 23255.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 29.0,
+              "q75": 38.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 873,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 873,
+              "mean": 28.261168384879724,
+              "sum": 24672.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 873,
+              "mean": 226.0893470790378,
+              "sum": 197376.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be B": {
+          "n": 242,
+          "base_reach": 19,
+          "raw_reach": 23,
+          "capped_reach": 23,
+          "new_raw_reach": 4,
+          "new_capped_reach": 4,
+          "retained_baseline_answers": 19,
+          "raw_reach_delta": {
+            "delta": 0.01652892561983471,
+            "ci95": [
+              0.004132231404958678,
+              0.03305785123966942
+            ],
+            "gained": 4,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.01652892561983471,
+            "ci95": [
+              0.004132231404958678,
+              0.03305785123966942
+            ],
+            "gained": 4,
+            "lost": 0
+          },
+          "baseline_mrr": 0.033471074380165285,
+          "mrr": 0.03223140495867769,
+          "mrr_delta": {
+            "delta": -0.0012396694214876032,
+            "ci95": [
+              -0.008264462809917356,
+              0.005785123966942148
+            ],
+            "gained": 2,
+            "lost": 3
+          },
+          "query_coverage": 210,
+          "queries_with_new_candidates": 210,
+          "seeded_queries": 210,
+          "cap_saturated_queries": 210,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0083,
+              "[0.3, 0.5)": 0.2562,
+              "[0.5, 0.7)": 0.4132,
+              "[0.7, 0.85)": 0.2521,
+              "[0.85, 1.0]": 0.0702,
+              "n": 242,
+              "median": 0.6325
+            },
+            "distribution": {
+              "n": 242,
+              "mean": 0.6202589791623742,
+              "sum": 150.10267295729454,
+              "min": 0.2658227848101265,
+              "q25": 0.48997209626787575,
+              "median": 0.6324561403508772,
+              "q75": 0.7318354571875698,
+              "q95": 0.8634232954545454,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 242,
+              "mean": 77.40495867768595,
+              "sum": 18732.0,
+              "min": 0.0,
+              "q25": 10.0,
+              "median": 50.0,
+              "q75": 125.5,
+              "q95": 273.1499999999998,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 242,
+              "mean": 598.0661157024794,
+              "sum": 144732.0,
+              "min": 0.0,
+              "q25": 610.0,
+              "median": 650.0,
+              "q75": 725.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 242,
+              "mean": 598.0661157024794,
+              "sum": 144732.0,
+              "min": 0.0,
+              "q25": 610.0,
+              "median": 650.0,
+              "q75": 725.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 242,
+              "mean": 979.400826446281,
+              "sum": 237015.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1095.0,
+              "q75": 1220.0,
+              "q95": 1399.6999999999998,
+              "max": 1532.0
+            },
+            "raw_valid_candidates": {
+              "n": 242,
+              "mean": 1056.8057851239669,
+              "sum": 255747.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1166.5,
+              "q75": 1296.75,
+              "q95": 1601.1999999999998,
+              "max": 1788.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 242,
+              "mean": 979.400826446281,
+              "sum": 237015.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1095.0,
+              "q75": 1220.0,
+              "q95": 1399.6999999999998,
+              "max": 1532.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 242,
+              "mean": 1056.8057851239669,
+              "sum": 255747.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1166.5,
+              "q75": 1296.75,
+              "q95": 1601.1999999999998,
+              "max": 1788.0
+            },
+            "raw_retained_union_rows": {
+              "n": 242,
+              "mean": 1046.909090909091,
+              "sum": 253352.0,
+              "min": 0.0,
+              "q25": 1014.0,
+              "median": 1156.5,
+              "q75": 1289.75,
+              "q95": 1596.1,
+              "max": 1773.0
+            },
+            "raw_unique_metric_new": {
+              "n": 242,
+              "mean": 969.5041322314049,
+              "sum": 234620.0,
+              "min": 0.0,
+              "q25": 942.5,
+              "median": 1083.0,
+              "q75": 1214.0,
+              "q95": 1387.9,
+              "max": 1528.0
+            },
+            "added": {
+              "n": 242,
+              "mean": 520.6611570247934,
+              "sum": 126000.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 242,
+              "mean": 9.594479707000422,
+              "sum": 2321.8640890941024,
+              "min": 0.0003066435456275,
+              "q25": 2.607710149139166,
+              "median": 4.8563122153282166,
+              "q75": 9.998172961175442,
+              "q95": 27.766142303496594,
+              "max": 200.9597742035985
+            },
+            "seeds": {
+              "n": 242,
+              "mean": 38.892561983471076,
+              "sum": 9412.0,
+              "min": 0.0,
+              "q25": 10.0,
+              "median": 50.5,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 242,
+              "mean": 3554.380165289256,
+              "sum": 860160.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 242,
+              "mean": 986.6818181818181,
+              "sum": 238777.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1225.0,
+              "q95": 1408.55,
+              "max": 1537.0
+            },
+            "accepted_moves": {
+              "n": 242,
+              "mean": 986.6818181818181,
+              "sum": 238777.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1225.0,
+              "q95": 1408.55,
+              "max": 1537.0
+            },
+            "max_depth": {
+              "n": 242,
+              "mean": 27.198347107438018,
+              "sum": 6582.0,
+              "min": 0.0,
+              "q25": 18.0,
+              "median": 30.0,
+              "q75": 38.0,
+              "q95": 46.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 242,
+              "mean": 27.768595041322314,
+              "sum": 6720.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 242,
+              "mean": 222.1487603305785,
+              "sum": 53760.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be 3": {
+          "n": 1010,
+          "base_reach": 18,
+          "raw_reach": 19,
+          "capped_reach": 19,
+          "new_raw_reach": 1,
+          "new_capped_reach": 1,
+          "retained_baseline_answers": 18,
+          "raw_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "baseline_mrr": 0.006534653465346534,
+          "mrr": 0.005544554455445544,
+          "mrr_delta": {
+            "delta": -0.0009900990099009901,
+            "ci95": [
+              -0.0024752475247524753,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 2
+          },
+          "query_coverage": 764,
+          "queries_with_new_candidates": 764,
+          "seeded_queries": 764,
+          "cap_saturated_queries": 763,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0,
+              "[0.3, 0.5)": 0.1089,
+              "[0.5, 0.7)": 0.6802,
+              "[0.7, 0.85)": 0.1861,
+              "[0.85, 1.0]": 0.0248,
+              "n": 1010,
+              "median": 0.619
+            },
+            "distribution": {
+              "n": 1010,
+              "mean": 0.6225245469449269,
+              "sum": 628.7497924143761,
+              "min": 0.3043478260869565,
+              "q25": 0.5562015503875969,
+              "median": 0.6190476190476191,
+              "q75": 0.6811594202898551,
+              "q95": 0.7954241071428569,
+              "max": 1.0
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 1010,
+              "mean": 97.37920792079208,
+              "sum": 98353.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 50.0,
+              "q75": 173.25,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 1010,
+              "mean": 551.1881188118812,
+              "sum": 556700.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 650.0,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 1010,
+              "mean": 551.1881188118812,
+              "sum": 556700.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 650.0,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 1010,
+              "mean": 980.8762376237623,
+              "sum": 990685.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1411.5,
+              "q95": 1515.6499999999999,
+              "max": 1620.0
+            },
+            "raw_valid_candidates": {
+              "n": 1010,
+              "mean": 1078.2554455445545,
+              "sum": 1089038.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1331.0,
+              "q75": 1549.75,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 1010,
+              "mean": 980.8762376237623,
+              "sum": 990685.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1411.5,
+              "q95": 1515.6499999999999,
+              "max": 1620.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 1010,
+              "mean": 1078.2554455445545,
+              "sum": 1089038.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1331.0,
+              "q75": 1549.75,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_retained_union_rows": {
+              "n": 1010,
+              "mean": 1071.7980198019802,
+              "sum": 1082516.0,
+              "min": 0.0,
+              "q25": 784.25,
+              "median": 1324.0,
+              "q75": 1543.0,
+              "q95": 1755.0,
+              "max": 1918.0
+            },
+            "raw_unique_metric_new": {
+              "n": 1010,
+              "mean": 974.4188118811882,
+              "sum": 984163.0,
+              "min": 0.0,
+              "q25": 714.75,
+              "median": 1233.5,
+              "q75": 1404.0,
+              "q95": 1511.0,
+              "max": 1618.0
+            },
+            "added": {
+              "n": 1010,
+              "mean": 453.8089108910891,
+              "sum": 458347.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 1010,
+              "mean": 6.203686061708054,
+              "sum": 6265.722922325134,
+              "min": 0.0001893863081932,
+              "q25": 1.2646150514483452,
+              "median": 3.2045034989714622,
+              "q75": 6.311916753649712,
+              "q95": 22.087483879178752,
+              "max": 346.944527618587
+            },
+            "seeds": {
+              "n": 1010,
+              "mean": 37.11485148514851,
+              "sum": 37486.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 50.5,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 1010,
+              "mean": 3098.360396039604,
+              "sum": 3129344.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 1010,
+              "mean": 985.1128712871288,
+              "sum": 994964.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1413.75,
+              "q95": 1519.0,
+              "max": 1621.0
+            },
+            "accepted_moves": {
+              "n": 1010,
+              "mean": 985.1128712871288,
+              "sum": 994964.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1413.75,
+              "q95": 1519.0,
+              "max": 1621.0
+            },
+            "max_depth": {
+              "n": 1010,
+              "mean": 22.048514851485148,
+              "sum": 22269.0,
+              "min": 0.0,
+              "q25": 9.0,
+              "median": 21.0,
+              "q75": 36.0,
+              "q95": 49.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 1010,
+              "mean": 24.205940594059406,
+              "sum": 24448.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 1010,
+              "mean": 193.64752475247525,
+              "sum": 195584.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        }
+      },
+      "r0.7": {
+        "all": {
+          "n": 2125,
+          "base_reach": 190,
+          "raw_reach": 198,
+          "capped_reach": 198,
+          "new_raw_reach": 8,
+          "new_capped_reach": 8,
+          "retained_baseline_answers": 190,
+          "raw_reach_delta": {
+            "delta": 0.0037647058823529413,
+            "ci95": [
+              0.001411764705882353,
+              0.006588235294117647
+            ],
+            "gained": 8,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.0037647058823529413,
+            "ci95": [
+              0.001411764705882353,
+              0.006588235294117647
+            ],
+            "gained": 8,
+            "lost": 0
+          },
+          "baseline_mrr": 0.028894117647058824,
+          "mrr": 0.024988235294117644,
+          "mrr_delta": {
+            "delta": -0.003905882352941177,
+            "ci95": [
+              -0.0058823529411764705,
+              -0.002070588235294118
+            ],
+            "gained": 2,
+            "lost": 27
+          },
+          "query_coverage": 1740,
+          "queries_with_new_candidates": 1740,
+          "seeded_queries": 1740,
+          "cap_saturated_queries": 1725,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0071,
+              "[0.3, 0.5)": 0.1802,
+              "[0.5, 0.7)": 0.8127,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 2125,
+              "median": 0.6104
+            },
+            "distribution": {
+              "n": 2125,
+              "mean": 0.5846058425917972,
+              "sum": 1242.287415507569,
+              "min": 0.2528735632183908,
+              "q25": 0.5227272727272727,
+              "median": 0.6103896103896104,
+              "q75": 0.6666666666666666,
+              "q95": 0.6949152542372882,
+              "max": 0.6987951807228916
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 2125,
+              "mean": 92.69411764705882,
+              "sum": 196975.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 55.0,
+              "q75": 152.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 2125,
+              "mean": 583.4955294117647,
+              "sum": 1239928.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 654.0,
+              "q75": 752.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 2125,
+              "mean": 583.4955294117647,
+              "sum": 1239928.0,
+              "min": 0.0,
+              "q25": 608.0,
+              "median": 654.0,
+              "q75": 752.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 2125,
+              "mean": 973.4244705882353,
+              "sum": 2068527.0,
+              "min": 0.0,
+              "q25": 907.0,
+              "median": 1137.0,
+              "q75": 1312.0,
+              "q95": 1488.0,
+              "max": 1620.0
+            },
+            "raw_valid_candidates": {
+              "n": 2125,
+              "mean": 1066.118588235294,
+              "sum": 2265502.0,
+              "min": 0.0,
+              "q25": 963.0,
+              "median": 1228.0,
+              "q75": 1431.0,
+              "q95": 1706.8,
+              "max": 1919.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 2125,
+              "mean": 973.4244705882353,
+              "sum": 2068527.0,
+              "min": 0.0,
+              "q25": 907.0,
+              "median": 1137.0,
+              "q75": 1312.0,
+              "q95": 1488.0,
+              "max": 1620.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 2125,
+              "mean": 1066.118588235294,
+              "sum": 2265502.0,
+              "min": 0.0,
+              "q25": 963.0,
+              "median": 1228.0,
+              "q75": 1431.0,
+              "q95": 1706.8,
+              "max": 1919.0
+            },
+            "raw_retained_union_rows": {
+              "n": 2125,
+              "mean": 1057.4178823529412,
+              "sum": 2247013.0,
+              "min": 0.0,
+              "q25": 944.0,
+              "median": 1218.0,
+              "q75": 1425.0,
+              "q95": 1700.8,
+              "max": 1918.0
+            },
+            "raw_unique_metric_new": {
+              "n": 2125,
+              "mean": 964.7237647058823,
+              "sum": 2050038.0,
+              "min": 0.0,
+              "q25": 887.0,
+              "median": 1127.0,
+              "q75": 1305.0,
+              "q95": 1482.8,
+              "max": 1618.0
+            },
+            "added": {
+              "n": 2125,
+              "mean": 490.8014117647059,
+              "sum": 1042953.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 2125,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 2125,
+              "mean": 2.5430138782613416,
+              "sum": 5403.904491305351,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 10.366632540524005,
+              "max": 278.3546202033758
+            },
+            "seeds": {
+              "n": 2125,
+              "mean": 39.19811764705882,
+              "sum": 83296.0,
+              "min": 0.0,
+              "q25": 8.0,
+              "median": 55.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 2125,
+              "mean": 3353.9011764705883,
+              "sum": 7127040.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 2125,
+              "mean": 979.4494117647059,
+              "sum": 2081330.0,
+              "min": 0.0,
+              "q25": 920.0,
+              "median": 1142.0,
+              "q75": 1315.0,
+              "q95": 1493.0,
+              "max": 1621.0
+            },
+            "accepted_moves": {
+              "n": 2125,
+              "mean": 979.4494117647059,
+              "sum": 2081330.0,
+              "min": 0.0,
+              "q25": 920.0,
+              "median": 1142.0,
+              "q75": 1315.0,
+              "q95": 1493.0,
+              "max": 1621.0
+            },
+            "max_depth": {
+              "n": 2125,
+              "mean": 24.8,
+              "sum": 52700.0,
+              "min": 0.0,
+              "q25": 14.0,
+              "median": 26.0,
+              "q75": 38.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 2125,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 2125,
+              "mean": 26.20235294117647,
+              "sum": 55680.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 2125,
+              "mean": 209.61882352941177,
+              "sum": 445440.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be A": {
+          "n": 873,
+          "base_reach": 168,
+          "raw_reach": 174,
+          "capped_reach": 174,
+          "new_raw_reach": 6,
+          "new_capped_reach": 6,
+          "retained_baseline_answers": 168,
+          "raw_reach_delta": {
+            "delta": 0.006872852233676976,
+            "ci95": [
+              0.002290950744558992,
+              0.012600229095074456
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.006872852233676976,
+            "ci95": [
+              0.002290950744558992,
+              0.012600229095074456
+            ],
+            "gained": 6,
+            "lost": 0
+          },
+          "baseline_mrr": 0.06426116838487972,
+          "mrr": 0.05521191294387171,
+          "mrr_delta": {
+            "delta": -0.00904925544100802,
+            "ci95": [
+              -0.013516609392898053,
+              -0.005040091638029783
+            ],
+            "gained": 1,
+            "lost": 24
+          },
+          "query_coverage": 766,
+          "queries_with_new_candidates": 766,
+          "seeded_queries": 766,
+          "cap_saturated_queries": 752,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0149,
+              "[0.3, 0.5)": 0.2314,
+              "[0.5, 0.7)": 0.7537,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 873,
+              "median": 0.6061
+            },
+            "distribution": {
+              "n": 873,
+              "mean": 0.5734756408806103,
+              "sum": 500.6442344887728,
+              "min": 0.2528735632183908,
+              "q25": 0.5,
+              "median": 0.6060606060606061,
+              "q75": 0.6708860759493671,
+              "q95": 0.6964285714285714,
+              "max": 0.6987951807228916
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 873,
+              "mean": 91.58190148911798,
+              "sum": 79951.0,
+              "min": 0.0,
+              "q25": 15.0,
+              "median": 59.0,
+              "q75": 148.0,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 873,
+              "mean": 616.9037800687286,
+              "sum": 538557.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 659.0,
+              "q75": 748.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 873,
+              "mean": 616.9037800687286,
+              "sum": 538557.0,
+              "min": 0.0,
+              "q25": 615.0,
+              "median": 659.0,
+              "q75": 748.0,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 873,
+              "mean": 962.0790378006873,
+              "sum": 839895.0,
+              "min": 0.0,
+              "q25": 916.0,
+              "median": 1093.0,
+              "q75": 1195.0,
+              "q95": 1363.4,
+              "max": 1611.0
+            },
+            "raw_valid_candidates": {
+              "n": 873,
+              "mean": 1053.6609392898054,
+              "sum": 919846.0,
+              "min": 0.0,
+              "q25": 972.0,
+              "median": 1181.0,
+              "q75": 1311.0,
+              "q95": 1531.0,
+              "max": 1911.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 873,
+              "mean": 962.0790378006873,
+              "sum": 839895.0,
+              "min": 0.0,
+              "q25": 916.0,
+              "median": 1093.0,
+              "q75": 1195.0,
+              "q95": 1363.4,
+              "max": 1611.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 873,
+              "mean": 1053.6609392898054,
+              "sum": 919846.0,
+              "min": 0.0,
+              "q25": 972.0,
+              "median": 1181.0,
+              "q75": 1311.0,
+              "q95": 1531.0,
+              "max": 1911.0
+            },
+            "raw_retained_union_rows": {
+              "n": 873,
+              "mean": 1042.631156930126,
+              "sum": 910217.0,
+              "min": 0.0,
+              "q25": 954.0,
+              "median": 1172.0,
+              "q75": 1303.0,
+              "q95": 1522.8,
+              "max": 1911.0
+            },
+            "raw_unique_metric_new": {
+              "n": 873,
+              "mean": 951.049255441008,
+              "sum": 830266.0,
+              "min": 0.0,
+              "q25": 899.0,
+              "median": 1080.0,
+              "q75": 1186.0,
+              "q95": 1353.0,
+              "max": 1611.0
+            },
+            "added": {
+              "n": 873,
+              "mean": 525.3218785796105,
+              "sum": 458606.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 873,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 873,
+              "mean": 4.657808800094589,
+              "sum": 4066.2670824825764,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 2.499845534563065,
+              "q95": 21.11006152033805,
+              "max": 278.3546202033758
+            },
+            "seeds": {
+              "n": 873,
+              "mean": 41.77319587628866,
+              "sum": 36468.0,
+              "min": 0.0,
+              "q25": 16.0,
+              "median": 60.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 873,
+              "mean": 3593.9702176403207,
+              "sum": 3137536.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 873,
+              "mean": 970.1890034364261,
+              "sum": 846975.0,
+              "min": 0.0,
+              "q25": 929.0,
+              "median": 1100.0,
+              "q75": 1199.0,
+              "q95": 1365.4,
+              "max": 1611.0
+            },
+            "accepted_moves": {
+              "n": 873,
+              "mean": 970.1890034364261,
+              "sum": 846975.0,
+              "min": 0.0,
+              "q25": 929.0,
+              "median": 1100.0,
+              "q75": 1199.0,
+              "q95": 1365.4,
+              "max": 1611.0
+            },
+            "max_depth": {
+              "n": 873,
+              "mean": 27.18213058419244,
+              "sum": 23730.0,
+              "min": 0.0,
+              "q25": 18.0,
+              "median": 29.0,
+              "q75": 38.0,
+              "q95": 48.0,
+              "max": 59.0
+            },
+            "crossover_valid": {
+              "n": 873,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 873,
+              "mean": 28.077892325315005,
+              "sum": 24512.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 873,
+              "mean": 224.62313860252004,
+              "sum": 196096.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be B": {
+          "n": 242,
+          "base_reach": 8,
+          "raw_reach": 9,
+          "capped_reach": 9,
+          "new_raw_reach": 1,
+          "new_capped_reach": 1,
+          "retained_baseline_answers": 8,
+          "raw_reach_delta": {
+            "delta": 0.004132231404958678,
+            "ci95": [
+              0.0,
+              0.012396694214876033
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.004132231404958678,
+            "ci95": [
+              0.0,
+              0.012396694214876033
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "baseline_mrr": 0.014462809917355372,
+          "mrr": 0.015289256198347109,
+          "mrr_delta": {
+            "delta": 0.0008264462809917356,
+            "ci95": [
+              -0.0037190082644628095,
+              0.006198347107438017
+            ],
+            "gained": 1,
+            "lost": 1
+          },
+          "query_coverage": 210,
+          "queries_with_new_candidates": 210,
+          "seeded_queries": 210,
+          "cap_saturated_queries": 210,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0083,
+              "[0.3, 0.5)": 0.2851,
+              "[0.5, 0.7)": 0.7066,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 242,
+              "median": 0.6
+            },
+            "distribution": {
+              "n": 242,
+              "mean": 0.5673390952718292,
+              "sum": 137.29606105578267,
+              "min": 0.2658227848101265,
+              "q25": 0.47581521739130433,
+              "median": 0.6,
+              "q75": 0.6666666666666666,
+              "q95": 0.6955917874396135,
+              "max": 0.6986301369863014
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 242,
+              "mean": 76.54132231404958,
+              "sum": 18523.0,
+              "min": 0.0,
+              "q25": 11.0,
+              "median": 47.5,
+              "q75": 123.5,
+              "q95": 273.1499999999998,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 242,
+              "mean": 597.202479338843,
+              "sum": 144523.0,
+              "min": 0.0,
+              "q25": 611.0,
+              "median": 647.5,
+              "q75": 723.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 242,
+              "mean": 597.202479338843,
+              "sum": 144523.0,
+              "min": 0.0,
+              "q25": 611.0,
+              "median": 647.5,
+              "q75": 723.5,
+              "q95": 873.1499999999999,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 242,
+              "mean": 981.7809917355372,
+              "sum": 237591.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1096.0,
+              "q75": 1221.25,
+              "q95": 1406.0,
+              "max": 1536.0
+            },
+            "raw_valid_candidates": {
+              "n": 242,
+              "mean": 1058.3223140495868,
+              "sum": 256114.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1169.0,
+              "q75": 1296.75,
+              "q95": 1612.5999999999997,
+              "max": 1808.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 242,
+              "mean": 981.7809917355372,
+              "sum": 237591.0,
+              "min": 0.0,
+              "q25": 954.75,
+              "median": 1096.0,
+              "q75": 1221.25,
+              "q95": 1406.0,
+              "max": 1536.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 242,
+              "mean": 1058.3223140495868,
+              "sum": 256114.0,
+              "min": 0.0,
+              "q25": 1040.0,
+              "median": 1169.0,
+              "q75": 1296.75,
+              "q95": 1612.5999999999997,
+              "max": 1808.0
+            },
+            "raw_retained_union_rows": {
+              "n": 242,
+              "mean": 1048.5785123966941,
+              "sum": 253756.0,
+              "min": 0.0,
+              "q25": 1014.0,
+              "median": 1158.5,
+              "q75": 1289.75,
+              "q95": 1609.3999999999996,
+              "max": 1794.0
+            },
+            "raw_unique_metric_new": {
+              "n": 242,
+              "mean": 972.0371900826447,
+              "sum": 235233.0,
+              "min": 0.0,
+              "q25": 942.5,
+              "median": 1083.0,
+              "q75": 1214.75,
+              "q95": 1403.8,
+              "max": 1525.0
+            },
+            "added": {
+              "n": 242,
+              "mean": 520.6611570247934,
+              "sum": 126000.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 242,
+              "mean": 2.8291541220050704,
+              "sum": 684.6552975252271,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.031214039772748874,
+              "q95": 11.063160727173083,
+              "max": 194.8752119988203
+            },
+            "seeds": {
+              "n": 242,
+              "mean": 38.66528925619835,
+              "sum": 9357.0,
+              "min": 0.0,
+              "q25": 11.0,
+              "median": 47.5,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 242,
+              "mean": 3554.380165289256,
+              "sum": 860160.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 242,
+              "mean": 987.9669421487604,
+              "sum": 239088.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1229.5,
+              "q95": 1408.95,
+              "max": 1539.0
+            },
+            "accepted_moves": {
+              "n": 242,
+              "mean": 987.9669421487604,
+              "sum": 239088.0,
+              "min": 0.0,
+              "q25": 964.25,
+              "median": 1100.0,
+              "q75": 1229.5,
+              "q95": 1408.95,
+              "max": 1539.0
+            },
+            "max_depth": {
+              "n": 242,
+              "mean": 27.52892561983471,
+              "sum": 6662.0,
+              "min": 0.0,
+              "q25": 18.25,
+              "median": 30.0,
+              "q75": 38.0,
+              "q95": 46.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 242,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 242,
+              "mean": 27.768595041322314,
+              "sum": 6720.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 242,
+              "mean": 222.1487603305785,
+              "sum": 53760.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        },
+        "would-be 3": {
+          "n": 1010,
+          "base_reach": 14,
+          "raw_reach": 15,
+          "capped_reach": 15,
+          "new_raw_reach": 1,
+          "new_capped_reach": 1,
+          "retained_baseline_answers": 14,
+          "raw_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "capped_reach_delta": {
+            "delta": 0.0009900990099009901,
+            "ci95": [
+              0.0,
+              0.0029702970297029703
+            ],
+            "gained": 1,
+            "lost": 0
+          },
+          "baseline_mrr": 0.0017821782178217825,
+          "mrr": 0.0011881188118811883,
+          "mrr_delta": {
+            "delta": -0.000594059405940594,
+            "ci95": [
+              -0.0017821782178217822,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 2
+          },
+          "query_coverage": 764,
+          "queries_with_new_candidates": 764,
+          "seeded_queries": 764,
+          "cap_saturated_queries": 763,
+          "nn_lib": {
+            "standard_bins": {
+              "[0, 0.3)": 0.0,
+              "[0.3, 0.5)": 0.1109,
+              "[0.5, 0.7)": 0.8891,
+              "[0.7, 0.85)": 0.0,
+              "[0.85, 1.0]": 0.0,
+              "n": 1010,
+              "median": 0.6154
+            },
+            "distribution": {
+              "n": 1010,
+              "mean": 0.5983634851118945,
+              "sum": 604.3471199630135,
+              "min": 0.3043478260869565,
+              "q25": 0.5512820512820513,
+              "median": 0.6153846153846154,
+              "q75": 0.6575342465753424,
+              "q95": 0.6934516129032259,
+              "max": 0.6987951807228916
+            }
+          },
+          "depth1000_truncated_below20": 0,
+          "metrics": {
+            "base_count": {
+              "n": 1010,
+              "mean": 97.52574257425742,
+              "sum": 98501.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 49.5,
+              "q75": 173.25,
+              "q95": 300.0,
+              "max": 300.0
+            },
+            "n_candidates": {
+              "n": 1010,
+              "mean": 551.3346534653465,
+              "sum": 556848.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 649.5,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "n_valid_candidates": {
+              "n": 1010,
+              "mean": 551.3346534653465,
+              "sum": 556848.0,
+              "min": 0.0,
+              "q25": 601.0,
+              "median": 649.5,
+              "q75": 773.25,
+              "q95": 900.0,
+              "max": 900.0
+            },
+            "raw_count": {
+              "n": 1010,
+              "mean": 981.2287128712871,
+              "sum": 991041.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1413.0,
+              "q95": 1516.1,
+              "max": 1620.0
+            },
+            "raw_valid_candidates": {
+              "n": 1010,
+              "mean": 1078.7544554455446,
+              "sum": 1089542.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1330.5,
+              "q75": 1551.0,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_valid_proposal_rows": {
+              "n": 1010,
+              "mean": 981.2287128712871,
+              "sum": 991041.0,
+              "min": 0.0,
+              "q25": 746.25,
+              "median": 1241.5,
+              "q75": 1413.0,
+              "q95": 1516.1,
+              "max": 1620.0
+            },
+            "raw_valid_rows_with_baseline_before_dedup": {
+              "n": 1010,
+              "mean": 1078.7544554455446,
+              "sum": 1089542.0,
+              "min": 0.0,
+              "q25": 804.25,
+              "median": 1330.5,
+              "q75": 1551.0,
+              "q95": 1761.0,
+              "max": 1919.0
+            },
+            "raw_retained_union_rows": {
+              "n": 1010,
+              "mean": 1072.3168316831684,
+              "sum": 1083040.0,
+              "min": 0.0,
+              "q25": 784.25,
+              "median": 1322.5,
+              "q75": 1545.5,
+              "q95": 1754.55,
+              "max": 1918.0
+            },
+            "raw_unique_metric_new": {
+              "n": 1010,
+              "mean": 974.7910891089109,
+              "sum": 984539.0,
+              "min": 0.0,
+              "q25": 714.75,
+              "median": 1233.5,
+              "q75": 1406.0,
+              "q95": 1511.0,
+              "max": 1618.0
+            },
+            "added": {
+              "n": 1010,
+              "mean": 453.8089108910891,
+              "sum": 458347.0,
+              "min": 0.0,
+              "q25": 600.0,
+              "median": 600.0,
+              "q75": 600.0,
+              "q95": 600.0,
+              "max": 600.0
+            },
+            "invalid_key": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "seconds": {
+              "n": 1010,
+              "mean": 0.6465169418787602,
+              "sum": 652.9821112975478,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 3.223736913502216,
+              "max": 47.28418046236038
+            },
+            "seeds": {
+              "n": 1010,
+              "mean": 37.1,
+              "sum": 37471.0,
+              "min": 0.0,
+              "q25": 1.0,
+              "median": 50.0,
+              "q75": 64.0,
+              "q95": 64.0,
+              "max": 64.0
+            },
+            "attempts": {
+              "n": 1010,
+              "mean": 3098.360396039604,
+              "sum": 3129344.0,
+              "min": 0.0,
+              "q25": 4096.0,
+              "median": 4096.0,
+              "q75": 4096.0,
+              "q95": 4096.0,
+              "max": 4096.0
+            },
+            "valid_moves": {
+              "n": 1010,
+              "mean": 985.4128712871287,
+              "sum": 995267.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1414.75,
+              "q95": 1520.1,
+              "max": 1621.0
+            },
+            "accepted_moves": {
+              "n": 1010,
+              "mean": 985.4128712871287,
+              "sum": 995267.0,
+              "min": 0.0,
+              "q25": 770.25,
+              "median": 1247.5,
+              "q75": 1414.75,
+              "q95": 1520.1,
+              "max": 1621.0
+            },
+            "max_depth": {
+              "n": 1010,
+              "mean": 22.087128712871287,
+              "sum": 22308.0,
+              "min": 0.0,
+              "q25": 9.25,
+              "median": 21.0,
+              "q75": 36.0,
+              "q95": 49.0,
+              "max": 58.0
+            },
+            "crossover_valid": {
+              "n": 1010,
+              "mean": 0.0,
+              "sum": 0.0,
+              "min": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "q95": 0.0,
+              "max": 0.0
+            },
+            "resamples": {
+              "n": 1010,
+              "mean": 24.205940594059406,
+              "sum": 24448.0,
+              "min": 0.0,
+              "q25": 32.0,
+              "median": 32.0,
+              "q75": 32.0,
+              "q95": 32.0,
+              "max": 32.0
+            },
+            "restarts": {
+              "n": 1010,
+              "mean": 193.64752475247525,
+              "sum": 195584.0,
+              "min": 0.0,
+              "q25": 256.0,
+              "median": 256.0,
+              "q75": 256.0,
+              "q95": 256.0,
+              "max": 256.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "costs": {
+    "all_dev": {
+      "class1_refs": {
+        "n": 480,
+        "baseline_mrr": 0.9343585916058342,
+        "mrr": 0.9289976698478537,
+        "delta": {
+          "delta": -0.005360921757980578,
+          "ci95": [
+            -0.007820435623744444,
+            -0.0032190214809700076
+          ],
+          "gained": 0,
+          "lost": 26
+        },
+        "delta_pool": {
+          "delta": -0.008519742104300924,
+          "ci95": [
+            -0.011558842097445034,
+            -0.005775581087621525
+          ],
+          "gained": 0,
+          "lost": 38
+        },
+        "insertion_share": 0.9541666666666667
+      },
+      "class2_A": {
+        "n": 379,
+        "baseline_mrr": 0.8734869009310059,
+        "mrr": 0.8649136164471444,
+        "delta": {
+          "delta": -0.008573284483861509,
+          "ci95": [
+            -0.012152064950332693,
+            -0.005372656995312433
+          ],
+          "gained": 0,
+          "lost": 35
+        },
+        "delta_pool": {
+          "delta": -0.013829703526560235,
+          "ci95": [
+            -0.018065504379818353,
+            -0.00988705064612773
+          ],
+          "gained": 0,
+          "lost": 49
+        },
+        "insertion_share": 0.8680738786279684
+      },
+      "class2_B": {
+        "n": 230,
+        "baseline_mrr": 0.8096386563447056,
+        "mrr": 0.7979087941044463,
+        "delta": {
+          "delta": -0.011729862240259209,
+          "ci95": [
+            -0.01735619733658485,
+            -0.0070026452622151975
+          ],
+          "gained": 0,
+          "lost": 23
+        },
+        "delta_pool": {
+          "delta": -0.018910676594986606,
+          "ci95": [
+            -0.02542627325153317,
+            -0.012837465084275095
+          ],
+          "gained": 0,
+          "lost": 35
+        },
+        "insertion_share": 0.8652173913043478
+      },
+      "regrouped_kept": {
+        "n": 230,
+        "baseline_mrr": 0.5711330867200433,
+        "mrr": 0.5525503552371891,
+        "delta": {
+          "delta": -0.01858273148285408,
+          "ci95": [
+            -0.024647214965207564,
+            -0.013059928662061997
+          ],
+          "gained": 0,
+          "lost": 49
+        },
+        "delta_pool": {
+          "delta": -0.03402527806670501,
+          "ci95": [
+            -0.04194142454866115,
+            -0.026716708625743307
+          ],
+          "gained": 0,
+          "lost": 78
+        },
+        "insertion_share": 0.8652173913043478
+      },
+      "regrouped_resampled": {
+        "n": 230,
+        "baseline_mrr": 0.5416495394347057,
+        "mrr": 0.523146798205316,
+        "delta": {
+          "delta": -0.01850274122938972,
+          "ci95": [
+            -0.024264270348321123,
+            -0.013031507878696655
+          ],
+          "gained": 0,
+          "lost": 49
+        },
+        "delta_pool": {
+          "delta": -0.033610761228714064,
+          "ci95": [
+            -0.04149802349763915,
+            -0.026309946819554276
+          ],
+          "gained": 0,
+          "lost": 76
+        },
+        "insertion_share": 0.8652173913043478
+      }
+    },
+    "historical_encoder_alias_clean": {
+      "class1_refs": {
+        "n": 477,
+        "baseline_mrr": 0.9372068753173082,
+        "mrr": 0.9320451744101393,
+        "delta": {
+          "delta": -0.0051617009071689025,
+          "ci95": [
+            -0.007559421351041768,
+            -0.003013909553402706
+          ],
+          "gained": 0,
+          "lost": 24
+        },
+        "delta_pool": {
+          "delta": -0.008340388048120194,
+          "ci95": [
+            -0.011471610869502095,
+            -0.005613381801876064
+          ],
+          "gained": 0,
+          "lost": 36
+        },
+        "insertion_share": 0.9538784067085954
+      },
+      "class2_A": {
+        "n": 376,
+        "baseline_mrr": 0.8766146037457627,
+        "mrr": 0.8682684236705702,
+        "delta": {
+          "delta": -0.008346180075192557,
+          "ci95": [
+            -0.011916981984699945,
+            -0.005148447201920544
+          ],
+          "gained": 0,
+          "lost": 33
+        },
+        "delta_pool": {
+          "delta": -0.013644538631529837,
+          "ci95": [
+            -0.017880073912718737,
+            -0.009699564499445968
+          ],
+          "gained": 0,
+          "lost": 47
+        },
+        "insertion_share": 0.8670212765957447
+      },
+      "class2_B": {
+        "n": 230,
+        "baseline_mrr": 0.8096386563447056,
+        "mrr": 0.7979087941044463,
+        "delta": {
+          "delta": -0.011729862240259209,
+          "ci95": [
+            -0.01735619733658485,
+            -0.0070026452622151975
+          ],
+          "gained": 0,
+          "lost": 23
+        },
+        "delta_pool": {
+          "delta": -0.018910676594986606,
+          "ci95": [
+            -0.02542627325153317,
+            -0.012837465084275095
+          ],
+          "gained": 0,
+          "lost": 35
+        },
+        "insertion_share": 0.8652173913043478
+      },
+      "regrouped_kept": {
+        "n": 230,
+        "baseline_mrr": 0.5711330867200433,
+        "mrr": 0.5525503552371891,
+        "delta": {
+          "delta": -0.01858273148285408,
+          "ci95": [
+            -0.024647214965207564,
+            -0.013059928662061997
+          ],
+          "gained": 0,
+          "lost": 49
+        },
+        "delta_pool": {
+          "delta": -0.03402527806670501,
+          "ci95": [
+            -0.04194142454866115,
+            -0.026716708625743307
+          ],
+          "gained": 0,
+          "lost": 78
+        },
+        "insertion_share": 0.8652173913043478
+      },
+      "regrouped_resampled": {
+        "n": 230,
+        "baseline_mrr": 0.5416495394347057,
+        "mrr": 0.523146798205316,
+        "delta": {
+          "delta": -0.01850274122938972,
+          "ci95": [
+            -0.024264270348321123,
+            -0.013031507878696655
+          ],
+          "gained": 0,
+          "lost": 49
+        },
+        "delta_pool": {
+          "delta": -0.033610761228714064,
+          "ci95": [
+            -0.04149802349763915,
+            -0.026309946819554276
+          ],
+          "gained": 0,
+          "lost": 76
+        },
+        "insertion_share": 0.8652173913043478
+      }
+    }
+  },
+  "evidence_sha256": {
+    "disagreement_particles_paired.csv": "60b0bfd4b998b721a9fea31d444935c3b005e80bea0bdffae484ff3455140b8b",
+    "disagreement_particles_scored.csv": "e04fc86f68b6df77febd0449d89fdf73d4099b9ba59fffb01361dd80ca63a5d2",
+    "disagreement_particles_cost.csv": "9c4c1b10535b37e14052f1a1dd707a8f019d99d0682d088028ce4a94fa28f887",
+    "disagreement_particles_count_definitions.csv": "10522611c4f8b1d35bb8b82bcc1d312bd56de7dcee9108ad50bb296c8f08283b",
+    "novelty.csv": "129b5ea7e362e27f73b5ca74871c163c247eced44edd773eae9f5f2ab56d86e3",
+    "DECISIONS.md": "bbead51277017334216351443f2fbcebed71dcd03aab75ff811c876b1914b368"
+  }
+}

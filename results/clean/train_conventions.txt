@@ -1,0 +1,133 @@
+== 1. molecule keys on 3,000 distinct train structures ==
+column == plain InChIKey14(normalized_smiles): 1.0000
+column == tautomer-canonical key:             0.9847
+plain == tautomer-canonical key:              0.9847
+tautomer step: median 0.5 ms, p99 72 ms, max 0.4 s, total 10 s for 3,000 -> ~16 min single-core for all of train
+examples where the column differs from the plain key:
+ Empty DataFrame
+Columns: [normalized_smiles, inchikey14, plain, taut]
+Index: []
+
+== 2. collision energy columns by units ==
+            rows  ev_null  stepped
+units                             
+NCE       789066   0.0145   0.2319
+V          56556   0.0159   0.0426
+eV       1368908   0.0000   0.2265
+unknown   325078   1.0000   0.0000
+eV rows: ev_first == |number in orig| for 0.9518 of 1,368,689
+V rows: ev_first == |number in orig| for 0.9975 of 55,654
+NCE rows: ev_first == |NCE| * mz / 500 for 0.4774 of 777,243
+unknown rows: ev_first == |number in orig| for nan of 0
+orig examples per units:
+   eV {'40': 276498, '60': 251634, '20,40,60': 240127, '20': 209380, '-40': 83279, '-60': 70248, '-60,-40,-20': 64653, '-20': 46963}
+   V {'6V': 12209, '20 V': 10812, '10 V': 10403, '40 V': 10218, '30 V': 4109, '50 V': 2836, '45V': 1424, 'Ramp 5-60 V': 1397}
+   NCE {'60.0': 74710, '20.0': 72490, '[60.0]': 46171, '[20.0]': 44224, '30.0': 32789, '15.0': 22722, '[20.0, 30.0, 60.0]': 21461, '[20.0, 30.0, 60.0, 40.0]': 20978}
+   unknown {'0': 701, '0.6458333': 547, '15, 30, 45, 60, 70 or 90 (nominal)': 416, '30.0,50.0,70.0': 304, '30': 291, '10': 289, '10.0': 262, '0eV': 239}
+   <null> {}
+
+== 3. train adducts outside the 20-entry table ==
+adduct
+[2M+Na-2H]-       1431
+[2M+CH2O2-H]-      665
+[M-H2O]+           624
+[M-CH3]-           619
+[M-2H]-            454
+[M]-               446
+[M-H5O3]+          230
+[2M+C2H4O2-H]-     187
+[M+C2H4N]+         158
+[M+3H]3+           138
+[M+2Na-H]+         110
+[M-H2]2-           103
+[M+Ca]2+            85
+[M-C3H6NO2]-        72
+[M+CH5O]+           67
+[M-H2N]+            61
+[M+Br]-             45
+[M+HNa]2+           44
+[2M+Ca]2+           33
+[M+Na-H2]-          32
+[M+K-H2]-           32
+[M+C2F3O2]-         25
+[M+C2H3NNa]+        24
+[2M-HO]+            19
+[M+CH3]+            18
+[M+H-O3S]+          17
+[3M+Na]+            15
+[Cat]2+             15
+[M+C2H2NaO2]-       15
+[M+Na2]2+           14
+[2M-H3O2]+          14
+[M+Ca-H]+           12
+[M-CH3F2O2]-        11
+[4M+Ca]2+           10
+[M+CH3O2]+           9
+[3M+Ca]2+            9
+[M-C6H9O5]+          8
+[M-C6H11O5]-         8
+[M-H7O4]+            7
+[M-CO2-H]-           7
+[M+C6H11N3]+         7
+[M-C12H19O9]+        6
+[3M-H]-              6
+[M-C6H9O8S]+         6
+[2M+Ca-H]+           5
+[M+Li-H]+            4
+[M+Na-H]+            4
+[M+H3O]+             4
+[2M-H]+              4
+[M-C3H7O2]-          4
+[5M+Ca]2+            4
+[M+N-O2]+            3
+[M-C9H9O5]+          3
+[M+H-CO]+            3
+[M-C6H11O6]+         3
+[M+C4H8N2]+          3
+[M-H9O5]+            3
+[M+H-CO2]+           2
+[M-O3P]+             2
+[M-C2H3O]-           2
+[M+C2H5N]2+          2
+[2M+H-O2]+           2
+[3M+H4N]+            2
+[3M+Ca-H]+           2
+[2M+C2H4N]+          2
+[M-H4O3]2+           2
+[M+C2H7N2]+          2
+[2M+Na2-H]+          2
+[M+HO]-              1
+[2M+Na-H2O]+         1
+[3M+Na-H4O2]+        1
+[M+H-O]+             1
+[2M+Na2-H3]+         1
+[2M+Na3-H4]-         1
+[M-C7H11O6]+         1
+[2M+Na-O3]+          1
+[M-C8H9O]+           1
+[M-C5H7O3]+          1
+[M+Na-H2O]+          1
+[M+C2HO]-            1
+[M-CH4]-             1
+[M+H3]+              1
+[M-C4H7]+            1
+[M-C5H9N2O]+         1
+[M-C6H9O4]+          1
+[M-C3H5]+            1
+[M-O]+               1
+[M-C7H5O]+           1
+[2M+Na-O2]+          1
+[2M-H3]-             1
+[M-C4H11O2]+         1
+[M-C6H13O2]+         1
+[2M+Na-H5N]-         1
+[M-C18H29O14]+       1
+[M-H21]-             1
+[M+Na3]3+            1
+[M-H2O2]2+           1
+[M-CH3O]+            1
+[2M-H5O3]+           1
+[M+C2H7OS]+          1
+[M+HO]+              1
+[3M+K]+              1
+rows outside table: 6021 | distinct adducts in train: 121

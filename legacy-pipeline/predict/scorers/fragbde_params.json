@@ -1,0 +1,812 @@
+{
+  "about": "fragbde's bond-energy table (predict/scorers/fragbde.py): a homolytic bond dissociation enthalpy D0(298 K) in kJ/mol per bond environment class, each the value of one prototype bond in Yu-Ran Luo, 'Bond Dissociation Energies', Table 3 ('Bond Dissociation Energies in Polyatomic Molecules', revised through September 2009), CRC Handbook of Chemistry and Physics, 90th edition, CRC Press 2009/2010, pp. 9-65 ff.; the primary references are in Y.-R. Luo, Comprehensive Handbook of Chemical Bond Energies, CRC Press 2007. 'row' is the prototype as Table 3 prints it. 'proxy': true marks a class Table 3 has no row for, given the value of the nearest row named (a stated approximation). No value was taken from the NIST WebBook or any NIST compilation. The copy read was the PDF at https://wiki.ch.ic.ac.uk/images/5/54/CCbonddiss.pdf (sha256 3b770a267e6fa59df8a5c9c9f53761a1fc9d8f5c5a77f41e814493b884f116e2), text extracted on 6 November 2026.",
+  "units": "kJ/mol",
+  "weight": {
+    "form": "f = exp(-max(0, E / n - E_REF) / E0), E the summed energy of the n bonds cut to make the fragment (n = 1 or 2)",
+    "E_REF": 290.0,
+    "E0": 40.0
+  },
+  "default": {
+    "value": 370.3,
+    "row": "CH3-C2H5",
+    "note": "any cuttable bond no class below covers (P-X, S-N, N-O other than a nitrite or nitrate ester's O-N, S(II)-O, Si, B, Se, metals, explicit H): treated as an ordinary C-C bond"
+  },
+  "classes": {
+    "CC_sp": {
+      "value": 521.7,
+      "row": "CH3-CN",
+      "proxy": true,
+      "note": "C-C(sp): a nitrile or alkyne carbon"
+    },
+    "CC_sp2_sp2": {
+      "value": 478.6,
+      "row": "C6H5-C6H5",
+      "note": "aryl or vinyl against aryl or vinyl (C2H3-C6H5 482.0)"
+    },
+    "CC_acyl_acyl": {
+      "value": 307.1,
+      "row": "CH3C(O)-C(O)CH3"
+    },
+    "CC_aryl_carboxyl": {
+      "value": 429.7,
+      "row": "C6H5-C(O)OH",
+      "note": "aryl or vinyl against a carboxyl-like carbon (acid, ester, amide)"
+    },
+    "CC_aryl_acyl": {
+      "value": 406.7,
+      "row": "C6H5-C(O)CH3",
+      "note": "aryl or vinyl against a ketone or aldehyde carbon"
+    },
+    "CC_benzylic_acyl": {
+      "value": 299.7,
+      "row": "C6H5CH2-C(O)CH3",
+      "note": "a benzylic or allylic sp3 carbon against any acyl carbon"
+    },
+    "CC_alkyl_carboxyl": {
+      "value": 384.9,
+      "row": "CH3-C(O)OH"
+    },
+    "CC_alkyl_acyl": {
+      "value": 351.9,
+      "row": "CH3-C(O)CH3"
+    },
+    "CC_alkyl_aryl": {
+      "value": 426.8,
+      "row": "CH3-C6H5"
+    },
+    "CC_alkyl_vinyl": {
+      "value": 426.3,
+      "row": "CH3-CH=CH2 (printed CH3-CHCH2)"
+    },
+    "CC_bibenzylic": {
+      "value": 272.8,
+      "row": "C6H5CH2-CH2C6H5",
+      "note": "both sp3 ends benzylic or allylic"
+    },
+    "CC_benzylic": {
+      "value": 325.1,
+      "row": "CH3-CH2C6H5"
+    },
+    "CC_allylic": {
+      "value": 317.6,
+      "row": "CH3-CH2CH=CH2"
+    },
+    "CC_alpha_heteroatom": {
+      "value": 364.8,
+      "row": "CH3-CH2OH",
+      "note": "an sp3 end bearing O or N"
+    },
+    "CC_alkyl": {
+      "value": 370.3,
+      "row": "CH3-C2H5"
+    },
+    "CO_acyl_OH": {
+      "value": 459.4,
+      "row": "CH3C(O)-OH",
+      "note": "an acid's C(O)-OH or carboxylate"
+    },
+    "CO_acyl_Oaryl": {
+      "value": 307.5,
+      "row": "C6H5C(O)-OC6H5"
+    },
+    "CO_anhydride": {
+      "value": 382.4,
+      "row": "CH3C(O)-OC(O)CH3"
+    },
+    "CO_acyl_Oalkyl": {
+      "value": 424.3,
+      "row": "CH3C(O)-OCH3",
+      "note": "an ester's acyl side, and acyl-O-heteroatom"
+    },
+    "CO_aryl_OH": {
+      "value": 463.6,
+      "row": "HO-C6H5",
+      "note": "phenol (aryl or vinyl carbon)"
+    },
+    "CO_aryl_Oaryl": {
+      "value": 326.8,
+      "row": "C6H5-OC6H5"
+    },
+    "CO_aryl_Oalkyl": {
+      "value": 418.8,
+      "row": "C6H5-OCH3",
+      "note": "aryl or vinyl carbon against an O bearing anything but H or an aryl"
+    },
+    "CO_acetal": {
+      "value": 367.5,
+      "row": "CH3OCH2-OCH3",
+      "note": "an sp3 carbon bearing a second O: acetal, hemiacetal, glycosidic"
+    },
+    "CO_alkyl_Oacyl": {
+      "value": 380.3,
+      "row": "CH3-OC(O)CH3",
+      "note": "an ester's alkyl side"
+    },
+    "CO_alkyl_Oaryl": {
+      "value": 326.8,
+      "row": "C6H5-OC6H5",
+      "proxy": true,
+      "note": "alkyl aryl ether, alkyl side (a phenoxy radical leaves); Table 3 has no CH3-OC6H5 row"
+    },
+    "CO_alkyl_Ohetero": {
+      "value": 340.2,
+      "row": "CH3-ONO2",
+      "proxy": true,
+      "note": "an sp3 carbon against an O bonded to N, S or P (nitrate, sulfate, phosphate esters)"
+    },
+    "CO_alkyl_Operoxy": {
+      "value": 292.5,
+      "row": "CH3-OOCH3",
+      "note": "an sp3 carbon against a peroxide O"
+    },
+    "CO_benzylic_OH": {
+      "value": 334.1,
+      "row": "HO-CH2C6H5",
+      "note": "benzylic or allylic alcohol (HO-CH2CH=CH2 332.6)"
+    },
+    "CO_benzylic_Oalkyl": {
+      "value": 313.4,
+      "row": "C6H5CH(CH3)-OCH3"
+    },
+    "CO_alkyl_OH": {
+      "value": 391.2,
+      "row": "HO-C2H5"
+    },
+    "CO_alkyl_Oalkyl": {
+      "value": 351.9,
+      "row": "CH3-OCH3"
+    },
+    "CN_aryl_nitro": {
+      "value": 295.8,
+      "row": "C6H5-NO2"
+    },
+    "CN_alkyl_nitro": {
+      "value": 260.7,
+      "row": "CH3-NO2"
+    },
+    "CN_amide": {
+      "value": 414.6,
+      "row": "CH3C(O)-NH2",
+      "note": "an acyl carbon against N"
+    },
+    "CN_aryl": {
+      "value": 429.3,
+      "row": "C6H5-NH2",
+      "note": "aryl, vinyl or sp carbon against N"
+    },
+    "CN_benzylic": {
+      "value": 307.5,
+      "row": "C6H5CH(CH3)-NH2"
+    },
+    "CN_alkyl": {
+      "value": 356.1,
+      "row": "CH3-NH2",
+      "note": "also an amide's N-alkyl side (proxy)"
+    },
+    "CS_sulfoxide": {
+      "value": 221.8,
+      "row": "CH3SO-CH3"
+    },
+    "CS_sulfone": {
+      "value": 279.5,
+      "row": "CH3SO2-CH3",
+      "note": "an S(VI) bonded to two carbons"
+    },
+    "CS_sulfonic": {
+      "value": 324.3,
+      "row": "HOSO2-CH3",
+      "note": "an S(VI) bonded to one carbon: sulfonic acid, sulfonate, sulfonamide"
+    },
+    "CS_thioester": {
+      "value": 307.9,
+      "row": "HS-C(O)CH3"
+    },
+    "CS_aryl": {
+      "value": 360.7,
+      "row": "HS-C6H5"
+    },
+    "CS_benzylic": {
+      "value": 258.2,
+      "row": "HS-CH2C6H5"
+    },
+    "CS_alkyl_SH": {
+      "value": 312.5,
+      "row": "HS-CH3"
+    },
+    "CS_alkyl": {
+      "value": 307.9,
+      "row": "CH3S-CH3"
+    },
+    "CF_alkyl": {
+      "value": 460.2,
+      "row": "F-CH3"
+    },
+    "CF_aryl": {
+      "value": 525.5,
+      "row": "F-C6H5"
+    },
+    "CF_benzylic": {
+      "value": 412.8,
+      "row": "F-CH2C6H5",
+      "note": "allylic too (proxy)"
+    },
+    "CF_acyl": {
+      "value": 511.7,
+      "row": "F-C(O)CH3"
+    },
+    "CCl_alkyl": {
+      "value": 350.2,
+      "row": "Cl-CH3"
+    },
+    "CCl_aryl": {
+      "value": 399.6,
+      "row": "Cl-C6H5"
+    },
+    "CCl_benzylic": {
+      "value": 299.9,
+      "row": "Cl-CH2C6H5"
+    },
+    "CCl_allylic": {
+      "value": 298.3,
+      "row": "Cl-CH2CH=CH2"
+    },
+    "CCl_acyl": {
+      "value": 354.0,
+      "row": "Cl-C(O)CH3"
+    },
+    "CBr_alkyl": {
+      "value": 294.1,
+      "row": "Br-CH3"
+    },
+    "CBr_aryl": {
+      "value": 336.4,
+      "row": "Br-C6H5"
+    },
+    "CBr_benzylic": {
+      "value": 239.3,
+      "row": "Br-CH2C6H5"
+    },
+    "CBr_allylic": {
+      "value": 237.2,
+      "row": "Br-CH2CH=CH2"
+    },
+    "CBr_acyl": {
+      "value": 292.0,
+      "row": "Br-C(O)CH3"
+    },
+    "CI_alkyl": {
+      "value": 238.9,
+      "row": "I-CH3"
+    },
+    "CI_aryl": {
+      "value": 272.0,
+      "row": "I-C6H5"
+    },
+    "CI_benzylic": {
+      "value": 187.8,
+      "row": "I-CH2C6H5"
+    },
+    "CI_allylic": {
+      "value": 185.8,
+      "row": "I-CH2CH=CH2"
+    },
+    "CI_acyl": {
+      "value": 223.0,
+      "row": "I-C(O)CH3"
+    },
+    "OO_dialkyl": {
+      "value": 167.4,
+      "row": "CH3O-OCH3",
+      "note": "a peroxide with both O substituted"
+    },
+    "OO_hydroperoxide": {
+      "value": 189.1,
+      "row": "HO-OCH3",
+      "note": "a peroxide with an O-H"
+    },
+    "NN": {
+      "value": 277.0,
+      "row": "H2N-NH2"
+    },
+    "SS": {
+      "value": 272.8,
+      "row": "CH3S-SCH3"
+    },
+    "SO_sulfonic": {
+      "value": 360.2,
+      "row": "HO-SO2CH3",
+      "note": "an S(VI)-O single bond (sulfonic acid, sulfate, sulfonate esters)"
+    },
+    "ON_nitrite_nitrate": {
+      "value": 176.6,
+      "row": "CH3O-NO",
+      "note": "O-N where the O also bonds a heavy atom and the N carries a double-bonded O: a nitrite or nitrate ester (CH3O-NO2 176.1); a nitro group's or N-oxide's terminal O takes the default"
+    }
+  },
+  "fitted": {
+    "about": "FITTED, NOT PHYSICAL: the effective energies fragbde serves (version 2), fitted by rankers/fragbde/fit.py --serve on every tier-2 class-2 molecule with an answer and a same-formula rival among S4's first 100 (build/merge/rerank_t2.parquet), the rule of results/rankers/fragbde/README.md (the pre-registered fallback); the per-fold tables of the tier-2 out-of-fold rows are results/rankers/fragbde/fitted_energies.json",
+    "molecules": 3017,
+    "min_answer_cuts": 20,
+    "git_commit": "8f45124",
+    "energies": {
+      "CC_alkyl": 331.885,
+      "CC_alkyl_carboxyl": 316.919,
+      "CO_acyl_OH": 332.925,
+      "CC_allylic": 320.011,
+      "CO_alkyl_Oalkyl": 310.828,
+      "CO_acetal": 313.317,
+      "CO_alkyl_OH": 330.996,
+      "CC_alpha_heteroatom": 331.437,
+      "CC_sp2_sp2": 326.894,
+      "CO_benzylic_Oalkyl": 309.685,
+      "CC_alkyl_aryl": 321.359,
+      "CO_benzylic_OH": 322.141,
+      "CO_alkyl_Operoxy": 319.943,
+      "OO_dialkyl": 319.943,
+      "CO_acyl_Oalkyl": 307.747,
+      "CO_alkyl_Oacyl": 310.324,
+      "CC_benzylic": 312.215,
+      "CO_aryl_OH": 333.175,
+      "CC_aryl_carboxyl": 314.365,
+      "CO_aryl_Oalkyl": 330.698,
+      "CC_alkyl_vinyl": 327.431,
+      "CC_bibenzylic": 321.139,
+      "CC_alkyl_acyl": 315.964,
+      "CC_aryl_acyl": 315.608,
+      "CC_benzylic_acyl": 307.241,
+      "CS_sulfone": 317.573,
+      "CS_sulfonic": 304.683,
+      "CN_amide": 295.522,
+      "CN_aryl": 317.431,
+      "CO_alkyl_Oaryl": 317.868,
+      "CN_benzylic": 301.454,
+      "CO_alkyl_Ohetero": 322.433,
+      "NN": 299.04,
+      "CS_sulfoxide": 319.943,
+      "CN_alkyl": 305.459,
+      "SO_sulfonic": 324.607,
+      "CS_aryl": 305.724,
+      "CO_acyl_Oaryl": 303.034,
+      "CC_acyl_acyl": 319.943,
+      "CO_anhydride": 319.943,
+      "CO_aryl_Oaryl": 311.219,
+      "CS_alkyl": 303.534,
+      "CC_sp": 310.796,
+      "OO_hydroperoxide": 319.943,
+      "CN_alkyl_nitro": 319.943,
+      "CN_aryl_nitro": 305.733,
+      "ON_nitrite_nitrate": 319.943,
+      "CCl_aryl": 335.415,
+      "CCl_alkyl": 333.36,
+      "CCl_acyl": 319.943,
+      "CCl_allylic": 319.943,
+      "CS_benzylic": 315.005,
+      "CBr_aryl": 336.677,
+      "CBr_alkyl": 319.943,
+      "CCl_benzylic": 319.943,
+      "CBr_allylic": 319.943,
+      "CS_thioester": 319.943,
+      "CS_alkyl_SH": 319.943,
+      "SS": 319.943,
+      "CBr_benzylic": 319.943,
+      "CI_aryl": 335.076,
+      "CI_acyl": 319.943,
+      "CF_benzylic": 319.943,
+      "CF_aryl": 319.943,
+      "CF_alkyl": 319.943,
+      "CI_allylic": 319.943,
+      "CI_alkyl": 319.943,
+      "default": 319.943
+    },
+    "counts": {
+      "CBr_alkyl": {
+        "n_a": 2.0,
+        "k_a": 1.0,
+        "n_r": 1.033,
+        "k_r": 0.366
+      },
+      "CBr_allylic": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 0.782,
+        "k_r": 0.407
+      },
+      "CBr_aryl": {
+        "n_a": 41.0,
+        "k_a": 15.0,
+        "n_r": 40.465,
+        "k_r": 15.053
+      },
+      "CBr_benzylic": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 0.109,
+        "k_r": 0.063
+      },
+      "CC_acyl_acyl": {
+        "n_a": 7.0,
+        "k_a": 3.0,
+        "n_r": 19.641,
+        "k_r": 7.264
+      },
+      "CC_alkyl": {
+        "n_a": 4685.0,
+        "k_a": 520.0,
+        "n_r": 4553.076,
+        "k_r": 455.333
+      },
+      "CC_alkyl_acyl": {
+        "n_a": 216.0,
+        "k_a": 89.0,
+        "n_r": 329.798,
+        "k_r": 81.916
+      },
+      "CC_alkyl_aryl": {
+        "n_a": 1681.0,
+        "k_a": 722.0,
+        "n_r": 1837.807,
+        "k_r": 546.505
+      },
+      "CC_alkyl_carboxyl": {
+        "n_a": 1448.0,
+        "k_a": 563.0,
+        "n_r": 1582.912,
+        "k_r": 381.181
+      },
+      "CC_alkyl_vinyl": {
+        "n_a": 1621.0,
+        "k_a": 353.0,
+        "n_r": 1312.11,
+        "k_r": 230.099
+      },
+      "CC_allylic": {
+        "n_a": 723.0,
+        "k_a": 154.0,
+        "n_r": 648.568,
+        "k_r": 92.156
+      },
+      "CC_alpha_heteroatom": {
+        "n_a": 3078.0,
+        "k_a": 472.0,
+        "n_r": 3436.024,
+        "k_r": 469.541
+      },
+      "CC_aryl_acyl": {
+        "n_a": 239.0,
+        "k_a": 166.0,
+        "n_r": 298.508,
+        "k_r": 123.932
+      },
+      "CC_aryl_carboxyl": {
+        "n_a": 774.0,
+        "k_a": 512.0,
+        "n_r": 832.849,
+        "k_r": 319.982
+      },
+      "CC_benzylic": {
+        "n_a": 766.0,
+        "k_a": 373.0,
+        "n_r": 751.719,
+        "k_r": 201.302
+      },
+      "CC_benzylic_acyl": {
+        "n_a": 116.0,
+        "k_a": 97.0,
+        "n_r": 153.13,
+        "k_r": 61.707
+      },
+      "CC_bibenzylic": {
+        "n_a": 112.0,
+        "k_a": 61.0,
+        "n_r": 76.883,
+        "k_r": 28.555
+      },
+      "CC_sp": {
+        "n_a": 80.0,
+        "k_a": 25.0,
+        "n_r": 102.509,
+        "k_r": 16.627
+      },
+      "CC_sp2_sp2": {
+        "n_a": 663.0,
+        "k_a": 273.0,
+        "n_r": 725.374,
+        "k_r": 237.419
+      },
+      "CCl_acyl": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 1.525,
+        "k_r": 0.442
+      },
+      "CCl_alkyl": {
+        "n_a": 23.0,
+        "k_a": 8.0,
+        "n_r": 20.008,
+        "k_r": 6.409
+      },
+      "CCl_allylic": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 1.899,
+        "k_r": 1.404
+      },
+      "CCl_aryl": {
+        "n_a": 305.0,
+        "k_a": 59.0,
+        "n_r": 300.048,
+        "k_r": 57.111
+      },
+      "CCl_benzylic": {
+        "n_a": 3.0,
+        "k_a": 0.0,
+        "n_r": 5.014,
+        "k_r": 0.674
+      },
+      "CF_alkyl": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 0.885,
+        "k_r": 0.0
+      },
+      "CF_aryl": {
+        "n_a": 5.0,
+        "k_a": 0.0,
+        "n_r": 4.818,
+        "k_r": 0.0
+      },
+      "CF_benzylic": {
+        "n_a": 12.0,
+        "k_a": 0.0,
+        "n_r": 11.257,
+        "k_r": 0.0
+      },
+      "CI_acyl": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 0.034,
+        "k_r": 0.034
+      },
+      "CI_alkyl": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 0.32,
+        "k_r": 0.195
+      },
+      "CI_allylic": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 0.094,
+        "k_r": 0.0
+      },
+      "CI_aryl": {
+        "n_a": 20.0,
+        "k_a": 9.0,
+        "n_r": 19.329,
+        "k_r": 8.463
+      },
+      "CN_alkyl": {
+        "n_a": 1686.0,
+        "k_a": 762.0,
+        "n_r": 1608.402,
+        "k_r": 337.849
+      },
+      "CN_alkyl_nitro": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 2.234,
+        "k_r": 0.368
+      },
+      "CN_amide": {
+        "n_a": 849.0,
+        "k_a": 629.0,
+        "n_r": 1052.825,
+        "k_r": 282.545
+      },
+      "CN_aryl": {
+        "n_a": 626.0,
+        "k_a": 223.0,
+        "n_r": 772.7,
+        "k_r": 172.514
+      },
+      "CN_aryl_nitro": {
+        "n_a": 50.0,
+        "k_a": 31.0,
+        "n_r": 64.961,
+        "k_r": 18.314
+      },
+      "CN_benzylic": {
+        "n_a": 165.0,
+        "k_a": 145.0,
+        "n_r": 224.159,
+        "k_r": 82.271
+      },
+      "CO_acetal": {
+        "n_a": 814.0,
+        "k_a": 609.0,
+        "n_r": 851.626,
+        "k_r": 360.531
+      },
+      "CO_acyl_OH": {
+        "n_a": 724.0,
+        "k_a": 332.0,
+        "n_r": 646.597,
+        "k_r": 274.181
+      },
+      "CO_acyl_Oalkyl": {
+        "n_a": 876.0,
+        "k_a": 481.0,
+        "n_r": 1110.636,
+        "k_r": 300.072
+      },
+      "CO_acyl_Oaryl": {
+        "n_a": 46.0,
+        "k_a": 44.0,
+        "n_r": 70.809,
+        "k_r": 28.906
+      },
+      "CO_alkyl_OH": {
+        "n_a": 3532.0,
+        "k_a": 814.0,
+        "n_r": 3128.402,
+        "k_r": 635.324
+      },
+      "CO_alkyl_Oacyl": {
+        "n_a": 838.0,
+        "k_a": 532.0,
+        "n_r": 1050.095,
+        "k_r": 349.95
+      },
+      "CO_alkyl_Oalkyl": {
+        "n_a": 741.0,
+        "k_a": 293.0,
+        "n_r": 1128.154,
+        "k_r": 237.078
+      },
+      "CO_alkyl_Oaryl": {
+        "n_a": 1239.0,
+        "k_a": 573.0,
+        "n_r": 1293.585,
+        "k_r": 379.421
+      },
+      "CO_alkyl_Ohetero": {
+        "n_a": 151.0,
+        "k_a": 72.0,
+        "n_r": 137.985,
+        "k_r": 46.527
+      },
+      "CO_alkyl_Operoxy": {
+        "n_a": 2.0,
+        "k_a": 0.0,
+        "n_r": 14.258,
+        "k_r": 1.689
+      },
+      "CO_anhydride": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 7.885,
+        "k_r": 3.506
+      },
+      "CO_aryl_OH": {
+        "n_a": 1617.0,
+        "k_a": 477.0,
+        "n_r": 1360.708,
+        "k_r": 373.478
+      },
+      "CO_aryl_Oalkyl": {
+        "n_a": 1491.0,
+        "k_a": 417.0,
+        "n_r": 1587.64,
+        "k_r": 388.377
+      },
+      "CO_aryl_Oaryl": {
+        "n_a": 54.0,
+        "k_a": 36.0,
+        "n_r": 80.538,
+        "k_r": 28.318
+      },
+      "CO_benzylic_OH": {
+        "n_a": 311.0,
+        "k_a": 167.0,
+        "n_r": 279.268,
+        "k_r": 105.642
+      },
+      "CO_benzylic_Oalkyl": {
+        "n_a": 57.0,
+        "k_a": 39.0,
+        "n_r": 76.219,
+        "k_r": 26.437
+      },
+      "CS_alkyl": {
+        "n_a": 104.0,
+        "k_a": 64.0,
+        "n_r": 95.184,
+        "k_r": 25.438
+      },
+      "CS_alkyl_SH": {
+        "n_a": 5.0,
+        "k_a": 4.0,
+        "n_r": 7.582,
+        "k_r": 1.165
+      },
+      "CS_aryl": {
+        "n_a": 97.0,
+        "k_a": 70.0,
+        "n_r": 77.382,
+        "k_r": 25.677
+      },
+      "CS_benzylic": {
+        "n_a": 47.0,
+        "k_a": 43.0,
+        "n_r": 20.734,
+        "k_r": 11.064
+      },
+      "CS_sulfone": {
+        "n_a": 28.0,
+        "k_a": 10.0,
+        "n_r": 33.286,
+        "k_r": 7.153
+      },
+      "CS_sulfonic": {
+        "n_a": 78.0,
+        "k_a": 63.0,
+        "n_r": 85.008,
+        "k_r": 30.78
+      },
+      "CS_sulfoxide": {
+        "n_a": 5.0,
+        "k_a": 3.0,
+        "n_r": 3.023,
+        "k_r": 0.959
+      },
+      "CS_thioester": {
+        "n_a": 8.0,
+        "k_a": 5.0,
+        "n_r": 6.347,
+        "k_r": 2.556
+      },
+      "NN": {
+        "n_a": 30.0,
+        "k_a": 22.0,
+        "n_r": 40.08,
+        "k_r": 10.992
+      },
+      "None": {
+        "n_a": 519.0,
+        "k_a": 240.0,
+        "n_r": 532.427,
+        "k_r": 164.291
+      },
+      "ON_nitrite_nitrate": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 1.25,
+        "k_r": 0.242
+      },
+      "OO_dialkyl": {
+        "n_a": 0.0,
+        "k_a": 0.0,
+        "n_r": 9.405,
+        "k_r": 3.06
+      },
+      "OO_hydroperoxide": {
+        "n_a": 2.0,
+        "k_a": 1.0,
+        "n_r": 9.24,
+        "k_r": 4.475
+      },
+      "SO_sulfonic": {
+        "n_a": 26.0,
+        "k_a": 11.0,
+        "n_r": 19.392,
+        "k_r": 5.888
+      },
+      "SS": {
+        "n_a": 7.0,
+        "k_a": 7.0,
+        "n_r": 2.277,
+        "k_r": 1.498
+      }
+    }
+  }
+}

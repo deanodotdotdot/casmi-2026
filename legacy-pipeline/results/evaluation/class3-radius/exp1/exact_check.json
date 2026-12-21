@@ -1,0 +1,265 @@
+{
+ "git_commit": "cee87aa",
+ "stage": "exact",
+ "set": "tier 1 dev set (rankers.realistic.dev_mask; the final slice never read)",
+ "model": "predict/class3/channel_c3.json",
+ "rule": {
+  "slots": [
+   2,
+   5,
+   10
+  ],
+  "threshold": 0.02,
+  "gate_library": false
+ },
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0,
+  "unit": "molecule"
+ },
+ "conditions": [
+  "exact"
+ ],
+ "summary": {
+  "all": {
+   "n": 2146,
+   "exact": {
+    "mrr": 0.0446,
+    "mrr_ci95": [
+     0.0387,
+     0.0507
+    ],
+    "reach": 235,
+    "reach_share": 0.1095,
+    "reach_ci95": [
+     0.0965,
+     0.1235
+    ],
+    "rank_given_reach": 0.7944,
+    "rank_given_reach_ci95": [
+     0.7502,
+     0.8359
+    ],
+    "first_given_reach": 0.7106,
+    "inserted_share": 0.2777,
+    "answer_at_slot": {
+     "2": 184,
+     "5": 16,
+     "10": 5
+    },
+    "truncated_20": 0,
+    "truncated_100": 0,
+    "hidden_in_deep_median": 0.0
+   }
+  },
+  "would-be A": {
+   "n": 894,
+   "exact": {
+    "mrr": 0.0943,
+    "mrr_ci95": [
+     0.0815,
+     0.107
+    ],
+    "reach": 205,
+    "reach_share": 0.2293,
+    "reach_ci95": [
+     0.2036,
+     0.2573
+    ],
+    "rank_given_reach": 0.7933,
+    "rank_given_reach_ci95": [
+     0.7457,
+     0.8395
+    ],
+    "first_given_reach": 0.7073,
+    "inserted_share": 0.3781,
+    "answer_at_slot": {
+     "2": 162,
+     "5": 14,
+     "10": 5
+    },
+    "truncated_20": 0,
+    "truncated_100": 0,
+    "hidden_in_deep_median": 0.0
+   }
+  },
+  "would-be B": {
+   "n": 242,
+   "exact": {
+    "mrr": 0.0256,
+    "mrr_ci95": [
+     0.0124,
+     0.0401
+    ],
+    "reach": 15,
+    "reach_share": 0.062,
+    "reach_ci95": [
+     0.0331,
+     0.095
+    ],
+    "rank_given_reach": 0.8562,
+    "rank_given_reach_ci95": [
+     0.6849,
+     1.0
+    ],
+    "first_given_reach": 0.8,
+    "inserted_share": 0.219,
+    "answer_at_slot": {
+     "2": 12,
+     "5": 1,
+     "10": 0
+    },
+    "truncated_20": 0,
+    "truncated_100": 0,
+    "hidden_in_deep_median": 0.0
+   }
+  },
+  "would-be 3": {
+   "n": 1010,
+   "exact": {
+    "mrr": 0.0051,
+    "mrr_ci95": [
+     0.0025,
+     0.0084
+    ],
+    "reach": 15,
+    "reach_share": 0.0149,
+    "reach_ci95": [
+     0.0079,
+     0.0228
+    ],
+    "rank_given_reach": 0.7472,
+    "rank_given_reach_ci95": [
+     0.5431,
+     0.9239
+    ],
+    "first_given_reach": 0.6667,
+    "inserted_share": 0.203,
+    "answer_at_slot": {
+     "2": 10,
+     "5": 1,
+     "10": 0
+    },
+    "truncated_20": 0,
+    "truncated_100": 0,
+    "hidden_in_deep_median": 0.0
+   }
+  }
+ },
+ "checks": {
+  "all": {
+   "mrr": 0.0446,
+   "recorded_mrr": 0.0446,
+   "mrr_ok": true,
+   "reach": 235,
+   "recorded_reach": 235,
+   "reach_ok": true
+  },
+  "would-be A": {
+   "mrr": 0.0943,
+   "recorded_mrr": 0.0943,
+   "mrr_ok": true,
+   "reach": 205,
+   "recorded_reach": 205,
+   "reach_ok": true,
+   "answer_at_slot": {
+    "2": 162,
+    "5": 14,
+    "10": 5
+   },
+   "recorded_answer_at_slot": {
+    "2": 162,
+    "5": 14,
+    "10": 5
+   },
+   "inserted": 338,
+   "recorded_inserted": 338
+  },
+  "would-be B": {
+   "mrr": 0.0256,
+   "recorded_mrr": 0.0256,
+   "mrr_ok": true,
+   "reach": 15,
+   "recorded_reach": 15,
+   "reach_ok": true,
+   "answer_at_slot": {
+    "2": 12,
+    "5": 1,
+    "10": 0
+   },
+   "recorded_answer_at_slot": {
+    "2": 12,
+    "5": 1,
+    "10": 0
+   },
+   "inserted": 53,
+   "recorded_inserted": 53
+  },
+  "would-be 3": {
+   "mrr": 0.0051,
+   "recorded_mrr": 0.0051,
+   "mrr_ok": true,
+   "reach": 15,
+   "recorded_reach": 15,
+   "reach_ok": true,
+   "answer_at_slot": {
+    "2": 10,
+    "5": 1,
+    "10": 0
+   },
+   "recorded_answer_at_slot": {
+    "2": 10,
+    "5": 1,
+    "10": 0
+   },
+   "inserted": 205,
+   "recorded_inserted": 205
+  },
+  "pass": true,
+  "tolerance": {
+   "mrr": {
+    "all": 0.001,
+    "would-be A": 0.002,
+    "would-be B": 0.0025,
+    "would-be 3": 0.001
+   },
+   "reach_molecules": 3
+  }
+ },
+ "base_length": {
+  "min": 1,
+  "median": 1387.5,
+  "below_9": 3,
+  "below_50": 28,
+  "molecules_below_50": [
+   "b1_0f741225",
+   "b1_1d87f5b2",
+   "b1_2dda638f",
+   "b1_32f5a952",
+   "b1_5736a8b5",
+   "b1_5af8f499",
+   "b1_673dd423",
+   "b1_71a6d803",
+   "b1_7f4ac6c5",
+   "b1_8140951e",
+   "b1_8c76afb7",
+   "b1_999b7283",
+   "b1_9a61ce9c",
+   "b1_a133c083",
+   "b1_a4303aa1",
+   "b1_b8ca3f05",
+   "b1_be54da5d",
+   "b1_bf8e817f",
+   "b1_c4356b10",
+   "b1_d06157e0",
+   "b1_d8be3a21",
+   "b1_e8def2cf",
+   "b1_ea3f81ee",
+   "b1_ed37e9b1",
+   "b1_f10a17aa",
+   "b1_f2a7864c",
+   "b1_f84d279a",
+   "b1_fb4526aa"
+  ]
+ }
+}

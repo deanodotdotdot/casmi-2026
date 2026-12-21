@@ -1,0 +1,148 @@
+{
+ "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_feasible",
+ "spectra": "/tmp/mass-spec-data/test_subset.parquet",
+ "library": "/tmp/mass-spec-data/library.parquet",
+ "pool": "/tmp/mass-spec-data/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/tmp/mass-spec-data/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "Development candidate: v20 plus the mass-feasible class-3 channel, 20 precursor-compatible relatives from depth 1000, 300 candidates, frozen channel_c3 model, slots 2/5/10 at P >= 0.02. Evidence: results/c3_followups/README.md. Persisted at the user's request; no Kaggle score for this variant.",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+   "top": 300,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct"
+   ],
+   "keep": 350,
+   "scorer_extra": {
+    "glacier_top_positions": 100
+   },
+   "class3": {
+    "model": "class3/channel_c3.json",
+    "slots": [
+     2,
+     5,
+     10
+    ],
+    "threshold": 0.02,
+    "gate_library": false,
+    "relatives": 20,
+    "max_candidates": 300,
+    "pairs": true,
+    "relative_selection": "mass_feasible",
+    "analogue_depth": 1000
+   }
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "pool_counts": {
+  "file": "/tmp/mass-spec-data/pool_counts.parquet",
+  "keys": 2549554
+ },
+ "n_spectra": 130,
+ "spectra_counts": {
+  "spectra": 130,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 40,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 40,
+ "guesses_min": 25,
+ "guesses_mean": 25.0,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_B_rows": 343667,
+  "tier_B_rows_without_fingerprint": 12,
+  "tier_B_rows_embedded": 343655,
+  "molecules": 40,
+  "fill_windows": 0
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.1,
+  "tier_B_read_s": 8.6,
+  "tier_B_fingerprints_s": 46.1,
+  "tier_B_embed_s": 63.7,
+  "tier_B_score_s": 0.6,
+  "order_s": 0.6,
+  "prepare_s": 119.9
+ },
+ "stages_s": {
+  "load": 0.2,
+  "index": 19.9,
+  "ranker_load": 9.1,
+  "embed_queries": 24.5,
+  "pool_counts": 4.6,
+  "windows": 120.0,
+  "lists": 457.1,
+  "rerank": {
+   "top_s": 0.0,
+   "fragments_s": 12.5,
+   "features_s": 397.1,
+   "model_s": 8.6,
+   "extra_frag2_s": 15.0,
+   "extra_glacier_s": 331.9,
+   "extra_analogue_s": 40.1,
+   "extra_poolstruct_s": 10.0,
+   "class3_s": 34.6,
+   "metric_keys_s": 7.8,
+   "fragmented": 12000,
+   "fragment_s": 10.8
+  },
+  "class3": {
+   "analogues_s": 6.803445339202881,
+   "generate_s": 8.722244024276733,
+   "features_s": 13.124865770339966,
+   "ranker_s": 1.766124963760376,
+   "select_s": 4.0894105434417725,
+   "molecules": 40,
+   "candidates": 2917,
+   "inserted": 47
+  }
+ },
+ "total_s": 635.5
+}

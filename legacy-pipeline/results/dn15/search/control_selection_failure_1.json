@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-07T17:03:28.713981+00:00",
+  "stage": "control selection score/cost parity",
+  "command": "python -I rankers/dn15_search/score.py read --arm mass_feasible",
+  "exit_code": 1,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dean/mass-spec-dn15-search/rankers/dn15_search/score.py\", line 244, in <module>\n    (rank if args.stage == 'rank' else read)(args.arm)\n  File \"/home/dean/mass-spec-dn15-search/rankers/dn15_search/score.py\", line 162, in read\n    baseline_p = pd.read_parquet(PREVIOUS / 'build/c3_followups/probabilities.parquet')\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/parquet.py\", line 671, in read_parquet\n    return impl.read(\n           ^^^^^^^^^^\n  File \"/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/parquet.py\", line 253, in read\n    path_or_handle, handles, filesystem = _get_path_or_handle(\n                                          ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/parquet.py\", line 141, in _get_path_or_handle\n    handles = get_handle(\n              ^^^^^^^^^^^\n  File \"/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/common.py\", line 939, in get_handle\n    handle = open(handle, ioargs.mode)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-c3-round10/build/c3_followups/probabilities.parquet'\n",
+  "cause": "historical worktree disappeared after preparation",
+  "replacement": "recover.py read --arm mass_feasible, only after original probability SHA256 recovered",
+  "candidate_identity_check_completed": true
+}

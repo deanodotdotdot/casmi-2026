@@ -1,0 +1,92 @@
+{
+  "smoke_type": "live_2mol_pure_rdkit_stage_py",
+  "env": {
+    "MASS_SPEC_DISABLE_FAST_CHEM": "1"
+  },
+  "dataset_slice": "timsbench_plant_standards (A_noref, 2 molecules: 1 non_nak + 1 has_na_k)",
+  "molecules": [
+    "ev-054ce0e8ddfa13d8",
+    "ev-156f401aeb18ee7f"
+  ],
+  "off_parity_vs_main": {
+    "profile": "w20c_0501_mass_vnp_v2",
+    "rows_branch": 200,
+    "rows_main": 200,
+    "keys_identical": true,
+    "max_abs_score_diff": 0.0,
+    "extra_forward_in_off_branch_record": false,
+    "extra_forward_in_off_main_record": false
+  },
+  "live_on_w36a": {
+    "profile": "w36a_0508_w20c_gslot_fg3s2_rx",
+    "rows_written": 200,
+    "extra_forward": {
+      "schema_version": "extra_forward_spec/v1",
+      "name": "w36a_gslot_split_fg3s2_rx_s15",
+      "spec_sha256": "3a9fb0feda59bf45d53530c2bc21f97cf214ab04a78f1092dc40e8ed6fe45bb0",
+      "target": "glacier_slot",
+      "null_ce_policy": "merge204060",
+      "max_spectra": 16,
+      "n_mols": 2,
+      "n_shortlist_rows": 200,
+      "predicate_counts": {
+        "has_na_k": 1,
+        "non_nak": 1,
+        "has_formate": 0,
+        "has_cl": 0,
+        "non_nak_no_fa": 1,
+        "other_non_nak": 1,
+        "all": 2
+      },
+      "models": {
+        "fiora_g3_s2_ens50": {
+          "family": "fiora_g3",
+          "active": true,
+          "n_active_mols": 1,
+          "n_active_rows": 100,
+          "n_scored_rows": 100,
+          "checkpoint_sha256": "c063ba2c2d7a1894c7d68750a9c8770f04fb18399cbbbb009b6cf392548e7af6",
+          "metric": "entropy",
+          "bundle_format": "fiora_g3_ensemble_v1",
+          "shared_featurization": true,
+          "device": "cpu",
+          "use_amp_bf16": false,
+          "n_members": 2,
+          "seconds": 23.8
+        },
+        "ringexo_v4_s15": {
+          "family": "ringexo_v4",
+          "active": true,
+          "n_active_mols": 1,
+          "n_active_rows": 100,
+          "n_scored_rows": 100,
+          "checkpoint_sha256": "97de5bbe1acc7343d11ff70d2fc781f341530f94130e4b28fdadfff7d53c7a75",
+          "metric": "entropy",
+          "bundle_format": "ringexo_v4_single_v1",
+          "shared_featurization": true,
+          "device": "cpu",
+          "use_amp_bf16": false,
+          "n_members": 1,
+          "seconds": 20.18
+        }
+      },
+      "seconds": 44.63,
+      "n_blended": 2,
+      "n_backfilled": 0,
+      "n_skipped_unrouted": 0,
+      "mean_std_ratio": 1.0,
+      "max_abs_std_ratio_err": 1.1102230246251565e-16,
+      "max_std_err": 2.7755575615628914e-17,
+      "max_mean_err": 0.0,
+      "prior_shrinkage_pct": 0.0
+    },
+    "mass_vnp": {
+      "n_mol_errors": 0,
+      "rank1_locked_verified": true,
+      "n_r1_swaps": 0,
+      "stage2_candidates_scored": 50,
+      "seconds": 22.2
+    },
+    "total_stage_seconds": 311.5
+  }
+}

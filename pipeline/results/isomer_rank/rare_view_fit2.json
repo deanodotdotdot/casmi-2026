@@ -1,0 +1,294 @@
+{
+ "rule": "Written before any reading of the joint fit (exp-rare-view, 18 November 2026, the manager's follow-up): every weight but a (lambda, b, c, f, l, an, npflag, npobt, np_annotated, np_pubchem_only) is fitted by coordinate ascent from the step-C set's weights, two passes at most, each weight on the grid start + k x STEP2 (k from -3 to 3, extended one step at a time while the best value lies on the grid's edge, up to 6 extensions, never below LOWER2); a tie within 1e-4 keeps the current value. The objective is 0.65 x the T1 pseudo-rare view (draws 0 to 3) + 0.35 x the pseudo-PubChem-only view, MRR@25 with every reference of the answer hidden, pooled over the 1,011 development molecules with an annotated answer; the terms of the shortlisted rows come from the step-C set's capture, else the vendor set's (e11); a candidate in neither gets no GLACIER, fragment or analogue term. Each fold is read with the weights fitted on the other four (all 8 draws). The fitted set (the ascent on all five folds) is written, as a full set without `extends`, only if out of fold on the objective it beats both the vendor set and the step-C set with 95 % intervals above zero; then it is read once on CASMI 2022 transfer and CASMI 2017 and on the guard. Otherwise nothing is written and nothing is read outside.",
+ "start (step C)": {
+  "lam": 0.0941,
+  "b": 10.5761,
+  "c": 4.3521,
+  "f": 3.6146,
+  "l": 0.1579,
+  "an": 2.4908,
+  "npflag": 4.4002,
+  "npobt": 1.4897,
+  "np_annotated": 0.5654,
+  "np_pubchem_only": 2.47
+ },
+ "step": {
+  "lam": 0.03,
+  "b": 3.0,
+  "c": 1.5,
+  "f": 0.75,
+  "l": 0.3,
+  "an": 0.6,
+  "npflag": 1.0,
+  "npobt": 0.5,
+  "np_annotated": 0.25,
+  "np_pubchem_only": 0.6
+ },
+ "lower": {
+  "b": 0.0,
+  "c": 0.0,
+  "npflag": 0.0,
+  "npobt": 0.0,
+  "np_annotated": 0.0,
+  "np_pubchem_only": 0.0
+ },
+ "fit_draws": 4,
+ "by_fold": {
+  "0": {
+   "lam": -0.2359,
+   "b": 19.5761,
+   "c": 17.8521,
+   "f": 3.6146,
+   "l": 0.7579,
+   "an": 10.2908,
+   "npflag": 11.4002,
+   "npobt": 2.4897,
+   "np_annotated": 1.8154,
+   "np_pubchem_only": 1.87
+  },
+  "1": {
+   "lam": -0.2959,
+   "b": 22.5761,
+   "c": 16.3521,
+   "f": 1.3646,
+   "l": 0.7579,
+   "an": 9.6908,
+   "npflag": 8.4002,
+   "npobt": 1.9897,
+   "np_annotated": 1.3154,
+   "np_pubchem_only": 2.47
+  },
+  "2": {
+   "lam": -0.3259,
+   "b": 19.5761,
+   "c": 17.8521,
+   "f": 1.3646,
+   "l": 1.0579,
+   "an": 9.6908,
+   "npflag": 11.4002,
+   "npobt": 2.9897,
+   "np_annotated": 0.8154,
+   "np_pubchem_only": 1.87
+  },
+  "3": {
+   "lam": -0.4159,
+   "b": 25.5761,
+   "c": 17.8521,
+   "f": 1.3646,
+   "l": 1.0579,
+   "an": 10.8908,
+   "npflag": 11.4002,
+   "npobt": 1.9897,
+   "np_annotated": 1.0654,
+   "np_pubchem_only": 2.47
+  },
+  "4": {
+   "lam": -0.3859,
+   "b": 25.5761,
+   "c": 16.3521,
+   "f": 2.8646,
+   "l": 0.7579,
+   "an": 10.2908,
+   "npflag": 8.4002,
+   "npobt": 2.4897,
+   "np_annotated": 1.0654,
+   "np_pubchem_only": 1.87
+  }
+ },
+ "all_folds": {
+  "lam": -0.2359,
+  "b": 19.5761,
+  "c": 17.8521,
+  "f": 2.1146,
+  "l": 1.3579,
+  "an": 10.2908,
+  "npflag": 11.4002,
+  "npobt": 1.9897,
+  "np_annotated": 1.8154,
+  "np_pubchem_only": 1.87
+ },
+ "edges_all_folds": {
+  "lam": {
+   "edge": false,
+   "bound": false
+  },
+  "b": {
+   "edge": false,
+   "bound": false
+  },
+  "c": {
+   "edge": false,
+   "bound": false
+  },
+  "f": {
+   "edge": false,
+   "bound": false
+  },
+  "l": {
+   "edge": false,
+   "bound": false
+  },
+  "an": {
+   "edge": false,
+   "bound": false
+  },
+  "npflag": {
+   "edge": false,
+   "bound": false
+  },
+  "npobt": {
+   "edge": false,
+   "bound": false
+  },
+  "np_annotated": {
+   "edge": false,
+   "bound": false
+  },
+  "np_pubchem_only": {
+   "edge": false,
+   "bound": false
+  }
+ },
+ "edges_any_fold": {
+  "lam": false,
+  "b": false,
+  "c": false,
+  "f": false,
+  "l": false,
+  "an": false,
+  "npflag": false,
+  "npobt": false,
+  "np_annotated": false,
+  "np_pubchem_only": false
+ },
+ "out_of_fold": {
+  "obj_noref | vs vendor set": {
+   "fitted": 0.5395,
+   "reference": 0.4813,
+   "diff": 0.0582,
+   "lo": 0.0488,
+   "hi": 0.068,
+   "up": 548,
+   "down": 192
+  },
+  "T1_noref | vs vendor set": {
+   "fitted": 0.5906,
+   "reference": 0.5665,
+   "diff": 0.0242,
+   "lo": 0.014,
+   "hi": 0.0346,
+   "up": 332,
+   "down": 219
+  },
+  "PO_noref | vs vendor set": {
+   "fitted": 0.4445,
+   "reference": 0.3231,
+   "diff": 0.1214,
+   "lo": 0.1062,
+   "hi": 0.1357,
+   "up": 502,
+   "down": 74
+  },
+  "plain_noref | vs vendor set": {
+   "fitted": 0.4408,
+   "reference": 0.6045,
+   "diff": -0.1637,
+   "lo": -0.1836,
+   "hi": -0.1449,
+   "up": 78,
+   "down": 419
+  },
+  "mixT1_noref | vs vendor set": {
+   "fitted": 0.5644,
+   "reference": 0.5731,
+   "diff": -0.0087,
+   "lo": -0.0188,
+   "hi": 0.0018,
+   "up": 296,
+   "down": 354
+  },
+  "plain_twins | vs vendor set": {
+   "fitted": 0.6699,
+   "reference": 0.7379,
+   "diff": -0.068,
+   "lo": -0.0823,
+   "hi": -0.0539,
+   "up": 55,
+   "down": 189
+  },
+  "obj_twins | vs vendor set": {
+   "fitted": 0.707,
+   "reference": 0.678,
+   "diff": 0.029,
+   "lo": 0.0221,
+   "hi": 0.0367,
+   "up": 266,
+   "down": 95
+  },
+  "obj_noref | vs step C": {
+   "fitted": 0.5395,
+   "reference": 0.4447,
+   "diff": 0.0948,
+   "lo": 0.0842,
+   "hi": 0.1052,
+   "up": 636,
+   "down": 222
+  },
+  "T1_noref | vs step C": {
+   "fitted": 0.5906,
+   "reference": 0.5582,
+   "diff": 0.0325,
+   "lo": 0.0213,
+   "hi": 0.043,
+   "up": 358,
+   "down": 277
+  },
+  "PO_noref | vs step C": {
+   "fitted": 0.4445,
+   "reference": 0.2338,
+   "diff": 0.2107,
+   "lo": 0.1929,
+   "hi": 0.2291,
+   "up": 648,
+   "down": 37
+  },
+  "plain_noref | vs step C": {
+   "fitted": 0.4408,
+   "reference": 0.6598,
+   "diff": -0.219,
+   "lo": -0.2395,
+   "hi": -0.1984,
+   "up": 52,
+   "down": 497
+  },
+  "mixT1_noref | vs step C": {
+   "fitted": 0.5644,
+   "reference": 0.576,
+   "diff": -0.0115,
+   "lo": -0.0215,
+   "hi": -0.002,
+   "up": 286,
+   "down": 436
+  },
+  "plain_twins | vs step C": {
+   "fitted": 0.6699,
+   "reference": 0.7717,
+   "diff": -0.1018,
+   "lo": -0.1179,
+   "hi": -0.0856,
+   "up": 41,
+   "down": 240
+  },
+  "obj_twins | vs step C": {
+   "fitted": 0.707,
+   "reference": 0.6609,
+   "diff": 0.0461,
+   "lo": 0.0378,
+   "hi": 0.0551,
+   "up": 305,
+   "down": 124
+  }
+ },
+ "write": true,
+ "points_read": 652
+}

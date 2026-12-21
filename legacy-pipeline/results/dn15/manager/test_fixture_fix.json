@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-07T17:49:18.918921+00:00",
+  "issue": "Existing test assumed inherited OMP_NUM_THREADS differs from 3; worker launcher sets 3, so the identity did not change.",
+  "scope": "manager integration fix in one existing unit test only; no labtools or experiment source changed",
+  "fix": "monkeypatch removes OMP_NUM_THREADS for the first fixture identity before setting 3 for the second; monkeypatch restores caller environment",
+  "verification": {
+    "command": "OMP_NUM_THREADS=3 MASS_SPEC_INPUT_ROOT=/home/dean/mass-spec /home/dean/mass-spec/.venv/bin/python -m pytest -q tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity",
+    "passed": 1,
+    "failed": 0,
+    "seconds": 2.38
+  },
+  "test_sha256": "8c42f9f5c77f51a110b15dc0919f39a76f2673562b8213e6fbae9f86e827f6bd",
+  "experiment_settings_changed": false,
+  "integrated_full_suite": "still required after all worker branches are merged",
+  "worker_failure_evidence": "results/dn15/assembly/full_tests.txt; test_environment_diagnosis.json"
+}

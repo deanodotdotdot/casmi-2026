@@ -1,0 +1,4433 @@
+{
+  "schema_version": "diag_t07_spectra_parity/v1",
+  "generated_utc": "2026-12-06T06:37:38Z",
+  "locks": {
+    "compute_units": 0.0,
+    "casmi_files_read": 0,
+    "sealed_1_3_reads": 0,
+    "external_check_rows_evaluated": 0,
+    "external_check_rows_excluded_from_cube": 32,
+    "torch_num_threads": 32,
+    "omp_num_threads": 1,
+    "max_abs_std_ratio_err": 0.0,
+    "prior_shrinkage_pct": 0.0
+  },
+  "artifacts": {
+    "checkpoint": {
+      "path": "/home/dean/mass-spec/build/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+      "sha256": "9d0b18393e0f6fa45d2a8eddbb741f425ef9024607c2df2e3d1550601d4ad3dc"
+    },
+    "cached_t07_scores": {
+      "path": "/home/dean/mass-spec/build/w14_t07_w13c1_bugfixes/w13c1_v2_dev04_scores_t07.parquet",
+      "sha256": "7acc6051d11ce583ec6cf731badcf84272a8463b7be792c533594ad6384fa235"
+    }
+  },
+  "timings_s": {
+    "provenance": 0.1,
+    "w13c1_cpu_scoring_all_arms": 234.96,
+    "dev04_cube_full_stack_eval": 10.69,
+    "total": 246.92
+  },
+  "provenance": {
+    "timsbench_parity_view_notice": "evaluation_runs/timsbench_plant_standards/up_to_3_spectra/spectra/spectra.parquet contains documented conditional adducts and is used SOLELY as a parity view against dev04_cube (whereas raw queries/up_to_16_spectra.parquet has 73 unlabeled scans all filtered out by isomer_rank.stage.read_spectra).",
+    "datasets": {
+      "enveda_natural_products": {
+        "n_dev04_molecules": 168,
+        "raw_up_to_16": {
+          "dataset": "enveda_natural_products",
+          "source": "raw_up_to_16",
+          "path": "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/queries/up_to_16_spectra.parquet",
+          "n_molecules_target": 168,
+          "raw_total_scans_in_file": 785,
+          "raw_scans_for_target_mols": 785,
+          "raw_mols_with_ge1_scan": 168,
+          "raw_scans_per_mol": {
+            "min": 1,
+            "median": 4.0,
+            "mean": 4.673,
+            "max": 13
+          },
+          "raw_adduct_breakdown": {
+            "[M+CH2O2-H]-": 74,
+            "[M+Cl]-": 6,
+            "[M+H]+": 387,
+            "[M+K]+": 10,
+            "[M+NH4]+": 63,
+            "[M+Na]+": 46,
+            "[M-2H2O+H]+": 3,
+            "[M-H2O+H]+": 10,
+            "[M-H]-": 186
+          },
+          "raw_adduct_to_id_known": 785,
+          "raw_adduct_to_id_unknown": 0,
+          "raw_norm_adduct_in_ADDUCTS": 785,
+          "raw_norm_adduct_not_in_ADDUCTS": 0,
+          "read_spectra_kept_scans": 785,
+          "read_spectra_mols_with_ge1_scan": 168,
+          "read_spectra_scans_per_mol": {
+            "min": 1,
+            "median": 4.0,
+            "mean": 4.673,
+            "max": 13
+          },
+          "read_spectra_counts": {
+            "rows": 785,
+            "unknown_adduct": 0,
+            "empty": 0,
+            "sorted_here": 0,
+            "dropped_peaks": 0,
+            "no_usable_precursor": 0
+          },
+          "read_spectra_kept_adduct_breakdown": {
+            "[M+CH2O2-H]-": 74,
+            "[M+Cl]-": 6,
+            "[M+H]+": 387,
+            "[M+K]+": 10,
+            "[M+NH4]+": 63,
+            "[M+Na]+": 46,
+            "[M-2H2O+H]+": 3,
+            "[M-H2O+H]+": 10,
+            "[M-H]-": 186
+          }
+        },
+        "cube_up_to_3": {
+          "dataset": "enveda_natural_products",
+          "source": "cube_up_to_3",
+          "path": "/home/dean/mass-spec/build/evaluation_runs/enveda_natural_products/up_to_3_spectra/spectra/spectra.parquet",
+          "n_molecules_target": 168,
+          "raw_total_scans_in_file": 423,
+          "raw_scans_for_target_mols": 423,
+          "raw_mols_with_ge1_scan": 168,
+          "raw_scans_per_mol": {
+            "min": 1,
+            "median": 3.0,
+            "mean": 2.518,
+            "max": 3
+          },
+          "raw_adduct_breakdown": {
+            "[M+CH2O2-H]-": 36,
+            "[M+Cl]-": 4,
+            "[M+H]+": 215,
+            "[M+K]+": 8,
+            "[M+NH4]+": 27,
+            "[M+Na]+": 34,
+            "[M-2H2O+H]+": 1,
+            "[M-H2O+H]+": 5,
+            "[M-H]-": 93
+          },
+          "raw_adduct_to_id_known": 423,
+          "raw_adduct_to_id_unknown": 0,
+          "raw_norm_adduct_in_ADDUCTS": 423,
+          "raw_norm_adduct_not_in_ADDUCTS": 0,
+          "read_spectra_kept_scans": 423,
+          "read_spectra_mols_with_ge1_scan": 168,
+          "read_spectra_scans_per_mol": {
+            "min": 1,
+            "median": 3.0,
+            "mean": 2.518,
+            "max": 3
+          },
+          "read_spectra_counts": {
+            "rows": 423,
+            "unknown_adduct": 0,
+            "empty": 0,
+            "sorted_here": 0,
+            "dropped_peaks": 0,
+            "no_usable_precursor": 0
+          },
+          "read_spectra_kept_adduct_breakdown": {
+            "[M+CH2O2-H]-": 36,
+            "[M+Cl]-": 4,
+            "[M+H]+": 215,
+            "[M+K]+": 8,
+            "[M+NH4]+": 27,
+            "[M+Na]+": 34,
+            "[M-2H2O+H]+": 1,
+            "[M-H2O+H]+": 5,
+            "[M-H]-": 93
+          }
+        }
+      },
+      "timsbench_plant_standards": {
+        "n_dev04_molecules": 17,
+        "raw_up_to_16": {
+          "dataset": "timsbench_plant_standards",
+          "source": "raw_up_to_16",
+          "path": "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/queries/up_to_16_spectra.parquet",
+          "n_molecules_target": 17,
+          "raw_total_scans_in_file": 73,
+          "raw_scans_for_target_mols": 73,
+          "raw_mols_with_ge1_scan": 17,
+          "raw_scans_per_mol": {
+            "min": 1,
+            "median": 4.0,
+            "mean": 4.294,
+            "max": 13
+          },
+          "raw_adduct_breakdown": {
+            "<null>": 73
+          },
+          "raw_adduct_to_id_known": 0,
+          "raw_adduct_to_id_unknown": 73,
+          "raw_norm_adduct_in_ADDUCTS": 0,
+          "raw_norm_adduct_not_in_ADDUCTS": 73,
+          "read_spectra_kept_scans": 0,
+          "read_spectra_mols_with_ge1_scan": 0,
+          "read_spectra_scans_per_mol": {
+            "min": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "max": 0
+          },
+          "read_spectra_counts": {
+            "rows": 73,
+            "unknown_adduct": 73,
+            "empty": 0,
+            "sorted_here": 0,
+            "dropped_peaks": 0,
+            "no_usable_precursor": 0
+          },
+          "read_spectra_kept_adduct_breakdown": {}
+        },
+        "cube_up_to_3": {
+          "dataset": "timsbench_plant_standards",
+          "source": "cube_up_to_3",
+          "path": "/home/dean/mass-spec/build/evaluation_runs/timsbench_plant_standards/up_to_3_spectra/spectra/spectra.parquet",
+          "n_molecules_target": 17,
+          "raw_total_scans_in_file": 44,
+          "raw_scans_for_target_mols": 44,
+          "raw_mols_with_ge1_scan": 17,
+          "raw_scans_per_mol": {
+            "min": 1,
+            "median": 3.0,
+            "mean": 2.588,
+            "max": 3
+          },
+          "raw_adduct_breakdown": {
+            "[M+H]+": 29,
+            "[M+K]+": 1,
+            "[M+Na]+": 10,
+            "[M-2H2O+H]+": 1,
+            "[M-H]-": 3
+          },
+          "raw_adduct_to_id_known": 44,
+          "raw_adduct_to_id_unknown": 0,
+          "raw_norm_adduct_in_ADDUCTS": 44,
+          "raw_norm_adduct_not_in_ADDUCTS": 0,
+          "read_spectra_kept_scans": 44,
+          "read_spectra_mols_with_ge1_scan": 17,
+          "read_spectra_scans_per_mol": {
+            "min": 1,
+            "median": 3.0,
+            "mean": 2.588,
+            "max": 3
+          },
+          "read_spectra_counts": {
+            "rows": 44,
+            "unknown_adduct": 0,
+            "empty": 0,
+            "sorted_here": 0,
+            "dropped_peaks": 0,
+            "no_usable_precursor": 0
+          },
+          "read_spectra_kept_adduct_breakdown": {
+            "[M+H]+": 29,
+            "[M+K]+": 1,
+            "[M+Na]+": 10,
+            "[M-2H2O+H]+": 1,
+            "[M-H]-": 3
+          }
+        }
+      }
+    }
+  },
+  "live_10mol_repro_parity_vs_cached_arm0": {
+    "enveda_natural_products": {
+      "n_mols": 10,
+      "molecule_ids": [
+        "ev-03653726e405c630",
+        "ev-05329efbd41f88ae",
+        "ev-05f433c4bc2aa3fd",
+        "ev-063458a3cb126738",
+        "ev-0676489579f48737",
+        "ev-06df5c26fa65d7a6",
+        "ev-0837142fe3333c30",
+        "ev-083fcd23cc8c93a5",
+        "ev-094a8dcf313cf975",
+        "ev-0ab4723ab54606e3"
+      ],
+      "n_shortlist_rows": 969,
+      "h2": {
+        "n_total": 969,
+        "n_finite_a": 969,
+        "n_finite_b": 969,
+        "n_finite_both": 969,
+        "max_abs_diff": 1e-06,
+        "mean_abs_diff": 0.0,
+        "rmse": 0.0,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      },
+      "h1_bce": {
+        "n_total": 969,
+        "n_finite_a": 969,
+        "n_finite_b": 969,
+        "n_finite_both": 969,
+        "max_abs_diff": 5e-05,
+        "mean_abs_diff": 8e-06,
+        "rmse": 1.1e-05,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      },
+      "z_h2": {
+        "n_total": 969,
+        "n_finite_a": 969,
+        "n_finite_b": 969,
+        "n_finite_both": 969,
+        "max_abs_diff": 3.4e-05,
+        "mean_abs_diff": 1e-06,
+        "rmse": 3e-06,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      },
+      "z_h1_bce": {
+        "n_total": 969,
+        "n_finite_a": 969,
+        "n_finite_b": 969,
+        "n_finite_both": 969,
+        "max_abs_diff": 1e-06,
+        "mean_abs_diff": 0.0,
+        "rmse": 0.0,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      }
+    },
+    "timsbench_plant_standards": {
+      "n_mols": 5,
+      "molecule_ids": [
+        "ev-054ce0e8ddfa13d8",
+        "ev-156f401aeb18ee7f",
+        "ev-17db81917eaeb260",
+        "ev-24df19549f14a8ca",
+        "ev-25ad8d6546cc52eb"
+      ],
+      "n_shortlist_rows": 500,
+      "h2": {
+        "n_total": 500,
+        "n_finite_a": 500,
+        "n_finite_b": 500,
+        "n_finite_both": 500,
+        "max_abs_diff": 9e-06,
+        "mean_abs_diff": 0.0,
+        "rmse": 1e-06,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      },
+      "h1_bce": {
+        "n_total": 500,
+        "n_finite_a": 500,
+        "n_finite_b": 500,
+        "n_finite_both": 500,
+        "max_abs_diff": 1.5e-05,
+        "mean_abs_diff": 2e-06,
+        "rmse": 3e-06,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      },
+      "z_h2": {
+        "n_total": 500,
+        "n_finite_a": 500,
+        "n_finite_b": 500,
+        "n_finite_both": 500,
+        "max_abs_diff": 0.00022,
+        "mean_abs_diff": 4e-06,
+        "rmse": 1.3e-05,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      },
+      "z_h1_bce": {
+        "n_total": 500,
+        "n_finite_a": 500,
+        "n_finite_b": 500,
+        "n_finite_both": 500,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "rmse": 0.0,
+        "pearson_r": 1.0,
+        "spearman_r": 1.0
+      }
+    }
+  },
+  "factorial_score_parity": {
+    "enveda_natural_products": {
+      "arm2_vs_arm0_total_mismatch": {
+        "h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.104558,
+          "mean_abs_diff": 0.009017,
+          "rmse": 0.013823,
+          "pearson_r": 0.991439,
+          "spearman_r": 0.989728
+        },
+        "h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 97.275094,
+          "mean_abs_diff": 6.360271,
+          "rmse": 10.440248,
+          "pearson_r": 0.997005,
+          "spearman_r": 0.995568
+        },
+        "z_h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 1.695045,
+          "mean_abs_diff": 0.070826,
+          "rmse": 0.123568,
+          "pearson_r": 0.992365,
+          "spearman_r": 0.992068
+        },
+        "z_h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 1.523784,
+          "mean_abs_diff": 0.049008,
+          "rmse": 0.088855,
+          "pearson_r": 0.996052,
+          "spearman_r": 0.995504
+        }
+      },
+      "arm1_vs_arm0_adduct_filter_at_up16": {
+        "h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 1e-05,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.000117,
+          "mean_abs_diff": 9e-06,
+          "rmse": 1.4e-05,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.000185,
+          "mean_abs_diff": 2e-06,
+          "rmse": 6e-06,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 1e-06,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        }
+      },
+      "arm2_vs_arm1_scan_count_up3_vs_up16": {
+        "h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.104558,
+          "mean_abs_diff": 0.009017,
+          "rmse": 0.013823,
+          "pearson_r": 0.991439,
+          "spearman_r": 0.989728
+        },
+        "h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 97.27512,
+          "mean_abs_diff": 6.360269,
+          "rmse": 10.440249,
+          "pearson_r": 0.997005,
+          "spearman_r": 0.995568
+        },
+        "z_h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 1.695044,
+          "mean_abs_diff": 0.070826,
+          "rmse": 0.123568,
+          "pearson_r": 0.992365,
+          "spearman_r": 0.992068
+        },
+        "z_h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 1.523785,
+          "mean_abs_diff": 0.049008,
+          "rmse": 0.088855,
+          "pearson_r": 0.996052,
+          "spearman_r": 0.995504
+        }
+      },
+      "arm3a_vs_arm2_up3_direct_vs_rs": {
+        "h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        }
+      },
+      "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+        "h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h2": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h1_bce": {
+          "n_total": 16747,
+          "n_finite_a": 16747,
+          "n_finite_b": 16747,
+          "n_finite_both": 16747,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        }
+      }
+    },
+    "timsbench_plant_standards": {
+      "arm2_vs_arm0_total_mismatch": {
+        "h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.06515,
+          "mean_abs_diff": 0.00784,
+          "rmse": 0.012561,
+          "pearson_r": 0.98607,
+          "spearman_r": 0.986325
+        },
+        "h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 183.721645,
+          "mean_abs_diff": 4.669978,
+          "rmse": 12.785216,
+          "pearson_r": 0.985554,
+          "spearman_r": 0.994353
+        },
+        "z_h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 1.071701,
+          "mean_abs_diff": 0.073151,
+          "rmse": 0.133405,
+          "pearson_r": 0.991102,
+          "spearman_r": 0.989289
+        },
+        "z_h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 2.464188,
+          "mean_abs_diff": 0.063139,
+          "rmse": 0.177804,
+          "pearson_r": 0.984193,
+          "spearman_r": 0.989501
+        }
+      },
+      "arm1_vs_arm0_adduct_filter_at_up16": {
+        "h2": {
+          "n_total": 1700,
+          "n_finite_a": 0,
+          "n_finite_b": 1700,
+          "n_finite_both": 0,
+          "max_abs_diff": null,
+          "mean_abs_diff": null,
+          "rmse": null,
+          "pearson_r": null,
+          "spearman_r": null
+        },
+        "h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 0,
+          "n_finite_b": 1700,
+          "n_finite_both": 0,
+          "max_abs_diff": null,
+          "mean_abs_diff": null,
+          "rmse": null,
+          "pearson_r": null,
+          "spearman_r": null
+        },
+        "z_h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 4.659662,
+          "mean_abs_diff": 0.783196,
+          "rmse": 1.0,
+          "pearson_r": null,
+          "spearman_r": null
+        },
+        "z_h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 4.210187,
+          "mean_abs_diff": 0.796483,
+          "rmse": 1.0,
+          "pearson_r": null,
+          "spearman_r": null
+        }
+      },
+      "arm2_vs_arm1_scan_count_up3_vs_up16": {
+        "h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 0,
+          "n_finite_both": 0,
+          "max_abs_diff": null,
+          "mean_abs_diff": null,
+          "rmse": null,
+          "pearson_r": null,
+          "spearman_r": null
+        },
+        "h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 0,
+          "n_finite_both": 0,
+          "max_abs_diff": null,
+          "mean_abs_diff": null,
+          "rmse": null,
+          "pearson_r": null,
+          "spearman_r": null
+        },
+        "z_h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 4.659662,
+          "mean_abs_diff": 0.785535,
+          "rmse": 1.0,
+          "pearson_r": null,
+          "spearman_r": null
+        },
+        "z_h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 4.210187,
+          "mean_abs_diff": 0.799091,
+          "rmse": 1.0,
+          "pearson_r": null,
+          "spearman_r": null
+        }
+      },
+      "arm3a_vs_arm2_up3_direct_vs_rs": {
+        "h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        }
+      },
+      "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+        "h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h2": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        },
+        "z_h1_bce": {
+          "n_total": 1700,
+          "n_finite_a": 1700,
+          "n_finite_b": 1700,
+          "n_finite_both": 1700,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rmse": 0.0,
+          "pearson_r": 1.0,
+          "spearman_r": 1.0
+        }
+      }
+    }
+  },
+  "standalone_h12_mrr25": {
+    "enveda_natural_products": {
+      "mrr25_by_arm": {
+        "arm0_cached_t07_up16_direct": 0.46064,
+        "arm1_replay_up16_read_spectra": 0.46064,
+        "arm2_replay_up3_cube_read_spectra": 0.444988,
+        "arm3a_replay_up3_cube_direct_ima_on": 0.444988,
+        "arm3b_replay_up3_cube_read_spectra_ima_off": 0.444988
+      },
+      "paired_arm2_vs_arm0": {
+        "n": 168,
+        "mean_a": 0.444988,
+        "mean_b": 0.46064,
+        "diff": -0.015652,
+        "ci95": [
+          -0.039091,
+          0.006796
+        ],
+        "wins": 14,
+        "losses": 32,
+        "ties": 122,
+        "top1_a": 48,
+        "top1_b": 50,
+        "hit25_a": 0.89881,
+        "hit25_b": 0.910714
+      },
+      "paired_arm1_vs_arm0": {
+        "n": 168,
+        "mean_a": 0.46064,
+        "mean_b": 0.46064,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 168,
+        "top1_a": 50,
+        "top1_b": 50,
+        "hit25_a": 0.910714,
+        "hit25_b": 0.910714
+      },
+      "paired_arm2_vs_arm1": {
+        "n": 168,
+        "mean_a": 0.444988,
+        "mean_b": 0.46064,
+        "diff": -0.015652,
+        "ci95": [
+          -0.039091,
+          0.006796
+        ],
+        "wins": 14,
+        "losses": 32,
+        "ties": 122,
+        "top1_a": 48,
+        "top1_b": 50,
+        "hit25_a": 0.89881,
+        "hit25_b": 0.910714
+      }
+    },
+    "timsbench_plant_standards": {
+      "mrr25_by_arm": {
+        "arm0_cached_t07_up16_direct": 0.313288,
+        "arm1_replay_up16_read_spectra": 0.0,
+        "arm2_replay_up3_cube_read_spectra": 0.273422,
+        "arm3a_replay_up3_cube_direct_ima_on": 0.273422,
+        "arm3b_replay_up3_cube_read_spectra_ima_off": 0.273422
+      },
+      "paired_arm2_vs_arm0": {
+        "n": 17,
+        "mean_a": 0.273422,
+        "mean_b": 0.313288,
+        "diff": -0.039866,
+        "ci95": [
+          -0.162931,
+          0.031281
+        ],
+        "wins": 5,
+        "losses": 1,
+        "ties": 11,
+        "top1_a": 2,
+        "top1_b": 3,
+        "hit25_a": 0.882353,
+        "hit25_b": 0.882353
+      },
+      "paired_arm1_vs_arm0": {
+        "n": 17,
+        "mean_a": 0.0,
+        "mean_b": 0.313288,
+        "diff": -0.313288,
+        "ci95": [
+          -0.487925,
+          -0.160719
+        ],
+        "wins": 0,
+        "losses": 15,
+        "ties": 2,
+        "top1_a": 0,
+        "top1_b": 3,
+        "hit25_a": 0.0,
+        "hit25_b": 0.882353
+      },
+      "paired_arm2_vs_arm1": {
+        "n": 17,
+        "mean_a": 0.273422,
+        "mean_b": 0.0,
+        "diff": 0.273422,
+        "ci95": [
+          0.140572,
+          0.436662
+        ],
+        "wins": 15,
+        "losses": 0,
+        "ties": 2,
+        "top1_a": 2,
+        "top1_b": 0,
+        "hit25_a": 0.882353,
+        "hit25_b": 0.0
+      }
+    }
+  },
+  "full_stack_t33_frozen_weights": {
+    "weights": {
+      "cond_mode": "mol_top1_pubchem",
+      "w_base": 0.02,
+      "w_pub": 0.35,
+      "h1_frac": 0.25
+    },
+    "results": {
+      "noref": {
+        "enveda_0_4": {
+          "n": 168,
+          "baseline_mrr25": 0.859039,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.862027,
+            "arm1_replay_up16_read_spectra": 0.862027,
+            "arm2_replay_up3_cube_read_spectra": 0.862027,
+            "arm3a_replay_up3_cube_direct_ima_on": 0.862027,
+            "arm3b_replay_up3_cube_read_spectra_ima_off": 0.862027
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.862027,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 132,
+              "top1_b": 132,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.859039,
+              "diff": 0.002988,
+              "ci95": [
+                0.0,
+                0.008952
+              ],
+              "wins": 2,
+              "losses": 0,
+              "ties": 166,
+              "top1_a": 132,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.859039,
+              "diff": 0.002988,
+              "ci95": [
+                0.0,
+                0.008952
+              ],
+              "wins": 2,
+              "losses": 0,
+              "ties": 166,
+              "top1_a": 132,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.862027,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 132,
+              "top1_b": 132,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.862027,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 132,
+              "top1_b": 132,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm1_vs_baseline": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.859039,
+              "diff": 0.002988,
+              "ci95": [
+                0.0,
+                0.008952
+              ],
+              "wins": 2,
+              "losses": 0,
+              "ties": 166,
+              "top1_a": 132,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm3a_vs_arm2_up3_direct_vs_rs": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.862027,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 132,
+              "top1_b": 132,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.862027,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 132,
+              "top1_b": 132,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          }
+        },
+        "enveda_pubchem_only": {
+          "n": 1,
+          "baseline_mrr25": 0.5,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 1.0,
+            "arm1_replay_up16_read_spectra": 1.0,
+            "arm2_replay_up3_cube_read_spectra": 1.0,
+            "arm3a_replay_up3_cube_direct_ima_on": 1.0,
+            "arm3b_replay_up3_cube_read_spectra_ima_off": 1.0
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_baseline": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3a_vs_arm2_up3_direct_vs_rs": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "timsbench": {
+          "n": 17,
+          "baseline_mrr25": 0.911765,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.911765,
+            "arm1_replay_up16_read_spectra": 0.911765,
+            "arm2_replay_up3_cube_read_spectra": 0.911765,
+            "arm3a_replay_up3_cube_direct_ima_on": 0.911765,
+            "arm3b_replay_up3_cube_read_spectra_ima_off": 0.911765
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_baseline": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3a_vs_arm2_up3_direct_vs_rs": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      },
+      "twins": {
+        "enveda_0_4": {
+          "n": 168,
+          "baseline_mrr25": 0.934474,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.93745,
+            "arm1_replay_up16_read_spectra": 0.93745,
+            "arm2_replay_up3_cube_read_spectra": 0.93745,
+            "arm3a_replay_up3_cube_direct_ima_on": 0.93745,
+            "arm3b_replay_up3_cube_read_spectra_ima_off": 0.93745
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.93745,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 154,
+              "top1_b": 154,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.934474,
+              "diff": 0.002976,
+              "ci95": [
+                0.0,
+                0.008929
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 154,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.934474,
+              "diff": 0.002976,
+              "ci95": [
+                0.0,
+                0.008929
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 154,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.93745,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 154,
+              "top1_b": 154,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.93745,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 154,
+              "top1_b": 154,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm1_vs_baseline": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.934474,
+              "diff": 0.002976,
+              "ci95": [
+                0.0,
+                0.008929
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 154,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm3a_vs_arm2_up3_direct_vs_rs": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.93745,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 154,
+              "top1_b": 154,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.93745,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 154,
+              "top1_b": 154,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          }
+        },
+        "enveda_pubchem_only": {
+          "n": 1,
+          "baseline_mrr25": 0.5,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 1.0,
+            "arm1_replay_up16_read_spectra": 1.0,
+            "arm2_replay_up3_cube_read_spectra": 1.0,
+            "arm3a_replay_up3_cube_direct_ima_on": 1.0,
+            "arm3b_replay_up3_cube_read_spectra_ima_off": 1.0
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_baseline": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3a_vs_arm2_up3_direct_vs_rs": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "timsbench": {
+          "n": 17,
+          "baseline_mrr25": 1.0,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 1.0,
+            "arm1_replay_up16_read_spectra": 1.0,
+            "arm2_replay_up3_cube_read_spectra": 1.0,
+            "arm3a_replay_up3_cube_direct_ima_on": 1.0,
+            "arm3b_replay_up3_cube_read_spectra_ima_off": 1.0
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_baseline": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3a_vs_arm2_up3_direct_vs_rs": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm3b_vs_arm2_up3_rs_ima_off_vs_on": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "full_stack_t07_uniform_frozen_weights": {
+    "weights": {
+      "cond_mode": "uniform",
+      "w_base": 0.015,
+      "w_pub": 0.015,
+      "h1_frac": 0.25
+    },
+    "results": {
+      "noref": {
+        "enveda_0_4": {
+          "n": 168,
+          "baseline_mrr25": 0.859039,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.859039,
+            "arm1_replay_up16_read_spectra": 0.859039,
+            "arm2_replay_up3_cube_read_spectra": 0.859039
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          }
+        },
+        "enveda_pubchem_only": {
+          "n": 1,
+          "baseline_mrr25": 0.5,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.5,
+            "arm1_replay_up16_read_spectra": 0.5,
+            "arm2_replay_up3_cube_read_spectra": 0.5
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "timsbench": {
+          "n": 17,
+          "baseline_mrr25": 0.911765,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.911765,
+            "arm1_replay_up16_read_spectra": 0.911765,
+            "arm2_replay_up3_cube_read_spectra": 0.911765
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      },
+      "twins": {
+        "enveda_0_4": {
+          "n": 168,
+          "baseline_mrr25": 0.934474,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.934474,
+            "arm1_replay_up16_read_spectra": 0.934474,
+            "arm2_replay_up3_cube_read_spectra": 0.934474
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          }
+        },
+        "enveda_pubchem_only": {
+          "n": 1,
+          "baseline_mrr25": 0.5,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 0.5,
+            "arm1_replay_up16_read_spectra": 0.5,
+            "arm2_replay_up3_cube_read_spectra": 0.5
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "timsbench": {
+          "n": 17,
+          "baseline_mrr25": 1.0,
+          "arm_mrr25": {
+            "arm0_cached_t07_up16_direct": 1.0,
+            "arm1_replay_up16_read_spectra": 1.0,
+            "arm2_replay_up3_cube_read_spectra": 1.0
+          },
+          "paired": {
+            "arm2_vs_arm0_total_mismatch": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_baseline_true_same_input_gain": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm0_vs_baseline_cached_reported_gain": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm1_vs_arm0_adduct_filter_at_up16": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm1_scan_count_up3_vs_up16": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "changed_molecules_arm2_vs_arm0_t33": {
+    "noref": {
+      "enveda_natural_products": [],
+      "timsbench_plant_standards": []
+    },
+    "twins": {
+      "enveda_natural_products": [],
+      "timsbench_plant_standards": []
+    }
+  },
+  "readonly_t08_weight_sensitivity_curve": [
+    {
+      "w_base": 0.015,
+      "w_pub": 0.015,
+      "h1_frac": 0.25,
+      "modes": {
+        "noref": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "twins": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "w_base": 0.02,
+      "w_pub": 0.02,
+      "h1_frac": 0.25,
+      "modes": {
+        "noref": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "twins": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "w_base": 0.02,
+      "w_pub": 0.05,
+      "h1_frac": 0.25,
+      "modes": {
+        "noref": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.85884,
+              "mean_b": 0.859039,
+              "diff": -0.000198,
+              "ci95": [
+                -0.000595,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 1,
+              "ties": 167,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.85884,
+              "mean_b": 0.859039,
+              "diff": -0.000198,
+              "ci95": [
+                -0.000595,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 1,
+              "ties": 167,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "twins": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.934276,
+              "mean_b": 0.934474,
+              "diff": -0.000198,
+              "ci95": [
+                -0.000595,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 1,
+              "ties": 167,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.934276,
+              "mean_b": 0.934474,
+              "diff": -0.000198,
+              "ci95": [
+                -0.000595,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 1,
+              "ties": 167,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "w_base": 0.02,
+      "w_pub": 0.1,
+      "h1_frac": 0.25,
+      "modes": {
+        "noref": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.859039,
+              "mean_b": 0.859039,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "twins": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "w_base": 0.02,
+      "w_pub": 0.2,
+      "h1_frac": 0.25,
+      "modes": {
+        "noref": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.85905,
+              "mean_b": 0.859039,
+              "diff": 1.2e-05,
+              "ci95": [
+                0.0,
+                3.5e-05
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.85905,
+              "mean_b": 0.859039,
+              "diff": 1.2e-05,
+              "ci95": [
+                0.0,
+                3.5e-05
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.85905,
+              "mean_b": 0.85905,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 131,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "twins": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.934474,
+              "mean_b": 0.934474,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 153,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 0.5,
+              "mean_b": 0.5,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 0,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "w_base": 0.02,
+      "w_pub": 0.35,
+      "h1_frac": 0.25,
+      "modes": {
+        "noref": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.859039,
+              "diff": 0.002988,
+              "ci95": [
+                0.0,
+                0.008952
+              ],
+              "wins": 2,
+              "losses": 0,
+              "ties": 166,
+              "top1_a": 132,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.859039,
+              "diff": 0.002988,
+              "ci95": [
+                0.0,
+                0.008952
+              ],
+              "wins": 2,
+              "losses": 0,
+              "ties": 166,
+              "top1_a": 132,
+              "top1_b": 131,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.862027,
+              "mean_b": 0.862027,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 132,
+              "top1_b": 132,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 0.911765,
+              "mean_b": 0.911765,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 14,
+              "top1_b": 14,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        },
+        "twins": {
+          "enveda_0_4": {
+            "arm0_vs_base": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.934474,
+              "diff": 0.002976,
+              "ci95": [
+                0.0,
+                0.008929
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 154,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_base": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.934474,
+              "diff": 0.002976,
+              "ci95": [
+                0.0,
+                0.008929
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 167,
+              "top1_a": 154,
+              "top1_b": 153,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            },
+            "arm2_vs_arm0": {
+              "n": 168,
+              "mean_a": 0.93745,
+              "mean_b": 0.93745,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 168,
+              "top1_a": 154,
+              "top1_b": 154,
+              "hit25_a": 0.97619,
+              "hit25_b": 0.97619
+            }
+          },
+          "enveda_pubchem_only": {
+            "arm0_vs_base": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 0.5,
+              "diff": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ],
+              "wins": 1,
+              "losses": 0,
+              "ties": 0,
+              "top1_a": 1,
+              "top1_b": 0,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 1,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 1,
+              "top1_a": 1,
+              "top1_b": 1,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          },
+          "timsbench": {
+            "arm0_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_base": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            },
+            "arm2_vs_arm0": {
+              "n": 17,
+              "mean_a": 1.0,
+              "mean_b": 1.0,
+              "diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 0,
+              "ties": 17,
+              "top1_a": 17,
+              "top1_b": 17,
+              "hit25_a": 1.0,
+              "hit25_b": 1.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

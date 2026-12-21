@@ -1,0 +1,160 @@
+{
+  "schema_version": "w18c_dreams_v2_index_build/v1",
+  "device": "NVIDIA L4",
+  "torch_version": "2.14.1+cu130",
+  "zero_svd": true,
+  "index_file": {
+    "name": "dreams_ana_v2_index_694k.npz",
+    "bytes": 1062767205,
+    "mb": 1013.53,
+    "md5": "e0a7ff4ecd08981e213aa63b5fa84a76",
+    "sha256": "75642ecbfb9ea23322dedafd17dabef759db0bbf7b7c364880599bb4c9e334a7",
+    "write_seconds": 10.7,
+    "load_seconds": 1.68,
+    "pool_shapes": {
+      "real_pos": {
+        "emb": [
+          321517,
+          1024
+        ],
+        "scale": [
+          321517
+        ],
+        "smiles": [
+          321517
+        ]
+      },
+      "pool_b_pos": {
+        "emb": [
+          8652,
+          1024
+        ],
+        "scale": [
+          8652
+        ],
+        "smiles": [
+          8652
+        ]
+      },
+      "coc_pos": {
+        "emb": [
+          419221,
+          1024
+        ],
+        "scale": [
+          419221
+        ],
+        "smiles": [
+          419221
+        ]
+      },
+      "real_neg": {
+        "emb": [
+          75657,
+          500
+        ],
+        "scale": [
+          75657
+        ],
+        "smiles": [
+          75657
+        ]
+      },
+      "pool_b_neg": {
+        "emb": [
+          173,
+          500
+        ],
+        "scale": [
+          173
+        ],
+        "smiles": [
+          173
+        ]
+      },
+      "coc_neg": {
+        "emb": [
+          419221,
+          500
+        ],
+        "scale": [
+          419221
+        ],
+        "smiles": [
+          419221
+        ]
+      }
+    },
+    "pool_counts": {
+      "real_pos": 321517,
+      "pool_b_pos": 8652,
+      "coc_pos": 419221,
+      "real_neg": 75657,
+      "pool_b_neg": 173,
+      "coc_neg": 419221,
+      "total_pos_spectra": 749390,
+      "total_neg_spectra": 495051,
+      "unique_keys_indexed": 684208,
+      "unique_ik14_indexed": 684189,
+      "unique_keys_pool_abc_full": 694185
+    }
+  },
+  "config_file": {
+    "name": "dreams_ana_v2_config.json",
+    "bytes": 775,
+    "sha256": "33282375ae7866579ec279a4741a6dd6a393cb415e5330fc1812464ca09c827c"
+  },
+  "checkpoints": {
+    "embedding_model.ckpt": {
+      "source_raw_sha256": "630ba2e5fd0d2ac288fe32772ed73f9bc7d0f4c45759490cc856a96087dd12f4",
+      "clean_bytes": 386417757,
+      "clean_sha256": "2689587d88a1f19a068316ecf90180ceba691f3b71c9fd6b5e01e6f6bdccdab6",
+      "load_info": {
+        "loaded_keys": 67,
+        "dropped_keys": [
+          "backbone.ff_out.ff.0.bias",
+          "backbone.ff_out.ff.0.weight",
+          "backbone.ro_out.weight"
+        ]
+      }
+    },
+    "ms2deepscore_v4.pt": {
+      "url": "cached",
+      "bytes": 416126840,
+      "md5": "2150e186969862e276287b2b958b9273",
+      "sha256": "d62426d95a0d167f638643a90ea09ccb6d7f4340be7588bc8e65a052f46cd6f0"
+    },
+    "ms2ds_v4_settings.json": {
+      "url": "cached",
+      "bytes": 2836,
+      "md5": "518d5479e50ac9f7bc91b7baa7b49136",
+      "sha256": "f760fad9f72dcb75ae35fad2797ab2a4b3c556cbcb0dcfc1d157799b13082d65"
+    }
+  },
+  "parity": {
+    "dreams_fp32_vs_bf16_mean_cos": 0.9999762773513794,
+    "dreams_fp32_vs_bf16_min_cos": 0.9999566078186035,
+    "dreams_bf16_all_finite": true,
+    "dreams_fp32_vs_fp16_mean_cos": 0.9999995827674866,
+    "dreams_fp32_vs_fp16_min_cos": 0.9999994039535522,
+    "dreams_fp16_all_finite": true,
+    "dreams_exp1_space_mean_cos": 1.0000011920928955,
+    "dreams_exp1_space_min_cos": 0.9999740123748779,
+    "pool_c_pos_int8_cos_rmse": 0.00034523263457231224,
+    "pool_c_neg_int8_cos_rmse": 0.0002202432369813323
+  },
+  "offline_scales_validated": {
+    "component_stds": {
+      "real_pos": 0.04731659886311108,
+      "coc_pos": 0.0329293735658598,
+      "real_neg": 0.21350086075453237,
+      "coc_neg": 0.03654359936670933
+    },
+    "pos_pair_std": 0.9378329630597309,
+    "neg_pair_std": 0.9221689533671524,
+    "final_std": 0.9937243569884352
+  },
+  "dreams_embed_seconds": 406.7,
+  "ms2ds_embed_seconds": 13.5,
+  "phase1_total_seconds": 443.8
+}

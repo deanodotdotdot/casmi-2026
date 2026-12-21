@@ -1,0 +1,477 @@
+{
+  "casmi_files_read": 0,
+  "compute_units": 0.0,
+  "configs": {
+    "lite": {
+      "bucket_sizes": {
+        "real_e180": 179512,
+        "real_other": 74819,
+        "sim": 420247,
+        "t25": 79829
+      },
+      "check_run": {
+        "argv": [
+          "<worktree>/pipeline/subformula_ranker/train_multiview.py",
+          "--pack-dir",
+          "<INPUTS>/w13_unified_timstof_pack",
+          "--simulable-mask",
+          "<worktree>/build/w15_ma1a_lite/simulable_mask.npy",
+          "--banned-ik14-file",
+          "<worktree>/build/w15_ma1a_lite/banned_ik14.txt",
+          "--warm-start-ckpt",
+          "<INPUTS>/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+          "--out-dir",
+          "<worktree>/build/w15_ma1a_lite/data_check_lite",
+          "--grad-checkpointing",
+          "--total-steps",
+          "2400",
+          "--cu-hard-cap",
+          "12.0",
+          "--gpu-name",
+          "L4",
+          "--g",
+          "16",
+          "--grad-accum",
+          "8",
+          "--memory-bank-size",
+          "256",
+          "--num-workers",
+          "6",
+          "--k-ramp-step",
+          "1200",
+          "--ckpt-every",
+          "500",
+          "--val-every",
+          "500",
+          "--max-wall-seconds",
+          "13800",
+          "--t25-pack-dir",
+          "<INPUTS>/w14_t25_iceberg_alkali_pack",
+          "--check-data-only",
+          "--device",
+          "cpu",
+          "--num-workers",
+          "0"
+        ],
+        "children_maxrss_gb": 5.67,
+        "wall_s": 43.9
+      },
+      "config": {
+        "expected_n_excluded": 1311,
+        "g": 16,
+        "k_final": 8,
+        "k_initial": 4,
+        "probe": false,
+        "probe_top_n": 0,
+        "real_only": false,
+        "seed": 20261206,
+        "t25": true,
+        "val_size": 256
+      },
+      "dataset_stats": {
+        "casmi_files_read": 0,
+        "n_excluded_ma0b": 1311,
+        "n_mols_allowed": 1703769,
+        "n_mols_total": 1705248,
+        "n_real_rows": 1500794,
+        "n_sim_rows": 1038848,
+        "n_t25_na_rows": 79838,
+        "n_templates": 50000,
+        "n_val_mols": 256,
+        "real_only": false,
+        "t25_dropped_not_allowed": 162,
+        "t25_k_and_dehydrated_rows_loaded": 0,
+        "t25_na_pg02_rate_x100": 46,
+        "t25_na_rows_kept": 79838,
+        "t25_na_rows_raw": 80000
+      },
+      "dry_run": {
+        "checkpoint_sync_interval_seconds": 1800,
+        "cumulative_cu_check": {
+          "hard_cap_cu": 12.0,
+          "prior_cu": 0.0,
+          "projected_cumulative_cu": 11.997,
+          "segment_worst_cu": 10.92,
+          "startup_buffer_cu": 1.077
+        },
+        "download_files": [
+          "last.pt",
+          "last_ema.pt",
+          "resume_state.pt",
+          "last.record.json",
+          "last_ema.record.json",
+          "train_summary.json",
+          "data_check.json"
+        ],
+        "gpus": [
+          "L4"
+        ],
+        "kaggle_pull_tried": false,
+        "remote_cmd": "python3 -I /content/code/pipeline/subformula_ranker/train_multiview.py --pack-dir /content/pack/w13 --simulable-mask /content/pack/simulable_mask.npy --banned-ik14-file /content/pack/banned_ik14.txt --warm-start-ckpt /content/warm/w13c1_subformula_v2_last.pt --out-dir /content/out --grad-checkpointing --total-steps 2400 --cu-hard-cap 12.0 --gpu-name L4 --g 16 --grad-accum 8 --memory-bank-size 256 --num-workers 6 --k-ramp-step 1200 --ckpt-every 500 --val-every 500 --max-wall-seconds 13800 --t25-pack-dir /content/pack/t25",
+        "segment_budget": {
+          "cu_hard_cap": 12.0,
+          "poll_grace_seconds": 180,
+          "prior_cu": 0.0,
+          "seconds_left": 15821.5,
+          "startup_buffer_cu": 1.077,
+          "startup_deadline_seconds": 1121,
+          "teardown_seconds": 120,
+          "timeout_seconds": 14400
+        },
+        "segment_timeout_seconds": 14400,
+        "session": "w15-ma1a-lite",
+        "static_pack_datasets": [
+          "deanodotdotdot/mass-spec-w13-unified-timstof-pack",
+          "deanodotdotdot/mass-spec-w14-t25-iceberg-alkali-pack"
+        ],
+        "timeout_seconds": 14400
+      },
+      "first_batch": {
+        "max_views": 4,
+        "n_candidates": 68,
+        "n_groups": 16,
+        "n_views": 32
+      },
+      "fractions": {
+        "real_e180": 0.25,
+        "real_other": 0.25,
+        "sim": 0.4,
+        "t25": 0.1
+      },
+      "gate_require_data_check": "PASS",
+      "probe_pool": {},
+      "validation": {
+        "evaluate_val_first_batch": {
+          "val_fp_softT_pooled": 0.394,
+          "val_n_mols": 16,
+          "val_sf_mrr_pooled": 0.96875,
+          "val_sf_mrr_uniform": 0.96875,
+          "val_sf_mrr_view": 0.93673
+        },
+        "n_val_batches": 16,
+        "n_val_groups": 256,
+        "n_val_mols": 256,
+        "val_size": 256
+      }
+    },
+    "lite_realonly": {
+      "bucket_sizes": {
+        "real_e180": 179512,
+        "real_other": 74819,
+        "sim": 0,
+        "t25": 0
+      },
+      "check_run": {
+        "argv": [
+          "<worktree>/pipeline/subformula_ranker/train_multiview.py",
+          "--pack-dir",
+          "<INPUTS>/w13_unified_timstof_pack",
+          "--simulable-mask",
+          "<worktree>/build/w15_ma1a_lite/simulable_mask.npy",
+          "--banned-ik14-file",
+          "<worktree>/build/w15_ma1a_lite/banned_ik14.txt",
+          "--warm-start-ckpt",
+          "<INPUTS>/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+          "--out-dir",
+          "<worktree>/build/w15_ma1a_lite/data_check_lite_realonly",
+          "--grad-checkpointing",
+          "--total-steps",
+          "2400",
+          "--cu-hard-cap",
+          "12.0",
+          "--gpu-name",
+          "L4",
+          "--g",
+          "16",
+          "--grad-accum",
+          "8",
+          "--memory-bank-size",
+          "256",
+          "--num-workers",
+          "6",
+          "--k-ramp-step",
+          "1200",
+          "--ckpt-every",
+          "500",
+          "--val-every",
+          "500",
+          "--max-wall-seconds",
+          "13800",
+          "--real-only",
+          "--check-data-only",
+          "--device",
+          "cpu",
+          "--num-workers",
+          "0"
+        ],
+        "children_maxrss_gb": 5.67,
+        "wall_s": 35.3
+      },
+      "config": {
+        "expected_n_excluded": 1311,
+        "g": 16,
+        "k_final": 8,
+        "k_initial": 4,
+        "probe": false,
+        "probe_top_n": 0,
+        "real_only": true,
+        "seed": 20261206,
+        "t25": false,
+        "val_size": 256
+      },
+      "dataset_stats": {
+        "casmi_files_read": 0,
+        "n_excluded_ma0b": 1311,
+        "n_mols_allowed": 1703769,
+        "n_mols_total": 1705248,
+        "n_real_rows": 1500794,
+        "n_sim_rows": 0,
+        "n_t25_na_rows": 0,
+        "n_templates": 50000,
+        "n_val_mols": 256,
+        "real_only": true
+      },
+      "dry_run": {
+        "checkpoint_sync_interval_seconds": 1800,
+        "cumulative_cu_check": {
+          "hard_cap_cu": 12.0,
+          "prior_cu": 0.0,
+          "projected_cumulative_cu": 11.997,
+          "segment_worst_cu": 10.92,
+          "startup_buffer_cu": 1.077
+        },
+        "download_files": [
+          "last.pt",
+          "last_ema.pt",
+          "resume_state.pt",
+          "last.record.json",
+          "last_ema.record.json",
+          "train_summary.json",
+          "data_check.json"
+        ],
+        "gpus": [
+          "L4"
+        ],
+        "kaggle_pull_tried": false,
+        "remote_cmd": "python3 -I /content/code/pipeline/subformula_ranker/train_multiview.py --pack-dir /content/pack/w13 --simulable-mask /content/pack/simulable_mask.npy --banned-ik14-file /content/pack/banned_ik14.txt --warm-start-ckpt /content/warm/w13c1_subformula_v2_last.pt --out-dir /content/out --grad-checkpointing --total-steps 2400 --cu-hard-cap 12.0 --gpu-name L4 --g 16 --grad-accum 8 --memory-bank-size 256 --num-workers 6 --k-ramp-step 1200 --ckpt-every 500 --val-every 500 --max-wall-seconds 13800 --real-only",
+        "segment_budget": {
+          "cu_hard_cap": 12.0,
+          "poll_grace_seconds": 180,
+          "prior_cu": 0.0,
+          "seconds_left": 15821.5,
+          "startup_buffer_cu": 1.077,
+          "startup_deadline_seconds": 1121,
+          "teardown_seconds": 120,
+          "timeout_seconds": 14400
+        },
+        "segment_timeout_seconds": 14400,
+        "session": "w15-ma1a-lite-realonly",
+        "static_pack_datasets": [
+          "deanodotdotdot/mass-spec-w13-unified-timstof-pack"
+        ],
+        "timeout_seconds": 14400
+      },
+      "first_batch": {
+        "max_views": 4,
+        "n_candidates": 76,
+        "n_groups": 16,
+        "n_views": 38
+      },
+      "fractions": {
+        "real_e180": 0.5,
+        "real_other": 0.5,
+        "sim": 0.0,
+        "t25": 0.0
+      },
+      "gate_require_data_check": "PASS",
+      "probe_pool": {},
+      "validation": {
+        "evaluate_val_first_batch": {
+          "val_fp_softT_pooled": 0.394,
+          "val_n_mols": 16,
+          "val_sf_mrr_pooled": 0.96875,
+          "val_sf_mrr_uniform": 0.96875,
+          "val_sf_mrr_view": 0.93673
+        },
+        "n_val_batches": 16,
+        "n_val_groups": 256,
+        "n_val_mols": 256,
+        "val_size": 256
+      }
+    },
+    "probe": {
+      "bucket_sizes": {
+        "real_e180": 0,
+        "real_other": 256,
+        "sim": 0,
+        "t25": 0
+      },
+      "check_run": {
+        "argv": [
+          "<worktree>/pipeline/subformula_ranker/train_multiview.py",
+          "--pack-dir",
+          "<INPUTS>/w13_unified_timstof_pack",
+          "--simulable-mask",
+          "<worktree>/build/w15_ma1a_lite/simulable_mask.npy",
+          "--banned-ik14-file",
+          "<worktree>/build/w15_ma1a_lite/banned_ik14.txt",
+          "--warm-start-ckpt",
+          "<INPUTS>/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+          "--out-dir",
+          "<worktree>/build/w15_ma1a_lite/data_check_probe",
+          "--grad-checkpointing",
+          "--total-steps",
+          "25",
+          "--cu-hard-cap",
+          "1.0",
+          "--gpu-name",
+          "L4",
+          "--g",
+          "16",
+          "--grad-accum",
+          "8",
+          "--memory-bank-size",
+          "256",
+          "--num-workers",
+          "6",
+          "--probe",
+          "--k-ramp-step",
+          "0",
+          "--probe-top-n",
+          "256",
+          "--vram-limit-gb",
+          "20",
+          "--val-size",
+          "0",
+          "--log-every",
+          "5",
+          "--cu-check-step",
+          "20",
+          "--cu-ramp-check-offset",
+          "20",
+          "--max-wall-seconds",
+          "840",
+          "--t25-pack-dir",
+          "<INPUTS>/w14_t25_iceberg_alkali_pack",
+          "--check-data-only",
+          "--device",
+          "cpu",
+          "--num-workers",
+          "0"
+        ],
+        "children_maxrss_gb": 5.67,
+        "wall_s": 37.2
+      },
+      "config": {
+        "expected_n_excluded": 1311,
+        "g": 16,
+        "k_final": 8,
+        "k_initial": 8,
+        "probe": true,
+        "probe_top_n": 256,
+        "real_only": false,
+        "seed": 20261206,
+        "t25": true,
+        "val_size": 0
+      },
+      "dataset_stats": {
+        "casmi_files_read": 0,
+        "n_excluded_ma0b": 1311,
+        "n_mols_allowed": 1703769,
+        "n_mols_total": 1705248,
+        "n_real_rows": 1500794,
+        "n_sim_rows": 1038848,
+        "n_t25_na_rows": 79838,
+        "n_templates": 50000,
+        "n_val_mols": 0,
+        "real_only": false,
+        "t25_dropped_not_allowed": 162,
+        "t25_k_and_dehydrated_rows_loaded": 0,
+        "t25_na_pg02_rate_x100": 46,
+        "t25_na_rows_kept": 79838,
+        "t25_na_rows_raw": 80000
+      },
+      "dry_run": {
+        "checkpoint_sync_interval_seconds": 1800,
+        "cumulative_cu_check": {
+          "hard_cap_cu": 1.5,
+          "prior_cu": 0.0,
+          "projected_cumulative_cu": 1.497,
+          "segment_worst_cu": 0.455,
+          "startup_buffer_cu": 1.042
+        },
+        "download_files": [
+          "train_summary.json",
+          "probe_report.json",
+          "data_check.json"
+        ],
+        "gpus": [
+          "L4"
+        ],
+        "kaggle_pull_tried": false,
+        "remote_cmd": "python3 -I /content/code/pipeline/subformula_ranker/train_multiview.py --pack-dir /content/pack/w13 --simulable-mask /content/pack/simulable_mask.npy --banned-ik14-file /content/pack/banned_ik14.txt --warm-start-ckpt /content/warm/w13c1_subformula_v2_last.pt --out-dir /content/out --grad-checkpointing --total-steps 25 --cu-hard-cap 1.5 --gpu-name L4 --g 16 --grad-accum 8 --memory-bank-size 256 --num-workers 6 --probe --k-ramp-step 0 --probe-top-n 256 --vram-limit-gb 20 --val-size 0 --log-every 5 --cu-check-step 20 --cu-ramp-check-offset 20 --max-wall-seconds 540 --t25-pack-dir /content/pack/t25",
+        "segment_budget": {
+          "cu_hard_cap": 1.5,
+          "poll_grace_seconds": 180,
+          "prior_cu": 0.0,
+          "seconds_left": 1975.4,
+          "startup_buffer_cu": 1.042,
+          "startup_deadline_seconds": 1075,
+          "teardown_seconds": 120,
+          "timeout_seconds": 600
+        },
+        "segment_timeout_seconds": 600,
+        "session": "w15-ma1a-probe",
+        "static_pack_datasets": [
+          "deanodotdotdot/mass-spec-w13-unified-timstof-pack",
+          "deanodotdotdot/mass-spec-w14-t25-iceberg-alkali-pack"
+        ],
+        "timeout_seconds": 600
+      },
+      "first_batch": {
+        "max_views": 4,
+        "n_candidates": 108,
+        "n_groups": 16,
+        "n_views": 64
+      },
+      "fractions": {
+        "real_e180": 0.0,
+        "real_other": 1.0,
+        "sim": 0.0,
+        "t25": 0.0
+      },
+      "gate_require_data_check": "PASS",
+      "probe_pool": {
+        "fractions": {
+          "real_e180": 0.0,
+          "real_other": 1.0,
+          "sim": 0.0,
+          "t25": 0.0
+        },
+        "heavy_atoms_max": 100,
+        "heavy_atoms_median": 79.5,
+        "heavy_atoms_min": 70,
+        "per_source": {
+          "real_e180": 0,
+          "real_other": 256,
+          "sim": 0,
+          "t25": 0
+        },
+        "pool_size": 256,
+        "views_required": 4
+      },
+      "validation": {
+        "evaluate_val_first_batch": {},
+        "n_val_batches": 0,
+        "n_val_groups": 0,
+        "n_val_mols": 0,
+        "val_size": 0
+      }
+    }
+  },
+  "inputs_sha256": {
+    "banned_ik14_file": "201038ce81e385a2aeefcf75b9af2eabc2a53f816c84df06cbeb85feab4fd809",
+    "simulable_mask": "7340fd4320e5fee05935868d3afaa1b5b92f179bf4e0a293ce1787fb9ba3604f"
+  },
+  "schema_version": "w15_ma1a_real_pack_check/v1"
+}

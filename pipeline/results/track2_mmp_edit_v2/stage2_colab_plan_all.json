@@ -1,0 +1,136 @@
+{
+  "chunk_mb": 24,
+  "config_path": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_scores_all/colab/sessions_mmp-v2-all.json",
+  "cu_budget": {
+    "approx_cu_per_hr": {
+      "L4": 2.33,
+      "T4": 1.2
+    },
+    "candidate_gpus": [
+      "L4",
+      "T4"
+    ],
+    "max_cu_budget": 2.2,
+    "timeout_hours": 0.917,
+    "timeout_seconds": 3300,
+    "within_budget": true,
+    "worst_case_cu": 2.136,
+    "worst_case_cu_by_gpu": {
+      "L4": 2.136,
+      "T4": 1.1
+    }
+  },
+  "fallback_gpu": "T4",
+  "gpu": "L4",
+  "max_active_sessions": 2,
+  "min_cu_balance_guard": 1000.0,
+  "mode": "plan",
+  "n_molecules": 3286,
+  "n_rows": 29159,
+  "n_unique_smiles": 27500,
+  "profile": "wave_d_s4_t1a",
+  "remote_cmd": "PYTHONPATH=/content/batch_score/code timeout -k 30 3300 python3 -u /content/batch_score/code/pipeline/isomer_rank/colab_batch_score.py --mode local --candidates /content/batch_score/inputs/candidates.parquet --spectra /content/batch_score/inputs/spectra.parquet --out /content/batch_score/out --profile wave_d_s4_t1a --scorers ens4,glacier_v2,flare_v1,flare_v2,iceberg --device cuda --no-local-stores --flare-mol-batch-size 256 --ranker-ckpts /content/batch_score/checkpoints/ens4_0/ranker_v2_v2_A_best_ema.pt,/content/batch_score/checkpoints/ens4_1/ranker_v2_v2_B_best_ema.pt,/content/batch_score/checkpoints/ens4_2/sim67.pt,/content/batch_score/checkpoints/ens4_3/final30B.pt --glacier-pos-ckpt /content/batch_score/checkpoints/glacier_v2_pos/s3_arm3_v2.pt --glacier-neg-ckpt /content/batch_score/checkpoints/glacier_v2_neg/s3_neg_v2.pt --flare-v1-ckpt /content/batch_score/checkpoints/flare_v1/flare_v1_last.pt --flare-v2-ckpt /content/batch_score/checkpoints/flare_v2/flare_v2_ema.pt --iceberg-ckpt /content/batch_score/checkpoints/iceberg/iceberg_timstof_inten_best.pt",
+  "schema_version": "colab_batch_score/v1",
+  "scorers": [
+    "ens4",
+    "glacier_v2",
+    "flare_v1",
+    "flare_v2",
+    "iceberg"
+  ],
+  "session": "mmp-v2-all",
+  "stall_timeout_seconds": 600,
+  "total_upload_mb": 2551.62,
+  "transfer_workers": 4,
+  "upload_files": [
+    {
+      "bytes": 725296,
+      "chunks": 1,
+      "label": "candidates.parquet",
+      "mb": 0.69,
+      "path": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/candidates.parquet",
+      "remote_path": "/content/batch_score/inputs/candidates.parquet"
+    },
+    {
+      "bytes": 7824040,
+      "chunks": 1,
+      "label": "spectra.parquet",
+      "mb": 7.46,
+      "path": "/home/dean/mass-spec-exp-w5-mmp-edit-v2/build/track2_mmp_edit_v2/stage2_merged_all/spectra.parquet",
+      "remote_path": "/content/batch_score/inputs/spectra.parquet"
+    },
+    {
+      "bytes": 424558613,
+      "chunks": 17,
+      "label": "ckpt:ens4_0",
+      "mb": 404.89,
+      "path": "/home/dean/mass-spec/build/isomer_rank/ranker/ranker_v2_v2_A_best_ema.pt",
+      "remote_path": "/content/batch_score/checkpoints/ens4_0/ranker_v2_v2_A_best_ema.pt"
+    },
+    {
+      "bytes": 424558613,
+      "chunks": 17,
+      "label": "ckpt:ens4_1",
+      "mb": 404.89,
+      "path": "/home/dean/mass-spec/build/isomer_rank/ranker/ranker_v2_v2_B_best_ema.pt",
+      "remote_path": "/content/batch_score/checkpoints/ens4_1/ranker_v2_v2_B_best_ema.pt"
+    },
+    {
+      "bytes": 424531291,
+      "chunks": 17,
+      "label": "ckpt:ens4_2",
+      "mb": 404.86,
+      "path": "/home/dean/mass-spec/build/isomer_rank/ranker/sim67.pt",
+      "remote_path": "/content/batch_score/checkpoints/ens4_2/sim67.pt"
+    },
+    {
+      "bytes": 424531099,
+      "chunks": 17,
+      "label": "ckpt:ens4_3",
+      "mb": 404.86,
+      "path": "/home/dean/mass-spec/build/isomer_rank/ranker/final30B.pt",
+      "remote_path": "/content/batch_score/checkpoints/ens4_3/final30B.pt"
+    },
+    {
+      "bytes": 70359128,
+      "chunks": 3,
+      "label": "ckpt:glacier_v2_pos",
+      "mb": 67.1,
+      "path": "/home/dean/mass-spec/build/glacier/s3_arm3_v2.pt",
+      "remote_path": "/content/batch_score/checkpoints/glacier_v2_pos/s3_arm3_v2.pt"
+    },
+    {
+      "bytes": 70382389,
+      "chunks": 3,
+      "label": "ckpt:glacier_v2_neg",
+      "mb": 67.12,
+      "path": "/home/dean/mass-spec/build/glacier/s3_neg_v2.pt",
+      "remote_path": "/content/batch_score/checkpoints/glacier_v2_neg/s3_neg_v2.pt"
+    },
+    {
+      "bytes": 399870361,
+      "chunks": 16,
+      "label": "ckpt:flare_v1",
+      "mb": 381.35,
+      "path": "/home/dean/mass-spec/build/flare/flare_v1_last.pt",
+      "remote_path": "/content/batch_score/checkpoints/flare_v1/flare_v1_last.pt"
+    },
+    {
+      "bytes": 399870973,
+      "chunks": 16,
+      "label": "ckpt:flare_v2",
+      "mb": 381.35,
+      "path": "/home/dean/mass-spec/build/flare/flare_v2_ema.pt",
+      "remote_path": "/content/batch_score/checkpoints/flare_v2/flare_v2_ema.pt"
+    },
+    {
+      "bytes": 28359250,
+      "chunks": 2,
+      "label": "ckpt:iceberg",
+      "mb": 27.05,
+      "path": "/home/dean/mass-spec/build/iceberg/iceberg_timstof_inten_best.pt",
+      "remote_path": "/content/batch_score/checkpoints/iceberg/iceberg_timstof_inten_best.pt"
+    }
+  ],
+  "zero_cu_dry_run": true
+}

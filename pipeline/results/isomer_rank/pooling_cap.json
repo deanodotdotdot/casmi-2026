@@ -1,0 +1,1130 @@
+{
+ "what": "the cap on the ranker's pooled cosine (pipeline/results/isomer_rank/scripts/pooling_cap.py)",
+ "date": "2026-11-14",
+ "git_commit": "8d703e932826e1348483197e9a3030a8b0b2c09f-dirty",
+ "criterion": "> The cap is used in every set of weights built or fitted from now on when both of these hold. The reading is board-like MRR@25 (the library rule, the query's own twins hidden), on molecules the ranker never saw, paired by molecule, with a 95 % interval from 2,000 bootstrap resamples (seed 0). The comparison is `ranker-glacier` with the cap against `ranker-glacier` as shipped. Every weight is held. Nothing is fitted.\n>\n> (a) Over the never-seen molecules of Enveda natural products, TIMS Bench plant standards and Public natural products together, the difference is above zero.\n> (b) On Enveda natural products and on Public natural products, each alone, the lower end of the interval is above \u22120.02.\n>\n> If (a) or (b) fails, the pooling stays as scored, and the result is reported.\n>\n> If both hold, the cap is read once on CASMI 2022 transfer and CASMI 2017: `ranker-glacier` with the cap against `ranker-glacier` as shipped, paired, on every molecule and on the key row. This read chooses nothing. If the key row's lower end is below \u22120.02, the cap is not used in a set proposed for submission until the user decides.",
+ "reading": "board-like MRR@25: the library rule with the query's own twins hidden, the place of the first accepted answer among the 100 kept, its reciprocal up to 25, 0 for an answer not reachable; paired by molecule, 2,000 bootstrap resamples (seed 0)",
+ "tree": "build/compare/new",
+ "out": "build/cap",
+ "development": {
+  "enveda_natural_products": {
+   "molecules": {
+    "every": 168,
+    "never_seen": 168,
+    "key_like": 0,
+    "touched": 14,
+    "touched_never_seen": 14,
+    "touched_never_seen_sodium_potassium": 0,
+    "touched_never_seen_other_weak": 14
+   },
+   "touched": {
+    "every molecule (folds 0 to 4)": {
+     "molecules": 168,
+     "touched": 14,
+     "only [M+Na]+ or [M+K]+": 0,
+     "only other weak adducts": 14,
+     "full_strength_without_weight_1": 4
+    },
+    "the ranker never saw (folds 0 to 4)": {
+     "molecules": 168,
+     "touched": 14,
+     "only [M+Na]+ or [M+K]+": 0,
+     "only other weak adducts": 14,
+     "full_strength_without_weight_1": 4
+    }
+   },
+   "ranker-glacier": {
+    "every": {
+     "n": 168,
+     "base": 0.8206,
+     "new": 0.8207,
+     "difference": 0.0001,
+     "interval": [
+      0.0,
+      0.0002
+     ],
+     "higher": 2,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 168,
+     "base": 0.8206,
+     "new": 0.8207,
+     "difference": 0.0001,
+     "interval": [
+      0.0,
+      0.0002
+     ],
+     "higher": 2,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    },
+    "touched": {
+     "n": 14,
+     "base": 0.6176,
+     "new": 0.6184,
+     "difference": 0.0008,
+     "interval": [
+      0.0,
+      0.0022
+     ],
+     "higher": 2,
+     "lower": 0
+    },
+    "touched_never_seen": {
+     "n": 14,
+     "base": 0.6176,
+     "new": 0.6184,
+     "difference": 0.0008,
+     "interval": [
+      0.0,
+      0.0022
+     ],
+     "higher": 2,
+     "lower": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 14,
+     "base": 0.6176,
+     "new": 0.6184,
+     "difference": 0.0008,
+     "interval": [
+      0.0,
+      0.0022
+     ],
+     "higher": 2,
+     "lower": 0
+    }
+   },
+   "ranker": {
+    "every": {
+     "n": 168,
+     "base": 0.8048,
+     "new": 0.8048,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 168,
+     "base": 0.8048,
+     "new": 0.8048,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    },
+    "touched": {
+     "n": 14,
+     "base": 0.625,
+     "new": 0.625,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched_never_seen": {
+     "n": 14,
+     "base": 0.625,
+     "new": 0.625,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 14,
+     "base": 0.625,
+     "new": 0.625,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    }
+   },
+   "ranker-fragments-analogues": {
+    "every": {
+     "n": 168,
+     "base": 0.8243,
+     "new": 0.8245,
+     "difference": 0.0001,
+     "interval": [
+      0.0,
+      0.0004
+     ],
+     "higher": 1,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 168,
+     "base": 0.8243,
+     "new": 0.8245,
+     "difference": 0.0001,
+     "interval": [
+      0.0,
+      0.0004
+     ],
+     "higher": 1,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    },
+    "touched": {
+     "n": 14,
+     "base": 0.665,
+     "new": 0.6667,
+     "difference": 0.0017,
+     "interval": [
+      0.0,
+      0.0051
+     ],
+     "higher": 1,
+     "lower": 0
+    },
+    "touched_never_seen": {
+     "n": 14,
+     "base": 0.665,
+     "new": 0.6667,
+     "difference": 0.0017,
+     "interval": [
+      0.0,
+      0.0051
+     ],
+     "higher": 1,
+     "lower": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 14,
+     "base": 0.665,
+     "new": 0.6667,
+     "difference": 0.0017,
+     "interval": [
+      0.0,
+      0.0051
+     ],
+     "higher": 1,
+     "lower": 0
+    }
+   },
+   "first_guess": {
+    "ranker-glacier": {
+     "molecules": 171,
+     "first_guess_changed": 1,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 1
+    },
+    "ranker": {
+     "molecules": 171,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "ranker-fragments-analogues": {
+     "molecules": 171,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "molecules": {
+    "every": 17,
+    "never_seen": 17,
+    "key_like": 0,
+    "touched": 0,
+    "touched_never_seen": 0,
+    "touched_never_seen_sodium_potassium": 0,
+    "touched_never_seen_other_weak": 0
+   },
+   "touched": {
+    "every molecule (folds 0 to 4)": {
+     "molecules": 17,
+     "touched": 0,
+     "only [M+Na]+ or [M+K]+": 0,
+     "only other weak adducts": 0,
+     "full_strength_without_weight_1": 0
+    },
+    "the ranker never saw (folds 0 to 4)": {
+     "molecules": 17,
+     "touched": 0,
+     "only [M+Na]+ or [M+K]+": 0,
+     "only other weak adducts": 0,
+     "full_strength_without_weight_1": 0
+    }
+   },
+   "ranker-glacier": {
+    "every": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    },
+    "touched": {
+     "n": 0
+    },
+    "touched_never_seen": {
+     "n": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 0
+    }
+   },
+   "ranker": {
+    "every": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    },
+    "touched": {
+     "n": 0
+    },
+    "touched_never_seen": {
+     "n": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 0
+    }
+   },
+   "ranker-fragments-analogues": {
+    "every": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    },
+    "touched": {
+     "n": 0
+    },
+    "touched_never_seen": {
+     "n": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 0
+    }
+   },
+   "first_guess": {
+    "ranker-glacier": {
+     "molecules": 17,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "ranker": {
+     "molecules": 17,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "ranker-fragments-analogues": {
+     "molecules": 17,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    }
+   }
+  },
+  "public_natural_products": {
+   "molecules": {
+    "every": 3226,
+    "never_seen": 844,
+    "key_like": 34,
+    "touched": 166,
+    "touched_never_seen": 42,
+    "touched_never_seen_sodium_potassium": 15,
+    "touched_never_seen_other_weak": 27
+   },
+   "touched": {
+    "every molecule (folds 0 to 4)": {
+     "molecules": 3226,
+     "touched": 166,
+     "only [M+Na]+ or [M+K]+": 62,
+     "only other weak adducts": 104,
+     "full_strength_without_weight_1": 20
+    },
+    "the ranker never saw (folds 0 to 4)": {
+     "molecules": 844,
+     "touched": 42,
+     "only [M+Na]+ or [M+K]+": 15,
+     "only other weak adducts": 27,
+     "full_strength_without_weight_1": 5
+    }
+   },
+   "ranker-glacier": {
+    "every": {
+     "n": 3226,
+     "base": 0.6907,
+     "new": 0.6898,
+     "difference": -0.0009,
+     "interval": [
+      -0.0023,
+      0.0004
+     ],
+     "higher": 14,
+     "lower": 20
+    },
+    "never_seen": {
+     "n": 844,
+     "base": 0.6426,
+     "new": 0.6416,
+     "difference": -0.001,
+     "interval": [
+      -0.0031,
+      0.0003
+     ],
+     "higher": 7,
+     "lower": 3
+    },
+    "key_like": {
+     "n": 34,
+     "base": 0.4879,
+     "new": 0.4817,
+     "difference": -0.0061,
+     "interval": [
+      -0.0184,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 1
+    },
+    "touched": {
+     "n": 166,
+     "base": 0.5645,
+     "new": 0.5469,
+     "difference": -0.0176,
+     "interval": [
+      -0.0444,
+      0.0085
+     ],
+     "higher": 14,
+     "lower": 20
+    },
+    "touched_never_seen": {
+     "n": 42,
+     "base": 0.3542,
+     "new": 0.3344,
+     "difference": -0.0198,
+     "interval": [
+      -0.0661,
+      0.0064
+     ],
+     "higher": 7,
+     "lower": 3
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 15,
+     "base": 0.2425,
+     "new": 0.2448,
+     "difference": 0.0023,
+     "interval": [
+      0.0002,
+      0.0062
+     ],
+     "higher": 4,
+     "lower": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 27,
+     "base": 0.4162,
+     "new": 0.3841,
+     "difference": -0.0321,
+     "interval": [
+      -0.0972,
+      0.0088
+     ],
+     "higher": 3,
+     "lower": 3
+    }
+   },
+   "ranker": {
+    "every": {
+     "n": 3226,
+     "base": 0.6826,
+     "new": 0.683,
+     "difference": 0.0004,
+     "interval": [
+      -0.0005,
+      0.0014
+     ],
+     "higher": 16,
+     "lower": 4
+    },
+    "never_seen": {
+     "n": 844,
+     "base": 0.6211,
+     "new": 0.6218,
+     "difference": 0.0007,
+     "interval": [
+      0.0,
+      0.0023
+     ],
+     "higher": 8,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 34,
+     "base": 0.4614,
+     "new": 0.4614,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched": {
+     "n": 166,
+     "base": 0.5825,
+     "new": 0.591,
+     "difference": 0.0086,
+     "interval": [
+      -0.0091,
+      0.0264
+     ],
+     "higher": 16,
+     "lower": 4
+    },
+    "touched_never_seen": {
+     "n": 42,
+     "base": 0.3579,
+     "new": 0.3727,
+     "difference": 0.0148,
+     "interval": [
+      0.001,
+      0.0396
+     ],
+     "higher": 8,
+     "lower": 0
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 15,
+     "base": 0.2425,
+     "new": 0.2448,
+     "difference": 0.0023,
+     "interval": [
+      0.0002,
+      0.0062
+     ],
+     "higher": 4,
+     "lower": 0
+    },
+    "touched_never_seen_other_weak": {
+     "n": 27,
+     "base": 0.4221,
+     "new": 0.4437,
+     "difference": 0.0217,
+     "interval": [
+      0.0002,
+      0.0613
+     ],
+     "higher": 4,
+     "lower": 0
+    }
+   },
+   "ranker-fragments-analogues": {
+    "every": {
+     "n": 3226,
+     "base": 0.7075,
+     "new": 0.7074,
+     "difference": -0.0,
+     "interval": [
+      -0.0013,
+      0.0012
+     ],
+     "higher": 22,
+     "lower": 16
+    },
+    "never_seen": {
+     "n": 844,
+     "base": 0.6579,
+     "new": 0.6587,
+     "difference": 0.0008,
+     "interval": [
+      -0.0003,
+      0.0024
+     ],
+     "higher": 11,
+     "lower": 3
+    },
+    "key_like": {
+     "n": 34,
+     "base": 0.4818,
+     "new": 0.4818,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched": {
+     "n": 166,
+     "base": 0.5969,
+     "new": 0.5965,
+     "difference": -0.0005,
+     "interval": [
+      -0.0263,
+      0.0246
+     ],
+     "higher": 22,
+     "lower": 16
+    },
+    "touched_never_seen": {
+     "n": 42,
+     "base": 0.4104,
+     "new": 0.4263,
+     "difference": 0.0159,
+     "interval": [
+      -0.0063,
+      0.0449
+     ],
+     "higher": 11,
+     "lower": 3
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 15,
+     "base": 0.2738,
+     "new": 0.284,
+     "difference": 0.0102,
+     "interval": [
+      -0.0038,
+      0.0289
+     ],
+     "higher": 4,
+     "lower": 1
+    },
+    "touched_never_seen_other_weak": {
+     "n": 27,
+     "base": 0.4862,
+     "new": 0.5053,
+     "difference": 0.0191,
+     "interval": [
+      -0.0113,
+      0.0648
+     ],
+     "higher": 7,
+     "lower": 2
+    }
+   },
+   "first_guess": {
+    "ranker-glacier": {
+     "molecules": 3331,
+     "first_guess_changed": 30,
+     "of_them_between_two_formulas": 4,
+     "of_them_within_one_formula": 26
+    },
+    "ranker": {
+     "molecules": 3331,
+     "first_guess_changed": 16,
+     "of_them_between_two_formulas": 3,
+     "of_them_within_one_formula": 13
+    },
+    "ranker-fragments-analogues": {
+     "molecules": 3331,
+     "first_guess_changed": 30,
+     "of_them_between_two_formulas": 4,
+     "of_them_within_one_formula": 26
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "molecules": {
+    "every": 8012,
+    "never_seen": 2341,
+    "key_like": 32,
+    "touched": 155,
+    "touched_never_seen": 51,
+    "touched_never_seen_sodium_potassium": 22,
+    "touched_never_seen_other_weak": 29
+   },
+   "touched": {
+    "every molecule (folds 0 to 4)": {
+     "molecules": 8012,
+     "touched": 155,
+     "only [M+Na]+ or [M+K]+": 113,
+     "only other weak adducts": 42,
+     "full_strength_without_weight_1": 1
+    },
+    "the ranker never saw (folds 0 to 4)": {
+     "molecules": 2341,
+     "touched": 51,
+     "only [M+Na]+ or [M+K]+": 22,
+     "only other weak adducts": 29,
+     "full_strength_without_weight_1": 1
+    }
+   },
+   "ranker-glacier": {
+    "every": {
+     "n": 8012,
+     "base": 0.6587,
+     "new": 0.6584,
+     "difference": -0.0003,
+     "interval": [
+      -0.0007,
+      0.0001
+     ],
+     "higher": 8,
+     "lower": 22
+    },
+    "never_seen": {
+     "n": 2341,
+     "base": 0.4576,
+     "new": 0.4576,
+     "difference": 0.0,
+     "interval": [
+      -0.0011,
+      0.0011
+     ],
+     "higher": 6,
+     "lower": 7
+    },
+    "key_like": {
+     "n": 32,
+     "base": 0.4782,
+     "new": 0.4782,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched": {
+     "n": 155,
+     "base": 0.1672,
+     "new": 0.1517,
+     "difference": -0.0155,
+     "interval": [
+      -0.0376,
+      0.0041
+     ],
+     "higher": 8,
+     "lower": 22
+    },
+    "touched_never_seen": {
+     "n": 51,
+     "base": 0.3036,
+     "new": 0.3058,
+     "difference": 0.0021,
+     "interval": [
+      -0.0469,
+      0.0502
+     ],
+     "higher": 6,
+     "lower": 7
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 22,
+     "base": 0.1595,
+     "new": 0.2232,
+     "difference": 0.0637,
+     "interval": [
+      0.0023,
+      0.1506
+     ],
+     "higher": 5,
+     "lower": 1
+    },
+    "touched_never_seen_other_weak": {
+     "n": 29,
+     "base": 0.413,
+     "new": 0.3684,
+     "difference": -0.0446,
+     "interval": [
+      -0.1155,
+      -0.0037
+     ],
+     "higher": 1,
+     "lower": 6
+    }
+   },
+   "ranker": {
+    "every": {
+     "n": 8012,
+     "base": 0.6489,
+     "new": 0.6486,
+     "difference": -0.0003,
+     "interval": [
+      -0.0008,
+      0.0
+     ],
+     "higher": 9,
+     "lower": 22
+    },
+    "never_seen": {
+     "n": 2341,
+     "base": 0.4432,
+     "new": 0.4433,
+     "difference": 0.0001,
+     "interval": [
+      -0.001,
+      0.0012
+     ],
+     "higher": 7,
+     "lower": 7
+    },
+    "key_like": {
+     "n": 32,
+     "base": 0.4478,
+     "new": 0.4478,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched": {
+     "n": 155,
+     "base": 0.1635,
+     "new": 0.1467,
+     "difference": -0.0168,
+     "interval": [
+      -0.0383,
+      0.0026
+     ],
+     "higher": 9,
+     "lower": 22
+    },
+    "touched_never_seen": {
+     "n": 51,
+     "base": 0.2836,
+     "new": 0.2872,
+     "difference": 0.0036,
+     "interval": [
+      -0.044,
+      0.0508
+     ],
+     "higher": 7,
+     "lower": 7
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 22,
+     "base": 0.1595,
+     "new": 0.2232,
+     "difference": 0.0637,
+     "interval": [
+      0.0023,
+      0.1506
+     ],
+     "higher": 5,
+     "lower": 1
+    },
+    "touched_never_seen_other_weak": {
+     "n": 29,
+     "base": 0.3777,
+     "new": 0.3358,
+     "difference": -0.0419,
+     "interval": [
+      -0.1094,
+      -0.0035
+     ],
+     "higher": 2,
+     "lower": 6
+    }
+   },
+   "ranker-fragments-analogues": {
+    "every": {
+     "n": 8012,
+     "base": 0.6609,
+     "new": 0.6605,
+     "difference": -0.0004,
+     "interval": [
+      -0.0008,
+      -0.0
+     ],
+     "higher": 6,
+     "lower": 24
+    },
+    "never_seen": {
+     "n": 2341,
+     "base": 0.458,
+     "new": 0.4579,
+     "difference": -0.0001,
+     "interval": [
+      -0.0012,
+      0.001
+     ],
+     "higher": 5,
+     "lower": 7
+    },
+    "key_like": {
+     "n": 32,
+     "base": 0.5094,
+     "new": 0.5094,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "touched": {
+     "n": 155,
+     "base": 0.1809,
+     "new": 0.1606,
+     "difference": -0.0203,
+     "interval": [
+      -0.0396,
+      -0.001
+     ],
+     "higher": 6,
+     "lower": 24
+    },
+    "touched_never_seen": {
+     "n": 51,
+     "base": 0.3264,
+     "new": 0.3208,
+     "difference": -0.0056,
+     "interval": [
+      -0.0559,
+      0.044
+     ],
+     "higher": 5,
+     "lower": 7
+    },
+    "touched_never_seen_sodium_potassium": {
+     "n": 22,
+     "base": 0.1837,
+     "new": 0.1883,
+     "difference": 0.0047,
+     "interval": [
+      -0.0986,
+      0.098
+     ],
+     "higher": 3,
+     "lower": 4
+    },
+    "touched_never_seen_other_weak": {
+     "n": 29,
+     "base": 0.4346,
+     "new": 0.4213,
+     "difference": -0.0133,
+     "interval": [
+      -0.0649,
+      0.0374
+     ],
+     "higher": 2,
+     "lower": 3
+    }
+   },
+   "first_guess": {
+    "ranker-glacier": {
+     "molecules": 8020,
+     "first_guess_changed": 64,
+     "of_them_between_two_formulas": 33,
+     "of_them_within_one_formula": 31
+    },
+    "ranker": {
+     "molecules": 8020,
+     "first_guess_changed": 57,
+     "of_them_between_two_formulas": 34,
+     "of_them_within_one_formula": 23
+    },
+    "ranker-fragments-analogues": {
+     "molecules": 8020,
+     "first_guess_changed": 80,
+     "of_them_between_two_formulas": 36,
+     "of_them_within_one_formula": 44
+    }
+   }
+  }
+ },
+ "runs_read": {
+  "enveda_natural_products": {
+   "ranker_glacier_capped": "build/cap/enveda_natural_products/isomer_rank_ranker_glacier_capped",
+   "ranker_capped": "build/cap/enveda_natural_products/isomer_rank_ranker_capped",
+   "ranker_fragments_analogues_capped": "build/cap/enveda_natural_products/isomer_rank_ranker_fragments_analogues_capped",
+   "ranker-glacier": "build/compare/new/enveda_natural_products/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+   "ranker": "build/compare/new/enveda_natural_products/up_to_3_spectra/isomer_rank_ranker_twins",
+   "ranker-fragments-analogues": "build/compare/new/enveda_natural_products/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  },
+  "timsbench_plant_standards": {
+   "ranker_glacier_capped": "build/cap/timsbench_plant_standards/isomer_rank_ranker_glacier_capped",
+   "ranker_capped": "build/cap/timsbench_plant_standards/isomer_rank_ranker_capped",
+   "ranker_fragments_analogues_capped": "build/cap/timsbench_plant_standards/isomer_rank_ranker_fragments_analogues_capped",
+   "ranker-glacier": "build/compare/new/timsbench_plant_standards/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+   "ranker": "build/compare/new/timsbench_plant_standards/up_to_3_spectra/isomer_rank_ranker_twins",
+   "ranker-fragments-analogues": "build/compare/new/timsbench_plant_standards/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  },
+  "public_natural_products": {
+   "ranker_glacier_capped": "build/cap/public_natural_products/isomer_rank_ranker_glacier_capped",
+   "ranker_capped": "build/cap/public_natural_products/isomer_rank_ranker_capped",
+   "ranker_fragments_analogues_capped": "build/cap/public_natural_products/isomer_rank_ranker_fragments_analogues_capped",
+   "ranker-glacier": "build/compare/new/public_natural_products/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+   "ranker": "build/compare/new/public_natural_products/up_to_3_spectra/isomer_rank_ranker_twins",
+   "ranker-fragments-analogues": "build/compare/new/public_natural_products/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  },
+  "gnps_timstof_stress": {
+   "ranker_glacier_capped": "build/cap/gnps_timstof_stress/isomer_rank_ranker_glacier_capped",
+   "ranker_capped": "build/cap/gnps_timstof_stress/isomer_rank_ranker_capped",
+   "ranker_fragments_analogues_capped": "build/cap/gnps_timstof_stress/isomer_rank_ranker_fragments_analogues_capped",
+   "ranker-glacier": "build/compare/new/gnps_timstof_stress/up_to_3_spectra/isomer_rank_ranker_glacier_twins_run",
+   "ranker": "build/compare/new/gnps_timstof_stress/up_to_3_spectra/isomer_rank_ranker_twins",
+   "ranker-fragments-analogues": "build/compare/new/gnps_timstof_stress/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  }
+ },
+ "verdict": {
+  "a_natural_products_together": {
+   "n": 1029,
+   "base": 0.6756,
+   "new": 0.6748,
+   "difference": -0.0008,
+   "interval": [
+    -0.0026,
+    0.0003
+   ],
+   "higher": 9,
+   "lower": 3,
+   "holds": false
+  },
+  "b_enveda_natural_products": {
+   "n": 168,
+   "base": 0.8206,
+   "new": 0.8207,
+   "difference": 0.0001,
+   "interval": [
+    0.0,
+    0.0002
+   ],
+   "higher": 2,
+   "lower": 0,
+   "holds": true
+  },
+  "b_public_natural_products": {
+   "n": 844,
+   "base": 0.6426,
+   "new": 0.6416,
+   "difference": -0.001,
+   "interval": [
+    -0.0031,
+    0.0003
+   ],
+   "higher": 7,
+   "lower": 3,
+   "holds": true
+  },
+  "cap_kept": false
+ },
+ "test_file": {
+  "file": "build/cap/test_spectra/spectra.parquet",
+  "molecules": 400,
+  "molecules_with_a_spectrum_read": 400,
+  "touched": 9,
+  "by_kind": {
+   "only [M+Na]+ or [M+K]+": 5,
+   "only other weak adducts": 4
+  },
+  "full_strength_without_weight_1": 0
+ },
+ "note": "How long it took (14 November 2026): the 12 runs on the development datasets 5.5 min on the natural products and 11.4 min on GNPS timsTOF stress, two jobs of 12 processes at once (GLACIER simulated the few structures the capped shortlists brought in, and cached them); the report 1.4 min. The runs read a frozen copy of the source with the cap (build/cap/code). The public test file was cleaned by the spectra step into build/cap/test_spectra and read with the ranker's reader. The criterion failed, so the external check was not read for the cap."
+}

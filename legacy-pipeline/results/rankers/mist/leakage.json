@@ -1,0 +1,125 @@
+{
+ "method": "  .venv/bin/python -I rankers/mist/leakage.py [--data build/rankers/mist/downloads/extracted/data] [--processes 4]",
+ "sets": {
+  "msg": {
+   "name": "msg",
+   "seen_spectra": 213548,
+   "seen_smiles": 28432,
+   "unparsed_smiles": 0,
+   "split_counts": {
+    "train": 194119,
+    "val": 19429,
+    "test": 17556
+   },
+   "compact_check": {
+    "train": {
+     "compact_rows": 194119,
+     "compact_spectra": 194119,
+     "split_rows": 194119,
+     "compact_subset_of_split": true
+    },
+    "val": {
+     "compact_rows": 19429,
+     "compact_spectra": 19429,
+     "split_rows": 19429,
+     "compact_subset_of_split": true
+    },
+    "compact_structure_ids_outside_labels": 0
+   },
+   "distinct_metric_keys": 25903,
+   "tiers": {
+    "tier1": {
+     "molecules": 2634,
+     "seen": 706,
+     "clean": 1928,
+     "seen_by_metric_key": 706,
+     "seen_only_by_plain_key": 0
+    },
+    "tier2": {
+     "molecules": 3172,
+     "seen": 2334,
+     "clean": 838,
+     "seen_by_metric_key": 2334,
+     "seen_only_by_plain_key": 0
+    }
+   }
+  },
+  "canopus": {
+   "name": "canopus",
+   "seen_spectra": 7211,
+   "seen_smiles": 6417,
+   "unparsed_smiles": 0,
+   "split_counts": {
+    "train": 6810,
+    "test": 819,
+    "val": 401
+   },
+   "compact_check": {
+    "train": {
+     "compact_rows": 6810,
+     "compact_spectra": 6810,
+     "split_rows": 6810,
+     "compact_subset_of_split": true
+    },
+    "val": {
+     "compact_rows": 401,
+     "compact_spectra": 401,
+     "split_rows": 401,
+     "compact_subset_of_split": true
+    },
+    "compact_structure_ids_outside_labels": 0
+   },
+   "distinct_metric_keys": 6410,
+   "tiers": {
+    "tier1": {
+     "molecules": 2634,
+     "seen": 324,
+     "clean": 2310,
+     "seen_by_metric_key": 324,
+     "seen_only_by_plain_key": 0
+    },
+    "tier2": {
+     "molecules": 3172,
+     "seen": 978,
+     "clean": 2194,
+     "seen_by_metric_key": 978,
+     "seen_only_by_plain_key": 0
+    }
+   }
+  }
+ },
+ "synthetic_msg": {
+  "method": "  .venv/bin/python -I rankers/mist/synthetic_exposure.py --head <first bytes of msg_synthetic.tar.gz> [--processes 4] The release's synthetic MSG cache (msg_synthetic.tar.gz, 12 GB, \"the refined-4M molecular collection\") stores no structure identifiers, only each spectrum's target fingerprint (Morgan radius 2, 4,096 bits, no chirality, packed). A model trained on it saw a molecule exactly when it saw that molecule's fingerprint as a target, so exposure is read on fingerprints. The whole archive is beyond the download budget; the candidate superset is MassSpecGym's MassSpecGym_molecules_MCES2_disjoint_with_test_fold_4M.tsv (Hugging Face roman-bushuiev/MassSpecGym, sha256-checked), and the check that the synthetic molecules come from it reads the archive's first parts (the first --head bytes, decompressed as far as they go): the share of their distinct fingerprints found among the 4M list's fingerprints. The list holds 3,922,527 SMILES, and the archive's 78,450,500 rows plus the 40 it dropped are exactly 20 per molecule of that count; about 5 % of the synthetic fingerprints are not those of the list's SMILES as written (the release's \"refined\" molecules: charged and explicit-hydrogen SMILES are under-represented among the matches, so the refinement touches protonation and hydrogens), so exposure is read on identity as well as on fingerprints.",
+  "fourM_smiles": 3922527,
+  "fourM_distinct_fingerprints": 3679600,
+  "fourM_distinct_inchikey14": 3922522,
+  "synthetic_head": {
+   "bytes": 100000000,
+   "complete_parts": 40,
+   "distinct_fingerprints": 582024,
+   "share_in_4M_list": 0.9449
+  },
+  "tiers": {
+   "tier1": {
+    "molecules": 2634,
+    "in_4M_list": 487,
+    "in_4M_by_fingerprint": 461,
+    "in_4M_by_key_only": 26,
+    "fingerprint_in_msg_train_val": 707,
+    "clean_msg_folds_keys": 1928,
+    "clean_msg_folds_keys_and_fingerprints": 1919,
+    "clean_msg_aug": 1477
+   },
+   "tier2": {
+    "molecules": 3172,
+    "in_4M_list": 312,
+    "in_4M_by_fingerprint": 290,
+    "in_4M_by_key_only": 22,
+    "fingerprint_in_msg_train_val": 2244,
+    "clean_msg_folds_keys": 838,
+    "clean_msg_folds_keys_and_fingerprints": 811,
+    "clean_msg_aug": 622
+   }
+  }
+ }
+}

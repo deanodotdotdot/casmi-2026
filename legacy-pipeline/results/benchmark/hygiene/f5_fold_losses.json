@@ -1,0 +1,344 @@
+{
+ "finding": "F5: the frag2 loss table fitted on every tier-2 answer",
+ "runs": {
+  "main (old tables, full loss table)": {
+   "git_commit": "dc1ec6d",
+   "keep_ids": null,
+   "frag2_fold_losses": null,
+   "tier2_out_of_fold": {
+    "base": {
+     "20/40/40": 0.4608,
+     "class1": 0.8723,
+     "class1_k1": 0.7414,
+     "class1_k3": 0.7746,
+     "class1_k10": 0.8278,
+     "class2": 0.7157
+    },
+    "stacked": {
+     "20/40/40": 0.4674,
+     "class1": 0.8754,
+     "class1_k1": 0.7555,
+     "class1_k3": 0.7844,
+     "class1_k10": 0.8337,
+     "class2": 0.7308
+    },
+    "stacked - base": {
+     "20/40/40": {
+      "n": 3172,
+      "difference": 0.0066,
+      "ci95": [
+       0.0042,
+       0.0093
+      ],
+      "share_positive": 1.0
+     },
+     "class1": {
+      "n": 3172,
+      "difference": 0.003,
+      "ci95": [
+       -0.0016,
+       0.0073
+      ],
+      "share_positive": 0.907
+     },
+     "class2": {
+      "n": 3172,
+      "difference": 0.0151,
+      "ci95": [
+       0.0101,
+       0.0204
+      ],
+      "share_positive": 1.0
+     }
+    },
+    "rounds": {
+     "base": {
+      "refit": 349,
+      "folds": [
+       389,
+       386,
+       399,
+       357,
+       378
+      ]
+     },
+     "stacked": {
+      "refit": 400,
+      "folds": [
+       373,
+       375,
+       400,
+       380,
+       397
+      ]
+     }
+    }
+   }
+  },
+  "frag2_hygiene_insample": {
+   "git_commit": "2cf6f97-dirty",
+   "keep_ids": null,
+   "frag2_fold_losses": {
+    "scorer": "frag2",
+    "used": false,
+    "in_sample_losses": true
+   },
+   "tier2_out_of_fold": {
+    "base": {
+     "20/40/40": 0.46,
+     "class1": 0.8678,
+     "class1_k1": 0.7363,
+     "class1_k3": 0.7697,
+     "class1_k10": 0.8229,
+     "class2": 0.716
+    },
+    "stacked": {
+     "20/40/40": 0.4659,
+     "class1": 0.8707,
+     "class1_k1": 0.751,
+     "class1_k3": 0.7824,
+     "class1_k10": 0.829,
+     "class2": 0.7293
+    },
+    "stacked - base": {
+     "20/40/40": {
+      "n": 3172,
+      "difference": 0.0059,
+      "ci95": [
+       0.0035,
+       0.0082
+      ],
+      "share_positive": 1.0
+     },
+     "class1": {
+      "n": 3172,
+      "difference": 0.0029,
+      "ci95": [
+       -0.0013,
+       0.0068
+      ],
+      "share_positive": 0.916
+     },
+     "class2": {
+      "n": 3172,
+      "difference": 0.0133,
+      "ci95": [
+       0.0082,
+       0.0184
+      ],
+      "share_positive": 1.0
+     }
+    },
+    "rounds": {
+     "base": {
+      "refit": 400,
+      "folds": [
+       380,
+       398,
+       390,
+       397,
+       398
+      ]
+     },
+     "stacked": {
+      "refit": 396,
+      "folds": [
+       398,
+       384,
+       394,
+       397,
+       398
+      ]
+     }
+    }
+   }
+  },
+  "frag2_hygiene": {
+   "git_commit": "2cf6f97-dirty",
+   "keep_ids": null,
+   "frag2_fold_losses": {
+    "scorer": "frag2",
+    "used": true,
+    "in_sample_losses": false,
+    "folds_file": "build/rankers/hygiene/folds_t2.json",
+    "loss_tables": [
+     "build/rankers/hygiene/frag2_losses_fold0.json",
+     "build/rankers/hygiene/frag2_losses_fold1.json",
+     "build/rankers/hygiene/frag2_losses_fold2.json",
+     "build/rankers/hygiene/frag2_losses_fold3.json",
+     "build/rankers/hygiene/frag2_losses_fold4.json"
+    ],
+    "cv_folds_are_the_loss_tables_folds": true,
+    "note": "each tier-2 test row's frag2 columns come from the table fitted without its molecule; training rows, refit and export use the full table"
+   },
+   "tier2_out_of_fold": {
+    "base": {
+     "20/40/40": 0.46,
+     "class1": 0.8678,
+     "class1_k1": 0.7363,
+     "class1_k3": 0.7697,
+     "class1_k10": 0.8229,
+     "class2": 0.716
+    },
+    "stacked": {
+     "20/40/40": 0.4659,
+     "class1": 0.8709,
+     "class1_k1": 0.7512,
+     "class1_k3": 0.7826,
+     "class1_k10": 0.8294,
+     "class2": 0.7294
+    },
+    "stacked - base": {
+     "20/40/40": {
+      "n": 3172,
+      "difference": 0.0059,
+      "ci95": [
+       0.0035,
+       0.0083
+      ],
+      "share_positive": 1.0
+     },
+     "class1": {
+      "n": 3172,
+      "difference": 0.0031,
+      "ci95": [
+       -0.001,
+       0.007
+      ],
+      "share_positive": 0.929
+     },
+     "class2": {
+      "n": 3172,
+      "difference": 0.0133,
+      "ci95": [
+       0.0082,
+       0.0186
+      ],
+      "share_positive": 1.0
+     }
+    },
+    "rounds": {
+     "base": {
+      "refit": 400,
+      "folds": [
+       380,
+       398,
+       390,
+       397,
+       398
+      ]
+     },
+     "stacked": {
+      "refit": 396,
+      "folds": [
+       398,
+       384,
+       394,
+       397,
+       398
+      ]
+     }
+    }
+   }
+  }
+ },
+ "per_fold_minus_in_sample": {
+  "base": 0.0,
+  "stacked": 0.0
+ },
+ "tier1_realistic_identical": true,
+ "tier1_realistic": {
+  "class1, refs >= 1": {
+   "stacked": {
+    "mrr": 0.862,
+    "ci95": [
+     0.8436,
+     0.8786
+    ]
+   },
+   "base": {
+    "mrr": 0.8523,
+    "ci95": [
+     0.8332,
+     0.8681
+    ]
+   },
+   "S5 shipped": {
+    "mrr": 0.861,
+    "ci95": [
+     0.8428,
+     0.8767
+    ]
+   }
+  },
+  "class2, would-be A": {
+   "stacked": {
+    "mrr": 0.8536,
+    "ci95": [
+     0.8347,
+     0.8716
+    ]
+   },
+   "base": {
+    "mrr": 0.8432,
+    "ci95": [
+     0.8249,
+     0.8639
+    ]
+   },
+   "S5 shipped": {
+    "mrr": 0.8403,
+    "ci95": [
+     0.8222,
+     0.8607
+    ]
+   }
+  },
+  "class2, would-be B": {
+   "stacked": {
+    "mrr": 0.7348,
+    "ci95": [
+     0.6906,
+     0.7787
+    ]
+   },
+   "base": {
+    "mrr": 0.7106,
+    "ci95": [
+     0.6631,
+     0.7556
+    ]
+   },
+   "S5 shipped": {
+    "mrr": 0.6983,
+    "ci95": [
+     0.6522,
+     0.7414
+    ]
+   }
+  },
+  "class2, regrouped would-be B": {
+   "stacked": {
+    "mrr": 0.2633,
+    "ci95": [
+     0.2249,
+     0.304
+    ]
+   },
+   "base": {
+    "mrr": 0.1922,
+    "ci95": [
+     0.1571,
+     0.2298
+    ]
+   },
+   "S5 shipped": {
+    "mrr": 0.187,
+    "ci95": [
+     0.1545,
+     0.2225
+    ]
+   }
+  }
+ }
+}

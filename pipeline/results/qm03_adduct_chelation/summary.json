@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "qm03_adduct_chelation",
+  "date_utc": "2026-12-04T20:55:00Z",
+  "branch": "exp-qm03-sodiated-chelation-pocket",
+  "track": "track3",
+  "title": "QM-03 AIMNet2 Alkali Chelation, Cl- Binding & Dehydration Specialist (dev04 routed)",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Coupling clean-room MIT AIMNet2 (wB97M-D3) alkali chelation pocket V_min, Cl- H-bond anion binding enthalpy, and -H2O dehydration enthalpy strictly to observed MS2 survival yield, backbone retention, -HCl loss, and -18/-36 Da water neutral losses (coef >= 0, 0% prior shrinkage) lifts paired 5-fold OOF MRR@25 by >= +0.008 on the routed {[M+Na]+, [M+K]+, [M-H2O+H]+, [M-2H2O+H]+, [M+Cl]-} slice of dev04.",
+  "outcome": "INCONCLUSIVE (Kill/Keep gate FAILED at 0.22 CU on 1x L4): 24,363/24,363 real wB97M-D3 AIMNet2 geometries evaluated in 5.3s (4,566.5 geom/s; 99.91% neutral conformers ok, 99.60% QM coverage, ref_cl_ok=true, ref_h2o_ok=true, na_z11_supported=false handled cleanly via AIMNet2 partial-charge V_min; both null-shuffle -0.000231 and query-spectrum permutation -0.000028 controls PASS; pure-NumPy JSON parity 0.0). Strict 5-fold IK14-nested OOF (coef >= 0, 0% prior shrinkage) chose max L2=32.0 on all 5 folds with near-zero weights, yielding +0.0000 incremental MRR@25 (+0/-0) on the 883-molecule routed dev04 slice and every dataset/adduct subset. Univariate within-query AUCs are 0.4108-0.5428 and fixed equal-z sweep is monotonically negative (-0.00022 to -0.01133).",
+  "metrics": {
+    "colab_cu_spent": 0.22,
+    "qm_geometries_finite": 24363,
+    "routed_dev04_molecules": 883,
+    "routed_dev04_unique_smiles": 20789,
+    "neutral_conformer_ok_rate": 0.9991,
+    "qm_coverage_frac": 0.996,
+    "ref_cl_ok": true,
+    "delta_routed_dev04_nolib": 0.0,
+    "delta_enveda_0_4_routed_nolib": 0.0,
+    "delta_timsbench_routed_nolib": 0.0,
+    "delta_np_0_4_routed_nolib": 0.0,
+    "null_shuffle_mean_lift": -0.000231,
+    "query_spectrum_perm_mean_lift": -0.000028,
+    "json_parity_max_abs_diff": 0.0,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/qm03_adduct_chelation/README.md",
+  "commit": "543641e2",
+  "merged": false,
+  "notes": "0.22 CU on Colab 1x L4; zero CASMI reads; pure-NumPy JSON parity 0.0 with strict coef>=0 enforced; proposed graveyard id qm03-adduct-chelation-04dec in README.md."
+}

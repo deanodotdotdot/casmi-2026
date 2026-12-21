@@ -1,0 +1,286 @@
+{
+  "a100_profile": {
+    "approved_ceiling_cu": 39.0,
+    "batch_size": 256,
+    "expected_cu": "10.5-14.0 CU",
+    "expected_total_minutes": "65-85 min",
+    "s15_epoch_samples": 256000,
+    "s2_epoch_samples": 256000,
+    "timeout_derived_worst_case_colab_client_12cu_hr": {
+      "cu_per_hr": 12.0,
+      "grace_and_transfer_buffer_seconds": 1500,
+      "raw_stage_seconds": 10200,
+      "stage_timeouts_s": {
+        "s15_eval": 2400,
+        "s15_train": 3900,
+        "s15_vnp": 1200,
+        "s2_eval": 600,
+        "s2_train": 2100
+      },
+      "worst_case_cu": 39.0,
+      "worst_case_seconds": 11700
+    },
+    "timeout_derived_worst_case_observed_9_59cu_hr": 31.17
+  },
+  "casmi_files_read": 0,
+  "code_tar": {
+    "bytes": 67958,
+    "path": "/home/dean/mass-spec-w29a-fiora-g3-graphormer/build/w29a_fiora_g3_graphormer/fiora_g3_s15_s2_code.tar.gz",
+    "sha256": "4b4a422fa401f8397fc73ad41218062dde29213dd8bb127dd835b38cee03126e"
+  },
+  "dev04_bundle_info": {
+    "casmi_files_read": 0,
+    "has_fiora_w18b_ref": true,
+    "n_candidate_rows": 334208,
+    "n_molecules": 3370,
+    "n_unique_smiles": 264360
+  },
+  "gpus": [
+    "A100",
+    "L4"
+  ],
+  "init_ep16_ckpt": {
+    "bytes": 221100629,
+    "path": "/home/dean/mass-spec-w29a-fiora-g3-graphormer/build/w29a_fiora_g3_graphormer/colab_out/full/fiora_g3_best.pt",
+    "sha256": "41cdf2ceb37ac025e389a2e41c46cdcc600651616df57765bcdf1b184540822d"
+  },
+  "l4_profile": {
+    "approved_ceiling_cu": 16.5,
+    "batch_size": 128,
+    "expected_cu": "9.3-11.0 CU",
+    "expected_total_minutes": "205-240 min (sim_cache accelerates u3+S_sel P1 ~2.5x at <=1e-9 batch-padding parity; includes exact-query-aligned dev_2_3 DB scoring)",
+    "s15_epoch_samples": 256000,
+    "s2_epoch_samples": 256000,
+    "timeout_derived_worst_case_colab_client_2_73cu_hr": {
+      "cu_per_hr": 2.73,
+      "grace_and_transfer_buffer_seconds": 1500,
+      "raw_stage_seconds": 20100,
+      "stage_timeouts_s": {
+        "s15_eval": 4800,
+        "s15_train": 8400,
+        "s15_vnp": 1800,
+        "s2_eval": 900,
+        "s2_train": 4200
+      },
+      "worst_case_cu": 16.38,
+      "worst_case_seconds": 21600
+    }
+  },
+  "pack_stage1_verification": {
+    "anti_leakage_zero_overlap_verified": true,
+    "casmi_files_read": 0,
+    "counts": {
+      "e180_spectra": 815528,
+      "mean_peaks_per_spectrum": 25.73,
+      "missing_ce_spectra": 113831,
+      "neg_spectra": 402243,
+      "non_e180_spectra": 585560,
+      "pos_spectra": 998845,
+      "single_ce_spectra": 931742,
+      "stepped_ce_spectra": 355515,
+      "total_peaks": 36043496,
+      "total_spectra": 1401088,
+      "train_molecules": 247532,
+      "train_non_e180_molecules": 78755,
+      "train_spectra": 1332558,
+      "unique_molecules": 260388,
+      "val_molecules": 12856,
+      "val_spectra": 68530
+    },
+    "files": {
+      "metasci_zs.npz": {
+        "bytes": 29010,
+        "sha256": "1758c9f0fa0145846cafbc76b2b01d6f53fe49469453f3e70f7db3dbd4208f80",
+        "sha256_ok": true
+      },
+      "metasci_zs_molecules.parquet": {
+        "bytes": 6634,
+        "sha256": "b582e48b9e385efbb753ee341b42a50c3f3d1d8c5f315448bf9312b6174a296f",
+        "sha256_ok": true
+      },
+      "molecules.parquet": {
+        "bytes": 8236524,
+        "sha256": "4864ae593800322361b2d6b5b710654b716c728ec93a1167f189d84cd2b0f6ce",
+        "sha256_ok": true
+      },
+      "spectra.npz": {
+        "bytes": 195476878,
+        "sha256": "0affa18ef9cc0207fcaf4a8ea50900d33769cd598befdad04c7027b6c1cb0486",
+        "sha256_ok": true
+      }
+    },
+    "pack_dir": "/home/dean/mass-spec-w28a-massformer-bidir-np/build/w28a_massformer_bidir_np/pack",
+    "schema_version": "w28a_specfwd_bidir_pack/v1",
+    "stage": "stage1_all5_leak_free"
+  },
+  "pack_stage2_verification": {
+    "anti_leakage": {
+      "casmi_files_read": 0,
+      "dropped_invalid_rdkit": 69,
+      "dropped_rdkit_ik14_recheck": 0,
+      "final_ik14_overlap_with_final_slice_t1": 0,
+      "final_ik14_overlap_with_non_enveda_exclude_keys": 0,
+      "final_ik14_overlap_with_stage2_ban": 0,
+      "final_ik14_overlap_with_timsbench_all": 0,
+      "non_enveda_exclude_keys_ik14": 6260,
+      "protected_final_slice_t1_keys": 579,
+      "stage2_ban_ik14": 6271,
+      "timsbench_all_ik14": 40,
+      "train_val_ik14_overlap": 0
+    },
+    "counts": {
+      "e180_spectra": 815533,
+      "mean_peaks_per_spectrum": 24.35,
+      "missing_ce_spectra": 158302,
+      "non_e180_spectra": 718628,
+      "single_ce_spectra": 1009440,
+      "stepped_ce_spectra": 366419,
+      "timstof_non_e180_gnps_train_spectra": 14357,
+      "total_peaks": 37357173,
+      "total_spectra": 1534161,
+      "train_molecules": 268065,
+      "train_spectra": 1525676,
+      "train_timstof_np_molecules": 5623,
+      "unique_molecules": 269642,
+      "unlocked_enveda_np_train_molecules": 206,
+      "unlocked_enveda_np_train_spectra": 813,
+      "unlocked_metasci_train_molecules": 531,
+      "unlocked_metasci_train_spectra": 627,
+      "unlocked_pub_np_train_molecules": 3186,
+      "unlocked_pub_np_train_spectra": 85448,
+      "val_molecules": 1577,
+      "val_spectra": 8485
+    },
+    "files": {
+      "molecules.parquet": {
+        "bytes": 8584658,
+        "sha256": "d73340e5dc6435c7417b8e31ec5254329f3d3a08ee7d917a88861d8431a9888d"
+      },
+      "spectra.npz": {
+        "bytes": 204598784,
+        "sha256": "9f8f0f0d713f4ce35939938feec27b9af054d19a7111ddd47e86f5b14a258396"
+      }
+    },
+    "pack_dir": "/home/dean/mass-spec-w25a-timstof-np-fwd-finetune/build/w25a_timstof_np_fwd_finetune/pack_stage2",
+    "schema_version": "w25a_fiora_timstof_np_pack/v2_stage2_full_data",
+    "stage": "stage2_full_data_final_finetune"
+  },
+  "pinned_sha256_verification": {
+    "dev04_bundle": {
+      "candidates.parquet": {
+        "bytes": 20342284,
+        "sha256": "97d524f69d7254f7c20083148c887709bb111777e9c960069f0a7c325c06b970"
+      },
+      "molecules.parquet": {
+        "bytes": 120791,
+        "sha256": "57e82a225ebbcd25817f3bd68223c1c20887c9d09baece4e79fe737615d8bac0"
+      },
+      "queries_up_to_16_spectra.parquet": {
+        "bytes": 40102730,
+        "sha256": "21a451ed4fb6fe31a333f0d24fb7df1e0be38adc578a481f1515a49695286b70"
+      },
+      "queries_up_to_3_spectra.parquet": {
+        "bytes": 15321911,
+        "sha256": "42aab77c8d82f2290894b011254e2d232dc2c572ef0d213e08b27baad0301cec"
+      },
+      "s_sel_p1_donors.parquet": {
+        "bytes": 78413,
+        "sha256": "6d97836b27c48f514cb98e737203df5ec2982a0275f12152fbbba9b0dd049c2f"
+      },
+      "s_sel_rows.parquet": {
+        "bytes": 1890945,
+        "sha256": "eec2c1f3737c9c357c30b761c87895faf5676e73bdf55b68d1068a8e1110624a"
+      }
+    },
+    "ep16_ckpt": "41cdf2ceb37ac025e389a2e41c46cdcc600651616df57765bcdf1b184540822d",
+    "pack_s1": {
+      "metasci_zs.npz": {
+        "bytes": 29010,
+        "sha256": "1758c9f0fa0145846cafbc76b2b01d6f53fe49469453f3e70f7db3dbd4208f80"
+      },
+      "metasci_zs_molecules.parquet": {
+        "bytes": 6634,
+        "sha256": "b582e48b9e385efbb753ee341b42a50c3f3d1d8c5f315448bf9312b6174a296f"
+      },
+      "molecules.parquet": {
+        "bytes": 8236524,
+        "sha256": "4864ae593800322361b2d6b5b710654b716c728ec93a1167f189d84cd2b0f6ce"
+      },
+      "spectra.npz": {
+        "bytes": 195476878,
+        "sha256": "0affa18ef9cc0207fcaf4a8ea50900d33769cd598befdad04c7027b6c1cb0486"
+      }
+    },
+    "pack_s2": {
+      "molecules.parquet": {
+        "bytes": 8584658,
+        "sha256": "d73340e5dc6435c7417b8e31ec5254329f3d3a08ee7d917a88861d8431a9888d"
+      },
+      "spectra.npz": {
+        "bytes": 204598784,
+        "sha256": "9f8f0f0d713f4ce35939938feec27b9af054d19a7111ddd47e86f5b14a258396"
+      }
+    },
+    "w30a_pack": {
+      "full_union_top25_pairs.parquet": {
+        "bytes": 1162257,
+        "sha256": "88fe92e9ee785b2e354461953ec63c85d7ee1a122e2903e6d5c55e7d4d0d4c72"
+      },
+      "up16_scans_dev23.parquet": {
+        "bytes": 4499515,
+        "sha256": "f11d79b3419ba73263220ee942f1b35b90d0f48d289268520835cb0120fb6aed"
+      }
+    }
+  },
+  "schema_version": "w29a_s15_s2_launch_plan/v1",
+  "session": "w29a-fiora-g3-s15-s2",
+  "stage15_config": {
+    "cond_emb_lr_mult": 4.0,
+    "cond_mlp_lr_mult": 2.0,
+    "e180_frac": 0.22,
+    "epochs": 8,
+    "eval_batch_size": 64,
+    "eval_null_ce_policy": "merge204060",
+    "heavy_weight": 1.5,
+    "lr": 0.00015,
+    "min_lr": 2e-06,
+    "nak_weight": 2.5,
+    "score_mass_vnp_u3b2": true
+  },
+  "stage15_to_stage2_gate": {
+    "min_enveda_u16_entropy": 0.515,
+    "min_val_non_e180_hyb": 0.648,
+    "require_p3_pass": true,
+    "require_s15_health_rc_zero": true,
+    "rule": "s15_health_rc==0 AND p3_pass==True AND (val_non_e180_hyb>=0.648 OR enveda_u16_entropy>=0.515)"
+  },
+  "stage2_config": {
+    "cond_emb_lr_mult": 5.0,
+    "cond_mlp_lr_mult": 2.5,
+    "e180_frac": 0.22,
+    "ensemble_bundle": "fiora_g3_s15_s2_ens50.pt (0.5*s15 + 0.5*s2 raw_mean, weights_only=True)",
+    "epochs": 3,
+    "lr": 8e-05,
+    "min_lr": 8e-06,
+    "node_edge_lr_mult": 2.5,
+    "replay_frac": 0.7,
+    "stage2_real_timstof_np_frac": 0.3,
+    "timstof_np_remapped_to_qtof": true,
+    "zero_shot_eval_dataset_only": "timsbench_plant_standards"
+  },
+  "w30a_phase2_pack_verification": {
+    "casmi_files_read": 0,
+    "final_slice_t1_overlap": 0,
+    "pairs_parquet": {
+      "bytes": 1162257,
+      "sha256": "88fe92e9ee785b2e354461953ec63c85d7ee1a122e2903e6d5c55e7d4d0d4c72"
+    },
+    "scans_parquet": {
+      "bytes": 4499515,
+      "sha256": "f11d79b3419ba73263220ee942f1b35b90d0f48d289268520835cb0120fb6aed"
+    },
+    "schema_version": "w30a_phase2_delta_pack/v1",
+    "truth_columns_in_tarball": 0,
+    "w30a_pack_dir": "/home/dean/mass-spec-w30a-u3-clean-np-rxns/build/w30a_u3_clean_np_rxns/phase2_pack"
+  }
+}

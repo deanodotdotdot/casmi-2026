@@ -1,0 +1,29 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track1a_cross_adduct_cutoff",
+  "date_utc": "2026-12-03T05:47:00Z",
+  "branch": "exp-w6a-cross-adduct",
+  "track": "track1",
+  "title": "Wave 6 W6-A (Stripped Idea #34): Asymmetric cross-adduct library promotion cutoff",
+  "verdict": "DROP",
+  "hypothesis": "Raise library hard-promotion cutoff strictly on COMPATIBLE_ADDUCTS cross-adduct fallbacks (~0.83) while keeping exact-adduct cutoffs (0.75 / 0.80 light) untouched to cut residual false promotions without harming exact-adduct twins.",
+  "outcome": "DROP on dev04 kill-test and 5-fold OOF across all three stacks (wave_d_s4_t1a, wave_d_s4_t1a_v2, wave_d_s4_t1a_v2_t1c). Only 3/3370 dev04 noref molecules rely on cross-adduct fallback under t1a_v2 (1 molecule changes rank: np_0_4 noref +0.0005 [+0.0000, +0.0015] (+1/-0), enveda_0_4 +0.0030 [+0.0000, +0.0089]), while 7 true twins answers rely on it: at >=0.82 (including 0.83), np_0_4 twins drops -0.0017 [-0.0044, +0.0000] (+0/-2, breaching the -0.0015 guard) and has_ref_twins drops -0.0019 [-0.0049, +0.0000] (+0/-2). 5-fold OOF gain is +0.0000 across all metrics and stacks. Zero GPU spent; zero CASMI read.",
+  "metrics": {
+    "np_0_4_noref_diff_083": 0.0005,
+    "enveda_0_4_noref_diff_083": 0.003,
+    "enveda_light_le348_noref_diff_083": 0.0,
+    "timsbench_noref_diff_083": 0.0,
+    "np_cho_noref_diff_083": 0.0007,
+    "np_both_polarities_noref_diff_083": 0.0,
+    "np_0_4_twins_diff_083": -0.0017,
+    "np_0_4_has_ref_twins_diff_083": -0.0019,
+    "enveda_0_4_twins_diff_083": 0.0,
+    "np_0_4_noref_oof_diff": 0.0,
+    "np_0_4_twins_oof_diff": 0.0
+  },
+  "record_path": "pipeline/results/track1a_cross_adduct_cutoff/README.md",
+  "commit": "5edba31831e114da094709dc7fa740e60aa38054",
+  "merged": false,
+  "profile": null,
+  "notes": "Identical incremental diffs on wave_d_s4_t1a, wave_d_s4_t1a_v2, and wave_d_s4_t1a_v2_t1c. Confirms track1a_library_v2 residual diagnosis that cross-adduct fallbacks are already saturated (~1% of residual FPs vs ~1.9% of TPs). Recommended graveyard entry: w6a-cross-adduct-cutoff-03dec."
+}

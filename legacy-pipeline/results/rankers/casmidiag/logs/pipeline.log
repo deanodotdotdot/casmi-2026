@@ -1,0 +1,38 @@
+[2026-11-04 00:53:22] start positions: .venv/bin/python -I rankers/casmidiag/tables.py positions --processes 8 --threads 4
+[2026-11-04 00:53:27] end positions (5 s) rc=1 watchdog=0
+[2026-11-04 00:53:51] start positions: .venv/bin/python -I rankers/casmidiag/tables.py positions --processes 8 --threads 4
+[2026-11-04 00:59:19] end positions (328 s) rc=0 watchdog=0
+[2026-11-04 00:59:43] start features: .venv/bin/python -I rankers/casmidiag/tables.py features --processes 8 --threads 4
+[2026-11-04 01:00:39] end features (56 s) rc=0 watchdog=0
+[2026-11-04 01:02:09] start frag2_smoke: .venv/bin/python -I rankers/score.py --scorer frag2 --external casmi --limit 20 --processes 8
+[2026-11-04 01:02:14] end frag2_smoke (5 s) rc=0 watchdog=0
+[2026-11-04 01:02:14] start frag2: .venv/bin/python -I rankers/score.py --scorer frag2 --external casmi --processes 8
+[2026-11-04 01:02:34] end frag2 (20 s) rc=0 watchdog=0
+[2026-11-04 01:02:34] start poolstruct: .venv/bin/python -I rankers/score.py --scorer poolstruct --external casmi --processes 8
+[2026-11-04 01:02:49] end poolstruct (15 s) rc=0 watchdog=0
+[2026-11-04 01:02:49] start glacier: .venv/bin/python -I rankers/score.py --scorer glacier --external casmi --glacier-top 100 --processes 4
+[2026-11-04 01:03:10] end glacier (21 s) rc=0 watchdog=0
+[2026-11-04 01:03:10] start analogue: .venv/bin/python -I rankers/score.py --scorer analogue --external casmi --processes 8
+[2026-11-04 01:03:30] end analogue (20 s) rc=0 watchdog=0
+[2026-11-04 01:03:30] start controls: .venv/bin/python -I rankers/casmidiag/read_casmi.py --models merge_rerank_combined3_regroup_top300 merge_rerank_combined3_regroup_top300_poolstruct --name tables_check --log the serving-equality check of the CASMI feature tables: S1 and poolstruct read on the tables against their recorded served reads (rankers/casmidiag/read_casmi.py)
+[2026-11-04 01:03:35] end controls (5 s) rc=1 watchdog=0
+[2026-11-04 01:03:59] start controls: .venv/bin/python -I rankers/casmidiag/read_casmi.py --models merge_rerank_combined3_regroup_top300 merge_rerank_combined3_regroup_top300_poolstruct --name tables_check --log the serving-equality check of the CASMI feature tables: S1 and poolstruct read on the tables against their recorded served reads (rankers/casmidiag/read_casmi.py)
+[2026-11-04 01:04:09] end controls (10 s) rc=0 watchdog=0
+[2026-11-04 01:04:25] start glacier2: .venv/bin/python -I rankers/score.py --scorer glacier2 --external casmi --glacier-top 100 --processes 4
+[2026-11-04 01:11:08] end glacier2 (403 s) rc=0 watchdog=0
+[2026-11-04 01:11:09] start read_glacier2: .venv/bin/python -I rankers/casmidiag/read_casmi.py --models merge_rerank_combined3_regroup_top300_glacier2 --name glacier2_read --log glacier2 (merge_rerank_combined3_regroup_top300_glacier2) read on the CASMI feature tables against S1's and poolstruct's served reads (results/rankers/casmidiag/glacier2_rule.md)
+[2026-11-04 01:11:14] end read_glacier2 (5 s) rc=0 watchdog=0
+[2026-11-04 01:11:14] start grid: .venv/bin/python -I rankers/stack.py --grid --scorers frag2 glacier analogue poolstruct --top 300 --max-rounds 800 --threads 12 --retier-train resample --retier-weight-share 0.20 --keep-ids build/rankers/regroup/dev_glacier_clean.txt --label combined3_regroup_top300_poolstruct_grid --export --save-oof --oof-dir build/rankers/casmidiag
+[2026-11-04 01:25:42] end grid (868 s) rc=0 watchdog=0
+[2026-11-04 01:25:42] start compare: .venv/bin/python -I rankers/scope.py compare --pair combined3_regroup_top300_poolstruct_grid 300 combined3_regroup_top300_poolstruct 300 --oof combined3_regroup_top300_poolstruct_grid=build/rankers/casmidiag/oof_combined3_regroup_top300_poolstruct_grid.parquet --oof combined3_regroup_top300_poolstruct=build/rankers/poolprior/oof_combined3_regroup_top300_poolstruct.parquet --name compare_grid --out-dir results/rankers/casmidiag
+[2026-11-04 01:28:49] end compare (187 s) rc=0 watchdog=0
+[2026-11-04 01:29:26] start table_b75: .venv/bin/python -I rankers/casmidiag/tables.py features --processes 8 --threads 4 --checkpoint build/ranker/checkpoints/final30B75/best.pt --pool-embeddings build/ranker/pool_A_embeddings_final30B75 --tag b75
+[2026-11-04 01:30:26] end table_b75 (60 s) rc=0 watchdog=0
+[2026-11-04 01:30:26] start frag2_b75: .venv/bin/python -I rankers/score.py --scorer frag2 --external casmi_b75 --processes 8
+[2026-11-04 01:30:47] end frag2_b75 (21 s) rc=0 watchdog=0
+[2026-11-04 01:30:47] start glacier_b75: .venv/bin/python -I rankers/score.py --scorer glacier --external casmi_b75 --glacier-top 100 --processes 4
+[2026-11-04 01:32:12] end glacier_b75 (85 s) rc=0 watchdog=0
+[2026-11-04 01:32:13] start analogue_b75: .venv/bin/python -I rankers/score.py --scorer analogue --external casmi_b75 --processes 8
+[2026-11-04 01:32:33] end analogue_b75 (20 s) rc=0 watchdog=0
+[2026-11-04 01:32:33] start read_b75: .venv/bin/python -I rankers/casmidiag/read_casmi.py --external casmi_b75 --models combined3_regroup_top300_b75 --model combined3_regroup_top300_b75=build/rankers/b75/models/rerank_model_combined3_regroup_top300_b75.json --name b75_read --log the b75 ranker's recipe (final30B75 tables, S1's trees refit on them; results/rankers/b75/README.md) read on the CASMI feature tables built with that checkpoint, against S1's and poolstruct's served reads (results/rankers/casmidiag/b75_rule.md)
+[2026-11-04 01:32:43] end read_b75 (10 s) rc=0 watchdog=0

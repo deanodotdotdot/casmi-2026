@@ -1,0 +1,1916 @@
+{
+ "what": "gap-public: Roman Rozen's public notebook run privately on Kaggle on our 609 GLACIER-clean would-be A and B dev molecules, class-2 condition (their structures stripped from train.parquet)",
+ "notebook": {
+  "kernel": "romanrozen/0-482-casmi-from-peaks-to-structures",
+  "id_no": 140764933,
+  "title": "[0.482] CASMI: From Peaks to Structures",
+  "pulled_utc": "2026-11-06T16:46:02Z",
+  "pull": "kaggle kernels pull -m",
+  "file": "0-482-casmi-from-peaks-to-structures.ipynb",
+  "bytes": 798329,
+  "sha256": "5bdea66bc23d299d9349122c9403a238e952bc91d356dffbe95d562e00553726",
+  "metadata": {
+   "id": "romanrozen/0-482-casmi-from-peaks-to-structures",
+   "id_no": 140764933,
+   "title": "[0.482] CASMI: From Peaks to Structures",
+   "code_file": "0-482-casmi-from-peaks-to-structures.ipynb",
+   "language": "python",
+   "kernel_type": "notebook",
+   "is_private": false,
+   "enable_gpu": true,
+   "enable_tpu": false,
+   "enable_internet": false,
+   "keywords": [],
+   "dataset_sources": [
+    "sanpier/casmi-spectrum-model-v1",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "sanpier/catalogue-experiment-saner",
+    "qwertykeypadapple/casmi26-lotus-candidates",
+    "metric/rdkit-2026-3-3-wheel"
+   ],
+   "kernel_sources": [
+    "deleted/142141665"
+   ],
+   "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+   ],
+   "model_sources": [],
+   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+   "machine_shape": "NvidiaTeslaT4"
+  },
+  "version_note": "the CLI's pull gives the author's current version without a version number; it is identified by the file's sha256 (the same bytes the manager pulled at 15:33 UTC)"
+ },
+ "why_this_notebook": {
+  "chosen": "romanrozen/0-482-casmi-from-peaks-to-structures (the brief's first choice), although a copy cannot run its author's exact method",
+  "rozen_missing_piece": "Its author's last run attached a since-deleted notebook (kernel_sources deleted/142141665) and loaded a private spectrum model from it (author's log: 'OURS BUNDLE READY ... from /kaggle/input/code/deleted/142141665/casmi_spectrum_model_ours_v2'). A copy cannot attach it; the notebook then prints 'OURS: private model not found under /kaggle/input, keeping the public bundle' and its 0.5*z(public) + 0.5*z(ours) neural ensemble becomes the public model averaged with itself, i.e. the public model alone. Everything else runs as the author's: its embedded isomer reranker and mass prior, the LOTUS backfill, the documentation prior, the fragment check.",
+  "heliosli_missing_pieces": "The brief's fallback, heliosli/casmi26-0-482, also depends on inputs a copy cannot attach: its metadata lists two dataset sources as blanks, and its two final overlays read rr3_config.json (its RR3 isomer reranker) and heliosli/casmi26-extlib-v1 (its external-library rank-1 rule; the API answers 403 Forbidden). Without them both overlays print 'skipped' and the notebook reduces to the 0.468 V2 notebook it extends.",
+  "decision": "The fallback's premise (a dependency-free 0.482 notebook) did not hold. Rozen's copy loses one of two members of a 50/50 neural ensemble, which its lineage's board table credits with 0.479 -> 0.480; Heliosli's copy loses both steps that separate it from 0.468. Rozen's copy is the closer of the two to a 0.48 method, so it ran; the departure from the brief's fallback rule is recorded here and in the report."
+ },
+ "patch": {
+  "frozen_sha256": {
+   "author": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+   "replay": "89e444523b4378857ffadecce5594f46d097228b8d867e49c569f908d7f6e2e7"
+  },
+  "frozen_bytes": {
+   "author": 373731,
+   "replay": 373840
+  },
+  "cells_changed": {
+   "session": 5,
+   "sources": 11
+  },
+  "patched_notebook_sha256": "ee73c2fa953f4929346475d583d0521a06841bce25a90b2314be368190e37d3e",
+  "outer_diff": "--- cell 5 (author)\n+++ cell 5 (replay)\n@@ -87,5 +87,11 @@\n \n # Run mode: the commit run sees the visible format example; the scoring rerun sees the hidden test.\n-COMP = next((p for p in (INPUT / 'competitions/enveda-CASMI26-molecule-id-mass-spectra',\n+# gap-public replay patch: our private dataset (train.parquet, test.parquet, sample_submission.csv) replaces\n+# the competition's files; the embedded pipeline reads the same folder through CASMI_REPLAY_COMP.\n+REPLAY_DIRS = sorted({p.parent for p in INPUT.rglob('replay_manifest.json')})\n+assert len(REPLAY_DIRS) == 1, REPLAY_DIRS\n+os.environ['CASMI_REPLAY_COMP'] = str(REPLAY_DIRS[0])\n+print('REPLAY COMP', REPLAY_DIRS[0], (REPLAY_DIRS[0] / 'replay_manifest.json').read_text())\n+COMP = next((p for p in (REPLAY_DIRS[0], INPUT / 'competitions/enveda-CASMI26-molecule-id-mass-spectra',\n                          INPUT / 'enveda-CASMI26-molecule-id-mass-spectra',\n                          INPUT / 'enveda-casmi26-molecule-id-mass-spectra')\n--- cell 11 (author)\n+++ cell 11 (replay)\n-FROZEN_SHA256 = 'd1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88'\n+FROZEN_SHA256 = '89e444523b4378857ffadecce5594f46d097228b8d867e49c569f908d7f6e2e7'\n-FROZEN_B64 = '<498308 base64 chars of the pinned pipeline>'\n+FROZEN_B64 = '<498456 base64 chars of the patched pipeline (frozen.diff)>'\n",
+  "frozen_diff": "--- frozen cell 4 (pinned)\n+++ frozen cell 4 (replay)\n@@ -1,4 +1,5 @@\n def locate_data_dir():\n     candidates = [\n+        Path(os.environ[\"CASMI_REPLAY_COMP\"]),\n         Path(\"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\"),\n         Path(\"/kaggle/input/enveda-casmi26-molecule-id-mass-spectra\"),\n--- frozen cell 28 (pinned)\n+++ frozen cell 28 (replay)\n@@ -12,5 +12,5 @@\n     slug = 'enveda-CASMI26-molecule-id-mass-spectra'\n     comp = os.path.realpath(scope['COMP'])\n-    assert comp in {f'/kaggle/input/{slug}', f'/kaggle/input/competitions/{slug}'}\n+    assert comp in {f'/kaggle/input/{slug}', f'/kaggle/input/competitions/{slug}', os.path.realpath(os.environ['CASMI_REPLAY_COMP'])}\n     assert platform.python_version_tuple()[:2] in (('3', '12'), ('3', '13'))\n     assert rdkit.__version__ == '2026.03.3'\n"
+ },
+ "kernels": {
+  "smoke": {
+   "id": "deanodotdotdot/mass-spec-public-replay-run-smoke",
+   "id_no": 143092400,
+   "title": "mass-spec-public-replay-run-smoke",
+   "code_file": "mass-spec-public-replay-run-smoke.ipynb",
+   "language": "python",
+   "kernel_type": "notebook",
+   "is_private": true,
+   "enable_gpu": true,
+   "enable_tpu": false,
+   "enable_internet": false,
+   "keywords": [],
+   "dataset_sources": [
+    "sanpier/casmi-spectrum-model-v1",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "sanpier/catalogue-experiment-saner",
+    "qwertykeypadapple/casmi26-lotus-candidates",
+    "deanodotdotdot/mass-spec-public-replay-smoke",
+    "metric/rdkit-2026-3-3-wheel"
+   ],
+   "kernel_sources": [],
+   "competition_sources": [],
+   "model_sources": [],
+   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+   "machine_shape": "NvidiaTeslaT4"
+  },
+  "full": {
+   "id": "deanodotdotdot/mass-spec-public-replay-run",
+   "id_no": 143095753,
+   "title": "mass-spec-public-replay-run",
+   "code_file": "mass-spec-public-replay-run.ipynb",
+   "language": "python",
+   "kernel_type": "notebook",
+   "is_private": true,
+   "enable_gpu": true,
+   "enable_tpu": false,
+   "enable_internet": false,
+   "keywords": [],
+   "dataset_sources": [
+    "sanpier/casmi-spectrum-model-v1",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "sanpier/catalogue-experiment-saner",
+    "qwertykeypadapple/casmi26-lotus-candidates",
+    "deanodotdotdot/mass-spec-public-replay",
+    "metric/rdkit-2026-3-3-wheel"
+   ],
+   "kernel_sources": [],
+   "competition_sources": [],
+   "model_sources": [],
+   "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+   "machine_shape": "NvidiaTeslaT4"
+  }
+ },
+ "datasets": {
+  "public": {
+   "sanpier/casmi-spectrum-model-v1": {
+    "ref": "sanpier/casmi-spectrum-model-v1",
+    "last_updated": "2026-10-23 17:40:23.580000",
+    "current_version_number": "1",
+    "total_bytes": "48965585",
+    "is_private": "False"
+   },
+   "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+    "ref": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "last_updated": "2026-10-21 14:41:29.677000",
+    "current_version_number": "5",
+    "total_bytes": "0",
+    "is_private": "False"
+   },
+   "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+    "ref": "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "last_updated": "2026-10-23 18:06:50.593000",
+    "current_version_number": "10",
+    "total_bytes": "84106694",
+    "is_private": "False"
+   },
+   "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+    "ref": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "last_updated": "2026-10-20 18:45:09.140000",
+    "current_version_number": "10",
+    "total_bytes": "175287296",
+    "is_private": "False"
+   },
+   "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+    "ref": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "last_updated": "2026-10-27 17:07:06.607000",
+    "current_version_number": "13",
+    "total_bytes": "43847868943",
+    "is_private": "False"
+   },
+   "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+    "ref": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "last_updated": "2026-10-28 06:09:19.363000",
+    "current_version_number": "9",
+    "total_bytes": "10744868782",
+    "is_private": "False"
+   },
+   "sanpier/catalogue-experiment-saner": {
+    "ref": "sanpier/catalogue-experiment-saner",
+    "last_updated": "2026-10-24 13:17:40.933000",
+    "current_version_number": "1",
+    "total_bytes": "12352138",
+    "is_private": "False"
+   },
+   "qwertykeypadapple/casmi26-lotus-candidates": {
+    "ref": "qwertykeypadapple/casmi26-lotus-candidates",
+    "last_updated": "2026-11-01 18:27:32.620000",
+    "current_version_number": "2",
+    "total_bytes": "5838444",
+    "is_private": "False"
+   },
+   "metric/rdkit-2026-3-3-wheel": {
+    "ref": "metric/rdkit-2026-3-3-wheel",
+    "last_updated": "2026-09-08 22:23:23.197000",
+    "current_version_number": "1",
+    "total_bytes": "147227148",
+    "is_private": "False"
+   }
+  },
+  "ours": {
+   "deanodotdotdot/mass-spec-public-replay": {
+    "version": 1,
+    "private": true,
+    "title": "mass-spec-public-replay input",
+    "files": {
+     "train.parquet": 4047760056,
+     "test.parquet": 1519146,
+     "sample_submission.csv": 68227,
+     "replay_manifest.json": 251
+    },
+    "attached_to": "full run"
+   },
+   "deanodotdotdot/mass-spec-public-replay-smoke": {
+    "version": 1,
+    "private": true,
+    "title": "mass-spec-public-replay-smoke input",
+    "files": {
+     "train.parquet": 4047760056,
+     "test.parquet": 30926,
+     "sample_submission.csv": 1363,
+     "replay_manifest.json": 249
+    },
+    "attached_to": "smoke run"
+   },
+   "naming": "Kaggle refuses a kernel whose slug equals one of its owner's dataset slugs (409: 'title ... already in use by a dataset'), so the kernels are mass-spec-public-replay-run-smoke and mass-spec-public-replay-run, and the datasets were retitled '... input' (slugs unchanged)"
+  },
+  "public_note": "attached without a version, i.e. each one's current version; every one was last updated before the author's last commit run (2026-11-05), so these are the versions that run could attach"
+ },
+ "inputs": {
+  "what": "gap-public replay inputs (rankers/gap_public/build_inputs.py)",
+  "molecules": 609,
+  "groups": {
+   "would_be": {
+    "A": 379,
+    "B": 230
+   },
+   "refs0": 129
+  },
+  "final_slice": {
+   "path": "benchmark/frozen/final_slice_t1.txt",
+   "n": 488,
+   "md5": "17a8b76f9649527754297aaee448260f"
+  },
+  "final_slice_overlap": 0,
+  "strip": {
+   "rule": "a train row goes if its inchikey14 or its normalized_smiles' scorer key (benchmark.scorer.key_and_composition) equals an answer's inchikey14, molecule_key or the key of any of its accepted SMILES",
+   "train_rows": 2539608,
+   "rows_removed": 4432,
+   "rows_kept": 2535176,
+   "rows_removed_by_inchikey14": 4432,
+   "rows_removed_by_key": 4432,
+   "rows_removed_by_key_only": 0,
+   "rows_removed_by_inchikey14_only": 0,
+   "structures_removed_inchikey14": 612,
+   "structures_removed_scorer_key": 609,
+   "structures_removed_smiles": 613,
+   "answers_in_train": 609,
+   "answers_not_in_train": 0,
+   "answers_matched_only_by_inchikey14": 0,
+   "answers_matched_only_by_scorer_key": 0,
+   "answers_in_train_by_group": {
+    "A/refs": 328,
+    "A/refs0": 51,
+    "B/refs": 152,
+    "B/refs0": 78
+   },
+   "train_smiles_without_key": 0,
+   "libraries_of_removed_rows": {
+    "gnps": 2216,
+    "riken": 1197,
+    "pluskal_ms2": 511,
+    "massbank": 168,
+    "mona": 163,
+    "msdial": 93,
+    "enveda-np-examples": 56,
+    "spectraverse": 18,
+    "drug_plus": 10
+   }
+  },
+  "files": {
+   "train.parquet": {
+    "bytes": 4047760056,
+    "sha256": "e39993f0b7663029e91e1c33be9ff42800af329674d9c93d6370dceb1380e22f"
+   },
+   "full/test.parquet": {
+    "bytes": 1519146,
+    "sha256": "f06bb89e4b34d9b62d2c40fa884d0d9879d7e0e97d08ecdd1a38c823a80976c7"
+   },
+   "full/sample_submission.csv": {
+    "bytes": 68227,
+    "sha256": "6c5e0e5bd26ab388f4eec72f6e1633d3ae096b19f1a38b86213cc54558a6f8d6"
+   },
+   "smoke/test.parquet": {
+    "bytes": 30926,
+    "sha256": "5bfa7493dcd73b402b3fee472665a7874ca7f079eca0ea2b420b7ec267095eb5"
+   },
+   "smoke/sample_submission.csv": {
+    "bytes": 1363,
+    "sha256": "f063dd14b2f82b067c2a00ae12fc2ecef933489cefe31e5446fc2705ff50611d"
+   }
+  },
+  "sources": {
+   "queries": {
+    "path": "/home/dean/mass-spec/build/benchmark/tier1_queries.parquet",
+    "sha256": "d310e78a0af2732887d0448f6c71618d96c8536678e228ad5f8ea939ac9e9ba0"
+   },
+   "answers": {
+    "path": "/home/dean/mass-spec/build/benchmark/tier1_answers.parquet",
+    "sha256": "fbffeaf8dbfdd8c4f19e390ccc1ac90ab02b577cde5c6f9094d63e84c7540e1f"
+   },
+   "train": {
+    "path": "/home/dean/mass-spec/data/competition/train.parquet",
+    "bytes": 3033286496
+   },
+   "folds": "results/gap/crossfit/folds.json"
+  },
+  "seconds": 225.7,
+  "sets": {
+   "full": {
+    "molecules": 609,
+    "spectra": 1785,
+    "spectrum_id_md5": "3174d110d194a9aefd0b6035b594650d",
+    "ids": [
+     "b1_000bed85",
+     "b1_000d5a7c",
+     "b1_019fefb3",
+     "b1_01c29073",
+     "b1_02379e6b",
+     "b1_02d10533",
+     "b1_02e9afdb",
+     "b1_0344574d",
+     "b1_04362233",
+     "b1_0489054f",
+     "b1_05628cc7",
+     "b1_05f70d2e",
+     "b1_068ac180",
+     "b1_070a8f2b",
+     "b1_07d60a03",
+     "b1_084513fa",
+     "b1_096822f1",
+     "b1_09d291ae",
+     "b1_09df1c91",
+     "b1_0a08f358",
+     "b1_0a79456f",
+     "b1_0a7f04d0",
+     "b1_0b48bd12",
+     "b1_0b72e6fd",
+     "b1_0c0cf9c8",
+     "b1_0c1734a5",
+     "b1_0c5e63bd",
+     "b1_0cb6d660",
+     "b1_0cfbde85",
+     "b1_0d47e8ff",
+     "b1_0d4dc112",
+     "b1_0d83d0c7",
+     "b1_0dbf73bf",
+     "b1_0e2a5d74",
+     "b1_0e36d2eb",
+     "b1_0e996952",
+     "b1_0f5861fd",
+     "b1_0f73d548",
+     "b1_0fee1f8b",
+     "b1_112b59dc",
+     "b1_1148ab70",
+     "b1_1163bd4f",
+     "b1_11c66772",
+     "b1_11eb2c11",
+     "b1_12059155",
+     "b1_12e68a2e",
+     "b1_140a7269",
+     "b1_1517071a",
+     "b1_154e3b65",
+     "b1_166e07ed",
+     "b1_16f7a5ee",
+     "b1_17a6a22b",
+     "b1_180ef136",
+     "b1_18c28803",
+     "b1_19896320",
+     "b1_1a04cd1d",
+     "b1_1bdd3c87",
+     "b1_1c2e20b3",
+     "b1_1c3c9238",
+     "b1_1c4e1c84",
+     "b1_1ce0d2ff",
+     "b1_1d1a0538",
+     "b1_1d4a0126",
+     "b1_1d629e19",
+     "b1_1d67f46a",
+     "b1_1d766662",
+     "b1_1d827636",
+     "b1_1dad155c",
+     "b1_1dbe4edc",
+     "b1_1dc828d1",
+     "b1_1dd72259",
+     "b1_1e330caf",
+     "b1_1f3716b6",
+     "b1_1f74fb8a",
+     "b1_1fb03a45",
+     "b1_1ff3ba8b",
+     "b1_20363dae",
+     "b1_20421e30",
+     "b1_20dd6c41",
+     "b1_20f93cd2",
+     "b1_2144a123",
+     "b1_21c99cb9",
+     "b1_21e9765d",
+     "b1_2206fa20",
+     "b1_220db85d",
+     "b1_2241e2ec",
+     "b1_22a1b1c6",
+     "b1_22a475cc",
+     "b1_22af22ff",
+     "b1_22bdfd06",
+     "b1_2466c288",
+     "b1_2525e9fa",
+     "b1_25d0033a",
+     "b1_265e0387",
+     "b1_26a4619b",
+     "b1_26d3aae7",
+     "b1_270dd076",
+     "b1_272b6705",
+     "b1_2746b8a9",
+     "b1_291e45ea",
+     "b1_29863e0c",
+     "b1_29ff9c53",
+     "b1_2a78d032",
+     "b1_2a8713f6",
+     "b1_2aee58ae",
+     "b1_2b6ce571",
+     "b1_2bdf2148",
+     "b1_2c689bdf",
+     "b1_2d30b9fe",
+     "b1_2d359618",
+     "b1_2da258a1",
+     "b1_2dd650d6",
+     "b1_2e06da61",
+     "b1_2f28653b",
+     "b1_2f36cdc7",
+     "b1_2f61348d",
+     "b1_2f6846da",
+     "b1_2f7ba79f",
+     "b1_2f96b42e",
+     "b1_30c39c7a",
+     "b1_315e500b",
+     "b1_321ab75e",
+     "b1_321c841e",
+     "b1_324c6b3d",
+     "b1_324e751b",
+     "b1_32b3a1e0",
+     "b1_33f3eda5",
+     "b1_343d723f",
+     "b1_34d41a9b",
+     "b1_35c7ea89",
+     "b1_35d62d72",
+     "b1_35f02398",
+     "b1_36496176",
+     "b1_36e88d1b",
+     "b1_37c96b4c",
+     "b1_382031d9",
+     "b1_383980b5",
+     "b1_393dd061",
+     "b1_3a1164f0",
+     "b1_3a37a0a2",
+     "b1_3aff2e14",
+     "b1_3b3eb91f",
+     "b1_3b5b3559",
+     "b1_3bbd16ef",
+     "b1_3bebd1c1",
+     "b1_3cb621a2",
+     "b1_3cd560ae",
+     "b1_3d451beb",
+     "b1_3dbae6c4",
+     "b1_3ecf1fc7",
+     "b1_3f49a61d",
+     "b1_3fe1f855",
+     "b1_3fe38f6e",
+     "b1_401d36a0",
+     "b1_409526a1",
+     "b1_40af0184",
+     "b1_40e5bedc",
+     "b1_413a6f5b",
+     "b1_414cd87c",
+     "b1_42132941",
+     "b1_42c0a344",
+     "b1_42d6e18a",
+     "b1_43104bdc",
+     "b1_43974995",
+     "b1_44004616",
+     "b1_44025c9e",
+     "b1_45745e11",
+     "b1_45a2d25a",
+     "b1_45bea4c7",
+     "b1_45e8ad4b",
+     "b1_4698e3f5",
+     "b1_47906872",
+     "b1_4790fd74",
+     "b1_47e44e20",
+     "b1_47fb8d4f",
+     "b1_4823a826",
+     "b1_49094682",
+     "b1_492b52e9",
+     "b1_493fb176",
+     "b1_4968fbc4",
+     "b1_4978374c",
+     "b1_4a43fbef",
+     "b1_4a8e618b",
+     "b1_4aded658",
+     "b1_4ae25afa",
+     "b1_4d185dc1",
+     "b1_4d5a2530",
+     "b1_4d797645",
+     "b1_4d998e60",
+     "b1_4f066982",
+     "b1_50700d6c",
+     "b1_50bcc8ba",
+     "b1_5113d165",
+     "b1_51b347c2",
+     "b1_523598fc",
+     "b1_529b2623",
+     "b1_532b539b",
+     "b1_53bac448",
+     "b1_54169d78",
+     "b1_54486d60",
+     "b1_54878d92",
+     "b1_54c5dc31",
+     "b1_5567c03f",
+     "b1_557eefaa",
+     "b1_55a3d42c",
+     "b1_55a67fc9",
+     "b1_55bc40b9",
+     "b1_56d03380",
+     "b1_5736a8b5",
+     "b1_57d966b1",
+     "b1_58282134",
+     "b1_5832296d",
+     "b1_58620299",
+     "b1_58b74f5d",
+     "b1_59038f33",
+     "b1_59707387",
+     "b1_5a517eb4",
+     "b1_5abdaa8d",
+     "b1_5ada727c",
+     "b1_5ae49c10",
+     "b1_5cc1276a",
+     "b1_5d95f6e8",
+     "b1_5d9f2529",
+     "b1_5dbf0279",
+     "b1_5dd0c30f",
+     "b1_5e633d27",
+     "b1_5ea71fa9",
+     "b1_5f2240d9",
+     "b1_5f523c3e",
+     "b1_5f54081b",
+     "b1_5ff12019",
+     "b1_616425b0",
+     "b1_619fb7f7",
+     "b1_61fe2a32",
+     "b1_622cffbe",
+     "b1_6293cae2",
+     "b1_62b9f482",
+     "b1_6353f0c6",
+     "b1_635b8d82",
+     "b1_63c4be32",
+     "b1_6457a0b3",
+     "b1_6479ce13",
+     "b1_662951be",
+     "b1_662c0c0a",
+     "b1_6755262f",
+     "b1_6797887a",
+     "b1_6806acbd",
+     "b1_681fbd79",
+     "b1_68246452",
+     "b1_68e44ce7",
+     "b1_69525bb7",
+     "b1_69a6f085",
+     "b1_69e8c57d",
+     "b1_6a61ed92",
+     "b1_6b2cec93",
+     "b1_6b5425da",
+     "b1_6b8dceaa",
+     "b1_6bd202c8",
+     "b1_6c297a4a",
+     "b1_6d214692",
+     "b1_6d3242ec",
+     "b1_6e50ccad",
+     "b1_6e695792",
+     "b1_6e7fa754",
+     "b1_6eae5327",
+     "b1_6f3060a2",
+     "b1_70cb0de6",
+     "b1_7147d0f1",
+     "b1_7170e078",
+     "b1_71980315",
+     "b1_71bd1ec9",
+     "b1_72529998",
+     "b1_72561eb2",
+     "b1_7267c7ab",
+     "b1_726db50c",
+     "b1_72e2f5b1",
+     "b1_7304e990",
+     "b1_73177ce7",
+     "b1_7452bd88",
+     "b1_74f0e0a1",
+     "b1_74f6b622",
+     "b1_7596544a",
+     "b1_765ab19c",
+     "b1_7683c46b",
+     "b1_76c8d6dd",
+     "b1_76f93ed8",
+     "b1_77c1493d",
+     "b1_77ffb770",
+     "b1_783a56e3",
+     "b1_78a4a5f6",
+     "b1_78a82cf1",
+     "b1_78d7c23f",
+     "b1_79b0524f",
+     "b1_7a197dd2",
+     "b1_7a1fa324",
+     "b1_7a4d1947",
+     "b1_7ab752b5",
+     "b1_7abcaeb7",
+     "b1_7adfffcc",
+     "b1_7bc7f168",
+     "b1_7c705595",
+     "b1_7dd5b0ae",
+     "b1_7ddaeede",
+     "b1_7de3c79b",
+     "b1_7df54805",
+     "b1_7e2261b5",
+     "b1_7f200378",
+     "b1_7fbf16da",
+     "b1_7ff2b045",
+     "b1_800f132d",
+     "b1_80a110cc",
+     "b1_80bfd11b",
+     "b1_818a71a0",
+     "b1_8199533b",
+     "b1_820bb5d8",
+     "b1_82f7484f",
+     "b1_83bd9fee",
+     "b1_83d4b43d",
+     "b1_85ad709d",
+     "b1_85d4df26",
+     "b1_8601aa8c",
+     "b1_872ff662",
+     "b1_87ecaf43",
+     "b1_8858e7d7",
+     "b1_88a91cfe",
+     "b1_88d75c84",
+     "b1_88dc3c0b",
+     "b1_88e10c6b",
+     "b1_895f909b",
+     "b1_8966c3a8",
+     "b1_897ea6c5",
+     "b1_8a159a3e",
+     "b1_8ab4fc8f",
+     "b1_8b5939c6",
+     "b1_8bc17a76",
+     "b1_8c76afb7",
+     "b1_8caf8bba",
+     "b1_8cd225d2",
+     "b1_8d67ced2",
+     "b1_8fcb52c9",
+     "b1_903a9f26",
+     "b1_9084f888",
+     "b1_913aba03",
+     "b1_91617b27",
+     "b1_917c10f2",
+     "b1_9251bf3c",
+     "b1_92b9279f",
+     "b1_9332502e",
+     "b1_93eef745",
+     "b1_94531f88",
+     "b1_950ae782",
+     "b1_9527aa52",
+     "b1_9529a8e5",
+     "b1_9570441c",
+     "b1_965fd3a3",
+     "b1_96774396",
+     "b1_9714f008",
+     "b1_981d2e00",
+     "b1_983b8234",
+     "b1_9971530b",
+     "b1_9a99d025",
+     "b1_9b42a0d7",
+     "b1_9b67f093",
+     "b1_9c7ed5da",
+     "b1_9c90299c",
+     "b1_9cb4ff1e",
+     "b1_9cd34d7e",
+     "b1_9d5fc866",
+     "b1_9d730688",
+     "b1_9d730d31",
+     "b1_9e7f431a",
+     "b1_9f5f6006",
+     "b1_9f7bd66c",
+     "b1_9feebec3",
+     "b1_a005c537",
+     "b1_a00e4a7d",
+     "b1_a07b6ae1",
+     "b1_a07da60b",
+     "b1_a19c9d44",
+     "b1_a240f55e",
+     "b1_a2d42cdb",
+     "b1_a34a1be1",
+     "b1_a34dd1e1",
+     "b1_a41507c3",
+     "b1_a527942f",
+     "b1_a550909e",
+     "b1_a6724880",
+     "b1_a68c98b2",
+     "b1_a6c222ba",
+     "b1_a6db0391",
+     "b1_a704a28b",
+     "b1_a79b1628",
+     "b1_a7f6e34d",
+     "b1_a8111884",
+     "b1_a8791e5a",
+     "b1_a8a18289",
+     "b1_a8c197e5",
+     "b1_a8d23406",
+     "b1_a969e71f",
+     "b1_a9868e2f",
+     "b1_aa55005f",
+     "b1_ab29acf1",
+     "b1_ac08cc23",
+     "b1_acf1b6b8",
+     "b1_ad16b734",
+     "b1_ae104fa1",
+     "b1_ae12f2ce",
+     "b1_ae36bcb0",
+     "b1_af44ce29",
+     "b1_b0341f95",
+     "b1_b08379b0",
+     "b1_b0b35cb5",
+     "b1_b0d03df9",
+     "b1_b0f42305",
+     "b1_b102d9c5",
+     "b1_b15416e8",
+     "b1_b23c86ea",
+     "b1_b303c1f2",
+     "b1_b303d39f",
+     "b1_b33b7c64",
+     "b1_b3c2d3d7",
+     "b1_b3dddd95",
+     "b1_b3e42fcf",
+     "b1_b4484fae",
+     "b1_b449a1bf",
+     "b1_b4768537",
+     "b1_b48698e7",
+     "b1_b4b30bd5",
+     "b1_b4e129ea",
+     "b1_b52d1426",
+     "b1_b567989f",
+     "b1_b5cb68c9",
+     "b1_b5db1904",
+     "b1_b60506cf",
+     "b1_b62da3a8",
+     "b1_b6a15f54",
+     "b1_b6b11d57",
+     "b1_b7e08680",
+     "b1_b7faa3ea",
+     "b1_b8ca3f05",
+     "b1_b9ed65d8",
+     "b1_ba23886a",
+     "b1_ba644fa0",
+     "b1_ba8de1cd",
+     "b1_bac633e5",
+     "b1_bb357547",
+     "b1_bba0baf6",
+     "b1_bc4d0351",
+     "b1_bc542353",
+     "b1_bc909bb8",
+     "b1_bd6e5bc1",
+     "b1_bee302b6",
+     "b1_bf07bec2",
+     "b1_bf86a2c3",
+     "b1_bf8fddd9",
+     "b1_bfcefce9",
+     "b1_c0bc4c05",
+     "b1_c1092b82",
+     "b1_c10d94a2",
+     "b1_c193b02f",
+     "b1_c22582b6",
+     "b1_c2cea82b",
+     "b1_c3af7308",
+     "b1_c3df6bd8",
+     "b1_c3fb0678",
+     "b1_c4759958",
+     "b1_c4904a7e",
+     "b1_c4965040",
+     "b1_c517d73b",
+     "b1_c5c28553",
+     "b1_c5defa4d",
+     "b1_c7293587",
+     "b1_c73fec09",
+     "b1_c7622c2c",
+     "b1_c78e8477",
+     "b1_c7db506c",
+     "b1_c8642ffd",
+     "b1_c899d3f2",
+     "b1_c8bb6884",
+     "b1_c981637d",
+     "b1_c9f061c5",
+     "b1_c9faa0bb",
+     "b1_ca38046a",
+     "b1_cb0ee4a3",
+     "b1_cb3b4634",
+     "b1_cb94d4da",
+     "b1_cb96aa56",
+     "b1_cc082ffb",
+     "b1_cc09655a",
+     "b1_cc5940c4",
+     "b1_cd8be6ab",
+     "b1_ce350804",
+     "b1_ced85ba2",
+     "b1_d04f07ff",
+     "b1_d06cc9a0",
+     "b1_d0d2036e",
+     "b1_d1224726",
+     "b1_d140ac06",
+     "b1_d404f0bd",
+     "b1_d443f75e",
+     "b1_d4a6209a",
+     "b1_d4aad66e",
+     "b1_d4bcf267",
+     "b1_d50c70af",
+     "b1_d5aa9181",
+     "b1_d65e6ef5",
+     "b1_d6db88c5",
+     "b1_d7287a92",
+     "b1_d741c252",
+     "b1_d7b93ccd",
+     "b1_d8bb4dda",
+     "b1_d8ec3a31",
+     "b1_da36364f",
+     "b1_da6e8bb7",
+     "b1_da8fefb5",
+     "b1_db038778",
+     "b1_dbe589e2",
+     "b1_dbef19e1",
+     "b1_dc436066",
+     "b1_de4fbf36",
+     "b1_dec66df0",
+     "b1_df2c047f",
+     "b1_df43719e",
+     "b1_dfd79fc8",
+     "b1_e007b62a",
+     "b1_e03aa136",
+     "b1_e23bf4f8",
+     "b1_e2bf179e",
+     "b1_e2dc6fa9",
+     "b1_e369a3a7",
+     "b1_e3e15ab6",
+     "b1_e3ffd80a",
+     "b1_e4029731",
+     "b1_e4145644",
+     "b1_e483d39e",
+     "b1_e50685f2",
+     "b1_e50ad14f",
+     "b1_e5f7b36e",
+     "b1_e6c6ddd5",
+     "b1_e7245083",
+     "b1_e73d49e2",
+     "b1_e7c724fd",
+     "b1_e80efef7",
+     "b1_e86405dc",
+     "b1_e8de4c44",
+     "b1_e91476da",
+     "b1_e923e8ef",
+     "b1_e9d53b56",
+     "b1_e9fd139f",
+     "b1_ea01671c",
+     "b1_ea056c62",
+     "b1_ea08f437",
+     "b1_ea0f713c",
+     "b1_ea43253a",
+     "b1_eaacde97",
+     "b1_eb06a814",
+     "b1_eb54ee87",
+     "b1_eb55bba7",
+     "b1_eb7db077",
+     "b1_ebbe2f20",
+     "b1_ec0fd2d7",
+     "b1_ed6f1f38",
+     "b1_ed7d7978",
+     "b1_eda5f70a",
+     "b1_edc603ed",
+     "b1_ee08e62f",
+     "b1_eeb3468f",
+     "b1_ef66d347",
+     "b1_ef6d8b7d",
+     "b1_efb15b7d",
+     "b1_efc5843a",
+     "b1_efd9ab67",
+     "b1_efdef961",
+     "b1_efed9091",
+     "b1_f06e3993",
+     "b1_f096a153",
+     "b1_f0cdaeac",
+     "b1_f1662d68",
+     "b1_f18b25a2",
+     "b1_f1a91f0c",
+     "b1_f34c9c8a",
+     "b1_f3a2fd61",
+     "b1_f3be95ad",
+     "b1_f3ff8267",
+     "b1_f4478bdd",
+     "b1_f4508ea8",
+     "b1_f49149a1",
+     "b1_f4a0235f",
+     "b1_f4fbb0d1",
+     "b1_f5b497c3",
+     "b1_f5c98517",
+     "b1_f5f35505",
+     "b1_f663eecb",
+     "b1_f6f2743d",
+     "b1_f6f46ee5",
+     "b1_f80010fd",
+     "b1_f823a958",
+     "b1_f84d279a",
+     "b1_f94c4795",
+     "b1_f991ecee",
+     "b1_fbd5074d",
+     "b1_fc089ac1",
+     "b1_fc2773ce",
+     "b1_fd4ec150",
+     "b1_fd5045ce",
+     "b1_fd62251c",
+     "b1_fdede752",
+     "b1_fea015e1",
+     "b1_ffb4a0c0"
+    ]
+   },
+   "smoke": {
+    "molecules": 12,
+    "spectra": 26,
+    "spectrum_id_md5": "15cbd70a5953df727bebc583be849f72",
+    "ids": [
+     "b1_01c29073",
+     "b1_0d83d0c7",
+     "b1_11c66772",
+     "b1_7de3c79b",
+     "b1_85d4df26",
+     "b1_913aba03",
+     "b1_9d5fc866",
+     "b1_a550909e",
+     "b1_a8111884",
+     "b1_b449a1bf",
+     "b1_db038778",
+     "b1_e6c6ddd5"
+    ]
+   }
+  }
+ },
+ "runs": {
+  "smoke": {
+   "timing": {
+    "start_utc": "2026-11-06T17:18:40Z",
+    "start_note": "kernel pushed (a push starts the run; the session log begins at 0 s)",
+    "end_utc": "2026-11-06T17:43:24Z",
+    "end_note": "first status poll that answered COMPLETE; the poll before it (2026-11-06T17:40:19Z) answered RUNNING",
+    "session_seconds": 1391.6,
+    "session_hms": "0:23:11"
+   },
+   "full_path_evidence": {
+    "is_full_run": true,
+    "processed_molecules": 12,
+    "scoring_rerun_path": true,
+    "placeholder_rows": 0,
+    "input_molecules": 12,
+    "main_errors": 0,
+    "submission_rows": 12,
+    "submission_rows_that_are_dummy_lists": 0,
+    "pipeline_cells_not_done": [],
+    "rerun_line": "RERUN True | sig 15cbd70a5953df727bebc583be849f72 | COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke | ICE_BUDGET 5400"
+   },
+   "kernel": "deanodotdotdot/mass-spec-public-replay-run-smoke",
+   "version": 1,
+   "status": "complete",
+   "pushed_utc": "2026-11-06T17:18:40Z",
+   "running_last_seen_utc": "2026-11-06T17:40:19Z",
+   "complete_observed_utc": "2026-11-06T17:43:24Z",
+   "session_seconds_last_log_event": 1391.6,
+   "kernel_log": "mass-spec-public-replay-run-smoke.log",
+   "kernel_log_sha256": "a55de016ab94ef879fef196695db1410712c930af38f3a0735465d34e89eef5f",
+   "submission_sha256": "308e0da52a214726db2942f62755cb11d6920f8785cf6c39f00135dacbc06358",
+   "submission_rows": 12,
+   "submission_placeholder_rows": 0,
+   "submission_list_lengths": {
+    "min": 25,
+    "max": 25
+   },
+   "stages": [
+    {
+     "stage": "Official RDKit wheel",
+     "started_s": 15.5,
+     "done_at_s": 19.9,
+     "took": "4 s"
+    },
+    {
+     "stage": "Public 0.465 pipeline",
+     "started_s": 19.9,
+     "done_at_s": 1322.8,
+     "took": "21.7 min"
+    },
+    {
+     "stage": "Neural scorer \u00b7 final lists",
+     "started_s": 1322.8,
+     "done_at_s": 1338.0,
+     "took": "15 s"
+    },
+    {
+     "stage": "Neural scorer \u00b7 final lists",
+     "started_s": 1338.0,
+     "done_at_s": 1353.1,
+     "took": "15 s"
+    },
+    {
+     "stage": "Outside candidates \u00b7 collect",
+     "started_s": 1353.1,
+     "done_at_s": 1358.8,
+     "took": "6 s"
+    },
+    {
+     "stage": "Neural scorer \u00b7 outside candidates",
+     "started_s": 1358.8,
+     "done_at_s": 1366.4,
+     "took": "8 s"
+    }
+   ],
+   "pipeline_steps": [
+    {
+     "pipeline_step": "Competition files",
+     "at_min": 0.5,
+     "seconds": 20
+    },
+    {
+     "pipeline_step": "Documentation prior table",
+     "at_min": 0.6,
+     "seconds": 3
+    },
+    {
+     "pipeline_step": "Datasets, priors and wheels",
+     "at_min": 1.0,
+     "seconds": 25
+    },
+    {
+     "pipeline_step": "Engine 2 \u00b7 two rankers",
+     "at_min": 11.8,
+     "seconds": 648
+    },
+    {
+     "pipeline_step": "PubChem channel",
+     "at_min": 13.6,
+     "seconds": 107
+    },
+    {
+     "pipeline_step": "Engine 1 \u00b7 library, pool, spectrum cache",
+     "at_min": 15.4,
+     "seconds": 106
+    },
+    {
+     "pipeline_step": "Engine 1 \u00b7 models and rankers",
+     "at_min": 15.8,
+     "seconds": 25
+    },
+    {
+     "pipeline_step": "Engine 1 \u00b7 candidate lists",
+     "at_min": 16.5,
+     "seconds": 45
+    },
+    {
+     "pipeline_step": "GLACIER + ICEBERG forward models",
+     "at_min": 19.7,
+     "seconds": 187
+    },
+    {
+     "pipeline_step": "Two-engine fusion",
+     "at_min": 19.8,
+     "seconds": 11
+    },
+    {
+     "pipeline_step": "Metric audit and safe tail",
+     "at_min": 20.0,
+     "seconds": 12
+    },
+    {
+     "pipeline_step": "Metric-identity fusion",
+     "at_min": 20.3,
+     "seconds": 16
+    },
+    {
+     "pipeline_step": "Fragment score gap",
+     "at_min": 20.3,
+     "seconds": 2
+    },
+    {
+     "pipeline_step": "Window-40 overlay",
+     "at_min": 20.7,
+     "seconds": 23
+    },
+    {
+     "pipeline_step": "Execution receipt",
+     "at_min": 21.5,
+     "seconds": 46
+    }
+   ],
+   "pipeline_cells_started": 46,
+   "pipeline_cells_not_done": [],
+   "key_lines": [
+    "REPLAY COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke {",
+    "OURS: private model not found under /kaggle/input, keeping the public bundle",
+    "engine lists 12 641s",
+    "engine lists 12 648s",
+    "pubchem lists 12 780s",
+    "errors 0 | popularity re-ranked lists 11",
+    "merge stats {'untouched': 0, 'gentle': 12, 'aggressive': 0, 'no_pc': 0, 'promoted': 2}",
+    "NEURAL input failures kept at baseline: 1",
+    "NEURAL FEATURES (300, 20) final_model.pt",
+    "NEURAL input failures kept at baseline: 1",
+    "NEURAL FEATURES (300, 20) final_model.pt",
+    "ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)",
+    "OUTSIDERS 209 candidates for 12 molecules {\"fusion_overflow\": 114, \"pubchem\": 88, \"engine2\": 7} 5s",
+    "NEURAL input failures kept at baseline: 1",
+    "NEURAL FEATURES (209, 14) final_model.pt",
+    "V1 rebuilt exactly: the new code reproduces the public 0.466 file row for row.",
+    "Exact V2 control: 21c10d6d704a3540",
+    "PARALLAX REPORT {\"control_sha256\": \"9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b\", \"submission_sha256\": \"be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448\", \"rows\": 12, \"changed_rows\": 2, \"top1_changed\": 0, \"tail_changed\": 0, \"adjacent_swaps\": 3, \"time_budget_exceeded\": false, \"elapsed_seconds\": 2.87, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}",
+    "SUBMISSION READY: /kaggle/working/submission.csv rows 12 control CUSTOM",
+    "EXPERIMENT: {\"control_sha256\": \"9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b\", \"submission_sha256\": \"be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448\", \"rows\": 12, \"changed_rows\": 2, \"top1_changed\": 0, \"tail_changed\": 0, \"adjacent_swaps\": 3, \"time_budget_exceeded\": false, \"elapsed_seconds\": 2.87, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}",
+    "SUBMISSION READY: /kaggle/working/submission.csv molecules 12 provenance {'status': 'disabled in this experiment'}",
+    "V8 BOTH | mass prior {\"status\": \"on\", \"molecules\": 12, \"candidates\": 300, \"penalised\": 101, \"beyond_5ppm\": 89, \"lists_touched\": 8}",
+    "LOTUS Candidate index ready for 10 molecules from /kaggle/input/datasets/qwertykeypadapple/casmi26-lotus-candidates/candidates_lotus.parquet",
+    "Documentation Prior: loaded 710701 pool records from pool_popularity.csv",
+    "LOTUS Backfill: added 0 verified natural products to vacant slots.",
+    "Final layer: outsider fills 0, old leader pinned 0, library-hit molecules 0, POP_W 0.1, NP_W 0.12",
+    "InChIKey14 Deduplication: reclaimed 0 redundant isomer slots!",
+    "Documentation Prior: reordered secondary ranks in 11 / 12 rows.",
+    "SUBMISSION READY: /kaggle/working/submission.csv molecules 12 MERGE {\"status\": \"applied\", \"rows\": 12, \"merged\": 12, \"leader_moves\": 0, \"ranks_reordered\": 11, \"dedup_swaps\": 0, \"output_equals_custom\": false, \"outsider_fills\": 0, \"old_leader_pinned\": 0, \"lib_hit_molecules\": 0, \"output_sha256\": \"cc1abd95658b59513847286b7757991d22c3ad6fe9ae096741d0ba3b9ae8b681\"}",
+    "SUBMISSION READY: /kaggle/working/submission.csv molecules 12 | V8 BOTH | mass lead {\"status\": \"ran\", \"leader_moves\": 1} | RR {\"status\": \"ran\", \"molecules\": 12, \"reranked\": 11, \"changed\": 11, \"top1_changed\": 0, \"skipped_library\": 0, \"skipped_group\": 1, \"skipped_frozen\": 0, \"no_spectra\": 0, \"failed\": 0, \"timed_out\": 0, \"alpha\": 1.0, \"lib_tau\": 0.9, \"seconds\": 1.0}"
+   ],
+   "pipeline_key_lines": [
+    "E004_PREFLIGHT {\"runtime_input_path\": \"/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke\", \"python\": \"3.12.13\", \"rdkit\": \"2026.03.3\", \"gpu\": \"Tesla T4\\nTesla T4\"}",
+    "RERUN True | sig 15cbd70a5953df727bebc583be849f72 | COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke | ICE_BUDGET 5400",
+    "ICE input molecules 12 candidates 869 956s",
+    "ICE meta {\"status\": \"ok\", \"n_mols\": 12, \"n_mols_scored\": 12, \"n_mols_covered\": 12, \"n_cands\": 869, \"n_scored\": 869, \"errors\": [], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 29.26, \"n_pred\": 3216, \"n_pred_fail\": 0, \"t_pred\": 87.71, \"n_bad_smiles\": 0, \"pred_per_s\": 36.67, \"max_mem_gb\": 4.47, \"seconds\": 124.44, \"log_tail\": [\"[ice     0.3s] stubbed (absent) modules: ['pygmtools']\", \"[ice    28.1s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache\", \"[ice    29.3s] model loaded on cuda (rdkit 2025.03.6, torch 2.10.0+cu128, numba True)\", \"[ice   124.4s] chunk: 12 mols 3216 jobs 88.2s (12/12 covered mols scored)\"]}",
+    "v29 GLACIER [M+H]+ only: molecules 12 of 12",
+    "GL meta {\"model\": \"glacier\", \"status\": \"ok\", \"n_mols\": 12, \"n_mols_scored\": 12, \"n_mols_covered\": 12, \"n_cands\": 869, \"n_scored\": 869, \"errors\": [], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 18.37, \"n_pred\": 2601, \"n_pred_fail\": 0, \"n_feat_fail\": 0, \"t_pred\": 25.47, \"n_bad_smiles\": 0, \"pred_per_s\": 102.13, \"bs_final\": 32, \"max_mem_gb\": 0.39, \"seconds\": 50.12, \"log_tail\": [\"[gl     0.3s] site ready (marker matches): /kaggle/working/ice_site\", \"[gl     0.4s] stubbed (absent) modules: ['pygmtools']\", \"[gl    18.4s] GLACIER loaded: 15,108,154 params \", \"[gl    18.4s] model loaded on cuda (rdkit 2025.03.6, torch 2.10.0+cu128, numba True, threads 2)\", \"[gl    50.1s] chunk: 12 mols 2607 jobs 26.2s (12/12 covered mols scored)\"]}",
+    "N1_CHALLENGER_COVERAGE {\"complement\": false, \"eligible_molecules\": 0, \"proxy_covered_molecules\": 0, \"proxy_covered_with_finite_ice\": 0, \"real_h_molecules_skipped\": 12, \"health\": \"N1 OK: 0 of 0 N1 molecules GL-scored (0 candidates), driver nothing to score, clashes dropped 0\"}",
+    "ICE rerank stats {'molecules': 0, 'changed_top25': 0, 'changed_top1': 0, 'pc_changed': 4} 1142s",
+    "GL rerank stats {'molecules': 0, 'changed_vs_ice_top25': 0, 'changed_vs_ice_top1': 0, 'pc_molecules': 12, 'pc_changed_vs_ice_top25': 12, 'pc_changed_vs_ice_top1': 3} 1142s",
+    "merge stats {'untouched': 0, 'gentle': 12, 'aggressive': 0, 'no_pc': 0, 'promoted': 2}",
+    "N1_CHALLENGER_FINAL {\"complement\": false, \"proxy_covered_molecules\": 0, \"joint_rerank_rows\": 0, \"joint_finite_ice_rows\": 0, \"joint_finite_both_rows\": 0}",
+    "V43_EXECUTION_RECEIPT {\"output_rows\": 12, \"processed_molecules\": 12, \"placeholder_rows\": 0, \"main_errors\": 0, \"elapsed_seconds\": 1251.4}",
+    "EXPORTED FROZEN FINAL25 300 candidate rows"
+   ],
+   "flags_kernel_log": [
+    {
+     "t_s": 19.9,
+     "line": "OURS: private model not found under /kaggle/input, keeping the public bundle"
+    },
+    {
+     "t_s": 1337.3,
+     "line": "NEURAL input failures kept at baseline: 1"
+    },
+    {
+     "t_s": 1352.4,
+     "line": "NEURAL input failures kept at baseline: 1"
+    },
+    {
+     "t_s": 1365.7,
+     "line": "NEURAL input failures kept at baseline: 1"
+    },
+    {
+     "t_s": 1369.9,
+     "line": "PARALLAX REPORT {\"control_sha256\": \"9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b\", \"submission_sha256\": \"be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448\", \"rows\": 12, \"changed_rows\": 2, \"top1_changed\": 0, \"tail_changed\": 0, \"adjacent_swaps\": 3, \"time_budget_exceeded\": false, \"elapsed_seconds\": 2.87, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}"
+    },
+    {
+     "t_s": 1369.9,
+     "line": "EXPERIMENT: {\"control_sha256\": \"9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b\", \"submission_sha256\": \"be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448\", \"rows\": 12, \"changed_rows\": 2, \"top1_changed\": 0, \"tail_changed\": 0, \"adjacent_swaps\": 3, \"time_budget_exceeded\": false, \"elapsed_seconds\": 2.87, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}"
+    },
+    {
+     "t_s": 1370.0,
+     "line": "SUBMISSION READY: /kaggle/working/submission.csv molecules 12 provenance {'status': 'disabled in this experiment'}"
+    }
+   ],
+   "flags_pipeline_log": [
+    "RERUN True | sig 15cbd70a5953df727bebc583be849f72 | COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke | ICE_BUDGET 5400",
+    "ICE meta {\"status\": \"ok\", \"n_mols\": 12, \"n_mols_scored\": 12, \"n_mols_covered\": 12, \"n_cands\": 869, \"n_scored\": 869, \"errors\": [], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 29.26, \"n_pred\": 3216, \"n_pred_fail\": 0, \"t_pred\": 87.71, \"n_bad_smiles\": 0, \"pred_per_s\": 36.67, \"max_mem_gb\": 4.47, \"seconds\": 124.44, \"log_tail\": [\"[ice     0.3s] stubbed (absent) modules: ['pygmtools']\", \"[ice    28.1s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache\", \"[ice    29.3s] model loaded on cuda (rdkit 2025.03.6, torch 2.10.0+cu128, numba True)\", \"[ice   124.4s] chunk: 12 ",
+    "GL meta {\"model\": \"glacier\", \"status\": \"ok\", \"n_mols\": 12, \"n_mols_scored\": 12, \"n_mols_covered\": 12, \"n_cands\": 869, \"n_scored\": 869, \"errors\": [], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 18.37, \"n_pred\": 2601, \"n_pred_fail\": 0, \"n_feat_fail\": 0, \"t_pred\": 25.47, \"n_bad_smiles\": 0, \"pred_per_s\": 102.13, \"bs_final\": 32, \"max_mem_gb\": 0.39, \"seconds\": 50.12, \"log_tail\": [\"[gl     0.3s] site ready (marker matches): /kaggle/working/ice_site\", \"[gl     0.4s] stubbed (absent) modules: ['pygmtools']\", \"[gl    18.4s] GLACIER loaded: 15,108,154 params \", \"[gl    18.4",
+    "[N1] code: glb_core f7a3b8cd8802 glb_driver e919a154b57b (= kdev_glbench_n1) | gl_runner.py 5c4f74313ac5 matches the B1/bench MANIFEST: True | arm N1A_D (tags, mode) (('NH4p', 'WLp'), 'merged') | budget 1200s",
+    "[N1] driver: status nothing to score | molecules sent 0 (real 0, synthetic 0) done 0 | spectra covered None (merged-CE None, expected 0) | predictions None (fail None) | Nones | errors []",
+    "N1_CHALLENGER_COVERAGE {\"complement\": false, \"eligible_molecules\": 0, \"proxy_covered_molecules\": 0, \"proxy_covered_with_finite_ice\": 0, \"real_h_molecules_skipped\": 12, \"health\": \"N1 OK: 0 of 0 N1 molecules GL-scored (0 candidates), driver nothing to score, clashes dropped 0\"}",
+    "CLAW STAGE HEALTH | ICE NOT RUN | GL NOT RUN",
+    "E004_VERIFICATION {\"experiment\": \"E004\", \"source_version_id\": 356740494, \"source_version\": 80, \"source_code_sha256\": \"eee496a371fce179b4aeda1c5082a58212c724eaf1ca4ba0c943bbe8d7196ef2\", \"runtime_input_path\": \"/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke\", \"input_ids\": [\"b1_01c29073\", \"b1_0d83d0c7\", \"b1_11c66772\", \"b1_7de3c79b\", \"b1_85d4df26\", \"b1_913aba03\", \"b1_9d5fc866\", \"b1_a550909e\", \"b1_a8111884\", \"b1_b449a1bf\", \"b1_db038778\", \"b1_e6c6ddd5\"], \"python\": \"3.12.13\", \"rdkit\": \"2026.03.3\", \"gpu\": \"Tesla T4\\nTesla T4\", \"is_full_run\": true, \"processed_ids\": [\"b1_01c29073\", \""
+   ],
+   "reports": {
+    "execution_receipt.json": {
+     "source_sha256": "89e444523b4378857ffadecce5594f46d097228b8d867e49c569f908d7f6e2e7",
+     "mode": "submission",
+     "source_adaptations": [],
+     "candidate_promotion_fix": true,
+     "is_full_run": true,
+     "processed_molecules": 12
+    },
+    "merge_report.json": {
+     "status": "applied",
+     "input_sha256": {
+      "physical_v2": "be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448",
+      "v2": "9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b",
+      "custom": "21c10d6d704a3540a3e701555740bdf4383d9ed71a65a552e55203b7629e8d3d"
+     },
+     "overlay": {
+      "control_sha256": "9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b",
+      "submission_sha256": "be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448",
+      "changed_rows": 2,
+      "top1_changed": 0,
+      "tail_changed": 0,
+      "adjacent_swaps": 3
+     },
+     "lib_hit_molecules": 0,
+     "dedup_swaps": 0,
+     "outsider_fills": 0,
+     "lotus_fills": 0,
+     "old_leader_pinned": 0,
+     "ranks_reordered": 11,
+     "rows": 12,
+     "merged": 12,
+     "leader_moves": 0,
+     "skipped": {},
+     "skipped_leader_moves": 0,
+     "moved_ids": [],
+     "output_sha256": "cc1abd95658b59513847286b7757991d22c3ad6fe9ae096741d0ba3b9ae8b681",
+     "output_equals_custom": false
+    },
+    "v8_report.json": {
+     "mass": {
+      "status": "on",
+      "molecules": 12,
+      "candidates": 300,
+      "penalised": 101,
+      "beyond_5ppm": 89,
+      "lists_touched": 8
+     },
+     "mass_lead": {
+      "status": "ran",
+      "leader_moves": 1
+     },
+     "rr": {
+      "status": "ran",
+      "molecules": 12,
+      "reranked": 11,
+      "changed": 11,
+      "top1_changed": 0,
+      "skipped_library": 0,
+      "skipped_group": 1,
+      "skipped_frozen": 0,
+      "no_spectra": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "alpha": 1.0,
+      "lib_tau": 0.9,
+      "seconds": 1.0
+     }
+    },
+    "spectral_parallax_report.json": {
+     "control_sha256": "9148696edf06d95b4bf3f275cd64c826fb2db0cd3f0e75fee8100e2eec64af0b",
+     "submission_sha256": "be0768bfeb29bd4caa507c9042fd9835eca7d6d40eaf337d7cd38db00170a448",
+     "rows": 12,
+     "changed_rows": 2,
+     "top1_changed": 0,
+     "tail_changed": 0,
+     "adjacent_swaps": 3,
+     "time_budget_exceeded": false,
+     "elapsed_seconds": 2.87,
+     "outcome": "experimental_unvalidated",
+     "baseline": "V2_0.468_user_reported"
+    },
+    "frozen_run_info.json": {
+     "processed_molecules": 12,
+     "output_molecules": 12,
+     "is_full_run": true,
+     "note": "Baseline file saved after the original Engine2 rank-2 insertion; candidate-specific PubChem promotion fix included."
+    },
+    "run_manifest.json": {
+     "secs": 1142,
+     "merge": {
+      "untouched": 0,
+      "gentle": 12,
+      "aggressive": 0,
+      "no_pc": 0,
+      "promoted": 2
+     },
+     "n_errors": 0,
+     "ice_health": "ICE NOT RUN",
+     "gl_health": "GL NOT RUN",
+     "ice_n_scored": 12,
+     "gl_n_scored": 12,
+     "families": [
+      "derivation",
+      "frag2",
+      "analog_struct",
+      "model_views",
+      "fragnet"
+     ],
+     "gpu": "Tesla T4"
+    },
+    "neural_candidate_features.parquet.errors.json": [
+     {
+      "molecule_id": "b1_a8111884",
+      "error": "No usable spectra after the training preprocessing filters"
+     }
+    ],
+    "outsider_neural_features.parquet.errors.json": [
+     {
+      "molecule_id": "b1_a8111884",
+      "error": "No usable spectra after the training preprocessing filters"
+     }
+    ],
+    "v43_execution_receipt.json": {
+     "version": 49,
+     "method": "canqiang_E006_window40_ice_fallback_plus_v7c_fragment_gap_plus_e2_rank2_rel150_e2_bags_chebi_lmsd_pubchem_spectral_bonus_np_bonus_pubchemlite_lotus_refs_depth6_poplam015_fold0_n1a_syn050_pcdelta_extlib_n1challenger_jointicegl",
+     "source_notebook_sha256": "ee55b55c7f5bdb08f1a8154396b18fdb0203fb7178b3a52429e0999e69ad7e53",
+     "output_rows": 12,
+     "input_molecules": 12,
+     "processed_molecules": 12,
+     "scoring_rerun": true,
+     "placeholder_rows": 0,
+     "main_errors": 0,
+     "main_lists": 12,
+     "engine2_lists": 12,
+     "pubchem_lists": 12,
+     "engine2_nonempty": 12,
+     "pubchem_nonempty": 12,
+     "merge": {
+      "untouched": 0,
+      "gentle": 12,
+      "aggressive": 0,
+      "no_pc": 0,
+      "promoted": 2
+     },
+     "train": {
+      "path": "/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke/train.parquet",
+      "bytes": 4047760056,
+      "sha256": "e39993f0b7663029e91e1c33be9ff42800af329674d9c93d6370dceb1380e22f"
+     },
+     "test": {
+      "path": "/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke/test.parquet",
+      "bytes": 30926,
+      "sha256": "5bfa7493dcd73b402b3fee472665a7874ca7f079eca0ea2b420b7ec267095eb5"
+     },
+     "processed_test": {
+      "path": "/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay-smoke/test.parquet",
+      "bytes": 30926,
+      "sha256": "5bfa7493dcd73b402b3fee472665a7874ca7f079eca0ea2b420b7ec267095eb5"
+     },
+     "submission": {
+      "path": "submission.csv",
+      "bytes": 13927,
+      "sha256": "6b8e9503883ccadf21da36c9a169be385e7a4f2b21b26cdf62d95b9a77fd08a3"
+     },
+     "elapsed_seconds": 1251.4,
+     "notebook_elapsed_seconds": 1288.19,
+     "mounted_datasets": [
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet"
+     ],
+     "stage_status": {
+      "ice": {
+       "status": "ok",
+       "n_mols": 12,
+       "n_mols_scored": 12,
+       "n_cands": 869,
+       "n_scored": 869,
+       "seconds": 124.44
+      },
+      "gl": {
+       "status": "ok",
+       "n_mols": 12,
+       "n_mols_scored": 12,
+       "n_cands": 869,
+       "n_scored": 869,
+       "seconds": 50.12
+      }
+     }
+    }
+   }
+  },
+  "full": {
+   "timing": {
+    "start_utc": "2026-11-06T17:45:19Z",
+    "start_note": "kernel pushed (a push starts the run; the session log begins at 0 s)",
+    "end_utc": "2026-11-06T23:36:39Z",
+    "end_note": "first status poll that answered COMPLETE; the poll before it (2026-11-06T23:35:34Z) answered RUNNING",
+    "session_seconds": 21043.8,
+    "session_hms": "5:50:43"
+   },
+   "full_path_evidence": {
+    "is_full_run": true,
+    "processed_molecules": 609,
+    "scoring_rerun_path": true,
+    "placeholder_rows": 0,
+    "input_molecules": 609,
+    "main_errors": 0,
+    "submission_rows": 609,
+    "submission_rows_that_are_dummy_lists": 0,
+    "pipeline_cells_not_done": [],
+    "rerun_line": "RERUN True | sig 3174d110d194a9aefd0b6035b594650d | COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay | ICE_BUDGET 5400"
+   },
+   "kernel": "deanodotdotdot/mass-spec-public-replay-run",
+   "version": 1,
+   "status": "complete",
+   "pushed_utc": "2026-11-06T17:45:19Z",
+   "running_last_seen_utc": "2026-11-06T23:35:34Z",
+   "complete_observed_utc": "2026-11-06T23:36:39Z",
+   "session_seconds_last_log_event": 21043.8,
+   "kernel_log": "mass-spec-public-replay-run.log",
+   "kernel_log_sha256": "600ee9326701b3d3acea7d1ad353f9fd8fe856fb083e5f8ef97fa7422109fcc8",
+   "submission_sha256": "0aaeb1dc7e908500fa7517f8fbd3f6cdeea5bcabb4a3ae4211420c6f7519b75c",
+   "submission_rows": 609,
+   "submission_placeholder_rows": 0,
+   "submission_list_lengths": {
+    "min": 25,
+    "max": 25
+   },
+   "stages": [
+    {
+     "stage": "Official RDKit wheel",
+     "started_s": 15.9,
+     "done_at_s": 20.4,
+     "took": "4 s"
+    },
+    {
+     "stage": "Public 0.465 pipeline",
+     "started_s": 20.5,
+     "done_at_s": 19667.4,
+     "took": "327.4 min"
+    },
+    {
+     "stage": "Neural scorer \u00b7 final lists",
+     "started_s": 19667.4,
+     "done_at_s": 20039.2,
+     "took": "6.2 min"
+    },
+    {
+     "stage": "Neural scorer \u00b7 final lists",
+     "started_s": 20039.2,
+     "done_at_s": 20411.2,
+     "took": "6.2 min"
+    },
+    {
+     "stage": "Outside candidates \u00b7 collect",
+     "started_s": 20412.7,
+     "done_at_s": 20691.6,
+     "took": "4.6 min"
+    },
+    {
+     "stage": "Neural scorer \u00b7 outside candidates",
+     "started_s": 20691.6,
+     "done_at_s": 20945.4,
+     "took": "4.2 min"
+    }
+   ],
+   "pipeline_steps": [
+    {
+     "pipeline_step": "Competition files",
+     "at_min": 0.5,
+     "seconds": 16
+    },
+    {
+     "pipeline_step": "Documentation prior table",
+     "at_min": 0.6,
+     "seconds": 3
+    },
+    {
+     "pipeline_step": "Datasets, priors and wheels",
+     "at_min": 1.1,
+     "seconds": 32
+    },
+    {
+     "pipeline_step": "Engine 2 \u00b7 two rankers",
+     "at_min": 64.4,
+     "seconds": 3799
+    },
+    {
+     "pipeline_step": "PubChem channel",
+     "at_min": 140.4,
+     "seconds": 4557
+    },
+    {
+     "pipeline_step": "Engine 1 \u00b7 library, pool, spectrum cache",
+     "at_min": 142.0,
+     "seconds": 98
+    },
+    {
+     "pipeline_step": "Engine 1 \u00b7 models and rankers",
+     "at_min": 142.5,
+     "seconds": 26
+    },
+    {
+     "pipeline_step": "Engine 1 \u00b7 candidate lists",
+     "at_min": 163.5,
+     "seconds": 1264
+    },
+    {
+     "pipeline_step": "GLACIER + ICEBERG forward models",
+     "at_min": 277.9,
+     "seconds": 6865
+    },
+    {
+     "pipeline_step": "Two-engine fusion",
+     "at_min": 283.3,
+     "seconds": 323
+    },
+    {
+     "pipeline_step": "Metric audit and safe tail",
+     "at_min": 288.7,
+     "seconds": 320
+    },
+    {
+     "pipeline_step": "Metric-identity fusion",
+     "at_min": 302.0,
+     "seconds": 802
+    },
+    {
+     "pipeline_step": "Fragment score gap",
+     "at_min": 302.1,
+     "seconds": 3
+    },
+    {
+     "pipeline_step": "Window-40 overlay",
+     "at_min": 317.7,
+     "seconds": 937
+    },
+    {
+     "pipeline_step": "Execution receipt",
+     "at_min": 318.8,
+     "seconds": 63
+    },
+    {
+     "pipeline_step": "Example answer table",
+     "at_min": 318.8,
+     "seconds": 2
+    }
+   ],
+   "pipeline_cells_started": 46,
+   "pipeline_cells_not_done": [],
+   "key_lines": [
+    "REPLAY COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay {",
+    "OURS: private model not found under /kaggle/input, keeping the public bundle",
+    "engine lists 609 3792s",
+    "engine lists 609 3799s",
+    "pubchem lists 609 8388s",
+    "errors 0 | popularity re-ranked lists 606",
+    "merge stats {'untouched': 9, 'gentle': 588, 'aggressive': 12, 'no_pc': 0, 'promoted': 94}",
+    "NEURAL input failures kept at baseline: 9",
+    "NEURAL FEATURES (15225, 20) final_model.pt",
+    "NEURAL input failures kept at baseline: 9",
+    "NEURAL FEATURES (15225, 20) final_model.pt",
+    "ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)",
+    "OUTSIDERS 11425 candidates for 609 molecules {\"fusion_overflow\": 6248, \"pubchem\": 4584, \"engine2\": 458, \"main_tail\": 135} 278s",
+    "NEURAL input failures kept at baseline: 9",
+    "NEURAL FEATURES (11425, 14) final_model.pt",
+    "V1 rebuilt exactly: the new code reproduces the public 0.466 file row for row.",
+    "Exact V2 control: 9ac3fd940688630f",
+    "PARALLAX 40 / 609 elapsed 3.6 s",
+    "PARALLAX 80 / 609 elapsed 4.5 s",
+    "PARALLAX 120 / 609 elapsed 5.3 s",
+    "PARALLAX 160 / 609 elapsed 6.3 s",
+    "PARALLAX 200 / 609 elapsed 7.2 s",
+    "PARALLAX 240 / 609 elapsed 8.0 s",
+    "PARALLAX 280 / 609 elapsed 9.0 s",
+    "PARALLAX 320 / 609 elapsed 10.0 s",
+    "PARALLAX 360 / 609 elapsed 10.9 s",
+    "PARALLAX 400 / 609 elapsed 11.7 s",
+    "PARALLAX 440 / 609 elapsed 12.8 s",
+    "PARALLAX 480 / 609 elapsed 13.8 s",
+    "PARALLAX 520 / 609 elapsed 14.7 s",
+    "PARALLAX 560 / 609 elapsed 15.9 s",
+    "PARALLAX 600 / 609 elapsed 17.1 s",
+    "PARALLAX REPORT {\"control_sha256\": \"28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179\", \"submission_sha256\": \"6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd\", \"rows\": 609, \"changed_rows\": 143, \"top1_changed\": 1, \"tail_changed\": 0, \"adjacent_swaps\": 224, \"time_budget_exceeded\": false, \"elapsed_seconds\": 17.34, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}",
+    "SUBMISSION READY: /kaggle/working/submission.csv rows 609 control CUSTOM",
+    "EXPERIMENT: {\"control_sha256\": \"28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179\", \"submission_sha256\": \"6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd\", \"rows\": 609, \"changed_rows\": 143, \"top1_changed\": 1, \"tail_changed\": 0, \"adjacent_swaps\": 224, \"time_budget_exceeded\": false, \"elapsed_seconds\": 17.34, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}",
+    "SUBMISSION READY: /kaggle/working/submission.csv molecules 609 provenance {'status': 'disabled in this experiment'}",
+    "V8 BOTH | mass prior {\"status\": \"on\", \"molecules\": 607, \"candidates\": 15175, \"penalised\": 5003, \"beyond_5ppm\": 3270, \"lists_touched\": 476}",
+    "LOTUS Candidate index ready for 551 molecules from /kaggle/input/datasets/qwertykeypadapple/casmi26-lotus-candidates/candidates_lotus.parquet",
+    "Documentation Prior: loaded 710701 pool records from pool_popularity.csv",
+    "LOTUS Backfill: added 0 verified natural products to vacant slots.",
+    "Final layer: outsider fills 0, old leader pinned 0, library-hit molecules 31, POP_W 0.1, NP_W 0.12",
+    "InChIKey14 Deduplication: reclaimed 0 redundant isomer slots!",
+    "Documentation Prior: reordered secondary ranks in 606 / 609 rows.",
+    "SUBMISSION READY: /kaggle/working/submission.csv molecules 609 MERGE {\"status\": \"applied\", \"rows\": 609, \"merged\": 609, \"leader_moves\": 1, \"ranks_reordered\": 606, \"dedup_swaps\": 0, \"output_equals_custom\": false, \"outsider_fills\": 0, \"old_leader_pinned\": 0, \"lib_hit_molecules\": 31, \"output_sha256\": \"359de4804f3040fb5d846512ef01adad26d16a5dc2b0b78cb884a4f2ab5ca1dd\"}",
+    "SUBMISSION READY: /kaggle/working/submission.csv molecules 609 | V8 BOTH | mass lead {\"status\": \"ran\", \"leader_moves\": 27} | RR {\"status\": \"ran\", \"molecules\": 609, \"reranked\": 578, \"changed\": 530, \"top1_changed\": 74, \"skipped_library\": 9, \"skipped_group\": 18, \"skipped_frozen\": 4, \"no_spectra\": 0, \"failed\": 0, \"timed_out\": 0, \"alpha\": 1.0, \"lib_tau\": 0.9, \"seconds\": 52.4}"
+   ],
+   "pipeline_key_lines": [
+    "E004_PREFLIGHT {\"runtime_input_path\": \"/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay\", \"python\": \"3.12.13\", \"rdkit\": \"2026.03.3\", \"gpu\": \"Tesla T4\\nTesla T4\"}",
+    "RERUN True | sig 3174d110d194a9aefd0b6035b594650d | COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay | ICE_BUDGET 5400",
+    "ICE input molecules 609 candidates 47066 9780s",
+    "ICE meta {\"status\": \"ok\", \"n_mols\": 609, \"n_mols_scored\": 599, \"n_mols_covered\": 599, \"n_cands\": 47066, \"n_scored\": 46324, \"errors\": [\"smiles rejected (inchi round trip): CC[N+](CC)(CC)COS(=O)(=O)[O-]\", \"smiles rejected (elements ['Pb']): CC[Pb](C)(C)CC\", \"smiles rejected (elements ['Pb']): CC[PbH](CC)CC\", \"smiles rejected (elements ['Sn']): CCCC[Sn]1(OC(=O)C=CC(=O)O1)CCCC\", \"smiles rejected (elements ['Sn']): COC(=C)[Sn](C(=C)OC)(C(=C)OC)C(=C)OC\"], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 30.76, \"n_pred\": 165029, \"n_pred_fail\": 0, \"t_pred\": 5060.73, \"n_bad_smiles\": 9, \"pred_per_s\": 32.61, \"max_mem_gb\": 5.35, \"seconds\": 5265.67, \"log_tail\": [\"[ice  1591.6s] chunk: 13 mols 3366 jobs 101.4s (202/599 covered mols scored)\", \"[ice  1695.7s] chunk: 11 mols 3321 jobs 101.1s (213/599 covered mols scored)\", \"[ice  1793.0s] chunk: 12 mols 3144 jobs 93.4s (225/599 covered mols scored)\", \"[ice  1891.8s] chunk: 13 mols 3078 jobs 95.6s (238/599 covered mols scored)\", \"[ice  1992.6s] chunk: 9 mols 3297 jobs 98.0s (247/599 covered mols scored)\", \"[ice  2085.9s] chunk: 13 mols 3369 jobs 90.1s (260/599 covered mols scored)\", \"[ice  2169.2s] chunk: 12 mols 3021 jobs 80.6s (272/599 covered mols scored)\", \"[ice  2258.0s] chunk: 12 mols 3150 jobs 86.0s (284/599 covered mols scored)\", \"[ice  2348.0s] chunk: 11 mols 3177 jobs 87.0s (295/599 covered mols scored)\", \"[ice  2437.4s] chunk: 11 mols 3141 jobs 86.7s (306/599 covered mols scored)\", \"[ice  2531.0s] chunk: 9 ",
+    "v29 GLACIER [M+H]+ only: molecules 578 of 609",
+    "GL meta {\"model\": \"glacier\", \"status\": \"ok\", \"n_mols\": 578, \"n_mols_scored\": 578, \"n_mols_covered\": 578, \"n_cands\": 44605, \"n_scored\": 44597, \"errors\": [\"smiles rejected (element outside VALID_ATOM_NUM): CC[Pb](C)(C)CC\", \"smiles rejected (element outside VALID_ATOM_NUM): CC[PbH](CC)CC\", \"smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn]1(OC(=O)C=CC(=O)O1)CCCC\", \"smiles rejected (element outside VALID_ATOM_NUM): COC(=C)[Sn](C(=C)OC)(C(=C)OC)C(=C)OC\", \"smiles rejected (element outside VALID_ATOM_NUM): CCCCC(CC)C(=O)O[Sn](CCCC)(CCCC)CCCC\"], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 20.12, \"n_pred\": 126340, \"n_pred_fail\": 0, \"n_feat_fail\": 0, \"t_pred\": 1406.21, \"n_bad_smiles\": 8, \"pred_per_s\": 89.84, \"bs_final\": 32, \"max_mem_gb\": 0.46, \"seconds\": 1483.24, \"log_tail\": [\"[gl   207.1s] chunk: 17 mols 3111 jobs 41.1s (84/578 covered mols scored)\", \"[gl   244.9s] chunk: 15 mols 3276 jobs 36.8s (99/578 covered mols scored)\", \"[gl   285.1s] chunk: 15 mols 3102 jobs 39.2s (114/578 covered mols scored)\", \"[gl   319.7s] chunk: 15 mols 3135 jobs 33.7s (129/578 covered mols scored)\", \"[gl   354.2s] chunk: 15 mols 3048 jobs 33.5s (144/578 covered mols scored)\", \"[gl   393.9s] chunk: 16 mols 3225 jobs 38.7s (160/578 covered mols scored)\", \"[gl   427.0s] chunk: 13 mols 3036 jobs 32.2s (173/578 covered mols scored)\", \"[gl   465.2s] chunk: 14 mols 3123 jobs 37.2s (187/578 covered mols scored)\", \"[gl   496.6s] chunk: 14 mols 3078 jobs 30.5s (201/578 covere",
+    "N1_CHALLENGER_COVERAGE {\"complement\": false, \"eligible_molecules\": 22, \"proxy_covered_molecules\": 22, \"proxy_covered_with_finite_ice\": 16, \"real_h_molecules_skipped\": 578, \"health\": \"N1 OK: 22 of 22 N1 molecules GL-scored (1774 candidates), driver ok, clashes dropped 0\"}",
+    "ICE rerank stats {'molecules': 0, 'changed_top25': 0, 'changed_top1': 0, 'pc_changed': 314} 16641s",
+    "GL rerank stats {'molecules': 0, 'changed_vs_ice_top25': 0, 'changed_vs_ice_top1': 0, 'pc_molecules': 591, 'pc_changed_vs_ice_top25': 589, 'pc_changed_vs_ice_top1': 167} 16641s",
+    "merge stats {'untouched': 9, 'gentle': 588, 'aggressive': 12, 'no_pc': 0, 'promoted': 94}",
+    "N1_CHALLENGER_FINAL {\"complement\": false, \"proxy_covered_molecules\": 22, \"joint_rerank_rows\": 22, \"joint_finite_ice_rows\": 16, \"joint_finite_both_rows\": 16}",
+    "V43_EXECUTION_RECEIPT {\"output_rows\": 609, \"processed_molecules\": 609, \"placeholder_rows\": 0, \"main_errors\": 0, \"elapsed_seconds\": 19089.86}",
+    "EXPORTED FROZEN FINAL25 15225 candidate rows"
+   ],
+   "flags_kernel_log": [
+    {
+     "t_s": 20.5,
+     "line": "OURS: private model not found under /kaggle/input, keeping the public bundle"
+    },
+    {
+     "t_s": 20038.5,
+     "line": "NEURAL input failures kept at baseline: 9"
+    },
+    {
+     "t_s": 20410.5,
+     "line": "NEURAL input failures kept at baseline: 9"
+    },
+    {
+     "t_s": 20944.7,
+     "line": "NEURAL input failures kept at baseline: 9"
+    },
+    {
+     "t_s": 20966.4,
+     "line": "PARALLAX REPORT {\"control_sha256\": \"28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179\", \"submission_sha256\": \"6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd\", \"rows\": 609, \"changed_rows\": 143, \"top1_changed\": 1, \"tail_changed\": 0, \"adjacent_swaps\": 224, \"time_budget_exceeded\": false, \"elapsed_seconds\": 17.34, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}"
+    },
+    {
+     "t_s": 20966.4,
+     "line": "EXPERIMENT: {\"control_sha256\": \"28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179\", \"submission_sha256\": \"6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd\", \"rows\": 609, \"changed_rows\": 143, \"top1_changed\": 1, \"tail_changed\": 0, \"adjacent_swaps\": 224, \"time_budget_exceeded\": false, \"elapsed_seconds\": 17.34, \"outcome\": \"experimental_unvalidated\", \"baseline\": \"V2_0.468_user_reported\"}"
+    },
+    {
+     "t_s": 20966.6,
+     "line": "SUBMISSION READY: /kaggle/working/submission.csv molecules 609 provenance {'status': 'disabled in this experiment'}"
+    }
+   ],
+   "flags_pipeline_log": [
+    "RERUN True | sig 3174d110d194a9aefd0b6035b594650d | COMP /kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay | ICE_BUDGET 5400",
+    "ICE meta {\"status\": \"ok\", \"n_mols\": 609, \"n_mols_scored\": 599, \"n_mols_covered\": 599, \"n_cands\": 47066, \"n_scored\": 46324, \"errors\": [\"smiles rejected (inchi round trip): CC[N+](CC)(CC)COS(=O)(=O)[O-]\", \"smiles rejected (elements ['Pb']): CC[Pb](C)(C)CC\", \"smiles rejected (elements ['Pb']): CC[PbH](CC)CC\", \"smiles rejected (elements ['Sn']): CCCC[Sn]1(OC(=O)C=CC(=O)O1)CCCC\", \"smiles rejected (elements ['Sn']): COC(=C)[Sn](C(=C)OC)(C(=C)OC)C(=C)OC\"], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", \"device\": \"cuda\", \"t_load\": 30.76, \"n_pred\": 165029, \"n_pred_fail\": 0, \"t_pred\": 5060.73, \"n_bad_sm",
+    "GL meta {\"model\": \"glacier\", \"status\": \"ok\", \"n_mols\": 578, \"n_mols_scored\": 578, \"n_mols_covered\": 578, \"n_cands\": 44605, \"n_scored\": 44597, \"errors\": [\"smiles rejected (element outside VALID_ATOM_NUM): CC[Pb](C)(C)CC\", \"smiles rejected (element outside VALID_ATOM_NUM): CC[PbH](CC)CC\", \"smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn]1(OC(=O)C=CC(=O)O1)CCCC\", \"smiles rejected (element outside VALID_ATOM_NUM): COC(=C)[Sn](C(=C)OC)(C(=C)OC)C(=C)OC\", \"smiles rejected (element outside VALID_ATOM_NUM): CCCCC(CC)C(=O)O[Sn](CCCC)(CCCC)CCCC\"], \"rdkit\": \"2025.03.6\", \"torch\": \"2.10.0+cu128\", ",
+    "[N1] code: glb_core f7a3b8cd8802 glb_driver e919a154b57b (= kdev_glbench_n1) | gl_runner.py 5c4f74313ac5 matches the B1/bench MANIFEST: True | arm N1A_D (tags, mode) (('NH4p', 'WLp'), 'merged') | budget 1200s",
+    "[glb    95.8s] status ok {'n_mols': 22, 'n_mols_done': 22, 'n_spec_covered': 34, 'n_spec_merged': 5, 'n_pred': 4849, 'n_pred_fail': 0, 'pred_per_s': 66.36}",
+    "[N1] driver: status ok | molecules sent 22 (real 22, synthetic 0) done 22 | spectra covered 34 (merged-CE 5, expected 5) | predictions 4849 (fail 0) | 95.82s | errors []",
+    "N1_CHALLENGER_COVERAGE {\"complement\": false, \"eligible_molecules\": 22, \"proxy_covered_molecules\": 22, \"proxy_covered_with_finite_ice\": 16, \"real_h_molecules_skipped\": 578, \"health\": \"N1 OK: 22 of 22 N1 molecules GL-scored (1774 candidates), driver ok, clashes dropped 0\"}",
+    "CLAW STAGE HEALTH | ICE NOT RUN | GL NOT RUN",
+    "E004_VERIFICATION {\"experiment\": \"E004\", \"source_version_id\": 356740494, \"source_version\": 80, \"source_code_sha256\": \"eee496a371fce179b4aeda1c5082a58212c724eaf1ca4ba0c943bbe8d7196ef2\", \"runtime_input_path\": \"/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay\", \"input_ids\": [\"b1_000bed85\", \"b1_000d5a7c\", \"b1_019fefb3\", \"b1_01c29073\", \"b1_02379e6b\", \"b1_02d10533\", \"b1_02e9afdb\", \"b1_0344574d\", \"b1_04362233\", \"b1_0489054f\", \"b1_05628cc7\", \"b1_05f70d2e\", \"b1_068ac180\", \"b1_070a8f2b\", \"b1_07d60a03\", \"b1_084513fa\", \"b1_096822f1\", \"b1_09d291ae\", \"b1_09df1c91\", \"b1_0a08f358\", \"b1_0a79456f\","
+   ],
+   "reports": {
+    "execution_receipt.json": {
+     "source_sha256": "89e444523b4378857ffadecce5594f46d097228b8d867e49c569f908d7f6e2e7",
+     "mode": "submission",
+     "source_adaptations": [],
+     "candidate_promotion_fix": true,
+     "is_full_run": true,
+     "processed_molecules": 609
+    },
+    "merge_report.json": {
+     "status": "applied",
+     "input_sha256": {
+      "physical_v2": "6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd",
+      "v2": "28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179",
+      "custom": "9ac3fd940688630f595bf4a212bf3142c3c0b2ce08a1cf920bd3b39eb2c96b76"
+     },
+     "overlay": {
+      "control_sha256": "28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179",
+      "submission_sha256": "6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd",
+      "changed_rows": 143,
+      "top1_changed": 1,
+      "tail_changed": 0,
+      "adjacent_swaps": 224
+     },
+     "lib_hit_molecules": 31,
+     "dedup_swaps": 0,
+     "outsider_fills": 0,
+     "lotus_fills": 0,
+     "old_leader_pinned": 0,
+     "ranks_reordered": 606,
+     "rows": 609,
+     "merged": 609,
+     "leader_moves": 1,
+     "skipped": {},
+     "skipped_leader_moves": 0,
+     "moved_ids": [
+      "b1_8b5939c6"
+     ],
+     "output_sha256": "359de4804f3040fb5d846512ef01adad26d16a5dc2b0b78cb884a4f2ab5ca1dd",
+     "output_equals_custom": false
+    },
+    "v8_report.json": {
+     "mass": {
+      "status": "on",
+      "molecules": 607,
+      "candidates": 15175,
+      "penalised": 5003,
+      "beyond_5ppm": 3270,
+      "lists_touched": 476
+     },
+     "mass_lead": {
+      "status": "ran",
+      "leader_moves": 27
+     },
+     "rr": {
+      "status": "ran",
+      "molecules": 609,
+      "reranked": 578,
+      "changed": 530,
+      "top1_changed": 74,
+      "skipped_library": 9,
+      "skipped_group": 18,
+      "skipped_frozen": 4,
+      "no_spectra": 0,
+      "failed": 0,
+      "timed_out": 0,
+      "alpha": 1.0,
+      "lib_tau": 0.9,
+      "seconds": 52.4
+     }
+    },
+    "spectral_parallax_report.json": {
+     "control_sha256": "28e1156e709babc2ca19211d5aa61cd5f53e6698973a07450af68e86258f4179",
+     "submission_sha256": "6fbfebb0b359e8784f8023250805c9f8a87cb35a580d7b9748203dea496626dd",
+     "rows": 609,
+     "changed_rows": 143,
+     "top1_changed": 1,
+     "tail_changed": 0,
+     "adjacent_swaps": 224,
+     "time_budget_exceeded": false,
+     "elapsed_seconds": 17.34,
+     "outcome": "experimental_unvalidated",
+     "baseline": "V2_0.468_user_reported"
+    },
+    "frozen_run_info.json": {
+     "processed_molecules": 609,
+     "output_molecules": 609,
+     "is_full_run": true,
+     "note": "Baseline file saved after the original Engine2 rank-2 insertion; candidate-specific PubChem promotion fix included."
+    },
+    "run_manifest.json": {
+     "secs": 16641,
+     "merge": {
+      "untouched": 9,
+      "gentle": 588,
+      "aggressive": 12,
+      "no_pc": 0,
+      "promoted": 94
+     },
+     "n_errors": 0,
+     "ice_health": "ICE NOT RUN",
+     "gl_health": "GL NOT RUN",
+     "ice_n_scored": 599,
+     "gl_n_scored": 578,
+     "families": [
+      "derivation",
+      "frag2",
+      "analog_struct",
+      "model_views",
+      "fragnet"
+     ],
+     "gpu": "Tesla T4"
+    },
+    "neural_candidate_features.parquet.errors.json": [
+     {
+      "molecule_id": "b1_0a7f04d0",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_1163bd4f",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_19896320",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_2f6846da",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_62b9f482",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_8199533b",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_a8111884",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_d8bb4dda",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_ebbe2f20",
+      "error": "No usable spectra after the training preprocessing filters"
+     }
+    ],
+    "outsider_neural_features.parquet.errors.json": [
+     {
+      "molecule_id": "b1_0a7f04d0",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_1163bd4f",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_19896320",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_2f6846da",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_62b9f482",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_8199533b",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_a8111884",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_d8bb4dda",
+      "error": "No usable spectra after the training preprocessing filters"
+     },
+     {
+      "molecule_id": "b1_ebbe2f20",
+      "error": "No usable spectra after the training preprocessing filters"
+     }
+    ],
+    "v43_execution_receipt.json": {
+     "version": 49,
+     "method": "canqiang_E006_window40_ice_fallback_plus_v7c_fragment_gap_plus_e2_rank2_rel150_e2_bags_chebi_lmsd_pubchem_spectral_bonus_np_bonus_pubchemlite_lotus_refs_depth6_poplam015_fold0_n1a_syn050_pcdelta_extlib_n1challenger_jointicegl",
+     "source_notebook_sha256": "ee55b55c7f5bdb08f1a8154396b18fdb0203fb7178b3a52429e0999e69ad7e53",
+     "output_rows": 609,
+     "input_molecules": 609,
+     "processed_molecules": 609,
+     "scoring_rerun": true,
+     "placeholder_rows": 0,
+     "main_errors": 0,
+     "main_lists": 609,
+     "engine2_lists": 609,
+     "pubchem_lists": 609,
+     "engine2_nonempty": 609,
+     "pubchem_nonempty": 609,
+     "merge": {
+      "untouched": 9,
+      "gentle": 588,
+      "aggressive": 12,
+      "no_pc": 0,
+      "promoted": 94
+     },
+     "train": {
+      "path": "/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay/train.parquet",
+      "bytes": 4047760056,
+      "sha256": "e39993f0b7663029e91e1c33be9ff42800af329674d9c93d6370dceb1380e22f"
+     },
+     "test": {
+      "path": "/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay/test.parquet",
+      "bytes": 1519146,
+      "sha256": "f06bb89e4b34d9b62d2c40fa884d0d9879d7e0e97d08ecdd1a38c823a80976c7"
+     },
+     "processed_test": {
+      "path": "/kaggle/input/datasets/deanodotdotdot/mass-spec-public-replay/test.parquet",
+      "bytes": 1519146,
+      "sha256": "f06bb89e4b34d9b62d2c40fa884d0d9879d7e0e97d08ecdd1a38c823a80976c7"
+     },
+     "submission": {
+      "path": "submission.csv",
+      "bytes": 825829,
+      "sha256": "fb2223ccdf5290418e32f5e21d3de2f5da245d504cf11ddbedc6818b9c73397a"
+     },
+     "elapsed_seconds": 19089.86,
+     "notebook_elapsed_seconds": 19125.01,
+     "mounted_datasets": [
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet"
+     ],
+     "stage_status": {
+      "ice": {
+       "status": "ok",
+       "n_mols": 609,
+       "n_mols_scored": 599,
+       "n_cands": 47066,
+       "n_scored": 46324,
+       "seconds": 5265.67
+      },
+      "gl": {
+       "status": "ok",
+       "n_mols": 578,
+       "n_mols_scored": 578,
+       "n_cands": 44605,
+       "n_scored": 44597,
+       "seconds": 1483.24
+      }
+     }
+    }
+   }
+  }
+ },
+ "retries": []
+}

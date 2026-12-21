@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/run.py", line 233, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/run.py", line 232, in main
+    else:coverage(args.arm)
+         ^^^^^^^^^^^^^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/run.py", line 202, in coverage
+    jobs=pd.read_parquet(PREVIOUS/'build/c3_followups/jobs.parquet').to_dict('records')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/parquet.py", line 671, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/parquet.py", line 253, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/parquet.py", line 141, in _get_path_or_handle
+    handles = get_handle(
+              ^^^^^^^^^^^
+  File "/home/dean/mass-spec/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-c3-round10/build/c3_followups/jobs.parquet'

@@ -1,0 +1,62 @@
+{
+  "schema_version": "w26a_init_sf_stereo_vs_bf16_audit/v1",
+  "audited_utc": "2026-12-13T06:22:00Z",
+  "casmi_files_read": 0,
+  "cu_spent": 0.0,
+  "pool_parquet_stereo_rates_tier_a": {
+    "total_rows": 1140414,
+    "total_has_stereo_frac": 0.0957,
+    "in_library_true_rows": 274634,
+    "in_library_true_has_stereo_frac": 0.0,
+    "in_library_false_rows": 865780,
+    "in_library_false_has_stereo_frac": 0.1261
+  },
+  "dev04_up16_shortlist_stereo_rates": {
+    "enveda_natural_products": {"answer_n": 166, "answer_has_stereo_frac": 0.0, "rival_n": 16581, "rival_has_stereo_frac": 0.364},
+    "timsbench_plant_standards": {"answer_n": 17, "answer_has_stereo_frac": 0.0, "rival_n": 1683, "rival_has_stereo_frac": 0.217},
+    "public_natural_products": {"answer_n": 797, "answer_has_stereo_frac": 0.015, "rival_n": 83188, "rival_has_stereo_frac": 0.349},
+    "gnps_timstof_stress": {"answer_n": 1972, "answer_has_stereo_frac": 0.005, "rival_n": 229804, "rival_has_stereo_frac": 0.454}
+  },
+  "init_sf_decomposition_vs_up16_scored_bf16": {
+    "pos_all_rows_strip_stereo_and_fp32": {
+      "enveda_168": {"standalone": -0.00274, "standalone_wl": "13W/23L", "base_0501_noref": 0.00298, "base_0501_wl": "1W/0L", "w22b_noref": 0.00298, "w22b_wl": "1W/0L"},
+      "timsbench_17": {"standalone": 0.02719, "standalone_wl": "3W/2L", "base_0501_noref": -0.00980, "base_0501_wl": "0W/1L", "w22b_noref": -0.00980, "w22b_wl": "0W/1L"}
+    },
+    "pos_stereo_only_rows": {
+      "enveda_168": {"standalone": -0.00212, "standalone_wl": "10W/16L", "base_0501_noref": 0.0, "base_0501_wl": "0W/0L", "w22b_noref": 0.0, "w22b_wl": "0W/0L"},
+      "timsbench_17": {"standalone": 0.02719, "standalone_wl": "3W/2L", "base_0501_noref": 0.0, "base_0501_wl": "0W/0L", "w22b_noref": 0.0, "w22b_wl": "0W/0L"}
+    },
+    "pos_nonstereo_only_rows_pure_fp32_vs_bf16": {
+      "enveda_168": {"standalone": -0.00245, "standalone_wl": "5W/12L", "base_0501_noref": 0.00298, "base_0501_wl": "1W/0L", "w22b_noref": 0.00298, "w22b_wl": "1W/0L"},
+      "timsbench_17": {"standalone": 0.0, "standalone_wl": "0W/0L", "base_0501_noref": -0.00980, "base_0501_wl": "0W/1L", "w22b_noref": -0.00980, "w22b_wl": "0W/1L"}
+    },
+    "both_stereo_only_rows": {
+      "enveda_168": {"standalone": -0.01984, "standalone_wl": "11W/26L", "base_0501_noref": 0.0, "base_0501_wl": "0W/0L", "w22b_noref": 0.0, "w22b_wl": "0W/0L"},
+      "timsbench_17": {"standalone": 0.02719, "standalone_wl": "3W/2L", "base_0501_noref": 0.0, "base_0501_wl": "0W/0L", "w22b_noref": 0.0, "w22b_wl": "0W/0L"}
+    },
+    "both_nonstereo_only_rows_pure_fp32_vs_bf16": {
+      "enveda_168": {"standalone": -0.00168, "standalone_wl": "8W/14L", "base_0501_noref": 0.00298, "base_0501_wl": "1W/0L", "w22b_noref": 0.00298, "w22b_wl": "1W/0L"},
+      "timsbench_17": {"standalone": 0.0, "standalone_wl": "0W/0L", "base_0501_noref": -0.00980, "base_0501_wl": "0W/1L", "w22b_noref": -0.00980, "w22b_wl": "0W/1L"}
+    }
+  },
+  "per_scan_directional_bias_s3_v2": {
+    "positive_stereo_rivals": {"n": 19238, "mean_sf_minus_base": 0.002282, "frac_gt_plus_001": 0.2271, "frac_lt_minus_001": 0.1602},
+    "positive_nonstereo_rows": {"n": 31431, "mean_sf_minus_base": 0.000004, "frac_gt_plus_001": 0.0084, "frac_lt_minus_001": 0.0100, "frac_abs_gt_0001": 0.3381, "max_abs_diff": 0.21575},
+    "negative_stereo_rivals": {"n": 11452, "mean_sf_minus_base": 0.001474, "frac_gt_plus_001": 0.1590, "frac_lt_minus_001": 0.1497},
+    "negative_nonstereo_rows": {"n": 15674, "mean_sf_minus_base": 0.000008, "frac_gt_plus_001": 0.0064, "frac_lt_minus_001": 0.0063, "frac_abs_gt_0001": 0.3247, "max_abs_diff": 0.14207}
+  },
+  "enveda_true_answers_with_added_stereo_n20_cpu_fp32": {
+    "n": 20,
+    "mean_stereo_free_hybrid": 0.64672,
+    "mean_with_stereo_hybrid": 0.63989,
+    "mean_delta_with_stereo_minus_free": -0.00683,
+    "n_hurt_when_stereo": 11,
+    "n_helped_when_stereo": 9,
+    "max_drop": -0.05401,
+    "max_gain": 0.03511
+  },
+  "root_causes": {
+    "fp32_vs_bf16_nonstereo_drift": "up16_scored/per_scan_glacier_v2.parquet ran SIM.simulate_missing_multi (pipeline/isomer_rank/simulated.py:712) which enables amp_context(..., use_amp=bool(is_timstof)) (BF16 on L4 / FP16 on T4), causing 33.8% of identical non-stereo rows to drift >1e-3 (up to 0.216 via autoregressive top-k fragment flips, e.g. Beauvericin row=1017 0.66275 -> 0.49995), whereas simulate_timstof uses strict FP32 (use_amp=False).",
+    "chiral_tag_in_library_shortcut": "In build/pool/pool.parquet, 0.00% of in_library=True rows (274,634/274,634, incl. 100% of Enveda 168 & TIMS Bench 17 answers) carry stereo tags, while 12.6% of in_library=False rows (36.4% of Enveda rivals, 45.4% of GNPS rivals) carry stereo tags. Shipped GLACIER v2 encodes RDKit chirality/bond-stereo and penalizes stereo-tagged true answers by -0.00683 hybrid (max -0.054) — an invisible penalty on novel chiral Kaggle test answers that dev04_cube actually rewards because dev04 answers are stereo-free."
+  }
+}

@@ -1,0 +1,52 @@
+# De novo round: preliminary research brief
+
+Verified 7 November 2026 against primary papers and authors' current repositories. These are proposed experiments, not observed gains. The manager selects fixed settings before each comparative DEV read.
+
+The last graph-edit round added no answer coverage on the 1,010 harder would-be-3 molecules ([reflection](../../rounds/c3-novel30.md)). Spend this round on mechanisms that change the reachable structural space. Preserve the mass-compatible baseline and its candidates. Measure added coverage separately from final MRR, exact and radius 0.7, with novelty strata and cross-fit insertion costs.
+
+Interpret the harder group carefully: the [earlier channel analysis](../../rankers/class3/README.md) identifies many GNPS multiplex bile-acid ester/amide combinatorial partners, with siblings hidden by the tier mask. This is a stress proxy, not the hidden test's known molecule distribution. A partner-assembly success there still needs separate natural-product/source strata; do not give a generator answer-derived cores or partners.
+
+## Essential constraints
+
+- Generation receives query spectra, measured precursor/adduct information, allowed reference structures and permitted fitted parameters. Never pass answer SMILES, answer fingerprints, true formula, true scaffold, or truth-dependent oracle retrieval to it. Predicted formula candidates are allowed; any oracle-formula diagnostic must be explicitly separate and is not an experiment score.
+- Build learned dictionaries, motifs and representations with both benchmark exclusion-key files and final-slice exclusions applied. Respect condition visibility, aliases and spectrum twins. Radius hiding applies to donor sources too; a precomputed fragment index must not preserve hidden donors through its fragments.
+- A paper's clean MassSpecGym split does not imply a clean local split. Audit every encoder, decoder, simulator and structure-pretraining set against our evaluation molecules. Existing pretrained weights are not approved merely because a code repository is public.
+- Read [POLICY.md](../../../POLICY.md) and [other_data.md](../../../../other_data.md); NIST/METLIN/mzCloud/vendor material is excluded. No external checkpoints are needed for the CPU experiments below. New downloads require the repository's provenance workflow.
+
+## Five families, three trials each
+
+These concrete mechanisms are my proposals inspired by the linked work, not implementations claimed by those papers.
+
+| Worker | Trial | Fixed mechanism to consider | Distinct question / main failure |
+|---|---|---|---|
+| assembly | A1 | BRICS cut-and-recombine fragments from several visible spectral relatives; compatible attachment labels and precursor mass prune complete products. | Can combining two donors reach answers unavailable to one-parent edits? Ring scaffolds may remain inaccessible. |
+| assembly | A2 | Two-attachment linker replacement using a training-only fragment dictionary; retain both anchor regions and search replacement linkers by mass deficit. | Can changing internal connectivity reach remote chemotypes? Two-anchor geometry and attachment multiplicity can explode. |
+| assembly | A3 | Scaffold grafting: keep side chains from a visible donor and graft onto a different compatible training-only scaffold, enumerating attachment mapping. | Can the core change while preserving spectral side-chain evidence? Wrong scaffolds and attachment maps dominate. |
+| formula | F1 | Enumerate a fixed top-K formula list from measured neutral mass plus MS2 subformula support; reconstruct graphs by formula-preserving two-bond swaps among visible, formula-compatible seeds. | Does global connectivity search recover missing same-formula structures? Incorrect inferred formula excludes truth. |
+| formula | F2 | Keep heavy-atom connectivity, redistribute bond orders/unsaturation under valence and inferred-formula constraints, including ring versus double-bond alternatives only where connectivity changes are explicitly defined. | Are missed structures bond-order isomers? Aromaticity and tautomer duplicates may consume the budget. |
+| formula | F3 | Formula-residual beam assembly from small permitted fragments, with atom-count feasibility at every step and no whole-parent requirement. | Can a formula bound make construction from scratch feasible? Formula ambiguity and branching may exhaust the beam. |
+| learned | L1 | Learn a sparse attachment-context → fragment distribution from allowed structures; use it instead of frequency-only replacement to fill a masked side chain. | Does context learning select plausible unseen completions? Common motifs may overwhelm rare natural-product motifs. |
+| learned | L2 | Learn two-anchor linker completion from masked fragments, with residual formula/mass and attachment descriptors; compare at equal candidate budget. | Does learned internal completion improve reach beyond deterministic linker swapping? Training pairs may lack relevant chemistry. |
+| learned | L3 | Learn scaffold-conditioned masked-fragment completion from permitted structures, using noisy or partial fingerprints during training rather than perfect fingerprints alone. | Does explicit conditioning noise help unseen queries? Requires a genuinely clean training corpus; a neural version belongs on Modal. |
+| spectra | S1 | Annotate high-intensity query peaks with plausible subformulas; retrieve allowed matching structural fragments and assemble complementary fragments to the precursor mass. | Can observed peaks select useful building blocks? Subformula degeneracy and ion/adduct chemistry can mislead. |
+| spectra | S2 | Use a consistent set of precursor-to-fragment and fragment-to-fragment neutral losses to constrain which fragment pairs can join. | Does relational peak information beat independent peak matching? Unmodelled rearrangements violate simple loss relations. |
+| spectra | S3 | Preserve a fragment supported across multiple query spectra, replace only the poorly supported remainder, and require mass-compatible reconnection. | Can shared fragment evidence guide a larger structural jump? Energy/adduct disagreement and false fragment assignment matter. |
+| search | Q1 | Form a soft fingerprint estimate from visible analogues or a leakage-clean predictor; sample a fixed band of active-bit densities and run the same graph-search budget across them. | Does fingerprint uncertainty rescue structures missed by a single hard target? A neighbour average is only a proxy posterior, not calibrated truth. |
+| search | Q2 | Run the same multi-step graph search with a diversity-preserving beam over scaffold/fingerprint clusters and restarts instead of a single greedy trajectory. | Is the plateau a local-search trap? Larger reach may consist of irrelevant candidates. |
+| search | Q3 | Use query-spectrum consistency to choose which subgraph to regenerate; retain supported regions and spend a fixed search budget on unsupported regions. | Does directed repair outperform blind mutation? With no eligible atom-level simulator, use an explicit fragment-match heuristic and label the approximation. |
+
+For each trial, record seed, maximum candidates, parent/donor budget, top-K formulas, formula tolerance, stopping condition and fallback before the DEV read. Do not choose these from answer-dependent coverage diagnostics. Test contracts on synthetic molecules first. An algorithmic null is still useful; do not turn a failed prerequisite into a claimed completed comparative experiment.
+
+## Primary sources and immediate implications
+
+- [BRICS, Degen et al. 2008](https://doi.org/10.1002/cmdc.200800178): chemically typed fragment decomposition/recombination motivates A1–A2; RDKit already implements the primitive.
+- [MADGEN, Wang et al. 2025](https://arxiv.org/abs/2501.01950), [official code](https://github.com/HassounLab/MADGEN): scaffold retrieval plus spectral completion motivates A3/L3. Its oracle-scaffold results are not deployment evidence; its NIST track is ineligible.
+- [DiffMS, Bohde et al. 2025](https://arxiv.org/abs/2502.09571): formula-constrained graph generation motivates F1–F3. The published task assumes a known formula; our formula must be inferred from query input.
+- [FOAM, Manjrekar et al. 2026](https://arxiv.org/abs/2602.07709), [MIT code](https://github.com/coleygroup/foam): formula-constrained graph genetic search is the most direct implementation reference for F1/F2/Q2. Its NIST demo, true-formula input and truth-dependent seed-similarity filter are unsuitable defaults; substitute query-inferred formulas, allowed seeds and our scorer.
+- [MIST-CF, Goldman et al. 2023](https://arxiv.org/abs/2307.08240): subformula assignment offers a practical deterministic primitive for F1/S1. Reuse algorithms without adopting an unaudited trained checkpoint.
+- [SIRIUS 4, Dührkop et al. 2019](https://doi.org/10.1038/s41592-019-0344-8): fragmentation-tree consistency motivates S2; a peak-mass difference by itself is not proof of an actual fragment relationship.
+- [MS-GPT, Zhao et al. 2026](https://arxiv.org/abs/2607.23607), [current official code](https://github.com/VIKI623/MS-GPT): calibrated fingerprint query bands motivate Q1 and noise-aware L3. The current README replaces legacy MIST encoders and corrects an attention mask. Do not cite the original abstract's accuracy as current.
+- [FRIGID, Bohde et al. 2026](https://arxiv.org/abs/2604.16648), [current official code](https://github.com/coleygroup/FRIGID): spectrum-inconsistent substructure remasking motivates Q3. The current README retracts its earlier formula-selected synthetic MIST training, replaces the encoders, and revises MassSpecGym top-1 from 18.29% to 9.05% (known-formula task). New checkpoint archive: [Zenodo 23543494](https://zenodo.org/records/23543494); current MIST: [23303289](https://zenodo.org/records/23303289). These are audit leads, not locally cleared weights.
+- [MassSpecGym in the Wild, Liu et al. 2026](https://arxiv.org/abs/2606.19624): audits encoder/decoder/simulator leakage, formula shortcuts, canonicalization and batch bugs. Local exclusion and batch-invariance checks are essential if a worker adopts a learned pipeline.
+
+Priority today: A1, S1, F3 and Q1 test different bottlenecks with available primitives. Neural masked completion is a defensible heavier investment after the clean corpus and query-only conditioning are demonstrated. A full FRIGID/MS-GPT reproduction is a separate model-integration assignment, not a quick substitute for one of these trials.

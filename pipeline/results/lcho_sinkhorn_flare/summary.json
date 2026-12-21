@@ -1,0 +1,26 @@
+{
+  "branch": "exp-lcho-04-sinkhorn-flare",
+  "commit": "13c54696",
+  "date_utc": "2026-12-04T18:05:00Z",
+  "hypothesis": "Zero-training 12-iteration log-domain entropic Sinkhorn optimal transport (tau in {0.05, 0.10}) and mass-matched connected-subgraph pooling over shipped FLARE v1/v2 peak-to-atom cosine matrices (strip_stereo=False) improves Top-25 light CHO <=350 Da isomer ranking on wave_d_s4_t1a_v2_t1c.",
+  "id": "lcho-04-sinkhorn-flare",
+  "merged": false,
+  "metrics": {
+    "delta_enveda_0_4_noref_vs_t1a_v2_t1c": 0.0,
+    "delta_np_0_4_noref_vs_t1a_v2_t1c": 0.0,
+    "delta_np_cho_light_le348_noref_vs_t1a_v2_t1c": 0.0,
+    "delta_np_cho_noref_vs_t1a_v2_t1c": 0.0,
+    "delta_timsbench_noref_vs_t1a_v2_t1c": 0.0,
+    "flare_v1_cube_parity_max_abs_diff": 3.457e-05,
+    "flare_v2_cube_parity_max_abs_diff": 3.362e-05,
+    "null_control_fixed_probe_mean_diff": -0.00098,
+    "null_control_oof_mean_diff": 0.0
+  },
+  "notes": "0-CU CPU-only run on all 11,944 dev04 Top-25 light-CHO rows (100% finite, strip_stereo=False, JSON parity 0.0). All 8 Sinkhorn and connected-subgraph features were highly collinear with shipped FLARE v1/v2 MaxSim (Spearman r=0.74-0.86) and strictly weaker standalone on NP Top-25 light CHO (MRR 0.2666-0.2955 vs FLARE v1/v2 0.3065/0.3077). Strict 5-fold nested OOF CLL selected w=[0,0] on 5/5 folds, and 10/10 fixed-weight sensitivity ablations were negative on np_cho_light_le348 noref (-0.0002 to -0.0009, all 95% CIs crossing 0).",
+  "outcome": "INCONCLUSIVE: strict 5-fold nested OOF CLL selected w=[0,0] on 5/5 folds (+0.0000 [+0.0000, +0.0000] vs wave_d_s4_t1a_v2_t1c across all 11 slices and 3 modes; 5-seed null controls +0.000000 OOF / -0.000980 fixed-probe PASS; 10/10 fixed-weight ablations negative).",
+  "record_path": "pipeline/results/lcho_sinkhorn_flare/README.md",
+  "schema_version": "experiment_summary/v1",
+  "title": "LCHO-04 Zero-Training Entropic Sinkhorn OT & Connected-Subgraph Pooling on Shipped FLARE v1/v2",
+  "track": "track3",
+  "verdict": "INCONCLUSIVE"
+}

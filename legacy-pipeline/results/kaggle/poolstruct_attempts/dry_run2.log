@@ -1,0 +1,37 @@
+started 2026-11-04T03:50:05Z env PYTHON_CPU_COUNT=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4
+pid 1728
+$ uv pip install --python /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/venv/bin/python -q numpy pandas pyarrow scipy numba rdkit==2026.3.3 torch==2.11.0
+$ /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/venv/bin/python /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/notebook_merge_rerank_combined3_regroup_top300_poolstruct.py
+[   0.2 s] python 3.13.12 on macOS-26.7.2-arm64-arm-64bit-Mach-O, 4 cpus, method merge_rerank_combined3_regroup_top300_poolstruct
+[   0.3 s] numpy 2.5.4
+[   1.1 s] pandas 3.1.0
+[   1.1 s] pyarrow 26.0.0
+[   1.2 s] scipy 1.18.1
+[   1.4 s] numba 0.68.1
+[   1.7 s] rdkit 2026.03.3
+[   2.3 s] torch 2.11.0
+[   2.3 s] xgboost missing
+[   2.3 s] scikit-learn missing
+[   2.3 s] dataset /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-pipeline (built 2026-10-29T23:06:48+00:00, commit 85ab34b); competition files /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+[   2.3 s] code dataset /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-code (built 2026-11-04T03:36:49+00:00, commit 748ef58): ['code.zip', 'code_manifest.json', 'dataset-metadata.json', 'merge_params.json', 'pool_counts.parquet']
+[   2.4 s] code: ['clean', 'pool', 'predict', 'ranker']
+[   2.4 s] copying 6.32 GB to /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp (77.4 GB free there)
+[   2.8 s] copied library.parquet (1,320 MB) in 0 s
+[   3.7 s] copied pool.parquet (2,169 MB) in 1 s
+[   3.7 s] copied pool_A.parquet (29 MB) in 0 s
+[   3.9 s] copied ranker.pt (425 MB) in 0 s
+[   4.9 s] copied pool_A_embeddings.npy (2,336 MB) in 1 s
+[   4.9 s] copied pool_A_embeddings_keys.parquet (18 MB) in 0 s
+[   4.9 s] copied pool_counts.parquet (26 MB) in 0 s
+[   4.9 s] /Users/dean/dev/mass-spec/build/kaggle/dry_run/venv/bin/python -m predict.run --spectra /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet --library /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp/library.parquet --pool /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp/pool.parquet --method merge_rerank_combined3_regroup_top300_poolstruct --out /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/working/submission.csv --timing-json /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/working/timing.json --checkpoint /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp/ranker.pt --pool-embeddings /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp/pool_A_embeddings --pool-cache-dir /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp --processes 4 --threads 4 --merge-params /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-code/merge_params.json --pool-counts /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp/pool_counts.parquet
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (0.2 s); method merge_rerank_combined3_regroup_top300_poolstruct: tiers AB, library True, order prior
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (2.6 s)
+ranker /Users/dean/dev/mass-spec/.claude/worktrees/kaggle-poolstruct/build/kaggle/dry_run/kaggle/tmp/ranker.pt: tier-A pool 1,140,414 rows (1.8 s)
+embedded 1,213 query spectra (9.7 s)
+pool counts pool_counts.parquet: 2,549,554 keys with a PubMed or patent count or taxa (0.5 s)
+pool windows: 2,793,335 rows within 5 ppm of 400 masses, tiers B (53 of 89 row groups opened, 55,574,528 rows scanned, 3.3 s)
+fingerprinting 2,793,335 structures (0 from no cache, 4 processes)
+merge windows (AB): 400 molecules, 5 ppm window size median 6738, empty 0; 0 fill windows at 10 ppm (93.8 s)
+exit 143 at 2026-11-04T03:52:10Z
+/opt/homebrew/Cellar/python@3.13/3.13.12_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-bzh79085', '/mp-1qmxh4ie', '/mp-lrw6t74x', '/mp-_4y548qn', '/mp-tzkkub4v', '/mp-vmbk2kc1'}
+  warnings.warn(

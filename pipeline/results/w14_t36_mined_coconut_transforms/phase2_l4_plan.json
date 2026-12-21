@@ -1,0 +1,54 @@
+{
+  "schema_version": "w14_t36_phase2_l4_plan/v3",
+  "status": "PHASE2_COMPLETE_DROP",
+  "gpu_allocated_so_far_cu": 0.93,
+  "actual_gnps_l4_gpu_seconds": 287.97,
+  "actual_gnps_l4_wall_seconds": 1223.0,
+  "t20_linear_upper_bound_note": "Earlier 67.5 min / 3.07 CU linear extrapolation was an overestimate (included T20 fixed startup overhead); actual L4 run completed in 20m23s wall / 287.97s GPU (~0.93 CU) well under the 2700s timeout and 3.8 CU cap.",
+  "casmi_files_read": 0,
+  "casmi_spectra_files_read": 0,
+  "sealed_1_3_read": false,
+  "sealed_1_3_evaluated": 0,
+  "launcher_script": "pipeline/results/w14_t36_mined_coconut_transforms/run_t36_phase2_l4_score.py",
+  "target_hardware": "Local CPU (Enveda + TIMS Bench dev_2_3) + 1x L4 Colab (GNPS dev_2_3)",
+  "scoring_script": "pipeline/isomer_rank/colab_batch_score.py",
+  "profile": "wave_d_s4",
+  "input_pairs_parquet": {
+    "path": "/home/dean/mass-spec-exp-w14-t36-mined-coconut-transforms/build/w14_t36_mined_coconut_transforms/pairs_to_score.parquet",
+    "bytes": 685679,
+    "sha256": "20a1fe2feb3f40a05e12b8d156f1665a03b29a3de02fead19824255b3a2614e5",
+    "n_total_unique_top12_pairs": 14963,
+    "n_net_new_pairs_after_cache_dedup": 12583,
+    "per_dataset_net_new_pairs": {
+      "enveda_natural_products": 1133,
+      "timsbench_plant_standards": 129,
+      "gnps_timstof_stress": 11321
+    },
+    "local_cpu_pairs_enveda_timsbench": 1262,
+    "colab_l4_pairs_gnps": 11321
+  },
+  "transform_library_parquet": {
+    "path": "/home/dean/mass-spec-exp-w14-t36-mined-coconut-transforms/build/w14_t36_mined_coconut_transforms/t36_coconut_transforms.parquet",
+    "bytes": 104196,
+    "sha256": "fddad22c1c0e4d452fcbb94b890e03baaf107795bb37b7063cef358d6c91c9f8",
+    "meta_sha256": "d97de697b871721fde98d8bca9c61af4321ec2f131a2ce0ca0e08e5c016a5be9"
+  },
+  "l4_rate_cu_per_hr": 2.73,
+  "realistic_l4_cu_estimate": 1.1,
+  "t20_linear_upper_bound_cu": 3.07,
+  "max_cu_budget": 3.8,
+  "timeout_seconds": 2700,
+  "phase2_admission_policy": {
+    "graveyard_rule_obeyed": "w14-t20-prm-2hop-gen-05dec (#116)",
+    "shared_pool_mixing_prohibited": true,
+    "arms": [
+      "Arm A (strict isolated fallback): admit T36 candidates ONLY when n_live < 2 (min_place=4, tier1_prob=None, H_top1==0.0)",
+      "Arm B (stratified below-live admission): on n_live >= 2, NEVER mix T36 into the shared LocalIsomerSpecialist pool; score T36 with a dedicated calibrated admission head strictly ordered BELOW surviving live candidates (or gated by low max_live_sp / weak-parent-confidence margin) under 5-fold cluster-disjoint nested OOF on boardsim_ac dev_2_3"
+    ]
+  },
+  "colab_session_hygiene": [
+    "Enveda (1,133 pairs) + TIMS Bench (129 pairs) scored via colab_batch_score.py --mode local at 0.0 CU",
+    "GNPS dev_2_3 (11,321 pairs) scored via colab_batch_score.py --mode colab --session t36-l4-score --gpu L4 --fallback-gpu \"\" --max-cu-budget 3.8 --timeout-seconds 2700 --profile wave_d_s4",
+    "colab_batch_score.py manages VM start, finally colab stop, and measured spent_cu / elapsed_s record"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "finding": "F4: genuine tier-B targets among the contrastive model's validation molecules (count only)",
+ "split": {
+  "validation": 3000,
+  "training": 265979,
+  "excluded_benchmark_keys": 5806,
+  "final30_log": "265,979 training, 3,000 validation, 5,806 benchmark keys excluded (build/ranker/modal_final30.log)"
+ },
+ "would_be": {
+  "B": 2441,
+  "A": 408,
+  "3": 151
+ },
+ "would_be_B": {
+  "n": 2441,
+  "with_public_spectra_in_at_least_two_libraries": 25,
+  "two_libraries_and_a_test_adduct_spectrum": 24,
+  "tier2_eligible (a test-adduct Orbitrap or QTOF query library and a row in another library)": 24,
+  "tier2_eligible_in_157_to_1159_Da": 24,
+  "outside_MassSpecGym": {
+   "all would-be B": 2342,
+   "two libraries and a test adduct": 15,
+   "tier2_eligible_in_mass_range": 15
+  },
+  "tier2_eligible_in_mass_range_outside_MassSpecGym_and_the_mist_keys (MSG + CANOPUS seen SMILES)": 15
+ },
+ "would_be_A_outside_MassSpecGym": 203,
+ "would_be_3_outside_MassSpecGym": 146,
+ "massspecgym": {
+  "labels": "build/rankers/glacier/downloads/msg_all_extracted/data/msg_all/labels.tsv",
+  "smiles": 31602,
+  "metric_keys": 28895,
+  "inchikey_blocks": 28929,
+  "keys_computed_here": 3170,
+  "keys_from": "build/rankers/mist/leakage/keys.parquet"
+ },
+ "note": "the validation molecules never trained the contrastive model, so a benchmark built from them would not leak through its score; nothing was built"
+}

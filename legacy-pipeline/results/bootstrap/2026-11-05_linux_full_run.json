@@ -1,0 +1,72 @@
+{
+ "what": "Full runs on the remote box after copying the champion pins from the laptop (5 November 2026)",
+ "machine": "AMD Ryzen 9 7950X3D (16 cores, 32 threads), 124 GB, Ubuntu 24.04, shared with another user's jobs",
+ "commit": "a7236de, plus the all-core defaults committed with this record",
+ "pins": {
+  "files_checked": 118,
+  "missing_or_different": 0,
+  "lab_doctor": "ready, 70 checks passed",
+  "bundle": "f3f3bb1cbb8e801419344c0741c89fb4d89945bba66ca5cad4654a42567f9e5b, verified in 4.5 s"
+ },
+ "champion_graph": {
+  "command": "lab run --experiment experiments/champion-pipeline.json",
+  "seconds_cold": 174,
+  "exit": 2,
+  "promotion": "failed (champion against itself, as expected)",
+  "numbers_compared_with_results/stages/champion/evaluation.json": 35,
+  "differing": 0,
+  "candidate_mrr": {
+   "class1_refs": 0.9148,
+   "class2_A": 0.847,
+   "class2_B": 0.7589,
+   "regrouped_kept": 0.5789,
+   "regrouped_resampled": 0.5564
+  }
+ },
+ "serving": {
+  "command": ".venv/bin/python -I predict/run.py --method merge_rerank_combined3_regroup_top300_poolstruct (defaults: 32 processes, GLACIER 8 workers x 4 threads)",
+  "spectra": 1213,
+  "molecules": 400,
+  "seconds": 588,
+  "placeholder": {
+   "mrr": 1.0,
+   "hit@1": 1.0,
+   "hit@25": 1.0
+  },
+  "stages_s": {
+   "index": 35.9,
+   "embed_queries": 44.2,
+   "windows (tier-B fingerprints of 2,793,335 structures, uncached)": 214.8,
+   "lists": 283.9
+  },
+  "glacier": "24,993 simulations in 185.4 s, 7.4 ms each"
+ },
+ "glacier_numerics": {
+  "script": "results/bootstrap/glacier_threads.py: 336 cached simulations (laptop, 4 threads) recomputed at 1-32 threads",
+  "identical_to_laptop_cache_at_any_thread_count": 0,
+  "ms_per_simulation_in_process": {
+   "1": 47.45,
+   "2": 38.0,
+   "4": 31.23,
+   "8": 24.99,
+   "16": 25.8,
+   "32": 1373.55
+  },
+  "diff_script": "results/bootstrap/glacier_diff.py (152 simulations)",
+  "remote_4_threads_vs_laptop_cache": {
+   "same_peak_mz": 28,
+   "bit_identical": 0,
+   "max_rel_intensity_diff": 0.1036
+  },
+  "remote_1_vs_4_threads": {
+   "same_peak_mz": 132,
+   "bit_identical": 0,
+   "max_rel_intensity_diff": 0.0837
+  },
+  "remote_8_vs_4_threads": {
+   "same_peak_mz": 147,
+   "bit_identical": 0,
+   "max_rel_intensity_diff": 5.64e-06
+  }
+ }
+}

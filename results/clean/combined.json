@@ -1,0 +1,388 @@
+{
+ "inputs": [
+  "train",
+  "massbank_2026.03",
+  "gnps_reframe_orbitrap",
+  "gnps_library",
+  "multims2",
+  "boku_flavonoids",
+  "mona_natural_products:Vaniya-Fiehn_Natural_Products_Library",
+  "gnps_small_libraries:TUEBINGEN-NATURAL-PRODUCT-COLLECTION",
+  "cembio_oxylipins",
+  "expolib",
+  "utrecht_endogenous",
+  "cbio_inhouse",
+  "mona_natural_products:BEH_C18_Natural_Products_Pos",
+  "mona_natural_products:BEH_C18_Natural_Products_Neg",
+  "mona_natural_products:HCD_natural_product_library",
+  "mona_natural_products:Alkaloids_QE_pos",
+  "mona_natural_products:Alkaloids_QE_neg",
+  "mona_natural_products:TOF_alkaloids_pos",
+  "mona_natural_products:TOF_alkaloids_neg",
+  "mona_natural_products:Dipeptide_pos",
+  "mona_natural_products:Dipeptide_neg",
+  "tims_bench:plant_spikein_lib",
+  "mona_natural_products:MetaboBASE",
+  "snyder_ms2",
+  "margherita"
+ ],
+ "rows_in": 2680462,
+ "rows_out": 2235970,
+ "dropped": 444492,
+ "rule": {
+  "group": "molecule_key + adduct + instrument_class",
+  "exact": "same 20-peak fingerprint",
+  "cosine": ">= 0.99, 0.01 Da bins, 50 strongest peaks, sqrt intensities"
+ },
+ "sources": {
+  "train": {
+   "rows_in": 2461621,
+   "kept": 2165523,
+   "dropped": 296098,
+   "dropped_by": {
+    "fingerprint:train": 152853,
+    "cosine:train": 143245
+   }
+  },
+  "massbank_2026.03": {
+   "rows_in": 98766,
+   "kept": 3610,
+   "dropped": 95156,
+   "dropped_by": {
+    "fingerprint:train": 93895,
+    "cosine:train": 706,
+    "fingerprint:massbank_2026.03": 418,
+    "cosine:massbank_2026.03": 137
+   }
+  },
+  "gnps_reframe_orbitrap": {
+   "rows_in": 13139,
+   "kept": 12893,
+   "dropped": 246,
+   "dropped_by": {
+    "cosine:gnps_reframe_orbitrap": 186,
+    "fingerprint:gnps_reframe_orbitrap": 33,
+    "cosine:train": 27
+   }
+  },
+  "gnps_library": {
+   "rows_in": 9741,
+   "kept": 1036,
+   "dropped": 8705,
+   "dropped_by": {
+    "fingerprint:train": 7905,
+    "cosine:train": 723,
+    "fingerprint:gnps_library": 77
+   }
+  },
+  "multims2": {
+   "rows_in": 28724,
+   "kept": 24546,
+   "dropped": 4178,
+   "dropped_by": {
+    "cosine:multims2": 3931,
+    "cosine:train": 128,
+    "fingerprint:multims2": 119
+   }
+  },
+  "boku_flavonoids": {
+   "rows_in": 7707,
+   "kept": 6315,
+   "dropped": 1392,
+   "dropped_by": {
+    "cosine:boku_flavonoids": 875,
+    "fingerprint:boku_flavonoids": 411,
+    "cosine:train": 89,
+    "fingerprint:train": 14,
+    "fingerprint:massbank_2026.03": 2,
+    "cosine:massbank_2026.03": 1
+   }
+  },
+  "mona_natural_products:Vaniya-Fiehn_Natural_Products_Library": {
+   "rows_in": 37814,
+   "kept": 2600,
+   "dropped": 35214,
+   "dropped_by": {
+    "fingerprint:train": 33249,
+    "cosine:train": 1955,
+    "fingerprint:mona_natural_products:Vaniya-Fiehn_Natural_Products_Library": 5,
+    "cosine:mona_natural_products:Vaniya-Fiehn_Natural_Products_Library": 3,
+    "fingerprint:massbank_2026.03": 2
+   }
+  },
+  "gnps_small_libraries:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+   "rows_in": 885,
+   "kept": 189,
+   "dropped": 696,
+   "dropped_by": {
+    "fingerprint:train": 667,
+    "cosine:train": 29
+   }
+  },
+  "cembio_oxylipins": {
+   "rows_in": 699,
+   "kept": 520,
+   "dropped": 179,
+   "dropped_by": {
+    "fingerprint:train": 179
+   }
+  },
+  "expolib": {
+   "rows_in": 3997,
+   "kept": 3603,
+   "dropped": 394,
+   "dropped_by": {
+    "cosine:expolib": 159,
+    "fingerprint:expolib": 145,
+    "fingerprint:train": 48,
+    "cosine:train": 33,
+    "cosine:mona_natural_products:Vaniya-Fiehn_Natural_Products_Library": 4,
+    "fingerprint:mona_natural_products:Vaniya-Fiehn_Natural_Products_Library": 3,
+    "fingerprint:massbank_2026.03": 1,
+    "cosine:multims2": 1
+   }
+  },
+  "utrecht_endogenous": {
+   "rows_in": 2277,
+   "kept": 1175,
+   "dropped": 1102,
+   "dropped_by": {
+    "cosine:utrecht_endogenous": 858,
+    "cosine:train": 149,
+    "fingerprint:utrecht_endogenous": 95
+   }
+  },
+  "cbio_inhouse": {
+   "rows_in": 579,
+   "kept": 543,
+   "dropped": 36,
+   "dropped_by": {
+    "cosine:train": 13,
+    "cosine:cbio_inhouse": 13,
+    "fingerprint:train": 9,
+    "fingerprint:cbio_inhouse": 1
+   }
+  },
+  "mona_natural_products:BEH_C18_Natural_Products_Pos": {
+   "rows_in": 2499,
+   "kept": 2447,
+   "dropped": 52,
+   "dropped_by": {
+    "cosine:mona_natural_products:BEH_C18_Natural_Products_Pos": 47,
+    "fingerprint:mona_natural_products:BEH_C18_Natural_Products_Pos": 5
+   }
+  },
+  "mona_natural_products:BEH_C18_Natural_Products_Neg": {
+   "rows_in": 1841,
+   "kept": 1821,
+   "dropped": 20,
+   "dropped_by": {
+    "cosine:mona_natural_products:BEH_C18_Natural_Products_Neg": 12,
+    "fingerprint:mona_natural_products:BEH_C18_Natural_Products_Neg": 7,
+    "cosine:train": 1
+   }
+  },
+  "mona_natural_products:HCD_natural_product_library": {
+   "rows_in": 1941,
+   "kept": 1936,
+   "dropped": 5,
+   "dropped_by": {
+    "cosine:mona_natural_products:HCD_natural_product_library": 3,
+    "cosine:train": 2
+   }
+  },
+  "mona_natural_products:Alkaloids_QE_pos": {
+   "rows_in": 669,
+   "kept": 628,
+   "dropped": 41,
+   "dropped_by": {
+    "cosine:mona_natural_products:Alkaloids_QE_pos": 39,
+    "cosine:train": 1,
+    "fingerprint:mona_natural_products:Alkaloids_QE_pos": 1
+   }
+  },
+  "mona_natural_products:Alkaloids_QE_neg": {
+   "rows_in": 130,
+   "kept": 129,
+   "dropped": 1,
+   "dropped_by": {
+    "cosine:train": 1
+   }
+  },
+  "mona_natural_products:TOF_alkaloids_pos": {
+   "rows_in": 565,
+   "kept": 561,
+   "dropped": 4,
+   "dropped_by": {
+    "cosine:mona_natural_products:TOF_alkaloids_pos": 2,
+    "fingerprint:mona_natural_products:TOF_alkaloids_pos": 2
+   }
+  },
+  "mona_natural_products:TOF_alkaloids_neg": {
+   "rows_in": 148,
+   "kept": 146,
+   "dropped": 2,
+   "dropped_by": {
+    "fingerprint:mona_natural_products:TOF_alkaloids_neg": 1,
+    "cosine:train": 1
+   }
+  },
+  "mona_natural_products:Dipeptide_pos": {
+   "rows_in": 519,
+   "kept": 519,
+   "dropped": 0,
+   "dropped_by": {}
+  },
+  "mona_natural_products:Dipeptide_neg": {
+   "rows_in": 313,
+   "kept": 313,
+   "dropped": 0,
+   "dropped_by": {}
+  },
+  "tims_bench:plant_spikein_lib": {
+   "rows_in": 136,
+   "kept": 136,
+   "dropped": 0,
+   "dropped_by": {}
+  },
+  "mona_natural_products:MetaboBASE": {
+   "rows_in": 513,
+   "kept": 2,
+   "dropped": 511,
+   "dropped_by": {
+    "fingerprint:train": 509,
+    "cosine:train": 2
+   }
+  },
+  "snyder_ms2": {
+   "rows_in": 3350,
+   "kept": 2938,
+   "dropped": 412,
+   "dropped_by": {
+    "fingerprint:snyder_ms2": 175,
+    "cosine:snyder_ms2": 149,
+    "cosine:train": 86,
+    "cosine:utrecht_endogenous": 1,
+    "cosine:gnps_reframe_orbitrap": 1
+   }
+  },
+  "margherita": {
+   "rows_in": 1889,
+   "kept": 1841,
+   "dropped": 48,
+   "dropped_by": {
+    "cosine:margherita": 39,
+    "cosine:train": 7,
+    "fingerprint:margherita": 2
+   }
+  }
+ },
+ "train_by_ingest_lib": {
+  "drug_plus": {
+   "rows_in": 2456,
+   "dropped": 0
+  },
+  "enveda-180": {
+   "rows_in": 1153785,
+   "dropped": 16473
+  },
+  "enveda-np-examples": {
+   "rows_in": 1183,
+   "dropped": 1
+  },
+  "gnps": {
+   "rows_in": 206199,
+   "dropped": 79571
+  },
+  "masaryk": {
+   "rows_in": 652,
+   "dropped": 8
+  },
+  "massbank": {
+   "rows_in": 92026,
+   "dropped": 8471
+  },
+  "mona": {
+   "rows_in": 86725,
+   "dropped": 25284
+  },
+  "msdial": {
+   "rows_in": 40677,
+   "dropped": 6615
+  },
+  "pluskal_ms2": {
+   "rows_in": 526968,
+   "dropped": 78953
+  },
+  "riken": {
+   "rows_in": 300022,
+   "dropped": 74383
+  },
+  "spectraverse": {
+   "rows_in": 50928,
+   "dropped": 6339
+  }
+ },
+ "observation_key_duplicates": 0,
+ "precursor_check": {
+  "rows": 2235970,
+  "within_20ppm": 2235970,
+  "share": 1.0,
+  "median_abs_ppm": 0.9034883277846657
+ },
+ "rows_by_ingest_lib": {
+  "enveda-180": 1137312,
+  "pluskal_ms2": 448015,
+  "riken": 225639,
+  "gnps": 126628,
+  "massbank": 83555,
+  "mona": 61441,
+  "spectraverse": 44589,
+  "msdial": 34062,
+  "multims2": 24546,
+  "gnps_reframe_orbitrap:REFRAME-POSITIVE-LIBRARY": 9272,
+  "boku_flavonoids": 6315,
+  "gnps_reframe_orbitrap:REFRAME-NEGATIVE-LIBRARY": 3621,
+  "massbank_2026.03": 3610,
+  "drug_plus": 2456,
+  "mona_natural_products:BEH_C18_Natural_Products_Pos": 2447,
+  "expolib:ESI+": 2022,
+  "mona_natural_products:HCD_natural_product_library": 1936,
+  "margherita": 1841,
+  "mona_natural_products:BEH_C18_Natural_Products_Neg": 1821,
+  "mona_natural_products:VF-NPL-QE": 1745,
+  "snyder_ms2:mpsnyder_hilic_ms2": 1684,
+  "expolib:ESI-": 1581,
+  "snyder_ms2:mpsnyder_rplc_ms2": 1254,
+  "enveda-np-examples": 1182,
+  "utrecht_endogenous": 1175,
+  "gnps_library": 1036,
+  "mona_natural_products:VF-NPL-QTOF": 855,
+  "masaryk": 644,
+  "mona_natural_products:Alkaloids_QE_pos": 628,
+  "mona_natural_products:TOF_alkaloids_pos": 561,
+  "cbio_inhouse": 543,
+  "cembio_oxylipins": 520,
+  "mona_natural_products:Dipeptide_pos": 519,
+  "mona_natural_products:Dipeptide_neg": 313,
+  "gnps_small_libraries:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 189,
+  "mona_natural_products:TOF_alkaloids_neg": 146,
+  "tims_bench:plant_spikein_lib": 136,
+  "mona_natural_products:Alkaloids_QE_neg": 129,
+  "mona_natural_products:MetaboBASE": 2
+ },
+ "distinct_molecule_keys": 274785,
+ "validation": {
+  "rows": 2235970,
+  "schema_matches": true,
+  "mz_not_ascending": 0,
+  "intensity_max_not_1": 0,
+  "num_peaks_mismatch": 0,
+  "ionization_inconsistent": 0,
+  "precursor_beyond_20ppm": 0,
+  "missing_structure": 0,
+  "non_collisional_activation": 0,
+  "passes": true
+ },
+ "elapsed_s": 252.8
+}

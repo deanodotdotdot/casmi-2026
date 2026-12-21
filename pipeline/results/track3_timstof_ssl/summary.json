@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_timstof_ssl",
+  "date_utc": "2026-12-03T02:10:00Z",
+  "branch": "exp-w5-timstof-ssl",
+  "track": "Track 3",
+  "title": "#14a: DreaMS self-supervised training of ranker B's spectrum encoder on unlabelled timsTOF plant spectra (MassIVE MSV000090327), then the contrastive re-alignment",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Continuing DreaMS's masked-peak and retention-order objective on unlabelled timsTOF spectra of plant extracts (Stage A, with replay), then re-aligning the encoder to ranker B's frozen structure tower with the contrastive loss (Stage B), makes ranker B better on the timsTOF natural-product sets and lifts np_cho by the Track 3 gate (+0.020, interval above 0) through the locked stack, with no fall on Enveda natural products or TIMS Bench plant standards.",
+  "outcome": "NOT KEPT: stopped by the user before the GPU run (3 December 2026, about 00:50 UTC); 0 compute units. No model was trained and no model was read, so nothing was measured about the idea itself; the pre-run review was cancelled, not passed. The reason: the headroom reading (label-using oracles of ranker B's column through the locked wave_d_s4_t1a stack, folds 0-4, noref; control reads 0) gives np_cho +0.0170 (+0.0122 to +0.0223) when B puts every answer first by the smallest margin and +0.0458 (+0.0367 to +0.0552) by one within-molecule standard deviation; the forecast for the plan was np_cho about +0.001 (-0.003 to +0.004) with locked weights against the +0.020 gate, which does not justify three L4 sessions of about 10.9 CU. Phase 0 is complete: of the four queue sets only MSV000090327 (Piper extracts, timsTOF fleX, TDF, CC0) is usable; 20 of its 46 runs give 228,167 unlabelled spectra. The code ready for review is commit 8fd68d95 (README, 'To resume').",
+  "metrics": {
+    "headroom_oracle_b_sd_np_cho_noref": 0.0458,
+    "headroom_oracle_b_first_np_cho_noref": 0.017,
+    "headroom_oracle_all4_first_np_cho_noref": 0.0838,
+    "headroom_oracle_b_sd_enveda_0_4_noref": 0.0109,
+    "headroom_ranker_b_own_mrr25_np_cho": 0.3438,
+    "headroom_kept_by_stack_b_sd": 0.07,
+    "headroom_control_reads": 0.0,
+    "compute_units": 0.0,
+    "phase0_unlabelled_spectra_for_training": 228167,
+    "phase0_runs_used": 20,
+    "planned_cu_expected": 10.9,
+    "planned_cu_worst_case": 16.4
+  },
+  "record_path": "pipeline/results/track3_timstof_ssl/phase1_headroom.json",
+  "commit": "8fd68d95",
+  "merged": false,
+  "graveyard_id": null,
+  "profile": null,
+  "submission_id": null,
+  "notes": "Stopped by the user on the forecast; the plan, prediction and decision rule were fixed and not run. A fresh pre-run review is owed before any run. No graveyard line: the idea was not measured."
+}

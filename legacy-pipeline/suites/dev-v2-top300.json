@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "dev-v2-top300",
+  "metric": "MRR@25",
+  "selection": "frozen-tier1-minus-final",
+  "frozen": "benchmark/frozen/tier1.json",
+  "exclude": "benchmark/frozen/final_slice_t1.txt",
+  "training_exclusions": [
+    "benchmark/frozen/exclude_keys.txt",
+    "benchmark/frozen/exclude_alias_keys.txt"
+  ],
+  "library_mask": "benchmark.conditions.library_mask",
+  "metric_keys": "build/rankers/scope/candidate_metric_keys.parquet",
+  "metadata": "build/benchmark/tier1_answers.parquet",
+  "would_be": "build/merge/features_t1_AB.parquet",
+  "tables": {
+    "ordinary": "build/merge/rerank_t1_top300.parquet",
+    "kept": "build/merge/rerank_t1_retier_top300.parquet",
+    "resampled": "build/merge/rerank_t1_retier_resample_top300.parquet"
+  },
+  "slices": [
+    "slice",
+    "refs",
+    "would_be",
+    "mass_bin",
+    "ion_modes"
+  ],
+  "promotion": {
+    "description": "Local evidence gate only; not authorization to ship or an estimate of hidden-test MRR.",
+    "min_delta": 0.0,
+    "min_ci_low": 0.0,
+    "required": [
+      "class1_refs",
+      "class2_A",
+      "class2_B",
+      "regrouped_kept",
+      "regrouped_resampled"
+    ]
+  },
+  "scope": {
+    "top": 300,
+    "tag": null,
+    "scorer_extra": {
+      "glacier_top_positions": 100
+    }
+  }
+}

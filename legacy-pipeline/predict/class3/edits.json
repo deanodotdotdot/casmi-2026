@@ -1,0 +1,1858 @@
+{
+ "about": "The class-3 generator's edit table: rankers/class3/build_edits.py writes it; results/rankers/class3/README.md, 'The edit table'.",
+ "pair_families": [
+  "CH2",
+  "O",
+  "CH2O",
+  "H2",
+  "H2O",
+  "C2H2O",
+  "C6H10O5",
+  "C6H10O4",
+  "C5H8O4",
+  "C6H8O6",
+  "C5H8",
+  "SO3",
+  "CO2"
+ ],
+ "edits": [
+  {
+   "name": "methylation",
+   "family": "CH2",
+   "direction": "add",
+   "formula": "CH2",
+   "mass": 14.01565,
+   "sites": [
+    {
+     "site": "O-methylation",
+     "smarts": "[OX2H1:1]-[#6:2]>>[CH3]-[O:1]-[*:2]"
+    },
+    {
+     "site": "N-methylation",
+     "smarts": "[NX3;!H0;!$(N-[S,P]=O):1]>>[CH3]-[N:1]"
+    },
+    {
+     "site": "aromatic N-methylation",
+     "smarts": "[nH:1]>>[n;H0:1]-[CH3]"
+    },
+    {
+     "site": "aromatic C-methylation",
+     "smarts": "[cH:1]>>[c:1]-[CH3]"
+    },
+    {
+     "site": "chain elongation",
+     "smarts": "[CH3:1]-[CH2,OX2:2]>>[CH3]-[CH2:1]-[*:2]"
+    }
+   ]
+  },
+  {
+   "name": "demethylation",
+   "family": "CH2",
+   "direction": "remove",
+   "formula": "CH2",
+   "mass": -14.01565,
+   "sites": [
+    {
+     "site": "O-demethylation",
+     "smarts": "[CH3]-[OX2:1]-[#6:2]>>[O:1]-[*:2]"
+    },
+    {
+     "site": "N-demethylation",
+     "smarts": "[CH3]-[NX3:1]>>[N:1]"
+    },
+    {
+     "site": "aromatic N-demethylation",
+     "smarts": "[CH3]-[n:1]>>[n;H1:1]"
+    },
+    {
+     "site": "aromatic C-demethylation",
+     "smarts": "[CH3]-[c:1]>>[c:1]"
+    },
+    {
+     "site": "chain shortening",
+     "smarts": "[CH3]-[CH2:1]-[CX4,OX2:2]>>[CH3:1]-[*:2]"
+    }
+   ]
+  },
+  {
+   "name": "hydroxylation",
+   "family": "O",
+   "direction": "add",
+   "formula": "O",
+   "mass": 15.994915,
+   "sites": [
+    {
+     "site": "aliphatic hydroxylation",
+     "smarts": "[CX4;!H0;!$(C~[!#6;!#1]):1]>>[C:1]-[OH]"
+    },
+    {
+     "site": "aromatic hydroxylation",
+     "smarts": "[cH:1]>>[c:1]-[OH]"
+    },
+    {
+     "site": "epoxidation",
+     "smarts": "[CX3;!$(C=[!#6]):1]=[CX3;!$(C=[!#6]):2]>>[C:1]1-[C:2]-O-1"
+    },
+    {
+     "site": "S-oxidation",
+     "smarts": "[SX2;$(S(-[#6])-[#6]):1]>>[S:1]=O"
+    }
+   ]
+  },
+  {
+   "name": "dehydroxylation",
+   "family": "O",
+   "direction": "remove",
+   "formula": "O",
+   "mass": -15.994915,
+   "sites": [
+    {
+     "site": "aliphatic dehydroxylation",
+     "smarts": "[CX4:1]-[OX2H1]>>[C:1]"
+    },
+    {
+     "site": "aromatic dehydroxylation",
+     "smarts": "[c:1]-[OX2H1]>>[c:1]"
+    },
+    {
+     "site": "epoxide reduction",
+     "smarts": "[CX4:1]1-[CX4:2]-[OX2]-1>>[C:1]=[C:2]"
+    },
+    {
+     "site": "sulfoxide reduction",
+     "smarts": "[SX3;$(S(-[#6])-[#6]):1]=[OX1]>>[S:1]"
+    }
+   ]
+  },
+  {
+   "name": "methoxylation",
+   "family": "CH2O",
+   "direction": "add",
+   "formula": "CH2O",
+   "mass": 30.010565,
+   "sites": [
+    {
+     "site": "aromatic methoxylation",
+     "smarts": "[cH:1]>>[c:1]-O-[CH3]"
+    }
+   ]
+  },
+  {
+   "name": "demethoxylation",
+   "family": "CH2O",
+   "direction": "remove",
+   "formula": "CH2O",
+   "mass": -30.010565,
+   "sites": [
+    {
+     "site": "aromatic demethoxylation",
+     "smarts": "[c:1]-[OX2]-[CH3]>>[c:1]"
+    }
+   ]
+  },
+  {
+   "name": "hydrogenation",
+   "family": "H2",
+   "direction": "add",
+   "formula": "H2",
+   "mass": 2.01565,
+   "sites": [
+    {
+     "site": "C=C reduction",
+     "smarts": "[CX3;!$(C=[!#6]):1]=[CX3;!$(C=[!#6]):2]>>[C:1]-[C:2]"
+    },
+    {
+     "site": "carbonyl reduction",
+     "smarts": "[CX3;$(C(=O)-[#6]);!$(C(=O)-[!#6;!#1]):1]=[OX1:2]>>[C:1]-[O:2]"
+    }
+   ]
+  },
+  {
+   "name": "dehydrogenation",
+   "family": "H2",
+   "direction": "remove",
+   "formula": "H2",
+   "mass": -2.01565,
+   "sites": [
+    {
+     "site": "C-C desaturation",
+     "smarts": "[CX4;!H0;!$(C-[!#6;!#1]):1]-[CX4;!H0;!$(C-[!#6;!#1]):2]>>[C:1]=[C:2]"
+    },
+    {
+     "site": "alcohol oxidation",
+     "smarts": "[CX4;!H0;!$(C-[!#6;!#1;!$([OX2H1])]):1]-[OX2H1:2]>>[C:1]=[O:2]"
+    }
+   ]
+  },
+  {
+   "name": "hydration",
+   "family": "H2O",
+   "direction": "add",
+   "formula": "H2O",
+   "mass": 18.010565,
+   "sites": [
+    {
+     "site": "C=C hydration",
+     "smarts": "[CX3;!$(C=[!#6]):1]=[CX3;!$(C=[!#6]):2]>>[C:1](-[OH])-[C:2]"
+    }
+   ]
+  },
+  {
+   "name": "dehydration",
+   "family": "H2O",
+   "direction": "remove",
+   "formula": "H2O",
+   "mass": -18.010565,
+   "sites": [
+    {
+     "site": "alcohol dehydration",
+     "smarts": "[CX4;!H0:1]-[CX4:2]-[OX2H1]>>[C:1]=[C:2]"
+    }
+   ]
+  },
+  {
+   "name": "acetylation",
+   "family": "C2H2O",
+   "direction": "add",
+   "formula": "C2H2O",
+   "mass": 42.010565,
+   "sites": [
+    {
+     "site": "O-acetylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[CH3]-C(=O)-[O:1]-[*:2]"
+    },
+    {
+     "site": "N-acetylation",
+     "smarts": "[NX3;H2,H1;!$(N-C=[O,S,N]);!$(N-[S,P]=O):1]>>[CH3]-C(=O)-[N:1]"
+    }
+   ]
+  },
+  {
+   "name": "deacetylation",
+   "family": "C2H2O",
+   "direction": "remove",
+   "formula": "C2H2O",
+   "mass": -42.010565,
+   "sites": [
+    {
+     "site": "O-deacetylation",
+     "smarts": "[CH3]-[CX3](=[OX1])-[OX2:1]-[#6:2]>>[O:1]-[*:2]"
+    },
+    {
+     "site": "N-deacetylation",
+     "smarts": "[CH3]-[CX3](=[OX1])-[NX3:1]>>[N:1]"
+    }
+   ]
+  },
+  {
+   "name": "hexosylation",
+   "family": "C6H10O5",
+   "direction": "add",
+   "formula": "C6H10O5",
+   "mass": 162.052823,
+   "sites": [
+    {
+     "site": "O-hexosylation",
+     "smarts": "[OX2H1:1]-[#6:2]>>[*:2]-[O:1]-C1-O-C(-C-O)-C(-O)-C(-O)-C-1-O"
+    },
+    {
+     "site": "C-hexosylation",
+     "smarts": "[cH:1]>>[c:1]-C1-O-C(-C-O)-C(-O)-C(-O)-C-1-O"
+    }
+   ]
+  },
+  {
+   "name": "dehexosylation",
+   "family": "C6H10O5",
+   "direction": "remove",
+   "formula": "C6H10O5",
+   "mass": -162.052823,
+   "sites": [
+    {
+     "site": "O-dehexosylation",
+     "smarts": "[#6:2]-[OX2:1]-[CH1]1-[OX2]-[CH1](-[CH2]-[OX2H1])-[CH1](-[OX2H1])-[CH1](-[OX2H1])-[CH1]-1-[OX2H1]>>[*:2]-[O:1]"
+    },
+    {
+     "site": "C-dehexosylation",
+     "smarts": "[c:1]-[CH1]1-[OX2]-[CH1](-[CH2]-[OX2H1])-[CH1](-[OX2H1])-[CH1](-[OX2H1])-[CH1]-1-[OX2H1]>>[c:1]"
+    }
+   ]
+  },
+  {
+   "name": "deoxyhexosylation",
+   "family": "C6H10O4",
+   "direction": "add",
+   "formula": "C6H10O4",
+   "mass": 146.057909,
+   "sites": [
+    {
+     "site": "O-deoxyhexosylation",
+     "smarts": "[OX2H1:1]-[#6:2]>>[*:2]-[O:1]-C1-O-C(-[CH3])-C(-O)-C(-O)-C-1-O"
+    }
+   ]
+  },
+  {
+   "name": "dedeoxyhexosylation",
+   "family": "C6H10O4",
+   "direction": "remove",
+   "formula": "C6H10O4",
+   "mass": -146.057909,
+   "sites": [
+    {
+     "site": "O-dedeoxyhexosylation",
+     "smarts": "[#6:2]-[OX2:1]-[CH1]1-[OX2]-[CH1](-[CH3])-[CH1](-[OX2H1])-[CH1](-[OX2H1])-[CH1]-1-[OX2H1]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "pentosylation",
+   "family": "C5H8O4",
+   "direction": "add",
+   "formula": "C5H8O4",
+   "mass": 132.042259,
+   "sites": [
+    {
+     "site": "O-pentopyranosylation",
+     "smarts": "[OX2H1:1]-[#6:2]>>[*:2]-[O:1]-C1-O-C-C(-O)-C(-O)-C-1-O"
+    },
+    {
+     "site": "O-pentofuranosylation",
+     "smarts": "[OX2H1:1]-[#6:2]>>[*:2]-[O:1]-C1-O-C(-C-O)-C(-O)-C-1-O"
+    }
+   ]
+  },
+  {
+   "name": "depentosylation",
+   "family": "C5H8O4",
+   "direction": "remove",
+   "formula": "C5H8O4",
+   "mass": -132.042259,
+   "sites": [
+    {
+     "site": "O-depentopyranosylation",
+     "smarts": "[#6:2]-[OX2:1]-[CH1]1-[OX2]-[CH2]-[CH1](-[OX2H1])-[CH1](-[OX2H1])-[CH1]-1-[OX2H1]>>[*:2]-[O:1]"
+    },
+    {
+     "site": "O-depentofuranosylation",
+     "smarts": "[#6:2]-[OX2:1]-[CH1]1-[OX2]-[CH1](-[CH2]-[OX2H1])-[CH1](-[OX2H1])-[CH1]-1-[OX2H1]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "glucuronidation",
+   "family": "C6H8O6",
+   "direction": "add",
+   "formula": "C6H8O6",
+   "mass": 176.032088,
+   "sites": [
+    {
+     "site": "O-glucuronidation",
+     "smarts": "[OX2H1:1]-[#6:2]>>[*:2]-[O:1]-C1-O-C(-C(=O)-O)-C(-O)-C(-O)-C-1-O"
+    }
+   ]
+  },
+  {
+   "name": "deglucuronidation",
+   "family": "C6H8O6",
+   "direction": "remove",
+   "formula": "C6H8O6",
+   "mass": -176.032088,
+   "sites": [
+    {
+     "site": "O-deglucuronidation",
+     "smarts": "[#6:2]-[OX2:1]-[CH1]1-[OX2]-[CH1](-[CX3](=[OX1])-[OX2H1])-[CH1](-[OX2H1])-[CH1](-[OX2H1])-[CH1]-1-[OX2H1]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "prenylation",
+   "family": "C5H8",
+   "direction": "add",
+   "formula": "C5H8",
+   "mass": 68.0626,
+   "sites": [
+    {
+     "site": "aromatic C-prenylation",
+     "smarts": "[cH:1]>>[c:1]-C-C=C(-C)-C"
+    },
+    {
+     "site": "O-prenylation",
+     "smarts": "[OX2H1:1]-[c:2]>>[*:2]-[O:1]-C-C=C(-C)-C"
+    }
+   ]
+  },
+  {
+   "name": "deprenylation",
+   "family": "C5H8",
+   "direction": "remove",
+   "formula": "C5H8",
+   "mass": -68.0626,
+   "sites": [
+    {
+     "site": "aromatic C-deprenylation",
+     "smarts": "[c:1]-[CH2]-[CH1]=[CX3](-[CH3])-[CH3]>>[c:1]"
+    },
+    {
+     "site": "O-deprenylation",
+     "smarts": "[c:2]-[OX2:1]-[CH2]-[CH1]=[CX3](-[CH3])-[CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "sulfation",
+   "family": "SO3",
+   "direction": "add",
+   "formula": "O3S",
+   "mass": 79.956815,
+   "sites": [
+    {
+     "site": "O-sulfation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-S(=O)(=O)-O"
+    }
+   ]
+  },
+  {
+   "name": "desulfation",
+   "family": "SO3",
+   "direction": "remove",
+   "formula": "O3S",
+   "mass": -79.956815,
+   "sites": [
+    {
+     "site": "O-desulfation",
+     "smarts": "[#6:2]-[OX2:1]-[SX4](=[OX1])(=[OX1])-[OX2H1]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "carboxylation",
+   "family": "CO2",
+   "direction": "add",
+   "formula": "CO2",
+   "mass": 43.989829,
+   "sites": [
+    {
+     "site": "aromatic carboxylation",
+     "smarts": "[cH:1]>>[c:1]-C(=O)-O"
+    }
+   ]
+  },
+  {
+   "name": "decarboxylation",
+   "family": "CO2",
+   "direction": "remove",
+   "formula": "CO2",
+   "mass": -43.989829,
+   "sites": [
+    {
+     "site": "decarboxylation",
+     "smarts": "[#6:1]-[CX3](=[OX1])-[OX2H1]>>[*:1]"
+    }
+   ]
+  },
+  {
+   "name": "glycine amide",
+   "family": "amide:glycine",
+   "direction": "add",
+   "formula": "C2H3NO",
+   "mass": 57.021464,
+   "sites": [
+    {
+     "site": "glycine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NCC(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "glycine amide hydrolysis",
+   "family": "amide:glycine",
+   "direction": "remove",
+   "formula": "C2H3NO",
+   "mass": -57.021464,
+   "sites": [
+    {
+     "site": "glycine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH2][C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "taurine amide",
+   "family": "amide:taurine",
+   "direction": "add",
+   "formula": "C2H5NO2S",
+   "mass": 107.004099,
+   "sites": [
+    {
+     "site": "taurine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NCCS(=O)(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "taurine amide hydrolysis",
+   "family": "amide:taurine",
+   "direction": "remove",
+   "formula": "C2H5NO2S",
+   "mass": -107.004099,
+   "sites": [
+    {
+     "site": "taurine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH2][CH2][S;H0](=[O;H0])(=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "alanine amide",
+   "family": "amide:alanine",
+   "direction": "add",
+   "formula": "C3H5NO",
+   "mass": 71.037114,
+   "sites": [
+    {
+     "site": "alanine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(C)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "alanine amide hydrolysis",
+   "family": "amide:alanine",
+   "direction": "remove",
+   "formula": "C3H5NO",
+   "mass": -71.037114,
+   "sites": [
+    {
+     "site": "alanine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH3])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "serine amide",
+   "family": "amide:serine",
+   "direction": "add",
+   "formula": "C3H5NO2",
+   "mass": 87.032028,
+   "sites": [
+    {
+     "site": "serine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CO)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "serine amide hydrolysis",
+   "family": "amide:serine",
+   "direction": "remove",
+   "formula": "C3H5NO2",
+   "mass": -87.032028,
+   "sites": [
+    {
+     "site": "serine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][OH])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "proline amide",
+   "family": "amide:proline",
+   "direction": "add",
+   "formula": "C5H7NO",
+   "mass": 97.052764,
+   "sites": [
+    {
+     "site": "proline amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-N1CCCC1C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "proline amide hydrolysis",
+   "family": "amide:proline",
+   "direction": "remove",
+   "formula": "C5H7NO",
+   "mass": -97.052764,
+   "sites": [
+    {
+     "site": "proline amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[N;H0]1[CH2][CH2][CH2][CH]1[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "valine amide",
+   "family": "amide:valine",
+   "direction": "add",
+   "formula": "C5H9NO",
+   "mass": 99.068414,
+   "sites": [
+    {
+     "site": "valine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(C(C)C)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "valine amide hydrolysis",
+   "family": "amide:valine",
+   "direction": "remove",
+   "formula": "C5H9NO",
+   "mass": -99.068414,
+   "sites": [
+    {
+     "site": "valine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH]([CH3])[CH3])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "threonine amide",
+   "family": "amide:threonine",
+   "direction": "add",
+   "formula": "C4H7NO2",
+   "mass": 101.047678,
+   "sites": [
+    {
+     "site": "threonine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(C(C)O)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "threonine amide hydrolysis",
+   "family": "amide:threonine",
+   "direction": "remove",
+   "formula": "C4H7NO2",
+   "mass": -101.047678,
+   "sites": [
+    {
+     "site": "threonine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH]([CH3])[OH])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "cysteine amide",
+   "family": "amide:cysteine",
+   "direction": "add",
+   "formula": "C3H5NOS",
+   "mass": 103.009185,
+   "sites": [
+    {
+     "site": "cysteine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CS)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "cysteine amide hydrolysis",
+   "family": "amide:cysteine",
+   "direction": "remove",
+   "formula": "C3H5NOS",
+   "mass": -103.009185,
+   "sites": [
+    {
+     "site": "cysteine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][SH])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "leucine amide",
+   "family": "amide:leucine",
+   "direction": "add",
+   "formula": "C6H11NO",
+   "mass": 113.084064,
+   "sites": [
+    {
+     "site": "leucine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CC(C)C)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "leucine amide hydrolysis",
+   "family": "amide:leucine",
+   "direction": "remove",
+   "formula": "C6H11NO",
+   "mass": -113.084064,
+   "sites": [
+    {
+     "site": "leucine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][CH]([CH3])[CH3])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "isoleucine amide",
+   "family": "amide:isoleucine",
+   "direction": "add",
+   "formula": "C6H11NO",
+   "mass": 113.084064,
+   "sites": [
+    {
+     "site": "isoleucine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(C(C)CC)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "isoleucine amide hydrolysis",
+   "family": "amide:isoleucine",
+   "direction": "remove",
+   "formula": "C6H11NO",
+   "mass": -113.084064,
+   "sites": [
+    {
+     "site": "isoleucine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH]([CH3])[CH2][CH3])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "asparagine amide",
+   "family": "amide:asparagine",
+   "direction": "add",
+   "formula": "C4H6N2O2",
+   "mass": 114.042927,
+   "sites": [
+    {
+     "site": "asparagine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CC(N)=O)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "asparagine amide hydrolysis",
+   "family": "amide:asparagine",
+   "direction": "remove",
+   "formula": "C4H6N2O2",
+   "mass": -114.042927,
+   "sites": [
+    {
+     "site": "asparagine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][C;H0]([NH2])=[O;H0])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "aspartate amide",
+   "family": "amide:aspartate",
+   "direction": "add",
+   "formula": "C4H5NO3",
+   "mass": 115.026943,
+   "sites": [
+    {
+     "site": "aspartate amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CC(=O)O)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "aspartate amide hydrolysis",
+   "family": "amide:aspartate",
+   "direction": "remove",
+   "formula": "C4H5NO3",
+   "mass": -115.026943,
+   "sites": [
+    {
+     "site": "aspartate amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][C;H0](=[O;H0])[OH])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "glutamine amide",
+   "family": "amide:glutamine",
+   "direction": "add",
+   "formula": "C5H8N2O2",
+   "mass": 128.058577,
+   "sites": [
+    {
+     "site": "glutamine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CCC(N)=O)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "glutamine amide hydrolysis",
+   "family": "amide:glutamine",
+   "direction": "remove",
+   "formula": "C5H8N2O2",
+   "mass": -128.058577,
+   "sites": [
+    {
+     "site": "glutamine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][CH2][C;H0]([NH2])=[O;H0])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "lysine amide",
+   "family": "amide:lysine",
+   "direction": "add",
+   "formula": "C6H12N2O",
+   "mass": 128.094963,
+   "sites": [
+    {
+     "site": "lysine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CCCCN)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "lysine amide hydrolysis",
+   "family": "amide:lysine",
+   "direction": "remove",
+   "formula": "C6H12N2O",
+   "mass": -128.094963,
+   "sites": [
+    {
+     "site": "lysine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][CH2][CH2][CH2][NH2])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "glutamate amide",
+   "family": "amide:glutamate",
+   "direction": "add",
+   "formula": "C5H7NO3",
+   "mass": 129.042593,
+   "sites": [
+    {
+     "site": "glutamate amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CCC(=O)O)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "glutamate amide hydrolysis",
+   "family": "amide:glutamate",
+   "direction": "remove",
+   "formula": "C5H7NO3",
+   "mass": -129.042593,
+   "sites": [
+    {
+     "site": "glutamate amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][CH2][C;H0](=[O;H0])[OH])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "methionine amide",
+   "family": "amide:methionine",
+   "direction": "add",
+   "formula": "C5H9NOS",
+   "mass": 131.040485,
+   "sites": [
+    {
+     "site": "methionine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CCSC)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "methionine amide hydrolysis",
+   "family": "amide:methionine",
+   "direction": "remove",
+   "formula": "C5H9NOS",
+   "mass": -131.040485,
+   "sites": [
+    {
+     "site": "methionine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][CH2][S;H0][CH3])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "histidine amide",
+   "family": "amide:histidine",
+   "direction": "add",
+   "formula": "C6H7N3O",
+   "mass": 137.058912,
+   "sites": [
+    {
+     "site": "histidine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(Cc1cnc[nH]1)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "histidine amide hydrolysis",
+   "family": "amide:histidine",
+   "direction": "remove",
+   "formula": "C6H7N3O",
+   "mass": -137.058912,
+   "sites": [
+    {
+     "site": "histidine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][c;H0]1[cH][n;H0][cH][nH]1)[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "phenylalanine amide",
+   "family": "amide:phenylalanine",
+   "direction": "add",
+   "formula": "C9H9NO",
+   "mass": 147.068414,
+   "sites": [
+    {
+     "site": "phenylalanine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(Cc1ccccc1)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "phenylalanine amide hydrolysis",
+   "family": "amide:phenylalanine",
+   "direction": "remove",
+   "formula": "C9H9NO",
+   "mass": -147.068414,
+   "sites": [
+    {
+     "site": "phenylalanine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][c;H0]1[cH][cH][cH][cH][cH]1)[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "arginine amide",
+   "family": "amide:arginine",
+   "direction": "add",
+   "formula": "C6H12N4O",
+   "mass": 156.101111,
+   "sites": [
+    {
+     "site": "arginine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(CCCNC(N)=N)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "arginine amide hydrolysis",
+   "family": "amide:arginine",
+   "direction": "remove",
+   "formula": "C6H12N4O",
+   "mass": -156.101111,
+   "sites": [
+    {
+     "site": "arginine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][CH2][CH2][NH][C;H0]([NH2])=[NH])[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "tyrosine amide",
+   "family": "amide:tyrosine",
+   "direction": "add",
+   "formula": "C9H9NO2",
+   "mass": 163.063329,
+   "sites": [
+    {
+     "site": "tyrosine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(Cc1ccc(O)cc1)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "tyrosine amide hydrolysis",
+   "family": "amide:tyrosine",
+   "direction": "remove",
+   "formula": "C9H9NO2",
+   "mass": -163.063329,
+   "sites": [
+    {
+     "site": "tyrosine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][c;H0]1[cH][cH][c;H0]([OH])[cH][cH]1)[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "tryptophan amide",
+   "family": "amide:tryptophan",
+   "direction": "add",
+   "formula": "C11H10N2O",
+   "mass": 186.079313,
+   "sites": [
+    {
+     "site": "tryptophan amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NC(Cc1c[nH]c2ccccc12)C(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "tryptophan amide hydrolysis",
+   "family": "amide:tryptophan",
+   "direction": "remove",
+   "formula": "C11H10N2O",
+   "mass": -186.079313,
+   "sites": [
+    {
+     "site": "tryptophan amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH]([CH2][c;H0]1[cH][nH][c;H0]2[cH][cH][cH][cH][c;H0]12)[C;H0](=[O;H0])[OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "ethanolamine amide",
+   "family": "amide:ethanolamine",
+   "direction": "add",
+   "formula": "C2H5N",
+   "mass": 43.042199,
+   "sites": [
+    {
+     "site": "ethanolamine amidation",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-NCCO"
+    }
+   ]
+  },
+  {
+   "name": "ethanolamine amide hydrolysis",
+   "family": "amide:ethanolamine",
+   "direction": "remove",
+   "formula": "C2H5N",
+   "mass": -43.042199,
+   "sites": [
+    {
+     "site": "ethanolamine amide hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[NH][CH2][CH2][OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "ethanol ester",
+   "family": "ester:ethanol",
+   "direction": "add",
+   "formula": "C2H4",
+   "mass": 28.0313,
+   "sites": [
+    {
+     "site": "ethanol esterification",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-OCC"
+    }
+   ]
+  },
+  {
+   "name": "ethanol ester hydrolysis",
+   "family": "ester:ethanol",
+   "direction": "remove",
+   "formula": "C2H4",
+   "mass": -28.0313,
+   "sites": [
+    {
+     "site": "ethanol ester hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[O;H0][CH2][CH3]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "ethylene glycol ester",
+   "family": "ester:ethylene glycol",
+   "direction": "add",
+   "formula": "C2H4O",
+   "mass": 44.026215,
+   "sites": [
+    {
+     "site": "ethylene glycol esterification",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-OCCO"
+    }
+   ]
+  },
+  {
+   "name": "ethylene glycol ester hydrolysis",
+   "family": "ester:ethylene glycol",
+   "direction": "remove",
+   "formula": "C2H4O",
+   "mass": -44.026215,
+   "sites": [
+    {
+     "site": "ethylene glycol ester hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[O;H0][CH2][CH2][OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "glycerol ester",
+   "family": "ester:glycerol",
+   "direction": "add",
+   "formula": "C3H6O2",
+   "mass": 74.036779,
+   "sites": [
+    {
+     "site": "glycerol esterification",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-OCC(O)CO"
+    }
+   ]
+  },
+  {
+   "name": "glycerol ester hydrolysis",
+   "family": "ester:glycerol",
+   "direction": "remove",
+   "formula": "C3H6O2",
+   "mass": -74.036779,
+   "sites": [
+    {
+     "site": "glycerol ester hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[O;H0][CH2][CH]([OH])[CH2][OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "hexitol ester",
+   "family": "ester:hexitol",
+   "direction": "add",
+   "formula": "C6H12O5",
+   "mass": 164.068473,
+   "sites": [
+    {
+     "site": "hexitol esterification",
+     "smarts": "[CX3:1](=[O:2])-[OX2H1]>>[C:1](=[O:2])-OCC(O)C(O)C(O)C(O)CO"
+    }
+   ]
+  },
+  {
+   "name": "hexitol ester hydrolysis",
+   "family": "ester:hexitol",
+   "direction": "remove",
+   "formula": "C6H12O5",
+   "mass": -164.068473,
+   "sites": [
+    {
+     "site": "hexitol ester hydrolysis",
+     "smarts": "[CX3:1](=[O:2])-[O;H0][CH2][CH]([OH])[CH]([OH])[CH]([OH])[CH]([OH])[CH2][OH]>>[C:1](=[O:2])-[OH]"
+    }
+   ]
+  },
+  {
+   "name": "C3:0 O-acylation",
+   "family": "fatty acyl:C3:0",
+   "direction": "add",
+   "formula": "C3H4O",
+   "mass": 56.026215,
+   "sites": [
+    {
+     "site": "C3:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CC"
+    }
+   ]
+  },
+  {
+   "name": "C3:0 ester hydrolysis",
+   "family": "fatty acyl:C3:0",
+   "direction": "remove",
+   "formula": "C3H4O",
+   "mass": -56.026215,
+   "sites": [
+    {
+     "site": "C3:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C4:0 O-acylation",
+   "family": "fatty acyl:C4:0",
+   "direction": "add",
+   "formula": "C4H6O",
+   "mass": 70.041865,
+   "sites": [
+    {
+     "site": "C4:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCC"
+    }
+   ]
+  },
+  {
+   "name": "C4:0 ester hydrolysis",
+   "family": "fatty acyl:C4:0",
+   "direction": "remove",
+   "formula": "C4H6O",
+   "mass": -70.041865,
+   "sites": [
+    {
+     "site": "C4:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C5:0 O-acylation",
+   "family": "fatty acyl:C5:0",
+   "direction": "add",
+   "formula": "C5H8O",
+   "mass": 84.057515,
+   "sites": [
+    {
+     "site": "C5:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCC"
+    }
+   ]
+  },
+  {
+   "name": "C5:0 ester hydrolysis",
+   "family": "fatty acyl:C5:0",
+   "direction": "remove",
+   "formula": "C5H8O",
+   "mass": -84.057515,
+   "sites": [
+    {
+     "site": "C5:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C6:0 O-acylation",
+   "family": "fatty acyl:C6:0",
+   "direction": "add",
+   "formula": "C6H10O",
+   "mass": 98.073165,
+   "sites": [
+    {
+     "site": "C6:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C6:0 ester hydrolysis",
+   "family": "fatty acyl:C6:0",
+   "direction": "remove",
+   "formula": "C6H10O",
+   "mass": -98.073165,
+   "sites": [
+    {
+     "site": "C6:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C7:0 O-acylation",
+   "family": "fatty acyl:C7:0",
+   "direction": "add",
+   "formula": "C7H12O",
+   "mass": 112.088815,
+   "sites": [
+    {
+     "site": "C7:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C7:0 ester hydrolysis",
+   "family": "fatty acyl:C7:0",
+   "direction": "remove",
+   "formula": "C7H12O",
+   "mass": -112.088815,
+   "sites": [
+    {
+     "site": "C7:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C8:0 O-acylation",
+   "family": "fatty acyl:C8:0",
+   "direction": "add",
+   "formula": "C8H14O",
+   "mass": 126.104465,
+   "sites": [
+    {
+     "site": "C8:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C8:0 ester hydrolysis",
+   "family": "fatty acyl:C8:0",
+   "direction": "remove",
+   "formula": "C8H14O",
+   "mass": -126.104465,
+   "sites": [
+    {
+     "site": "C8:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C9:0 O-acylation",
+   "family": "fatty acyl:C9:0",
+   "direction": "add",
+   "formula": "C9H16O",
+   "mass": 140.120115,
+   "sites": [
+    {
+     "site": "C9:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C9:0 ester hydrolysis",
+   "family": "fatty acyl:C9:0",
+   "direction": "remove",
+   "formula": "C9H16O",
+   "mass": -140.120115,
+   "sites": [
+    {
+     "site": "C9:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C10:0 O-acylation",
+   "family": "fatty acyl:C10:0",
+   "direction": "add",
+   "formula": "C10H18O",
+   "mass": 154.135765,
+   "sites": [
+    {
+     "site": "C10:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C10:0 ester hydrolysis",
+   "family": "fatty acyl:C10:0",
+   "direction": "remove",
+   "formula": "C10H18O",
+   "mass": -154.135765,
+   "sites": [
+    {
+     "site": "C10:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C11:0 O-acylation",
+   "family": "fatty acyl:C11:0",
+   "direction": "add",
+   "formula": "C11H20O",
+   "mass": 168.151415,
+   "sites": [
+    {
+     "site": "C11:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C11:0 ester hydrolysis",
+   "family": "fatty acyl:C11:0",
+   "direction": "remove",
+   "formula": "C11H20O",
+   "mass": -168.151415,
+   "sites": [
+    {
+     "site": "C11:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C12:0 O-acylation",
+   "family": "fatty acyl:C12:0",
+   "direction": "add",
+   "formula": "C12H22O",
+   "mass": 182.167065,
+   "sites": [
+    {
+     "site": "C12:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C12:0 ester hydrolysis",
+   "family": "fatty acyl:C12:0",
+   "direction": "remove",
+   "formula": "C12H22O",
+   "mass": -182.167065,
+   "sites": [
+    {
+     "site": "C12:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C13:0 O-acylation",
+   "family": "fatty acyl:C13:0",
+   "direction": "add",
+   "formula": "C13H24O",
+   "mass": 196.182715,
+   "sites": [
+    {
+     "site": "C13:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C13:0 ester hydrolysis",
+   "family": "fatty acyl:C13:0",
+   "direction": "remove",
+   "formula": "C13H24O",
+   "mass": -196.182715,
+   "sites": [
+    {
+     "site": "C13:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C14:0 O-acylation",
+   "family": "fatty acyl:C14:0",
+   "direction": "add",
+   "formula": "C14H26O",
+   "mass": 210.198365,
+   "sites": [
+    {
+     "site": "C14:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C14:0 ester hydrolysis",
+   "family": "fatty acyl:C14:0",
+   "direction": "remove",
+   "formula": "C14H26O",
+   "mass": -210.198365,
+   "sites": [
+    {
+     "site": "C14:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C15:0 O-acylation",
+   "family": "fatty acyl:C15:0",
+   "direction": "add",
+   "formula": "C15H28O",
+   "mass": 224.214016,
+   "sites": [
+    {
+     "site": "C15:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C15:0 ester hydrolysis",
+   "family": "fatty acyl:C15:0",
+   "direction": "remove",
+   "formula": "C15H28O",
+   "mass": -224.214016,
+   "sites": [
+    {
+     "site": "C15:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C16:0 O-acylation",
+   "family": "fatty acyl:C16:0",
+   "direction": "add",
+   "formula": "C16H30O",
+   "mass": 238.229666,
+   "sites": [
+    {
+     "site": "C16:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C16:0 ester hydrolysis",
+   "family": "fatty acyl:C16:0",
+   "direction": "remove",
+   "formula": "C16H30O",
+   "mass": -238.229666,
+   "sites": [
+    {
+     "site": "C16:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C17:0 O-acylation",
+   "family": "fatty acyl:C17:0",
+   "direction": "add",
+   "formula": "C17H32O",
+   "mass": 252.245316,
+   "sites": [
+    {
+     "site": "C17:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C17:0 ester hydrolysis",
+   "family": "fatty acyl:C17:0",
+   "direction": "remove",
+   "formula": "C17H32O",
+   "mass": -252.245316,
+   "sites": [
+    {
+     "site": "C17:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C18:0 O-acylation",
+   "family": "fatty acyl:C18:0",
+   "direction": "add",
+   "formula": "C18H34O",
+   "mass": 266.260966,
+   "sites": [
+    {
+     "site": "C18:0 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCCCCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C18:0 ester hydrolysis",
+   "family": "fatty acyl:C18:0",
+   "direction": "remove",
+   "formula": "C18H34O",
+   "mass": -266.260966,
+   "sites": [
+    {
+     "site": "C18:0 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C16:1 O-acylation",
+   "family": "fatty acyl:C16:1",
+   "direction": "add",
+   "formula": "C16H28O",
+   "mass": 236.214016,
+   "sites": [
+    {
+     "site": "C16:1 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCC=CCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C16:1 ester hydrolysis",
+   "family": "fatty acyl:C16:1",
+   "direction": "remove",
+   "formula": "C16H28O",
+   "mass": -236.214016,
+   "sites": [
+    {
+     "site": "C16:1 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH]=[CH][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C18:1 O-acylation",
+   "family": "fatty acyl:C18:1",
+   "direction": "add",
+   "formula": "C18H32O",
+   "mass": 264.245316,
+   "sites": [
+    {
+     "site": "C18:1 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCC=CCCCCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C18:1 ester hydrolysis",
+   "family": "fatty acyl:C18:1",
+   "direction": "remove",
+   "formula": "C18H32O",
+   "mass": -264.245316,
+   "sites": [
+    {
+     "site": "C18:1 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH]=[CH][CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "C18:2 O-acylation",
+   "family": "fatty acyl:C18:2",
+   "direction": "add",
+   "formula": "C18H30O",
+   "mass": 262.229666,
+   "sites": [
+    {
+     "site": "C18:2 O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CCCCCCCC=CCC=CCCCCC"
+    }
+   ]
+  },
+  {
+   "name": "C18:2 ester hydrolysis",
+   "family": "fatty acyl:C18:2",
+   "direction": "remove",
+   "formula": "C18H30O",
+   "mass": -262.229666,
+   "sites": [
+    {
+     "site": "C18:2 ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][CH2][CH2][CH2][CH2][CH2][CH2][CH]=[CH][CH2][CH]=[CH][CH2][CH2][CH2][CH2][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "malonyl O-acylation",
+   "family": "plant acyl:malonyl",
+   "direction": "add",
+   "formula": "C3H2O3",
+   "mass": 86.000394,
+   "sites": [
+    {
+     "site": "malonyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)CC(=O)O"
+    }
+   ]
+  },
+  {
+   "name": "malonyl ester hydrolysis",
+   "family": "plant acyl:malonyl",
+   "direction": "remove",
+   "formula": "C3H2O3",
+   "mass": -86.000394,
+   "sites": [
+    {
+     "site": "malonyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH2][C;H0](=[O;H0])[OH]>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "benzoyl O-acylation",
+   "family": "plant acyl:benzoyl",
+   "direction": "add",
+   "formula": "C7H4O",
+   "mass": 104.026215,
+   "sites": [
+    {
+     "site": "benzoyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)c1ccccc1"
+    }
+   ]
+  },
+  {
+   "name": "benzoyl ester hydrolysis",
+   "family": "plant acyl:benzoyl",
+   "direction": "remove",
+   "formula": "C7H4O",
+   "mass": -104.026215,
+   "sites": [
+    {
+     "site": "benzoyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[c;H0]1[cH][cH][cH][cH][cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "galloyl O-acylation",
+   "family": "plant acyl:galloyl",
+   "direction": "add",
+   "formula": "C7H4O4",
+   "mass": 152.010959,
+   "sites": [
+    {
+     "site": "galloyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)c1cc(O)c(O)c(O)c1"
+    }
+   ]
+  },
+  {
+   "name": "galloyl ester hydrolysis",
+   "family": "plant acyl:galloyl",
+   "direction": "remove",
+   "formula": "C7H4O4",
+   "mass": -152.010959,
+   "sites": [
+    {
+     "site": "galloyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[c;H0]1[cH][c;H0]([OH])[c;H0]([OH])[c;H0]([OH])[cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "cinnamoyl O-acylation",
+   "family": "plant acyl:cinnamoyl",
+   "direction": "add",
+   "formula": "C9H6O",
+   "mass": 130.041865,
+   "sites": [
+    {
+     "site": "cinnamoyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)C=Cc1ccccc1"
+    }
+   ]
+  },
+  {
+   "name": "cinnamoyl ester hydrolysis",
+   "family": "plant acyl:cinnamoyl",
+   "direction": "remove",
+   "formula": "C9H6O",
+   "mass": -130.041865,
+   "sites": [
+    {
+     "site": "cinnamoyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH]=[CH][c;H0]1[cH][cH][cH][cH][cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "p-coumaroyl O-acylation",
+   "family": "plant acyl:p-coumaroyl",
+   "direction": "add",
+   "formula": "C9H6O2",
+   "mass": 146.036779,
+   "sites": [
+    {
+     "site": "p-coumaroyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)C=Cc1ccc(O)cc1"
+    }
+   ]
+  },
+  {
+   "name": "p-coumaroyl ester hydrolysis",
+   "family": "plant acyl:p-coumaroyl",
+   "direction": "remove",
+   "formula": "C9H6O2",
+   "mass": -146.036779,
+   "sites": [
+    {
+     "site": "p-coumaroyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH]=[CH][c;H0]1[cH][cH][c;H0]([OH])[cH][cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "caffeoyl O-acylation",
+   "family": "plant acyl:caffeoyl",
+   "direction": "add",
+   "formula": "C9H6O3",
+   "mass": 162.031694,
+   "sites": [
+    {
+     "site": "caffeoyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)C=Cc1ccc(O)c(O)c1"
+    }
+   ]
+  },
+  {
+   "name": "caffeoyl ester hydrolysis",
+   "family": "plant acyl:caffeoyl",
+   "direction": "remove",
+   "formula": "C9H6O3",
+   "mass": -162.031694,
+   "sites": [
+    {
+     "site": "caffeoyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH]=[CH][c;H0]1[cH][cH][c;H0]([OH])[c;H0]([OH])[cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "feruloyl O-acylation",
+   "family": "plant acyl:feruloyl",
+   "direction": "add",
+   "formula": "C10H8O3",
+   "mass": 176.047344,
+   "sites": [
+    {
+     "site": "feruloyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)C=Cc1ccc(O)c(OC)c1"
+    }
+   ]
+  },
+  {
+   "name": "feruloyl ester hydrolysis",
+   "family": "plant acyl:feruloyl",
+   "direction": "remove",
+   "formula": "C10H8O3",
+   "mass": -176.047344,
+   "sites": [
+    {
+     "site": "feruloyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH]=[CH][c;H0]1[cH][cH][c;H0]([OH])[c;H0]([O;H0][CH3])[cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "sinapoyl O-acylation",
+   "family": "plant acyl:sinapoyl",
+   "direction": "add",
+   "formula": "C11H10O4",
+   "mass": 206.057909,
+   "sites": [
+    {
+     "site": "sinapoyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)C=Cc1cc(OC)c(O)c(OC)c1"
+    }
+   ]
+  },
+  {
+   "name": "sinapoyl ester hydrolysis",
+   "family": "plant acyl:sinapoyl",
+   "direction": "remove",
+   "formula": "C11H10O4",
+   "mass": -206.057909,
+   "sites": [
+    {
+     "site": "sinapoyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[CH]=[CH][c;H0]1[cH][c;H0]([O;H0][CH3])[c;H0]([OH])[c;H0]([O;H0][CH3])[cH]1>>[*:2]-[O:1]"
+    }
+   ]
+  },
+  {
+   "name": "tigloyl O-acylation",
+   "family": "plant acyl:tigloyl",
+   "direction": "add",
+   "formula": "C5H6O",
+   "mass": 82.041865,
+   "sites": [
+    {
+     "site": "tigloyl O-acylation",
+     "smarts": "[OX2H1:1]-[#6;!$(C=O):2]>>[*:2]-[O:1]-C(=O)C(C)=CC"
+    }
+   ]
+  },
+  {
+   "name": "tigloyl ester hydrolysis",
+   "family": "plant acyl:tigloyl",
+   "direction": "remove",
+   "formula": "C5H6O",
+   "mass": -82.041865,
+   "sites": [
+    {
+     "site": "tigloyl ester hydrolysis",
+     "smarts": "[#6:2]-[OX2:1]-[C;H0](=[O;H0])[C;H0]([CH3])=[CH][CH3]>>[*:2]-[O:1]"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+merge_rerank_combined3_regroup_top300_poolstruct on build/rankers/perf/subset_40.parquet: 4 cpus, GLACIER_SIM_CACHE /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/perf/runs/sub40_dag/sim_cache
+spectra 130 of 40 molecules; unknown adduct 0, empty after cleaning 0 (0.1 s); method merge_rerank_combined3_regroup_top300_poolstruct: tiers AB, library True, order prior
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (3.0 s)
+ranker /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/perf/data/ranker.pt: tier-A pool 1,140,414 rows (2.4 s)
+embedded 130 query spectra (1.2 s)
+pool counts pool_counts.parquet: 2,549,554 keys with a PubMed or patent count or taxa (0.6 s)
+pool windows: 343,667 rows within 5 ppm of 40 masses, tiers B (29 of 89 row groups opened, 30,408,704 rows scanned, 1.9 s)
+fingerprinting 343,667 structures (0 from no cache, 4 processes)
+merge windows (AB): 40 molecules, 5 ppm window size median 7797.5, empty 0; 0 fill windows at 10 ppm (14.4 s)
+fragments: 12,000 candidates fragmented in 1.3 s on 4 processes (0.43 ms per candidate per process)
+frag2: 12,000 structures in 1.4 s on 4 processes
+glacier: /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt on cpu
+glacier: 2,000/4,159 simulations (32 s)
+glacier: 4,000/4,159 simulations (61 s)
+glacier: 4,159 simulations in 63.5 s (15.3 ms each)
+analogue index: 1,389,374 positive rows (38,683,966 prefilter entries), 517,019 negative rows (10,899,481 prefilter entries) (3 s)
+analogue structures: 274,634 library molecules (0 s)
+poolstruct: NP-likeness model /Users/dean/dev/mass-spec/build/rankers/perf/venv/lib/python3.13/site-packages/rdkit/Contrib/NP_Score/publicnp.model.gz (npscorer /Users/dean/dev/mass-spec/build/rankers/perf/venv/lib/python3.13/site-packages/rdkit/Contrib/NP_Score/npscorer.py); SA scorer /Users/dean/dev/mass-spec/build/rankers/perf/venv/lib/python3.13/site-packages/rdkit/Contrib/SA_Score/sascorer.py
+re-ranked 40 molecules: {'top_s': 0.0, 'fragments_s': 1.7, 'features_s': 75.1, 'model_s': 1.3, 'extra_frag2_s': 2.3, 'extra_glacier_s': 64.4, 'extra_analogue_s': 5.9, 'extra_poolstruct_s': 2.6, 'fragmented': 12000, 'fragment_s': 1.3}
+wrote /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/perf/runs/sub40_dag/submission.csv: 40 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 40 with a promoted hit; 100.3 s
+done in 100.4 s; total_s 100.3

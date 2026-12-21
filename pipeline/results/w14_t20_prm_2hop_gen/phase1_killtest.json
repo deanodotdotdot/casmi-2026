@@ -1,0 +1,282 @@
+{
+  "task": "w14_t20_prm_2hop_gen",
+  "phase": "phase1_0cu_killtest",
+  "verdict": "PASS",
+  "kill_rule": {
+    "rule": "DROP if Class 3B dev_2_3 Top-10 relative recall lift < +4.0% AND weak-parent recall < 10.0%",
+    "class3b_dev_2_3_top10_rel_lift_pct": 8.42,
+    "weak_parent_dev_2_3_top10_recall": 0.172952,
+    "kill_triggered": false
+  },
+  "invariants": {
+    "casmi_files_read": 0,
+    "sealed_1_3_evaluated": 0,
+    "strict_tier3b": true,
+    "tau_cluster": 0.72,
+    "dropped_tanimoto_ge_072_parents": 194,
+    "n_boot": 10000
+  },
+  "config": {
+    "max_1hop_modcos_gate": 0.65,
+    "min_n_live_gate": 2,
+    "min_parent_modcos": 0.45,
+    "min_matched_peaks": 3,
+    "max_parents_per_mol": 12,
+    "max_bridge_parents_per_mol": 8,
+    "max_raw_per_mol": 500,
+    "max_2hop_per_mol": 350,
+    "max_bridge_per_mol": 150,
+    "max_inter_per_d1": 8,
+    "max_prod_step1": 6,
+    "max_prod_step2": 6,
+    "max_2site_mmp_per_parent": 20,
+    "stage1a_top_k": 30,
+    "stage1b_top_k": 10,
+    "h1_weight": 0.45,
+    "flare_weight": 0.55
+  },
+  "slices": {
+    "boardsim_ac_dev_2_3_class3b": {
+      "label": "boardsim_ac dev_2_3 Class 3B (strict_tier3b)",
+      "n_mols": 1175,
+      "n_clusters": 882,
+      "n_routed": 769,
+      "top30_vs_live_p59v2": {
+        "n": 1175,
+        "n_clusters": 882,
+        "base_hits": 273,
+        "cand_hits": 297,
+        "base_recall": 0.23234,
+        "cand_recall": 0.252766,
+        "delta_abs": 0.020426,
+        "ci95_lo": 0.012766,
+        "ci95_hi": 0.028936,
+        "cluster_ci95_lo": 0.011343,
+        "cluster_ci95_hi": 0.031992,
+        "rel_lift_pct": 8.79,
+        "n_gained": 24,
+        "n_lost": 0
+      },
+      "top10_vs_live_p59v2": {
+        "n": 1175,
+        "n_clusters": 882,
+        "base_hits": 273,
+        "cand_hits": 296,
+        "base_recall": 0.23234,
+        "cand_recall": 0.251915,
+        "delta_abs": 0.019574,
+        "ci95_lo": 0.011915,
+        "ci95_hi": 0.028085,
+        "cluster_ci95_lo": 0.010776,
+        "cluster_ci95_hi": 0.030801,
+        "rel_lift_pct": 8.42,
+        "n_gained": 23,
+        "n_lost": 0
+      },
+      "t20_standalone_top10_recall": 0.026383,
+      "t20_standalone_top10_hits": 31
+    },
+    "boardsim_ac_dev_2_3_weak_parent": {
+      "label": "boardsim_ac dev_2_3 weak-parent routed",
+      "n_mols": 769,
+      "n_clusters": 605,
+      "n_routed": 769,
+      "top30_vs_live_p59v2": {
+        "n": 769,
+        "n_clusters": 605,
+        "base_hits": 110,
+        "cand_hits": 134,
+        "base_recall": 0.143043,
+        "cand_recall": 0.174252,
+        "delta_abs": 0.031209,
+        "ci95_lo": 0.019506,
+        "ci95_hi": 0.044213,
+        "cluster_ci95_lo": 0.017379,
+        "cluster_ci95_hi": 0.049108,
+        "rel_lift_pct": 21.82,
+        "n_gained": 24,
+        "n_lost": 0
+      },
+      "top10_vs_live_p59v2": {
+        "n": 769,
+        "n_clusters": 605,
+        "base_hits": 110,
+        "cand_hits": 133,
+        "base_recall": 0.143043,
+        "cand_recall": 0.172952,
+        "delta_abs": 0.029909,
+        "ci95_lo": 0.018205,
+        "ci95_hi": 0.042913,
+        "cluster_ci95_lo": 0.016773,
+        "cluster_ci95_hi": 0.047546,
+        "rel_lift_pct": 20.91,
+        "n_gained": 23,
+        "n_lost": 0
+      },
+      "t20_standalone_top10_recall": 0.040312,
+      "t20_standalone_top10_hits": 31
+    },
+    "enveda_timsbench_dev_2_3_class3b": {
+      "label": "enveda_0_4 + timsbench (dev_2_3) Class 3B",
+      "n_mols": 118,
+      "n_clusters": 109,
+      "n_routed": 32,
+      "top30_vs_live_p59v2": {
+        "n": 118,
+        "n_clusters": 109,
+        "base_hits": 59,
+        "cand_hits": 63,
+        "base_recall": 0.5,
+        "cand_recall": 0.533898,
+        "delta_abs": 0.033898,
+        "ci95_lo": 0.008475,
+        "ci95_hi": 0.067797,
+        "cluster_ci95_lo": 0.008197,
+        "cluster_ci95_hi": 0.069565,
+        "rel_lift_pct": 6.78,
+        "n_gained": 4,
+        "n_lost": 0
+      },
+      "top10_vs_live_p59v2": {
+        "n": 118,
+        "n_clusters": 109,
+        "base_hits": 59,
+        "cand_hits": 62,
+        "base_recall": 0.5,
+        "cand_recall": 0.525424,
+        "delta_abs": 0.025424,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.059322,
+        "cluster_ci95_lo": 0.0,
+        "cluster_ci95_hi": 0.058824,
+        "rel_lift_pct": 5.08,
+        "n_gained": 3,
+        "n_lost": 0
+      },
+      "t20_standalone_top10_recall": 0.042373,
+      "t20_standalone_top10_hits": 5
+    },
+    "enveda_timsbench_dev_2_3_weak_parent": {
+      "label": "enveda_0_4 + timsbench (dev_2_3) weak-parent routed",
+      "n_mols": 32,
+      "n_clusters": 29,
+      "n_routed": 32,
+      "top30_vs_live_p59v2": {
+        "n": 32,
+        "n_clusters": 29,
+        "base_hits": 10,
+        "cand_hits": 14,
+        "base_recall": 0.3125,
+        "cand_recall": 0.4375,
+        "delta_abs": 0.125,
+        "ci95_lo": 0.03125,
+        "ci95_hi": 0.25,
+        "cluster_ci95_lo": 0.029412,
+        "cluster_ci95_hi": 0.258065,
+        "rel_lift_pct": 40.0,
+        "n_gained": 4,
+        "n_lost": 0
+      },
+      "top10_vs_live_p59v2": {
+        "n": 32,
+        "n_clusters": 29,
+        "base_hits": 10,
+        "cand_hits": 13,
+        "base_recall": 0.3125,
+        "cand_recall": 0.40625,
+        "delta_abs": 0.09375,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.21875,
+        "cluster_ci95_lo": 0.0,
+        "cluster_ci95_hi": 0.212121,
+        "rel_lift_pct": 30.0,
+        "n_gained": 3,
+        "n_lost": 0
+      },
+      "t20_standalone_top10_recall": 0.15625,
+      "t20_standalone_top10_hits": 5
+    }
+  },
+  "source_family_raw_counts": {
+    "prm_2hop_smirks": 14897,
+    "prm_2site_mmp": 12303,
+    "prm_2cut_bridge": 1029
+  },
+  "source_family_top10_hits": {
+    "prm_2hop_smirks": 24,
+    "prm_2site_mmp": 7
+  },
+  "timing": {
+    "parent_retrieval_sec": 65.185,
+    "raw_gen_sec": 231.828,
+    "w13c1_encode_sec": 54.206,
+    "h1_prune_sec": 24.335,
+    "flare2_prune_sec": 159.234,
+    "verify_keys_sec": 123.808,
+    "n_routed_total": 769,
+    "n_raw_total": 28229,
+    "n_top30_total": 9526,
+    "n_top10_total": 3636,
+    "gen_ms_per_routed_mol": 386.23,
+    "h1_ms_per_routed_mol": 31.65,
+    "flare2_ms_per_routed_mol_cpu": 207.07,
+    "total_wall_seconds": 756.26
+  },
+  "kaggle_2xt4_projection_400_mols": {
+    "n_mols": 400,
+    "routed_fraction": 0.6545,
+    "n_routed_projected": 261.8,
+    "projected_stage2_pairs": 1237.8,
+    "cpu_gen_sec": 101.11,
+    "cpu_h1_sec": 8.28,
+    "gpu_flare2_prune_sec": 6.78,
+    "gpu_stage2_sec": 55.7,
+    "total_delta_sec": 171.87,
+    "total_delta_min": 2.86,
+    "within_7min_budget": true
+  },
+  "phase2_scoring_plan": {
+    "pairs_parquet": "/home/dean/mass-spec-exp-w14-t20-prm-2hop-gen/build/w14_t20_prm_2hop_gen/pairs_to_score.parquet",
+    "n_net_new_pairs": 3352,
+    "n_already_cached_pairs": 284,
+    "sealed_1_3_rows_in_pairs": 0,
+    "by_dataset": {
+      "gnps_timstof_stress": 3175,
+      "enveda_natural_products": 133,
+      "timsbench_plant_standards": 44
+    },
+    "per_dataset_splits": {
+      "enveda_natural_products": {
+        "parquet": "/home/dean/mass-spec-exp-w14-t20-prm-2hop-gen/build/w14_t20_prm_2hop_gen/pairs_enveda_natural_products.parquet",
+        "n_pairs": 133,
+        "projected_l4_minutes": 4.1,
+        "projected_cu": 0.19
+      },
+      "gnps_timstof_stress": {
+        "parquet": "/home/dean/mass-spec-exp-w14-t20-prm-2hop-gen/build/w14_t20_prm_2hop_gen/pairs_gnps_timstof_stress.parquet",
+        "n_pairs": 3175,
+        "projected_l4_minutes": 17.9,
+        "projected_cu": 0.81
+      },
+      "timsbench_plant_standards": {
+        "parquet": "/home/dean/mass-spec-exp-w14-t20-prm-2hop-gen/build/w14_t20_prm_2hop_gen/pairs_timsbench_plant_standards.parquet",
+        "n_pairs": 44,
+        "projected_l4_minutes": 3.7,
+        "projected_cu": 0.17
+      }
+    },
+    "gpu_tier": "1x L4",
+    "l4_cu_per_hr": 2.73,
+    "projected_l4_minutes": 18.7,
+    "projected_cu": 0.85,
+    "scoring_tool": "pipeline/isomer_rank/colab_batch_score.py",
+    "colab_guards": {
+      "max_cu_budget": 2.0,
+      "fallback_gpu": "T4",
+      "timeout_seconds": 2600,
+      "stall_timeout_seconds": 600,
+      "guaranteed_colab_stop_in_finally": true
+    },
+    "status": "AWAITING_PRE_GPU_REVIEW_PASS_AND_COORDINATOR_AUTH"
+  }
+}

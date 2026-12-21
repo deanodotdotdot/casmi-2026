@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-07T19:37:09.942954+00:00",
+  "source": "rankers/dn15_learned/generate.py",
+  "source_sha256": "15c84a57a80eac45a5e8eb6fbfe7b4b3b8e60c526fc5f02a62594c70fefcbdcb",
+  "observed_implementation": "RAW_LIMIT checks len(found)+len(parent_products) before merging the current parent. Each dictionary is SMILES-unique, but their intersection is counted twice for this check.",
+  "interpretation": "4800 remains a valid distinct-raw-SMILES upper bound. The search can stop conservatively below 4800 distinct SMILES; search_saturated is not a guarantee that the distinct budget was filled. At the raw threshold the union has at least2400 SMILES, before metric deduplication and baseline removal.",
+  "decision_wording_limit": "The preregistration describes distinct raw SMILES and stopping at the bound; the implemented provisional accounting is more conservative and must be disclosed.",
+  "source_or_budget_changed": false,
+  "L1_relevance": "L1 had zero search-saturated jobs in both class3 conditions, so this stop accounting did not bind those generation jobs.",
+  "L2_comparative_read_completed": false,
+  "L3_started": false,
+  "next": "Quantify raw-threshold stops, distinct-SMILES counts and new-key cap underfill separately for all arms after their complete reads; do not retune or overwrite evidence."
+}

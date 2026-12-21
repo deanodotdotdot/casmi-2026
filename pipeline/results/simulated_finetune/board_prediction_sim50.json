@@ -1,0 +1,108 @@
+{
+ "what": "the public-board forecast for the submission of the sim50 checkpoint, written before it",
+ "written": "2026-11-12 08:31 CET",
+ "git_commit": "c7fececd1433b298b87e4723e61fe4f666358853-dirty",
+ "configuration": {
+  "pipeline": "main at c7fecec (the isomer stage's cut by share, the default since 12 November 2026), tier 1",
+  "change": "the ranker checkpoint only: sim50 (build/isomer_rank/ranker/sim50.pt, SHA-256 75377ed06b3f...) in place of final30, with the tier-1 weights refitted on its dev cosines (fit.py --tier 1 --cache-name sim50; a 2.2023, lambda 0.015, b 25.8814, against a 2.4293, lambda 0.018, b 24.4764)",
+  "sim50": "the archive's E2 trainer, 30 epochs, real spectra plus GLACIER's simulated [M+H]+ spectra of 815,245 annotated structures without a library spectrum, half of each epoch's molecules (pipeline/results/simulated_finetune/)"
+ },
+ "board_now": {
+  "score": 0.264,
+  "submission": "notebook version 6, 2026-11-12 03:37 UTC (ccc167b)"
+ },
+ "readings": {
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "tier0_same": 468,
+   "board_like": {
+    "current": 0.314,
+    "new": 0.3476,
+    "difference": [
+     0.0336,
+     0.0124,
+     0.056
+    ]
+   },
+   "never_seen_no_reference_left": {
+    "molecules": 374,
+    "current": 0.1997,
+    "new": 0.2406,
+    "difference": [
+     0.0409,
+     0.017,
+     0.0666
+    ]
+   }
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "tier0_same": 164,
+   "board_like": {
+    "current": 0.6454,
+    "new": 0.6739,
+    "difference": [
+     0.0285,
+     -0.0013,
+     0.0593
+    ]
+   },
+   "never_seen_no_reference_left": {
+    "molecules": 20,
+    "current": 0.2818,
+    "new": 0.2773,
+    "difference": [
+     -0.0045,
+     -0.1488,
+     0.1392
+    ]
+   }
+  },
+  "enveda_natural_products": {
+   "molecules": 171,
+   "tier0_same": 171,
+   "board_like": {
+    "current": 0.7964,
+    "new": 0.8142,
+    "difference": [
+     0.0178,
+     -0.0064,
+     0.0444
+    ]
+   },
+   "never_seen_no_reference_left": {
+    "molecules": 0,
+    "current": null,
+    "new": null,
+    "difference": null
+   }
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "tier0_same": 17,
+   "board_like": {
+    "current": 0.8235,
+    "new": 0.8627,
+    "difference": [
+     0.0392,
+     0.0,
+     0.1176
+    ]
+   },
+   "never_seen_no_reference_left": {
+    "molecules": 0,
+    "current": null,
+    "new": null,
+    "difference": null
+   }
+  }
+ },
+ "reading_source": "build/simulated_finetune/readings_sim50/ (pipeline_readings.py --reuse build/evaluation_runs, the configuration above) paired by molecule with pipeline/results/evaluation/pipeline_readings/per_molecule.csv (the submitted pipeline); board-like tier 1 = twins hidden, a molecule known only through the libraries scored 0",
+ "method": "the board now times the CASMI 2022 transfer ratio new / current (board-like tier 1); the range from the paired difference's 95 % interval, scaled the same way",
+ "prediction": 0.292,
+ "range": [
+  0.274,
+  0.311
+ ],
+ "check": "on CASMI 2022 transfer's 374 molecules the ranker never saw with no reference spectrum left, the reading the board followed on 12 November 2026 (pipeline/results/evaluation/submission_2026-11-12.md), the change reads +0.041 [+0.017, +0.067]"
+}

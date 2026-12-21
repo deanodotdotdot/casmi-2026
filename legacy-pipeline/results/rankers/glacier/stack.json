@@ -1,0 +1,788 @@
+{
+ "scorers": [
+  "frag2",
+  "glacier"
+ ],
+ "label": "frag2_glacier",
+ "columns": [
+  "frag2_explained",
+  "frag2_weighted",
+  "frag2_disc",
+  "frag2_cover",
+  "frag2_cover_w",
+  "frag2_precision",
+  "frag2_llr",
+  "frag2_votes",
+  "frag2_loss",
+  "frag2_loss_nb",
+  "frag2_n_frag",
+  "frag2_group_n",
+  "frag2_weighted_rank",
+  "frag2_weighted_gap",
+  "frag2_precision_rank",
+  "frag2_precision_gap",
+  "frag2_cover_w_rank",
+  "frag2_cover_w_gap",
+  "frag2_llr_rank",
+  "frag2_llr_gap",
+  "frag2_loss_nb_rank",
+  "frag2_loss_nb_gap",
+  "glacier_cos",
+  "glacier_cos_max",
+  "glacier_cos_rank",
+  "glacier_cos_gap",
+  "glacier_cos_z",
+  "glacier_n",
+  "glacier_na_cos"
+ ],
+ "keep_ids": "build/rankers/glacier/clean_ids.txt",
+ "limit": null,
+ "git_commit": "80c593f-dirty",
+ "procedure": {
+  "objective": "rank:ndcg",
+  "weighting": "2:1",
+  "variant": "A",
+  "grid": [
+   {
+    "max_depth": 4,
+    "min_child_weight": 10
+   }
+  ],
+  "fixed": {
+   "eta": 0.05,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "tree_method": "hist",
+   "seed": 0,
+   "nthread": 4
+  }
+ },
+ "molecules": {
+  "tier2": 699,
+  "tier1": 1875,
+  "regrouped": 315
+ },
+ "tier2_out_of_fold": {
+  "base": {
+   "n": 699,
+   "conditions": {
+    "class1": {
+     "mrr": 0.8344,
+     "ci95": [
+      0.8121,
+      0.8577
+     ]
+    },
+    "class1_k1": {
+     "mrr": 0.7488,
+     "ci95": [
+      0.7226,
+      0.7787
+     ]
+    },
+    "class1_k3": {
+     "mrr": 0.7815,
+     "ci95": [
+      0.7555,
+      0.8073
+     ]
+    },
+    "class1_k10": {
+     "mrr": 0.8131,
+     "ci95": [
+      0.7899,
+      0.8361
+     ]
+    },
+    "class2": {
+     "mrr": 0.6395,
+     "ci95": [
+      0.61,
+      0.6694
+     ]
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.4913,
+     "ci95": [
+      0.4771,
+      0.5061
+     ]
+    },
+    "50/30/20": {
+     "mrr": 0.6091,
+     "ci95": [
+      0.5927,
+      0.6267
+     ]
+    },
+    "20/40/40": {
+     "mrr": 0.4227,
+     "ci95": [
+      0.4086,
+      0.4366
+     ]
+    },
+    "60/40/0": {
+     "mrr": 0.7565,
+     "ci95": [
+      0.7357,
+      0.7784
+     ]
+    }
+   }
+  },
+  "stacked": {
+   "n": 699,
+   "conditions": {
+    "class1": {
+     "mrr": 0.8413,
+     "ci95": [
+      0.8193,
+      0.8643
+     ]
+    },
+    "class1_k1": {
+     "mrr": 0.7594,
+     "ci95": [
+      0.7321,
+      0.7888
+     ]
+    },
+    "class1_k3": {
+     "mrr": 0.794,
+     "ci95": [
+      0.7685,
+      0.8186
+     ]
+    },
+    "class1_k10": {
+     "mrr": 0.8224,
+     "ci95": [
+      0.7985,
+      0.8459
+     ]
+    },
+    "class2": {
+     "mrr": 0.6784,
+     "ci95": [
+      0.6507,
+      0.7065
+     ]
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.5066,
+     "ci95": [
+      0.4921,
+      0.5204
+     ]
+    },
+    "50/30/20": {
+     "mrr": 0.6242,
+     "ci95": [
+      0.6071,
+      0.6407
+     ]
+    },
+    "20/40/40": {
+     "mrr": 0.4396,
+     "ci95": [
+      0.4254,
+      0.4533
+     ]
+    },
+    "60/40/0": {
+     "mrr": 0.7762,
+     "ci95": [
+      0.7548,
+      0.7967
+     ]
+    }
+   }
+  },
+  "stacked - base": {
+   "class1": {
+    "n": 699,
+    "difference": 0.0069,
+    "ci95": [
+     -0.0066,
+     0.0185
+    ],
+    "share_positive": 0.847
+   },
+   "class1_k1": {
+    "n": 699,
+    "difference": 0.0106,
+    "ci95": [
+     -0.0036,
+     0.0242
+    ],
+    "share_positive": 0.924
+   },
+   "class1_k3": {
+    "n": 699,
+    "difference": 0.0126,
+    "ci95": [
+     -0.0006,
+     0.0255
+    ],
+    "share_positive": 0.967
+   },
+   "class1_k10": {
+    "n": 699,
+    "difference": 0.0093,
+    "ci95": [
+     -0.0034,
+     0.0213
+    ],
+    "share_positive": 0.921
+   },
+   "class2": {
+    "n": 699,
+    "difference": 0.0389,
+    "ci95": [
+     0.0212,
+     0.0559
+    ],
+    "share_positive": 1.0
+   },
+   "even": {
+    "n": 699,
+    "difference": 0.0153,
+    "ci95": [
+     0.0071,
+     0.0228
+    ],
+    "share_positive": 1.0
+   },
+   "50/30/20": {
+    "n": 699,
+    "difference": 0.0151,
+    "ci95": [
+     0.0056,
+     0.024
+    ],
+    "share_positive": 0.999
+   },
+   "20/40/40": {
+    "n": 699,
+    "difference": 0.0169,
+    "ci95": [
+     0.0087,
+     0.0246
+    ],
+    "share_positive": 1.0
+   },
+   "60/40/0": {
+    "n": 699,
+    "difference": 0.0197,
+    "ci95": [
+     0.0076,
+     0.0311
+    ],
+    "share_positive": 0.999
+   }
+  }
+ },
+ "choice": {
+  "base": {
+   "setting": {
+    "max_depth": 4,
+    "min_child_weight": 10
+   },
+   "rounds": 400,
+   "inner_metric": 0.807165,
+   "grid": [
+    {
+     "setting": {
+      "max_depth": 4,
+      "min_child_weight": 10
+     },
+     "mix_20_40_40": 0.4227,
+     "fold_rounds": [
+      339,
+      230,
+      188,
+      225,
+      329
+     ],
+     "seconds": 22.2
+    }
+   ]
+  },
+  "stacked": {
+   "setting": {
+    "max_depth": 4,
+    "min_child_weight": 10
+   },
+   "rounds": 311,
+   "inner_metric": 0.824183,
+   "grid": [
+    {
+     "setting": {
+      "max_depth": 4,
+      "min_child_weight": 10
+     },
+     "mix_20_40_40": 0.4396,
+     "fold_rounds": [
+      224,
+      308,
+      188,
+      178,
+      373
+     ],
+     "seconds": 26.7
+    }
+   ]
+  }
+ },
+ "tier1": {
+  "stacked": {
+   "n": 1875,
+   "conditions": {
+    "class1": {
+     "mrr": 0.6429,
+     "ci95": [
+      0.6235,
+      0.6613
+     ]
+    },
+    "class1_k1": {
+     "mrr": 0.6422,
+     "ci95": [
+      0.6232,
+      0.6606
+     ]
+    },
+    "class1_k3": {
+     "mrr": 0.6431,
+     "ci95": [
+      0.623,
+      0.6613
+     ]
+    },
+    "class1_k10": {
+     "mrr": 0.6424,
+     "ci95": [
+      0.6228,
+      0.6606
+     ]
+    },
+    "class2": {
+     "mrr": 0.6335,
+     "ci95": [
+      0.6134,
+      0.6519
+     ]
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.4254,
+     "ci95": [
+      0.412,
+      0.4374
+     ]
+    },
+    "50/30/20": {
+     "mrr": 0.5115,
+     "ci95": [
+      0.4955,
+      0.5261
+     ]
+    },
+    "20/40/40": {
+     "mrr": 0.382,
+     "ci95": [
+      0.3699,
+      0.3929
+     ]
+    },
+    "60/40/0": {
+     "mrr": 0.6391,
+     "ci95": [
+      0.6191,
+      0.6573
+     ]
+    }
+   }
+  },
+  "base": {
+   "n": 1875,
+   "conditions": {
+    "class1": {
+     "mrr": 0.5806
+    },
+    "class1_k1": {
+     "mrr": 0.5796
+    },
+    "class1_k3": {
+     "mrr": 0.5799
+    },
+    "class1_k10": {
+     "mrr": 0.5803
+    },
+    "class2": {
+     "mrr": 0.5578
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.3795
+    },
+    "50/30/20": {
+     "mrr": 0.4577
+    },
+    "20/40/40": {
+     "mrr": 0.3392
+    },
+    "60/40/0": {
+     "mrr": 0.5715
+    }
+   }
+  },
+  "S5 shipped": {
+   "n": 1875,
+   "conditions": {
+    "class1": {
+     "mrr": 0.5825
+    },
+    "class1_k1": {
+     "mrr": 0.58
+    },
+    "class1_k3": {
+     "mrr": 0.5819
+    },
+    "class1_k10": {
+     "mrr": 0.5821
+    },
+    "class2": {
+     "mrr": 0.5618
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.3814
+    },
+    "50/30/20": {
+     "mrr": 0.4598
+    },
+    "20/40/40": {
+     "mrr": 0.3412
+    },
+    "60/40/0": {
+     "mrr": 0.5742
+    }
+   }
+  }
+ },
+ "tier1_paired": {
+  "stacked - base": {
+   "class1": {
+    "n": 1875,
+    "difference": 0.0623,
+    "ci95": [
+     0.0527,
+     0.0723
+    ],
+    "share_positive": 1.0
+   },
+   "class1_k1": {
+    "n": 1875,
+    "difference": 0.0626,
+    "ci95": [
+     0.0532,
+     0.0732
+    ],
+    "share_positive": 1.0
+   },
+   "class1_k3": {
+    "n": 1875,
+    "difference": 0.0632,
+    "ci95": [
+     0.0538,
+     0.0727
+    ],
+    "share_positive": 1.0
+   },
+   "class1_k10": {
+    "n": 1875,
+    "difference": 0.0621,
+    "ci95": [
+     0.0524,
+     0.0717
+    ],
+    "share_positive": 1.0
+   },
+   "class2": {
+    "n": 1875,
+    "difference": 0.0757,
+    "ci95": [
+     0.0663,
+     0.0856
+    ],
+    "share_positive": 1.0
+   },
+   "even": {
+    "n": 1875,
+    "difference": 0.046,
+    "ci95": [
+     0.0398,
+     0.0525
+    ],
+    "share_positive": 1.0
+   },
+   "50/30/20": {
+    "n": 1875,
+    "difference": 0.0538,
+    "ci95": [
+     0.0465,
+     0.0616
+    ],
+    "share_positive": 1.0
+   },
+   "20/40/40": {
+    "n": 1875,
+    "difference": 0.0427,
+    "ci95": [
+     0.0373,
+     0.0484
+    ],
+    "share_positive": 1.0
+   },
+   "60/40/0": {
+    "n": 1875,
+    "difference": 0.0676,
+    "ci95": [
+     0.0585,
+     0.0773
+    ],
+    "share_positive": 1.0
+   }
+  },
+  "stacked - S5 shipped": {
+   "class1": {
+    "n": 1875,
+    "difference": 0.0604,
+    "ci95": [
+     0.0507,
+     0.0701
+    ],
+    "share_positive": 1.0
+   },
+   "class1_k1": {
+    "n": 1875,
+    "difference": 0.0622,
+    "ci95": [
+     0.0524,
+     0.0725
+    ],
+    "share_positive": 1.0
+   },
+   "class1_k3": {
+    "n": 1875,
+    "difference": 0.0611,
+    "ci95": [
+     0.0512,
+     0.0708
+    ],
+    "share_positive": 1.0
+   },
+   "class1_k10": {
+    "n": 1875,
+    "difference": 0.0603,
+    "ci95": [
+     0.0505,
+     0.0699
+    ],
+    "share_positive": 1.0
+   },
+   "class2": {
+    "n": 1875,
+    "difference": 0.0717,
+    "ci95": [
+     0.0615,
+     0.0815
+    ],
+    "share_positive": 1.0
+   },
+   "even": {
+    "n": 1875,
+    "difference": 0.044,
+    "ci95": [
+     0.0378,
+     0.0502
+    ],
+    "share_positive": 1.0
+   },
+   "50/30/20": {
+    "n": 1875,
+    "difference": 0.0517,
+    "ci95": [
+     0.0444,
+     0.0592
+    ],
+    "share_positive": 1.0
+   },
+   "20/40/40": {
+    "n": 1875,
+    "difference": 0.0407,
+    "ci95": [
+     0.035,
+     0.0463
+    ],
+    "share_positive": 1.0
+   },
+   "60/40/0": {
+    "n": 1875,
+    "difference": 0.0649,
+    "ci95": [
+     0.0557,
+     0.0744
+    ],
+    "share_positive": 1.0
+   }
+  }
+ },
+ "groups": {
+  "would-be A": {
+   "n": 538,
+   "stacked": {
+    "mrr": 0.5069
+   },
+   "base": {
+    "mrr": 0.4792
+   },
+   "S5 shipped": {
+    "mrr": 0.4795
+   },
+   "class2": {
+    "stacked": 0.8407,
+    "base": 0.7899,
+    "S5 shipped": 0.7922
+   },
+   "stacked - base": {
+    "n": 538,
+    "difference": 0.0277,
+    "ci95": [
+     0.0199,
+     0.0361
+    ],
+    "share_positive": 1.0
+   },
+   "stacked - S5 shipped": {
+    "n": 538,
+    "difference": 0.0273,
+    "ci95": [
+     0.0186,
+     0.0366
+    ],
+    "share_positive": 1.0
+   }
+  },
+  "would-be B": {
+   "n": 327,
+   "stacked": {
+    "mrr": 0.4771
+   },
+   "base": {
+    "mrr": 0.4271
+   },
+   "S5 shipped": {
+    "mrr": 0.4344
+   },
+   "class2": {
+    "stacked": 0.7841,
+    "base": 0.6837,
+    "S5 shipped": 0.6977
+   },
+   "stacked - base": {
+    "n": 327,
+    "difference": 0.05,
+    "ci95": [
+     0.0369,
+     0.0635
+    ],
+    "share_positive": 1.0
+   },
+   "stacked - S5 shipped": {
+    "n": 327,
+    "difference": 0.0427,
+    "ci95": [
+     0.029,
+     0.0568
+    ],
+    "share_positive": 1.0
+   }
+  },
+  "np slice": {
+   "n": 14,
+   "stacked": {
+    "mrr": 0.4595
+   },
+   "base": {
+    "mrr": 0.444
+   },
+   "S5 shipped": {
+    "mrr": 0.4429
+   },
+   "class2": {
+    "stacked": 0.7857,
+    "base": 0.7738,
+    "S5 shipped": 0.7738
+   },
+   "stacked - base": {
+    "n": 14,
+    "difference": 0.0155,
+    "ci95": [
+     -0.0345,
+     0.0714
+    ],
+    "share_positive": 0.695
+   },
+   "stacked - S5 shipped": {
+    "n": 14,
+    "difference": 0.0167,
+    "ci95": [
+     -0.0381,
+     0.0764
+    ],
+    "share_positive": 0.687
+   }
+  }
+ },
+ "regrouped_would_be_B_class2": {
+  "n": 315,
+  "stacked": 0.2723,
+  "base": 0.1717,
+  "S5 shipped": 0.1738,
+  "stacked - base": {
+   "n": 315,
+   "difference": 0.1005,
+   "ci95": [
+    0.0815,
+    0.1211
+   ],
+   "share_positive": 1.0
+  },
+  "stacked - S5 shipped": {
+   "n": 315,
+   "difference": 0.0985,
+   "ci95": [
+    0.0777,
+    0.121
+   ],
+   "share_positive": 1.0
+  }
+ },
+ "export": {
+  "path": "predict/rerank_model_frag2_glacier.json",
+  "max_abs_difference_margin": 0.0,
+  "pass": true,
+  "method": "merge_rerank_frag2_glacier"
+ },
+ "seconds": 100.5
+}

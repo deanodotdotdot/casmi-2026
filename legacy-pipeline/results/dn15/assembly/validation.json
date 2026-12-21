@@ -1,0 +1,80 @@
+{
+  "created_utc": "2026-11-07T17:48:19.561634+00:00",
+  "source_commit": "8d132a9",
+  "source_sha256": {
+    "rankers/dn15_assembly/__init__.py": "5f57fefe7633ce4d765026b5bc49e50474ca6ad6ea8efc5cb959a0e7b13d0986",
+    "rankers/dn15_assembly/audit.py": "39bdd52ca06c3c0f67b999dbc5dc7850d0bfe0a724c33ba32e5f845fd484057a",
+    "rankers/dn15_assembly/chemistry.py": "77f0e9843df0e7f8317ace135f5ae3f598d2b5322e5ba47be17cff5092413446",
+    "rankers/dn15_assembly/control.py": "2e527e25306151204fd4bf3234d66ad08456a2423023b42ae230656f4902c036",
+    "rankers/dn15_assembly/discovery.py": "99105b15ca41951eae1d8778e9577665e5d33c9b5b3cb1515e59ce54cd48dbe8",
+    "rankers/dn15_assembly/provenance.py": "ee508d95a5d59e28e1f1ba99eb806ea211d9a914c33db6c1e215ad9afcdeb9fe",
+    "rankers/dn15_assembly/recovery.py": "71f60a7b60ff39fe90b302c39dfa5c31787668d62454954eb583a214b35267e2",
+    "rankers/dn15_assembly/report.py": "8e763198490c820a94dd9cb48d58872b1d9b8e08951a220c96c3402ad6517e08",
+    "rankers/dn15_assembly/run.py": "b588a98e6e895d51a8bf5e0a22d3ea6d72db84597233a24f3b4a0caa837b4ea1",
+    "rankers/dn15_assembly/score.py": "07c7d8eec5870371798c1a020898ce5b1cf1eabed568e2ae89e6adc6fe1a383b"
+  },
+  "targeted_tests": {
+    "passed": 27,
+    "command": "MASS_SPEC_INPUT_ROOT=/home/dean/mass-spec /home/dean/mass-spec/.venv/bin/python -m pytest -q tests/test_dn15_assembly.py tests/test_class3.py"
+  },
+  "full_suite": {
+    "command": "MASS_SPEC_INPUT_ROOT=/home/dean/mass-spec /home/dean/mass-spec/.venv/bin/python -m pytest -q tests --continue-on-collection-errors",
+    "runs": 1,
+    "exit_code": 1,
+    "passed": 1069,
+    "skipped": 26,
+    "failed": 1,
+    "collection_errors": 2,
+    "warnings": 11,
+    "seconds": 177.76,
+    "log": "full_tests.txt",
+    "log_sha256": "855e9107fdaa8e4f567671e68598380830bcf4150c3a71c01b3b94008c8ef62f",
+    "collection_error_modules": [
+      "tests/test_casmi2022.py",
+      "tests/test_readers_convert.py"
+    ],
+    "collection_error_cause": "Absent raw MoNA archive, as covered by POLICY",
+    "failure": "tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity",
+    "failure_cause": "Unchanged test assumes initial OMP_NUM_THREADS differs from 3; assigned environment already equals 3."
+  },
+  "isolated_diagnostic": {
+    "command": "env -u OMP_NUM_THREADS MASS_SPEC_INPUT_ROOT=/home/dean/mass-spec /home/dean/mass-spec/.venv/bin/python -m pytest -q tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity",
+    "passed": 1,
+    "seconds": 0.68,
+    "log_sha256": "212504876166ec78d6893ba7cb632e14878599d119e4df02390a6a5464c97ea0",
+    "original_failure_preserved": true,
+    "experiment_thread_settings_changed": false
+  },
+  "startup_lab_check": "10 passed",
+  "startup_doctor": "36 checks passed; pre-existing champion parameter hash mismatch and serving revision warning, no reblessing",
+  "learning_schema_valid": true,
+  "diff_check_passed": true,
+  "all_three_private_dev_query_caches_identical": {
+    "single_cut": "f67c09fac6dc9d26e098fcc6614222943e7de592e57e89d68fa1393121ca40d5",
+    "brics_linker": "f67c09fac6dc9d26e098fcc6614222943e7de592e57e89d68fa1393121ca40d5",
+    "scaffold_graft": "f67c09fac6dc9d26e098fcc6614222943e7de592e57e89d68fa1393121ca40d5"
+  },
+  "arms": {
+    "single_cut": {
+      "verification_sha256": "fa7886c6bb1eaeba891d6d2725b7c30dc9da8e1d06a1bc4ae998d4b1ec4aa018",
+      "stage_provenance_sha256": "5f93e898f3cbae1bce7ca5923e48d46ec17a029af1fb8a213468532e25962883",
+      "all_scientific_checks_passed": true,
+      "jobs": 4901
+    },
+    "brics_linker": {
+      "verification_sha256": "dfacbcd1a77399f3fc6d57f399993b375db8e6a2a54092e930af9c00a04bba53",
+      "stage_provenance_sha256": "cf5afef1bda27ff22f714c7704ae567f275ebff3fa7aa7c3740c0830f4963e22",
+      "all_scientific_checks_passed": true,
+      "jobs": 4901
+    },
+    "scaffold_graft": {
+      "verification_sha256": "6b321eaf35ce5e4d619eef321a64f1f4b075ca744f615729a82c677b396c0896",
+      "stage_provenance_sha256": "6238c798fed05bd241d52c56bbdfe177343bd645e5e26e2c4bfe2ce115d2d21e",
+      "all_scientific_checks_passed": true,
+      "jobs": 4901
+    }
+  },
+  "labtools_modified": false,
+  "gpu_jobs": 0,
+  "final_or_casmi_metric_read": false
+}

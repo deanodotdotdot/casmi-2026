@@ -1,0 +1,51 @@
+{
+  "experiment": "Preserve the combined model's formula at every rank in the top 25 and use the vendor model to order isomers within each formula. Keep the combined model's spectral-library promotions. Use the original weights.",
+  "decision": "Archive the experiment. The public score tied the unrestricted vendor default. The main local benefit was one recovered first guess on the CASMI 2022 transfer cohort.",
+  "submission": {
+    "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+    "id": 58525070,
+    "submitted_utc": "2026-11-18T20:48:42Z",
+    "notebook": "https://www.kaggle.com/code/deanodotdotdot/mass-spec-vendor-formula-slots",
+    "version": 1,
+    "notebook_sha256": "7a952a4ff0edee9b2381ea9ab298658656b37cd00457a17e2ba90ee201365d1c",
+    "public_score": 0.420,
+    "combined_baseline": {"id": 58480591, "public_score": 0.418},
+    "unrestricted_vendor": {"id": 58508813, "public_score": 0.420}
+  },
+  "visible_notebook_output_comparison": {
+    "source": "The submission.csv output from version 1 of each Kaggle notebook, joined on molecule_id. Compared the first 14 characters of each candidate's InChIKey. These counts describe the visible notebook inputs. Kaggle gives only an aggregate score for the hidden scoring run.",
+    "unrestricted_vendor_notebook": "https://www.kaggle.com/code/deanodotdotdot/mass-spec-pipeline-submit-obtainable",
+    "unrestricted_vendor_csv_sha256": "58ebdee6f1cf10f3792b2cf32a5b12bc4a7c470ed4993a2482f825374e43f668",
+    "fixed_formula_csv_sha256": "18d4436abccd6c26ac0ce73b821e2ce5f377988e51194ca7c731a067beeeb046",
+    "molecules": 400,
+    "guesses_per_molecule": 25,
+    "same_first_guess": 400,
+    "identical_top_25_in_order": 353,
+    "same_top_25_in_a_different_order": 35,
+    "changed_top_25_membership": 12
+  },
+  "local_replay": {
+    "metric": "Mean reciprocal rank of the accepted answer, with a zero for answers outside the top 25.",
+    "development": {
+      "cohort": "Folds 0–4 of Enveda natural products, TIMS Bench plant standards and Public natural products. The ranker had never seen these molecules. Query-spectrum twins were hidden.",
+      "molecules": 1029,
+      "combined_mrr_at_25": 0.70620,
+      "unrestricted_vendor_mrr_at_25": 0.72497,
+      "fixed_formula_mrr_at_25": 0.72496,
+      "fixed_formula_firsts_gained_vs_combined": 19,
+      "fixed_formula_firsts_lost_vs_combined": 2
+    },
+    "casmi_2022_transfer": {
+      "cohort": "Never-seen molecules with a reachable answer and no target reference spectrum surviving twin handling. CASMI 2022 pair composition informed the original vendor feature choice, so this comparison is exploratory.",
+      "molecules": 373,
+      "combined_mrr_at_25": 0.35713,
+      "unrestricted_vendor_mrr_at_25": 0.37927,
+      "fixed_formula_mrr_at_25": 0.38133,
+      "unrestricted_vendor_firsts_gained_vs_combined": 11,
+      "unrestricted_vendor_firsts_lost_vs_combined": 2,
+      "fixed_formula_firsts_gained_vs_combined": 11,
+      "fixed_formula_firsts_lost_vs_combined": 1,
+      "first_guess_recovered_vs_vendor": "ev-a422433cf8f85349"
+    }
+  }
+}

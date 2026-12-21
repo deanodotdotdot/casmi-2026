@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "pregate_pg05_crossinst_bridge",
+  "date_utc": "2026-12-04T19:15:00Z",
+  "branch": "exp-pg05-paired-crossinst-bridge",
+  "track": "track3",
+  "title": "PG-05 Paired Orbitrap/QTOF <-> timsTOF Peak-Survival Bridge Pre-Gate (GLACIER v3 133k CHO & Track 1A)",
+  "verdict": "INFRA",
+  "hypothesis": "Audit whether an IK14-disjoint Orbitrap/QTOF -> timsTOF conditional peak-survival and intensity-translation GBDT clears >= +0.05 F1@1% on non-e180/CHO real timsTOF spectra (gating GLACIER v3 133k CHO translation) and separates residual Track 1A cross-instrument false library promotions from true twins hits on dev04.",
+  "outcome": "Decisive NO_GO on BOTH gates in 308.17s on local CPU (0 CU, 0 CASMI reads, 0 IK14 leaks, 0 .joblib files). Eval 1 (GLACIER v3 133k CHO bridge): apparent +0.0631 clean OOF F1@1% (3,459 pairs, 2,428 IK14) is 100% an enveda-180 artifact (+0.0748 e180 vs -0.0215 metasci OOF, -0.0245 OOF CHO, -0.0317 zero-shot non-e180 n=5,519, -0.0219 zero-shot CHO n=126); metasci-only (+0.0025 OOF CHO) and 5,519-pair non-e180 diagnostic upper bound (+0.0357 all, -0.0038 CHO) also fail, and oracle existing-peaks CHO ceiling caps at F1@1%=0.5002/0.4678. Eval 2 (Track 1A on dev04 wave_d_s4_t1a_v2_t1c): cross-instrument peak-survival likelihood ROC-AUC on enveda_0_4 is 0.5722-0.5877 vs raw lib_sim 0.7407, and best twins-safe veto yields +0.0004 [+0.0000,+0.0010] np_0_4 noref (enveda_0_4 +0.0008, gnps_pubchem_only twins -0.0020).",
+  "metrics": {
+    "clean_oof_pairs": 3459,
+    "clean_oof_unique_ik14": 2428,
+    "zeroshot_non_e180_pairs": 5519,
+    "clean_oof_all_f1_1pct_delta": 0.06305,
+    "clean_oof_e180_f1_1pct_delta": 0.0748,
+    "clean_oof_non_e180_f1_1pct_delta": -0.02153,
+    "clean_oof_cho_f1_1pct_delta": -0.02446,
+    "zeroshot_non_e180_f1_1pct_delta": -0.0317,
+    "zeroshot_cho_f1_1pct_delta": -0.02189,
+    "ub_non_e180_oof_cho_f1_1pct_delta": -0.00377,
+    "enveda_cross_inst_ll_mean_roc_auc": 0.5722,
+    "enveda_cross_inst_raw_lib_roc_auc": 0.7407,
+    "track1a_best_safe_np_0_4_noref_diff": 0.000421,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/pregate_pg05_crossinst_bridge/README.md",
+  "commit": "41dce46f",
+  "merged": false,
+  "notes": "0-CU local CPU pre-gate; both GLACIER v3 133k CHO peak-survival translation and Track 1A cross-instrument LL gate are NO_GO."
+}

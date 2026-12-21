@@ -1,0 +1,778 @@
+diff --git a/ranker/data.py b/ranker/data.py
+index 6b0e514..e595fe5 100644
+--- a/ranker/data.py
++++ b/ranker/data.py
+@@ -297,14 +297,7 @@ class MoleculeSampler:
+             return self._mass_batches(mols)
+         perm = self.rng.permutation(mols)
+         half = len(perm) // 2
+-        by_mass, at_random = self._mass_batches(perm[:half]), self._cut(perm[half:])
+-        out = []
+-        for i in range(max(len(by_mass), len(at_random))):
+-            if i < len(by_mass):
+-                out.append(by_mass[i])
+-            if i < len(at_random):
+-                out.append(at_random[i])
+-        return out
++        return alternate(self._mass_batches(perm[:half]), self._cut(perm[half:]))
+ 
+     def epoch(self):
+         """Yields (molecule indices, spectrum rows) per batch; batches may be smaller than batch_size, never empty."""
+@@ -313,6 +306,153 @@ class MoleculeSampler:
+             yield mols, rows
+ 
+ 
++class SubsetSampler(MoleculeSampler):
++    """A MoleculeSampler whose epoch is a fresh random subset of `n_epoch` of its molecules (all of them when it has no
++    more): the simulated molecules' sampler (train.py, `simulated`). Its batches are cut by `batch_mode` as the
++    library's are, and hold simulated molecules only."""
++
++    def __init__(self, rows_by_molecule: list[np.ndarray], batch_size: int, rng: np.random.Generator, masses: np.ndarray, n_epoch: int, batch_mode: str = "random"):
++        super().__init__(rows_by_molecule, batch_size, rng, masses, None, 1.0, batch_mode)
++        self.n_epoch = max(0, min(int(n_epoch), self.n))
++
++    def epoch_molecules(self) -> np.ndarray:
++        return self.rng.choice(self.n, self.n_epoch, replace=False) if self.n_epoch < self.n else np.arange(self.n)
++
++
++class FormulaGroupSampler(SubsetSampler):
++    """The simulated molecules' sampler for isomer batches (pipeline/docs/isomer-synthetic-data.md on main, run B).
++
++    An epoch holds `n_epoch` molecules, as SubsetSampler's, cut as `mixed` is: half in batches cut at random, half in
++    batches of near-isobars. The near-isobar half is drawn as whole formula groups in place of a cut by mass: a group is
++    at most `group_size` molecules of one formula, half of them PubChem-only where the formula has enough of both kinds
++    (`pubchem_only`), the rest at random. Formulas are drawn without replacement with weight min(size, group_size), so
++    a molecule of a formula no larger than a group is drawn about as often as at random and one of a crowded formula
++    less often. The drawn groups are ordered by mass and cut into batches, so a batch holds about
++    batch_size / group_size groups of near-isobars and each spectrum is set against its isomers' structures (a batch
++    boundary splits at most one group). The random half is drawn from the molecules the groups left. A molecule without
++    a formula (key 0) is a group of its own."""
++
++    def __init__(self, rows_by_molecule: list[np.ndarray], batch_size: int, rng: np.random.Generator, masses: np.ndarray, n_epoch: int,
++                 formulas: np.ndarray, pubchem_only: np.ndarray, group_size: int = 16):
++        super().__init__(rows_by_molecule, batch_size, rng, masses, n_epoch, "mixed")
++        formulas, self.pubchem_only = np.asarray(formulas, np.uint64), np.asarray(pubchem_only, bool)
++        if len(formulas) != self.n or len(self.pubchem_only) != self.n:
++            raise ValueError("one formula and one PubChem-only flag per molecule")
++        if group_size < 2:
++            raise ValueError(f"group_size {group_size}: a group needs room for two isomers")
++        self.group_size = int(group_size)
++        code = np.unique(formulas, return_inverse=True)[1].astype(np.int64)
++        alone = np.flatnonzero(formulas == 0)
++        code[alone] = code.max(initial=-1) + 1 + np.arange(len(alone))
++        order = np.argsort(code, kind="stable")
++        self.groups = np.split(order, np.flatnonzero(np.diff(code[order])) + 1) if self.n else []
++        self.sizes = np.array([len(g) for g in self.groups], np.int64)
++        self.weights = np.minimum(self.sizes, self.group_size).astype(np.float64)
++        self.group_mass = np.array([self.masses[g[0]] for g in self.groups], np.float64)
++
++    def n_grouped(self) -> int:
++        """The molecules an epoch draws as groups: half of it, or all the groups hold when they hold fewer."""
++        return min(self.n_epoch // 2, int(self.weights.sum()))
++
++    def batches_per_epoch(self) -> int:
++        b, g = self.batch_size, self.n_grouped()
++        return -(-g // b) + -(-(self.n_epoch - g) // b)
++
++    def counts(self) -> dict:
++        """The groups' sizes, for the run's record."""
++        return {"group_size": self.group_size, "formulas": int(len(self.groups)), "formulas_of_two_or_more": int((self.sizes >= 2).sum()),
++                "molecules_in_formulas_of_two_or_more": int(self.sizes[self.sizes >= 2].sum()), "molecules_pubchem_only": int(self.pubchem_only.sum())}
++
++    def _group(self, members: np.ndarray) -> np.ndarray:
++        if len(members) <= self.group_size:
++            return members
++        pub = self.pubchem_only[members]
++        p, a = members[pub], members[~pub]
++        n_p = min(len(p), self.group_size - min(len(a), self.group_size // 2))
++        n_a = min(len(a), self.group_size - n_p)
++        return np.concatenate([self.rng.choice(a, n_a, replace=False), self.rng.choice(p, n_p, replace=False)])
++
++    def grouped(self, n: int) -> list[np.ndarray]:
++        """`n` molecules as whole formula groups (the last one drawn trimmed to fit), in mass order."""
++        out, total = [], 0
++        for g in np.argsort(self.rng.exponential(size=len(self.groups)) / self.weights):
++            if total >= n:
++                break
++            c = self._group(self.groups[g])
++            if total + len(c) > n:
++                c = self.rng.permutation(c)[:n - total]
++            out.append((self.group_mass[g], int(g), c))
++            total += len(c)
++        out.sort(key=lambda x: (x[0], x[1]))
++        return [c for _, _, c in out]
++
++    def batches(self) -> list[np.ndarray]:
++        half = self.n_grouped()
++        groups = self.grouped(half)
++        order = np.concatenate(groups) if groups else np.zeros(0, np.int64)
++        by_group = self._cut(order)
++        self.rng.shuffle(by_group)
++        left = np.setdiff1d(np.arange(self.n), order)
++        return alternate(by_group, self._cut(self.rng.choice(left, self.n_epoch - half, replace=False)))
++
++
++def alternate(first: list, second: list) -> list:
++    """The items of two lists alternating, first[0], second[0], first[1], ..., the longer one's rest at the end."""
++    out = []
++    for i in range(max(len(first), len(second))):
++        if i < len(first):
++            out.append(first[i])
++        if i < len(second):
++            out.append(second[i])
++    return out
++
++
++def near_duplicate_mask(mols: np.ndarray, partners: dict) -> np.ndarray | None:
++    """The (B, B) mask of a batch's pairs of molecules whose simulated spectra are nearly the same (`partners`: molecule
++    index -> the indices of its near-duplicates), neither to be counted as the other's negative; None when it has none."""
++    if not partners:
++        return None
++    pos = {int(m): i for i, m in enumerate(mols)}
++    pairs = [(i, pos[q]) for i, m in enumerate(mols) for q in partners.get(int(m), ()) if q in pos and q != m]
++    if not pairs:
++        return None
++    mask = np.zeros((len(mols), len(mols)), bool)
++    i, j = np.array(pairs, np.int64).T
++    mask[i, j] = mask[j, i] = True
++    return mask
++
++
++def interleave(n_first: int, n_second: int) -> list[int]:
++    """The order of n_first batches of one kind (0) and n_second of another (1), the second kind spread evenly among
++    the first: position i holds the second kind when floor((i + 1) * n_second / n) exceeds floor(i * n_second / n)."""
++    n = n_first + n_second
++    return [int((i + 1) * n_second // n > i * n_second // n) for i in range(n)] if n else []
++
++
++def simulated_molecule_table(path) -> Path:
++    """The molecule table beside a simulated spectra table: <name>_molecules.parquet (molecule_key, smiles)."""
++    path = Path(path)
++    return path.with_name(path.stem + "_molecules.parquet")
++
++
++def load_simulated(path, keep_keys: set, molecule_index: dict[str, int], batch_rows: int = 200_000, log=print) -> SpectrumStore:
++    """The simulated spectra of the molecules in `keep_keys` as a SpectrumStore: a table with LIBRARY_COLUMNS, read as
++    the cleaned table is (pipeline/results/simulated_finetune/scripts/training_table.py made it: cleaned as every
++    spectrum is, then cut to the N_PEAKS most intense)."""
++    t0 = time.time()
++    parts = []
++    f = pq.ParquetFile(path)
++    for b in f.iter_batches(batch_size=batch_rows, columns=LIBRARY_COLUMNS):
++        t = pa.Table.from_batches([b])
++        m = np.fromiter((k in keep_keys for k in t.column("molecule_key").to_pylist()), bool, t.num_rows)
++        if not m.any():
++            continue
++        parts.append(SpectrumStore.from_arrow(t if m.all() else t.filter(pa.array(m)), molecule_index))
++    store = SpectrumStore.concat(parts)
++    log(f"simulated spectra loaded: {store.n:,} rows, {len(store.mz):,} peaks ({time.time() - t0:.1f} s)")
++    return store
++
++
+ def query_batch(mzs: list, its: list, precursors: list, adducts: list, instruments: list, energies: list) -> Batch:
+     """Model inputs for already-cleaned query spectra (the benchmark's query files, or the test file after cleaning)."""
+     spec = np.stack([preprocess_spectrum(m, i, p) for m, i, p in zip(mzs, its, precursors)])
+diff --git a/ranker/loss.py b/ranker/loss.py
+index 3838b74..b340c3b 100644
+--- a/ranker/loss.py
++++ b/ranker/loss.py
+@@ -4,7 +4,9 @@ For B spectrum vectors S and their B structure vectors T (both L2-normalised), t
+ similarities divided by the temperature; the loss is the cross-entropy of the diagonal in both directions
+ (spectrum -> structure and structure -> spectrum), averaged. With hard negatives, the M negative structures N are
+ appended as extra columns of the spectrum-to-structure logits, shared across the batch: logits [S T^T | S N^T] of
+-shape (B, B + M); the positive index stays the diagonal and the structure-to-spectrum direction is unchanged.
++shape (B, B + M); the positive index stays the diagonal and the structure-to-spectrum direction is unchanged. With
++`ignore`, a (B, B) boolean mask of in-batch pairs (False on the diagonal), those pairs are not counted as negatives in
++either direction: their logits are set to minus infinity (the near-duplicate simulated isomers of an isomer batch).
+ """
+ from __future__ import annotations
+ 
+@@ -15,16 +17,21 @@ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+ 
+-def info_nce(spec: torch.Tensor, struct: torch.Tensor, temperature: float | torch.Tensor, negatives: torch.Tensor | None = None) -> torch.Tensor:
+-    """The loss for a batch; `negatives` is (M, d) or None."""
++def info_nce(spec: torch.Tensor, struct: torch.Tensor, temperature: float | torch.Tensor, negatives: torch.Tensor | None = None,
++             ignore: torch.Tensor | None = None) -> torch.Tensor:
++    """The loss for a batch; `negatives` is (M, d) or None; `ignore` is a (B, B) boolean mask or None."""
+     b = spec.shape[0]
+     target = torch.arange(b, device=spec.device)
+-    logits = spec @ struct.T
++    logits = (spec @ struct.T) / temperature
++    if ignore is not None:  # after the division: -inf divided by a learned temperature has a NaN gradient (0 x inf)
++        if bool(torch.diagonal(ignore).any()):
++            raise ValueError("a positive pair cannot be ignored")
++        logits = logits.masked_fill(ignore, float("-inf"))
+     if negatives is not None and negatives.shape[0] > 0:
+-        s2t = torch.cat([logits, spec @ negatives.T], dim=1) / temperature
++        s2t = torch.cat([logits, (spec @ negatives.T) / temperature], dim=1)
+     else:
+-        s2t = logits / temperature
+-    t2s = logits.T / temperature
++        s2t = logits
++    t2s = logits.T
+     return 0.5 * (F.cross_entropy(s2t, target) + F.cross_entropy(t2s, target))
+ 
+ 
+diff --git a/ranker/modal_app.py b/ranker/modal_app.py
+index 43ad8a7..201a9f3 100644
+--- a/ranker/modal_app.py
++++ b/ranker/modal_app.py
+@@ -20,7 +20,13 @@ from pathlib import Path
+ import modal
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-APP_NAME = "mass-spec-ranker"
++# The simulated-spectra experiment (12 November 2026) launches under its own app name with a smaller reservation and a
++# hard time limit, so that its cost is bounded whatever happens: RANKER_APP, RANKER_TIMEOUT_S, RANKER_CPU, RANKER_MEMORY_MB
++# in the launching shell's environment. Unset, everything is as it was.
++APP_NAME = os.environ.get("RANKER_APP", "mass-spec-ranker")
++TRAIN_TIMEOUT_S = int(os.environ.get("RANKER_TIMEOUT_S", 24 * 3600))
++TRAIN_CPU = float(os.environ.get("RANKER_CPU", 16))
++TRAIN_MEMORY_MB = int(os.environ.get("RANKER_MEMORY_MB", 96 * 1024))
+ GPU = os.environ.get("RANKER_GPU", "A100")  # the training GPU; the experiments run on the default A100 (docs/handoff/ranker_runs_handoff.md)
+ VOLUME_NAME = "mass-spec-ranker-data"
+ VOL = "/vol"
+@@ -46,13 +52,27 @@ def _paths(preset: str) -> dict:
+             "pool_cache_dir": VOL, "exclude_keys": f"{CODE}/benchmark/frozen/exclude_keys.txt", "device": "cuda", "processes": 16}
+ 
+ 
+-@app.function(gpu=GPU, volumes={VOL: volume}, timeout=24 * 3600, memory=96 * 1024, cpu=16)
++@app.function(gpu=GPU, volumes={VOL: volume}, timeout=TRAIN_TIMEOUT_S, memory=TRAIN_MEMORY_MB, cpu=TRAIN_CPU)
+ def train_preset(preset: str, smoke: bool = False, overrides: dict | None = None) -> dict:
+     import sys
+     sys.path.insert(0, CODE)
+     from ranker.train import make_config, train
+     cfg = make_config(preset, smoke, **_paths(preset), **(overrides or {}))
+-    record = train(cfg)
++    import time
++    last = [time.time()]
++
++    def commit_now_and_then() -> None:
++        """The epoch's checkpoints and record reach the volume at most every ten minutes (a commit takes seconds), and a
++        commit that fails is reported, never raised: the run goes on and the final commit below still writes everything."""
++        if time.time() - last[0] < 600:
++            return
++        last[0] = time.time()
++        try:
++            volume.commit()
++        except Exception as e:  # noqa: BLE001
++            print(f"WARNING: the volume commit failed ({type(e).__name__}: {e}); the run continues", flush=True)
++
++    record = train(cfg, on_epoch=commit_now_and_then)
+     volume.commit()
+     return {"run": record["run"], "best": record["best"], "elapsed_s": record["elapsed_s"]}
+ 
+diff --git a/ranker/train.py b/ranker/train.py
+index 76bae7c..6617fbc 100644
+--- a/ranker/train.py
++++ b/ranker/train.py
+@@ -46,7 +46,8 @@ import pyarrow.compute as pc  # noqa: E402
+ import torch  # noqa: E402
+ 
+ from ranker import CHECKPOINTS, DREAMS_CHECKPOINT, EXCLUDE_KEYS, FINGERPRINTS, LIBRARY, POOL, RESULTS  # noqa: E402
+-from ranker.data import MoleculeSampler, SpectrumStore, exclude_keys, library_key_sets, load_spectra, molecule_polarities, molecule_split, read_molecule_table  # noqa: E402
++from ranker.data import (FormulaGroupSampler, MoleculeSampler, SpectrumStore, SubsetSampler, exclude_keys, interleave, library_key_sets, load_simulated,  # noqa: E402
++                         load_spectra, molecule_polarities, molecule_split, near_duplicate_mask, read_molecule_table, simulated_molecule_table)
+ from ranker.loss import info_nce  # noqa: E402
+ from ranker.model import PairModel, amp_enabled, apply_regime, build_model, cosine_decay, curriculum_restart, linear_warmup  # noqa: E402
+ from ranker.negatives import Curriculum, PoolArrays, TierBFingerprints, TierBSampler, Windows, draw_negatives, load_pool, negative_exclusions  # noqa: E402
+@@ -109,6 +110,20 @@ class Config:
+     results_dir: str = str(RESULTS)
+     pool_cache_dir: str = ""  # default: the fingerprints' parent (build/ranker)
+     backbone_args_override: dict | None = None  # the from-scratch backbone's architecture (tests use a tiny one)
++    # simulated spectra (12 November 2026; pipeline/results/simulated_finetune/ on main): structures without a measured
++    # spectrum as extra training molecules, each with simulated spectra, in batches of their own. "" for none: the run
++    # is then what it was before these fields existed
++    simulated: str = ""  # a table of simulated spectra (ranker.data.LIBRARY_COLUMNS), with <name>_molecules.parquet beside it
++    simulated_cap: float = 0.5  # the simulated molecules' share of an epoch's molecules: cap / (1 - cap) times the library's
++    simulated_exclude: str = ""  # a file of molecule keys left out of the simulated molecules (one per line)
++    n_simulated_molecules: int | None = None  # the first N admitted simulated molecules only (smoke runs and tests)
++    # isomer batches (pipeline/docs/isomer-synthetic-data.md on main, run B): 0 cuts the simulated batches as the
++    # library's are (batch_mode); N > 0 draws the near-isobar half of each epoch's simulated molecules as formula groups
++    # of at most N (data.FormulaGroupSampler; the molecule table needs formula_key and source)
++    simulated_groups: int = 0
++    # a table (key_a, key_b) of simulated molecules whose simulated spectra are nearly the same: within a batch neither
++    # is counted as the other's negative (loss.info_nce, `ignore`). "" for none
++    simulated_near_duplicates: str = ""
+ 
+     def name(self) -> str:
+         return self.run_name or (f"{self.preset}_smoke" if self.smoke else self.preset)
+@@ -218,6 +233,74 @@ def match_polarity_molecules(train_keys: list[str], polarity: dict[str, tuple[bo
+     return out, {**counts(None), "enveda180": counts(synthetic), "seed": seed}
+ 
+ 
++SIMULATED_SEED_OFFSET = 7919  # the simulated batches' own generator (sampling, condition dropout, negatives): seed + this
++
++
++def simulated_molecules(cfg: Config, library_keys: set, ex: set, log) -> tuple[list[str], FingerprintSet, dict]:
++    """The simulated structures admitted as training molecules, in their table's order, with their fingerprints and the
++    counts: not a library molecule (it has measured spectra), not a benchmark key or one of its pool aliases
++    (ranker.negatives.negative_exclusions: what the negatives leave out, the positives leave out too), not in
++    cfg.simulated_exclude, and fingerprinted. cfg.n_simulated_molecules keeps the first N of them."""
++    import pyarrow.parquet as pq
++    t = pq.read_table(simulated_molecule_table(cfg.simulated), columns=["molecule_key", "smiles"])
++    keys, smiles = t.column("molecule_key").to_pylist(), t.column("smiles").to_pylist()
++    if len(set(keys)) != len(keys):
++        raise ValueError(f"{simulated_molecule_table(cfg.simulated)}: a molecule key occurs twice")
++    banned = negative_exclusions(cfg.exclude_keys) | ex
++    listed = {line.strip() for line in open(cfg.simulated_exclude) if line.strip()} if cfg.simulated_exclude else set()
++    counts = {"table_molecules": len(keys), "library_molecules": sum(k in library_keys for k in keys), "benchmark_keys_or_aliases": sum(k in banned for k in keys),
++              "listed_exclusions": sum(k in listed for k in keys)}
++    keep = [(k, s) for k, s in zip(keys, smiles) if k not in library_keys and k not in banned and k not in listed]
++    if cfg.n_simulated_molecules is not None:
++        keep = keep[:cfg.n_simulated_molecules]
++    fps = ensure_fingerprints(Path(cfg.fingerprints_dir) / "simulated.parquet", [k for k, _ in keep], [s for _, s in keep], cfg.processes, log)
++    kept = [k for k, _ in keep if k in fps]
++    counts.update({"without_fingerprint": len(keep) - len(kept), "molecules": len(kept)})
++    log(f"simulated molecules: {counts['table_molecules']:,} in the table; {counts['library_molecules']:,} library molecules, {counts['benchmark_keys_or_aliases']:,} "
++        f"benchmark keys or aliases and {counts['listed_exclusions']:,} listed left out; {counts['without_fingerprint']} without a fingerprint; {len(kept):,} admitted")
++    return kept, fps, counts
++
++
++def simulated_groups(path, keys: list[str]) -> tuple[np.ndarray, np.ndarray]:
++    """The formula key (0 for none) and the PubChem-only flag of each of `keys`, from the simulated molecule table's
++    formula_key and source columns (pipeline/results/simulated_finetune/scripts/isomer_table.py on main)."""
++    import pyarrow.parquet as pq
++    t = pq.read_table(simulated_molecule_table(path), columns=["molecule_key", "formula_key", "source"]).to_pydict()
++    of = {k: (f or 0, s == "pubchem_only") for k, f, s in zip(t["molecule_key"], t["formula_key"], t["source"])}
++    got = [of[k] for k in keys]
++    return np.array([f for f, _ in got], np.uint64), np.array([p for _, p in got], bool)
++
++
++def near_duplicate_partners(path, index: dict[str, int], lo: int, hi: int) -> tuple[dict[int, np.ndarray], int]:
++    """Molecule index -> the indices of its near-duplicates, from a table of key pairs (key_a, key_b), both among the
++    training molecules [lo, hi); and the number of such pairs."""
++    import pyarrow.parquet as pq
++    t = pq.read_table(path, columns=["key_a", "key_b"]).to_pydict()
++    pairs = [(index[a], index[b]) for a, b in zip(t["key_a"], t["key_b"]) if a != b and lo <= index.get(a, -1) < hi and lo <= index.get(b, -1) < hi]
++    unique = {(min(a, b), max(a, b)) for a, b in pairs}
++    out: dict[int, list] = {}
++    for a, b in unique:
++        out.setdefault(a, []).append(b)
++        out.setdefault(b, []).append(a)
++    return {k: np.array(sorted(v), np.int64) for k, v in out.items()}, len(unique)
++
++
++def epoch_batches(sampler: MoleculeSampler, sim_sampler: SubsetSampler | None, offset: int):
++    """(molecule indices, spectrum rows, simulated?) per batch of an epoch: the library's batches as `sampler` cuts
++    them, with the simulated molecules' batches (their indices moved by `offset`, the first simulated molecule's) spread
++    evenly among them. A batch holds one kind only: in a mixed batch a measured spectrum's negatives would include the
++    simulated structures, none of which is ever its positive, so membership of the simulated list would be a label."""
++    if sim_sampler is None:
++        for mols, rows in sampler.epoch():
++            yield mols, rows, False
++        return
++    real, sim = sampler.epoch(), sim_sampler.epoch()
++    for kind in interleave(sampler.batches_per_epoch(), sim_sampler.batches_per_epoch()):
++        got = next(sim if kind else real, None)
++        if got is not None:
++            yield (got[0] + offset if kind else got[0]), got[1], bool(kind)
++
++
+ class Data:
+     """Everything the loop reads: spectra, molecules, fingerprints, pool windows."""
+ 
+@@ -243,26 +326,53 @@ class Data:
+                 f"{c['no_polarity_molecules']:,} with neither; {c['train_molecules_after']:,} of {c['train_molecules_before']:,} remain; enveda-180 only: "
+                 f"{e['negative_molecules']:,} negative ({e['both_molecules']:,} both), {e['positive_only_molecules']:,} positive only, {e['positive_only_kept']:,} kept, "
+                 f"{e['positive_only_dropped']:,} dropped, {e['train_molecules_after']:,} of {e['train_molecules_before']:,} remain")
++        # the training molecules are the library's, then the simulated ones (none without cfg.simulated); validation is
++        # library molecules only. [0, n_library_train) library, [n_library_train, n_train) simulated, then validation
++        self.n_library_train = len(train_keys)
++        sim_keys, sim_counts = [], None
++        if cfg.simulated:
++            sim_keys, sim_fps, sim_counts = simulated_molecules(cfg, set(row_keys), ex, log)
++            fps = fps.merge(sim_fps)
++            train_keys = train_keys + sim_keys
+         self.molecules = train_keys + val_keys
+         self.n_train, self.n_val = len(train_keys), len(val_keys)
+         self.index = {k: i for i, k in enumerate(self.molecules)}
++        if len(self.index) != len(self.molecules):
++            raise RuntimeError("a molecule key occurs twice among the training and validation molecules")
+         self.library_fps = fps
+         self.masses = fps.mass[[fps.index[k] for k in self.molecules]]
+         self.synthetic = np.fromiter((k in e180 for k in self.molecules), bool, len(self.molecules))  # enveda-180 only
+-        log(f"molecules: {self.n_train:,} training, {self.n_val:,} validation, {len(ex):,} benchmark keys excluded, {len(dropped)} dropped (no fingerprint)")
++        self.simulated = np.zeros(len(self.molecules), bool)
++        self.simulated[self.n_library_train:self.n_train] = True
++        log(f"molecules: {self.n_library_train:,} training, {self.n_val:,} validation, {len(ex):,} benchmark keys excluded, {len(dropped)} dropped (no fingerprint)"
++            + (f"; {len(sim_keys):,} simulated training molecules" if cfg.simulated else ""))
+         self.store = load_spectra(cfg.library, set(self.molecules), self.index, row_keys, log=log)
++        n_library_spectra = self.store.n
++        if sim_keys:
++            self.store = SpectrumStore.concat([self.store, load_simulated(cfg.simulated, set(sim_keys), self.index, log=log)])
+         self.rows = self.store.rows_by_molecule(len(self.molecules))
+         empty = [i for i, r in enumerate(self.rows) if len(r) == 0]
+         if empty:
+             raise RuntimeError(f"{len(empty)} molecules have no spectra after loading")
++        lib_rows = self.store.molecule[:n_library_spectra]  # the library's rows come first in the store
+         syn_train, syn_val = int(self.synthetic[:self.n_train].sum()), int(self.synthetic[self.n_train:].sum())
+-        syn_spectra = int(self.synthetic[self.store.molecule[self.store.molecule < self.n_train]].sum())
+-        n_train_spectra = int((self.store.molecule < self.n_train).sum())
++        syn_spectra = int(self.synthetic[lib_rows[lib_rows < self.n_train]].sum())
++        n_train_spectra = int((lib_rows < self.n_train).sum())
+         self.source_counts = {"enveda180_train_molecules": syn_train, "enveda180_train_spectra": syn_spectra, "train_spectra": n_train_spectra,
+                               "enveda180_val_molecules": syn_val}
+         if polarity_counts is not None:  # only when the flag is on, so the default path's record is unchanged
+             self.source_counts["polarity_match"] = polarity_counts
+-        log(f"enveda-180 only: {syn_train:,} of {self.n_train:,} training molecules ({syn_train / max(self.n_train, 1):.1%}), "
++        if sim_counts is not None:  # only with simulated spectra, so the default path's record is unchanged
++            self.source_counts["simulated"] = {**sim_counts, "library_train_molecules": self.n_library_train, "spectra": self.store.n - n_library_spectra}
++        # isomer batches: the simulated molecules' formulas and kinds, and their near-duplicates (both only when asked for)
++        self.sim_formulas, self.sim_pubchem_only, self.near_duplicates = None, None, {}
++        if sim_keys and cfg.simulated_groups:
++            self.sim_formulas, self.sim_pubchem_only = simulated_groups(cfg.simulated, sim_keys)
++        if sim_keys and cfg.simulated_near_duplicates:
++            self.near_duplicates, n_pairs = near_duplicate_partners(cfg.simulated_near_duplicates, self.index, self.n_library_train, self.n_train)
++            self.source_counts["simulated"]["near_duplicate_pairs"] = n_pairs
++            log(f"near-duplicate simulated pairs: {n_pairs:,}, among {len(self.near_duplicates):,} simulated molecules")
++        log(f"enveda-180 only: {syn_train:,} of {self.n_library_train:,} training molecules ({syn_train / max(self.n_library_train, 1):.1%}), "
+             f"{syn_spectra:,} of {n_train_spectra:,} training spectra ({syn_spectra / max(n_train_spectra, 1):.1%}); {syn_val:,} of {self.n_val:,} validation molecules")
+         # the pool and the windows (negatives for training molecules, candidates for validation molecules)
+         pool_table = load_pool(cfg.pool, cfg.pool_tiers, cfg.pool_cache_dir or Path(cfg.fingerprints_dir).parent, log)
+@@ -402,7 +512,9 @@ def set_train_mode(model: PairModel, regime: str) -> None:
+         model.spectrum_encoder.backbone.eval()
+ 
+ 
+-def train(cfg: Config, log=None) -> dict:
++def train(cfg: Config, log=None, on_epoch=None) -> dict:
++    """`on_epoch`, when given, is called after each epoch's checkpoints and record are written (the Modal app commits
++    the volume there, so a run that is cut short keeps them)."""
+     run = cfg.name()
+     n_tier_b = cfg.tier_b_negatives()  # validates the tier-B fields before anything is loaded
+     ckpt_dir = Path(cfg.checkpoints_dir) / run
+@@ -431,12 +543,30 @@ def train(cfg: Config, log=None) -> dict:
+     groups = parameter_groups(model, cfg)
+     log("learning-rate groups: " + ", ".join(f"{g['name']} {g['lr']:g} ({sum(p.numel() for p in g['params']):,} parameters)" for g in groups))
+     opt = torch.optim.AdamW(groups, weight_decay=cfg.weight_decay)
+-    sampler = MoleculeSampler(data.rows[:data.n_train], cfg.batch_size, rng, data.masses[:data.n_train], data.synthetic[:data.n_train], cfg.synthetic_cap, cfg.batch_mode)
+-    log(f"epoch: {sampler.n_epoch:,} molecules of {data.n_train:,} ({sampler.n_synthetic_kept:,} enveda-180 of {int(data.synthetic[:data.n_train].sum()):,}, "
++    n_lib = data.n_library_train  # the library's training molecules come first; the simulated ones follow (none: n_lib == n_train)
++    sampler = MoleculeSampler(data.rows[:n_lib], cfg.batch_size, rng, data.masses[:n_lib], data.synthetic[:n_lib], cfg.synthetic_cap, cfg.batch_mode)
++    log(f"epoch: {sampler.n_epoch:,} molecules of {n_lib:,} ({sampler.n_synthetic_kept:,} enveda-180 of {int(data.synthetic[:n_lib].sum()):,}, "
+         f"cap {cfg.synthetic_cap:.0%}); batches {cfg.batch_mode}")
+-    steps_per_epoch = min(sampler.batches_per_epoch(), cfg.max_steps_per_epoch or 10**9)
++    sim_sampler, rng_sim = None, None
++    if data.n_train > n_lib:
++        if not 0.0 < cfg.simulated_cap < 1.0:
++            raise ValueError(f"simulated_cap must lie strictly between 0 and 1, not {cfg.simulated_cap}")
++        rng_sim = np.random.default_rng(cfg.seed + SIMULATED_SEED_OFFSET)
++        n_sim_epoch = int(np.floor(cfg.simulated_cap / (1.0 - cfg.simulated_cap) * sampler.n_epoch))
++        if cfg.simulated_groups:
++            sim_sampler = FormulaGroupSampler(data.rows[n_lib:data.n_train], cfg.batch_size, rng_sim, data.masses[n_lib:data.n_train], n_sim_epoch,
++                                              data.sim_formulas, data.sim_pubchem_only, cfg.simulated_groups)
++            log(f"isomer batches: {sim_sampler.counts()}")
++        else:
++            sim_sampler = SubsetSampler(data.rows[n_lib:data.n_train], cfg.batch_size, rng_sim, data.masses[n_lib:data.n_train], n_sim_epoch, cfg.batch_mode)
++        log(f"epoch, simulated: {sim_sampler.n_epoch:,} molecules of {data.n_train - n_lib:,} in {sim_sampler.batches_per_epoch()} batches of their own "
++            f"(cap {cfg.simulated_cap:.0%} of the epoch's molecules), spread among the library's {sampler.batches_per_epoch()}")
++    steps_per_epoch = min(sampler.batches_per_epoch() + (sim_sampler.batches_per_epoch() if sim_sampler else 0), cfg.max_steps_per_epoch or 10**9)
+     total_steps = steps_per_epoch * cfg.epochs
+     curriculum = Curriculum(cfg.k_negatives if cfg.hard_negatives else 0, cfg.curriculum_final_share, total_steps, cfg.negative_library_share)
++    # a simulated positive's hard negatives come from its window's other (non-library) molecules, the kind it is itself:
++    # a library molecule is never a simulated spectrum's positive (a window short of them falls back, as the library's does)
++    curriculum_sim = Curriculum(curriculum.k, cfg.curriculum_final_share, total_steps, 0.0)
+     use_amp = amp_enabled(cfg.mixed_precision, device)
+     curriculum_warmup = min(cfg.curriculum_warmup_steps, max(1, (total_steps - curriculum.start_step) // 2)) if cfg.hard_negatives else 0
+     scratch_warmup = scratch_warmup_steps(cfg, total_steps)
+@@ -452,6 +582,11 @@ def train(cfg: Config, log=None) -> dict:
+               "data": {"train_molecules": data.n_train, "val_molecules": data.n_val, "spectra": data.store.n, "pool_rows": data.pool.n, **data.source_counts,
+                        "epoch_molecules": sampler.n_epoch, "epoch_enveda180_molecules": sampler.n_synthetic_kept},
+               "regime_counts": counts, "schedule": schedule, "epochs": [], "best": None, "stages_s": timer.stages}
++    if sim_sampler is not None:  # only with simulated spectra, so the default path's record is unchanged
++        record["data"].update({"epoch_simulated_molecules": sim_sampler.n_epoch, "epoch_library_batches": sampler.batches_per_epoch(),
++                               "epoch_simulated_batches": sim_sampler.batches_per_epoch()})
++        if isinstance(sim_sampler, FormulaGroupSampler):
++            record["data"]["isomer_batches"] = sim_sampler.counts()
+     best_mrr, best_epoch, bad_epochs, step = -1.0, -1, 0, 0
+     # with the curriculum, best.pt is chosen among the epochs after it has started: until then the best epoch so far is
+     # kept as an interim best.pt and the selection restarts (best, patience) at the first epoch that ran a hard negative
+@@ -468,24 +603,30 @@ def train(cfg: Config, log=None) -> dict:
+             record["regime_counts_after_warmup"] = counts
+         set_train_mode(model, "frozen" if (warmup_epochs and epoch < warmup_epochs) else cfg.regime)
+         t_epoch, losses, n_neg = time.time(), [], 0
++        sim_losses = []  # the simulated batches' losses (also in `losses`)
++        n_ignored = 0  # near-duplicate pairs not counted as negatives
+         tb = {"molecules": 0, "drawn": 0, "windows_without_tier_b": 0, "short": 0, "excluded": 0, "negatives_tier_a": 0, "negatives_tier_b": 0,
+               "curriculum_steps": 0, "curriculum_s": 0.0, "sample_s": 0.0}
+-        for b, (mols, rows) in enumerate(sampler.epoch()):
++        for b, (mols, rows, is_sim) in enumerate(epoch_batches(sampler, sim_sampler, n_lib)):
+             if b >= steps_per_epoch:
+                 break
+             t_step = time.time()
++            step_rng = rng_sim if is_sim else rng  # a simulated batch draws from its own generator
+             lr_mult = curriculum_restart(step, total_steps, curriculum.start_step, cfg.curriculum_lr_restart, curriculum_warmup) if cfg.hard_negatives else cosine_decay(step, total_steps)
+             rates = group_learning_rates(cfg, step, lr_mult, scratch_warmup)
+             for g in opt.param_groups:
+                 g["lr"] = rates[g["name"]]
+-            batch = data.store.batch(rows, cfg.condition_dropout, rng, cfg.energy_dropout).to(device)
++            batch = data.store.batch(rows, cfg.condition_dropout, step_rng, cfg.energy_dropout).to(device)
+             feats = data.structure_features(mols).to(device)
+             negatives = None
+             active = curriculum.active(step)
+             if active:
+                 t_draw = time.time()
+-                neg_rows, b_rows, c = draw_negatives(curriculum, data.windows, mols, rng, data.pool.keys, {data.molecules[m] for m in mols},
+-                                                     data.tier_b, data.masses[mols], n_tier_b, cfg.ppm)
++                excluded = {data.molecules[m] for m in mols}
++                if is_sim and data.near_duplicates:  # a near-duplicate is not a negative, in the batch or drawn from a window
++                    excluded |= {data.molecules[q] for m in mols for q in data.near_duplicates.get(int(m), ())}
++                neg_rows, b_rows, c = draw_negatives(curriculum_sim if is_sim else curriculum, data.windows, mols, step_rng, data.pool.keys, excluded,
++                                                     data.tier_b if not is_sim else None, data.masses[mols], n_tier_b if not is_sim else 0, cfg.ppm)
+                 t_draw = time.time() - t_draw  # both tiers' draws
+                 parts = [data.pool_features(neg_rows)] if len(neg_rows) else []
+                 if c is not None:  # tier-B negatives: their fingerprints on the fly, appended after the tier-A ones
+@@ -505,13 +646,19 @@ def train(cfg: Config, log=None) -> dict:
+                 neg = model.encode_structures(negatives) if negatives is not None else None
+             # the logits outside autocast: the encoders return float32 unit vectors, and a bf16 matmul would quantise
+             # cosines near 0.9 by about 0.002 (0.05 in logits at T = 0.05), the size of the gaps between isomers
+-            loss = info_nce(spec, struct, model.temperature(), neg)
++            ignore = near_duplicate_mask(mols, data.near_duplicates) if is_sim else None
++            if ignore is not None:
++                n_ignored += int(ignore.sum()) // 2
++                ignore = torch.from_numpy(ignore).to(device)
++            loss = info_nce(spec, struct, model.temperature(), neg, ignore)
+             opt.zero_grad(set_to_none=True)
+             loss.backward()
+             if cfg.grad_clip:
+                 torch.nn.utils.clip_grad_norm_([p for g in opt.param_groups for p in g["params"] if p.grad is not None], cfg.grad_clip)
+             opt.step()
+             losses.append(loss.item())
++            if is_sim:
++                sim_losses.append(losses[-1])
+             step += 1
+             if active:
+                 tb["curriculum_steps"] += 1
+@@ -526,6 +673,14 @@ def train(cfg: Config, log=None) -> dict:
+         entry = {"epoch": epoch + 1, "steps": step, "loss": float(np.mean(losses)) if losses else None, "val": val, "negatives_used": n_neg,
+                  "temperature": model.temperature.value, "lr_mult": lr_mult, "lr": {g["name"]: g["lr"] for g in opt.param_groups},  # the rates at the epoch's last step
+                  "train_s": round(train_s, 1), "val_s": round(val_s, 1)}
++        if sim_sampler is not None:  # only with simulated spectra, so the default path's record is unchanged
++            n_lib_steps = len(losses) - len(sim_losses)
++            entry.update({"loss_library": float((np.sum(losses) - np.sum(sim_losses)) / n_lib_steps) if n_lib_steps else None,
++                          "loss_simulated": float(np.mean(sim_losses)) if sim_losses else None, "simulated_steps": len(sim_losses)})
++            if data.near_duplicates:
++                entry["near_duplicate_pairs_ignored"] = n_ignored
++            shown = {k: "none" if entry[k] is None else f"{entry[k]:.4f}" for k in ("loss_library", "loss_simulated")}  # an epoch cut short can lack a kind
++            log(f"epoch {epoch + 1}: loss on the library's batches {shown['loss_library']}, on the simulated batches {shown['loss_simulated']} ({len(sim_losses)} of {len(losses)} steps)")
+         if tier_b_fps is not None and tb["curriculum_steps"]:  # only with tier-B negatives, so the default path's record is unchanged
+             entry["tier_b"] = {**tb, "curriculum_s": round(tb["curriculum_s"], 1), "sample_s": round(tb["sample_s"], 2), "k": cfg.k_negatives,
+                                "share_of_k": tb["drawn"] / (cfg.k_negatives * tb["molecules"]) if tb["molecules"] else 0.0,
+@@ -564,6 +719,8 @@ def train(cfg: Config, log=None) -> dict:
+         if tier_b_fps is not None:
+             record["negatives"].update(tier_b_totals(record["epochs"]))
+         (Path(cfg.results_dir) / f"{run}.json").write_text(json.dumps(record, indent=1, default=str) + "\n")
++        if on_epoch is not None:
++            on_epoch()
+     if tier_b_fps is not None:
+         tier_b_fps.close()
+         record["negatives"].update(tier_b_totals(record["epochs"]))
+diff --git a/tests/test_ranker.py b/tests/test_ranker.py
+index 2cdb0c9..03f7ddb 100644
+--- a/tests/test_ranker.py
++++ b/tests/test_ranker.py
+@@ -1334,3 +1334,202 @@ def test_polarity_control_pairs_runs_on_the_same_drawn_spectra(tmp_path):
+     (tmp_path / "ranker_X_polarity@poolA_t1_class2.json").write_text(json.dumps({"rows": {}}))
+     with pytest.raises(ValueError):
+         load("X", 1, results=tmp_path)  # scored without the draws
++
++
++# --- simulated spectra as extra training molecules (12 November 2026) -------------------------------------------
++
++def simulated_table(path, keys, smiles, seed=1):
++    """A simulated spectra table (ranker.data.LIBRARY_COLUMNS: three spectra per molecule, one of them merged over
++    three energies) and the molecule table beside it."""
++    rng = np.random.default_rng(seed)
++    rows = {c: [] for c in D.LIBRARY_COLUMNS}
++    for k, s in zip(keys, smiles):
++        mass = exact_mass(s)
++        for ev, n in (([20.0], 5), ([35.0], 7), ([20.0, 35.0, 60.0], 9)):
++            mz, it = np.sort(rng.uniform(40, mass, n)), rng.uniform(0.01, 1.0, n)
++            rows["molecule_key"].append(k); rows["adduct"].append("[M+H]+"); rows["instrument_class"].append("QTOF"); rows["collision_energy_ev"].append(ev)
++            rows["precursor_mz"].append(precursor_mz(mass, "[M+H]+")); rows["ms2_mzs"].append(mz.tolist()); rows["ms2_normalized_intensities"].append((it / it.max()).tolist())
++    types = {"collision_energy_ev": pa.list_(pa.float64()), "ms2_mzs": pa.list_(pa.float32()), "ms2_normalized_intensities": pa.list_(pa.float32())}
++    pq.write_table(pa.table({c: pa.array(v, types.get(c)) for c, v in rows.items()}), path, row_group_size=11)
++    pq.write_table(pa.table({"molecule_key": list(keys), "smiles": list(smiles)}), D.simulated_molecule_table(path))
++    return path
++
++
++def test_interleave_and_the_subset_sampler():
++    assert D.interleave(4, 4) == [0, 1] * 4 and D.interleave(6, 2) == [0, 0, 0, 1, 0, 0, 0, 1] and D.interleave(3, 0) == [0, 0, 0] and D.interleave(0, 2) == [1, 1]
++    assert D.interleave(0, 0) == [] and sum(D.interleave(488, 488)) == 488 and sum(D.interleave(7, 3)) == 3
++    rows = [np.array([i, i + 100]) for i in range(20)]
++    s = D.SubsetSampler(rows, 4, np.random.default_rng(0), np.arange(20.0), 10, "mixed")
++    epochs = [list(s.epoch()) for _ in range(2)]
++    for batches in epochs:
++        mols = np.concatenate([m for m, _ in batches])
++        assert len(batches) == s.batches_per_epoch() and len(mols) == len(set(mols.tolist())) == 10 and mols.max() < 20
++        assert all(r in (m, m + 100) for ms, rs in batches for m, r in zip(ms, rs))  # each molecule draws one of its own rows
++    assert set(np.concatenate([m for m, _ in epochs[0]]).tolist()) != set(np.concatenate([m for m, _ in epochs[1]]).tolist())  # a fresh subset per epoch
++    assert D.SubsetSampler(rows, 4, np.random.default_rng(0), np.arange(20.0), 99, "random").n_epoch == 20  # no more than it has
++    assert Curriculum(16, 1.0, 10, 0.0).split_counts(5, 20) == (0, 16) and Curriculum(16, 1.0, 10, 0.0).split_counts(5, 3) == (5, 3)  # others first, the library when short
++
++
++def test_training_with_simulated_molecules_in_batches_of_their_own(synthetic):
++    from ranker.negatives import ALIAS_FILE
++    from ranker.train import Data, epoch_batches
++    tmp_path, keys = synthetic
++    iso = [f"ISO{i:03d}" for i in range(len(SMILES))]
++    # the table also holds a library molecule, a benchmark key, an alias of one and a listed exclusion: none may train
++    sim_keys = iso + ["KEY000", "BENCH_X"]
++    simulated_table(tmp_path / "sim.parquet", sim_keys, [isomer(s) for s in SMILES] + [SMILES[0], "CCCCCO"])
++    (tmp_path / ALIAS_FILE).write_text("ISO007\n")
++    (tmp_path / "leave_out.txt").write_text("ISO005\n")
++    extra = {"simulated": str(tmp_path / "sim.parquet"), "simulated_cap": 0.5, "simulated_exclude": str(tmp_path / "leave_out.txt"), "max_steps_per_epoch": None, "epochs": 2}
++    cfg = smoke_config(tmp_path, "E2", run_name="sim", **extra)
++    data = Data(cfg, lambda m: None)
++    admitted = [k for k in iso if k not in ("ISO005", "ISO007")]
++    n_lib = data.n_library_train
++    assert n_lib == 40 and data.n_train == 40 + len(admitted) and data.molecules[n_lib:data.n_train] == admitted and data.n_val == 8
++    assert data.simulated.sum() == len(admitted) and not data.simulated[:n_lib].any() and not data.simulated[data.n_train:].any() and not data.synthetic[n_lib:data.n_train].any()
++    assert data.store.n == 48 * 3 + len(admitted) * 3 and all(len(data.rows[i]) == 3 for i in range(n_lib, data.n_train))
++    assert np.allclose(data.masses[n_lib:data.n_train], [exact_mass(isomer(SMILES[int(k[3:])])) for k in admitted])
++    for i in (n_lib, data.n_train - 1):  # a simulated molecule's spectra are its own, [M+H]+, with its energies
++        r = data.rows[i]
++        assert set(data.store.molecule[r].tolist()) == {i} and set(data.store.adduct[r].tolist()) == {D.adduct_id("[M+H]+")}
++        assert sorted(data.store.energy[r].sum(axis=1).tolist()) == [1, 1, 3] and np.allclose(data.store.precursor[r], precursor_mz(data.masses[i], "[M+H]+"))
++    c = data.source_counts["simulated"]
++    assert c["table_molecules"] == 52 and c["library_molecules"] == 1 and c["benchmark_keys_or_aliases"] == 2 and c["listed_exclusions"] == 1 and c["molecules"] == len(admitted)
++    assert c["spectra"] == len(admitted) * 3 and data.source_counts["train_spectra"] == 120  # the library's counts are the library's alone
++    # every batch holds one kind, the kinds alternate at a cap of one half, and a simulated batch's molecules are simulated ones
++    record = train(cfg, log=lambda m: None)
++    d = record["data"]
++    assert d["epoch_simulated_molecules"] == d["epoch_molecules"] and d["epoch_simulated_batches"] == d["epoch_library_batches"]
++    assert record["schedule"]["steps_per_epoch"] == d["epoch_library_batches"] + d["epoch_simulated_batches"] and len(record["epochs"]) == 2
++    for e in record["epochs"]:
++        assert e["simulated_steps"] == d["epoch_simulated_batches"] and e["loss_library"] > 0 and e["loss_simulated"] > 0 and e["negatives_used"] > 0
++        assert e["loss"] == pytest.approx((e["loss_library"] + e["loss_simulated"]) / 2)
++    from ranker.data import MoleculeSampler, SubsetSampler
++    real = MoleculeSampler(data.rows[:n_lib], 8, np.random.default_rng(0), data.masses[:n_lib], data.synthetic[:n_lib], cfg.synthetic_cap, "mixed")
++    sim = SubsetSampler(data.rows[n_lib:data.n_train], 8, np.random.default_rng(1), data.masses[n_lib:data.n_train], real.n_epoch, "mixed")
++    kinds = []
++    for mols, rows, is_sim in epoch_batches(real, sim, n_lib):
++        kinds.append(int(is_sim))
++        assert (mols >= n_lib).all() and (mols < data.n_train).all() if is_sim else (mols < n_lib).all()
++        assert (data.store.molecule[rows] == mols).all()
++    assert kinds == D.interleave(real.batches_per_epoch(), sim.batches_per_epoch()) and sum(kinds) == sim.batches_per_epoch()
++    assert json.loads((tmp_path / "results" / "sim.json").read_text())["data"]["simulated"]["molecules"] == len(admitted)
++    # without the simulated table the run and its record are what they were: no simulated molecule, no extra field
++    plain = train(smoke_config(tmp_path, "E2", run_name="plain"), log=lambda m: None)
++    assert "simulated" not in plain["data"] and "epoch_simulated_molecules" not in plain["data"] and "loss_library" not in plain["epochs"][0]
++    called = []
++    train(smoke_config(tmp_path, "E2", run_name="hook", epochs=2), log=lambda m: None, on_epoch=lambda: called.append(1))
++    assert len(called) == 2
++
++
++def test_formula_group_sampler_draws_whole_isomer_groups():
++    # 3 formulas of 40 molecules (10 PubChem-only each), 2 of 3, 30 alone (formula 0); masses by formula
++    formulas = np.array([11] * 40 + [22] * 40 + [33] * 40 + [44, 44, 55, 55, 55] + [0] * 30, np.uint64)
++    pub = np.zeros(len(formulas), bool)
++    for f in (11, 22, 33):
++        pub[np.flatnonzero(formulas == f)[:10]] = True
++    masses = np.array([{11: 300.0, 22: 200.0, 33: 400.0, 44: 250.0, 55: 350.0}.get(int(f), 0.0) for f in formulas]) + np.where(formulas == 0, np.arange(len(formulas)) * 7.0, 0)
++    rows = [np.array([i, i + 1000]) for i in range(len(formulas))]
++    s = D.FormulaGroupSampler(rows, 16, np.random.default_rng(0), masses, 120, formulas, pub, group_size=8)
++    assert s.counts() == {"group_size": 8, "formulas": 35, "formulas_of_two_or_more": 5, "molecules_in_formulas_of_two_or_more": 125, "molecules_pubchem_only": 30}
++    for _ in range(3):
++        batches = list(s.epoch())
++        mols = np.concatenate([m for m, _ in batches])
++        assert len(batches) == s.batches_per_epoch() and len(mols) == len(set(mols.tolist())) == 120  # n_epoch molecules, each once
++        assert all(r in (m, m + 1000) for ms, rs in batches for m, r in zip(ms, rs))
++        grouped = np.concatenate([m for m, _ in batches[0::2]])  # mixed: the group batches come first, alternating
++        assert len(grouped) == s.n_grouped() == 59  # half is 60, but the groups hold 8 + 8 + 8 + 2 + 3 + 30
++        for f in (11, 22, 33):  # a crowded formula gives at most one group: 8 molecules, 4 of them PubChem-only
++            got = grouped[formulas[grouped] == f]
++            assert len(got) <= 8
++            if len(got) == 8:
++                assert pub[got].sum() == 4
++        # the group batches are in mass order before their order is shuffled: each batch holds whole groups
++        for m, _ in batches[0::2]:
++            fs = formulas[m][formulas[m] > 0]
++            assert all(np.ptp(np.flatnonzero(fs == f)) == (fs == f).sum() - 1 for f in set(fs.tolist()))  # contiguous
++    # a formula with few PubChem-only isomers keeps them all, the rest annotated; one without keeps 8 annotated
++    s2 = D.FormulaGroupSampler(rows, 16, np.random.default_rng(1), masses, 120, formulas, pub & (np.arange(len(pub)) % 10 < 2), group_size=8)
++    g = s2._group(np.flatnonzero(formulas == 11))
++    assert len(g) == 8 and s2.pubchem_only[g].sum() == 2
++    assert len(s2._group(np.flatnonzero(formulas == 44))) == 2
++    with pytest.raises(ValueError):
++        D.FormulaGroupSampler(rows, 16, np.random.default_rng(0), masses, 120, formulas[:-1], pub, group_size=8)
++    # with groups to spare, the grouped half is exactly half, and the batches are full but for the last of each kind
++    s3 = D.FormulaGroupSampler(rows, 16, np.random.default_rng(2), masses, 40, formulas, pub, group_size=8)
++    b3 = list(s3.epoch())
++    assert s3.n_grouped() == 20 and len(b3) == s3.batches_per_epoch() == 4 and sorted(len(m) for m, _ in b3[0::2]) == sorted(len(m) for m, _ in b3[1::2]) == [4, 16]
++
++
++def test_near_duplicates_are_left_out_of_the_negatives():
++    partners = {3: np.array([5]), 5: np.array([3, 9]), 9: np.array([5])}
++    m = D.near_duplicate_mask(np.array([5, 7, 3, 2]), partners)
++    assert m.tolist() == [[False, False, True, False], [False] * 4, [True, False, False, False], [False] * 4]
++    assert D.near_duplicate_mask(np.array([1, 2]), partners) is None and D.near_duplicate_mask(np.array([1, 2]), {}) is None
++    g = torch.Generator().manual_seed(0)
++    spec = torch.nn.functional.normalize(torch.randn(4, 8, generator=g), dim=1)
++    struct = torch.nn.functional.normalize(torch.randn(4, 8, generator=g), dim=1)
++    neg = torch.nn.functional.normalize(torch.randn(3, 8, generator=g), dim=1)
++    ignore = torch.from_numpy(m)
++    tau = 0.1
++    # by hand: each direction's cross-entropy over the columns left
++    logits = (spec @ struct.T) / tau
++    keep = ~ignore
++    s2t = torch.cat([logits, (spec @ neg.T) / tau], dim=1)
++    s2t_terms = [-(s2t[i, i] - torch.logsumexp(s2t[i][torch.cat([keep[i], torch.ones(3, dtype=torch.bool)])], 0)) for i in range(4)]
++    t2s_terms = [-(logits[j, j] - torch.logsumexp(logits[:, j][keep[:, j]], 0)) for j in range(4)]
++    expected = 0.5 * (torch.stack(s2t_terms).mean() + torch.stack(t2s_terms).mean())
++    assert info_nce(spec, struct, tau, neg, ignore).item() == pytest.approx(expected.item(), rel=1e-5)
++    assert info_nce(spec, struct, tau, neg, ignore).item() < info_nce(spec, struct, tau, neg).item()
++    assert info_nce(spec, struct, tau, neg, torch.zeros(4, 4, dtype=torch.bool)).item() == pytest.approx(info_nce(spec, struct, tau, neg).item())
++    with pytest.raises(ValueError):
++        info_nce(spec, struct, tau, None, torch.eye(4, dtype=torch.bool))
++    # a learned temperature keeps a finite gradient under the mask
++    from ranker.loss import Temperature
++    temp = Temperature(0.1, learn=True)
++    info_nce(spec, struct, temp(), neg, ignore).backward()
++    assert torch.isfinite(temp.log_t.grad).all()
++
++
++def test_training_with_isomer_batches_and_near_duplicates(synthetic):
++    from ranker.train import Data
++    tmp_path, keys = synthetic
++    # three structures per formula C(n)H(2n+2)O: a branched alcohol (annotated) and two ethers (PubChem-only); none is a library molecule
++    keys_, smiles, formula, source = [], [], [], []
++    for n in range(5, 15):
++        for tag, s, src in (("ALC", "CC(O)" + "C" * (n - 2), "annotated"), ("ETA", "C" * (n - 1) + "OC", "pubchem_only"), ("ETB", "C" * (n - 2) + "OCC", "pubchem_only")):
++            keys_.append(f"{tag}{n:02d}"); smiles.append(s); formula.append(1000 + n); source.append(src)
++    path = simulated_table(tmp_path / "simiso.parquet", keys_, smiles)
++    pq.write_table(pa.table({"molecule_key": keys_, "smiles": smiles, "formula_key": pa.array(formula, pa.uint64()), "source": source}), D.simulated_molecule_table(path))
++    pq.write_table(pa.table({"key_a": [f"ETA{n:02d}" for n in range(5, 15)] + ["ALC05", "NOT_A_KEY"], "key_b": [f"ETB{n:02d}" for n in range(5, 15)] + ["ALC05", "ETA05"]}),
++                   tmp_path / "near.parquet")
++    extra = {"simulated": str(path), "simulated_cap": 0.5, "simulated_groups": 4, "simulated_near_duplicates": str(tmp_path / "near.parquet"),
++             "max_steps_per_epoch": None, "epochs": 2}
++    cfg = smoke_config(tmp_path, "E2", run_name="iso", **extra)
++    data = Data(cfg, lambda m: None)
++    n_lib = data.n_library_train
++    sim = data.molecules[n_lib:data.n_train]
++    assert sorted(sim) == sorted(keys_) and data.source_counts["simulated"]["near_duplicate_pairs"] == 10  # the self pair and the unknown key are dropped
++    assert data.sim_formulas.tolist() == [1000 + int(k[3:]) for k in sim] and data.sim_pubchem_only.tolist() == [not k.startswith("ALC") for k in sim]
++    a, b = data.index["ETA07"], data.index["ETB07"]
++    assert data.near_duplicates[a].tolist() == [b] and data.near_duplicates[b].tolist() == [a] and data.index["ALC07"] not in data.near_duplicates
++    record = train(cfg, log=lambda m: None)
++    d = record["data"]
++    assert d["isomer_batches"] == {"group_size": 4, "formulas": 10, "formulas_of_two_or_more": 10, "molecules_in_formulas_of_two_or_more": 30, "molecules_pubchem_only": 20}
++    assert all(e["near_duplicate_pairs_ignored"] >= 1 and e["loss_simulated"] > 0 for e in record["epochs"])  # each epoch draws whole groups, so some pairs meet
++    # in the curriculum a near-duplicate partner is not drawn from a window either: the exclusion handed to draw_negatives holds it
++    import ranker.train as T
++    seen = []
++    real_draw = T.draw_negatives
++    T.draw_negatives = lambda *args, **kw: (seen.append(set(args[5])), real_draw(*args, **kw))[1]
++    try:
++        train(smoke_config(tmp_path, "E2", run_name="iso_cur", **{**extra, "epochs": 1, "curriculum_final_share": 1.0}), log=lambda m: None)
++    finally:
++        T.draw_negatives = real_draw
++    assert any({"ETA07", "ETB07"} & keys for keys in seen)
++    for keys in seen:  # a batch holding one of a pair excludes the other
++        for n in range(5, 15):
++            assert ({f"ETA{n:02d}", f"ETB{n:02d}"} <= keys) or not ({f"ETA{n:02d}", f"ETB{n:02d}"} & keys)
++    # without the two fields the same table trains as before: no isomer batches, nothing ignored
++    plain = train(smoke_config(tmp_path, "E2", run_name="iso_plain", simulated=str(path), max_steps_per_epoch=None, epochs=1), log=lambda m: None)
++    assert "isomer_batches" not in plain["data"] and "near_duplicate_pairs_ignored" not in plain["epochs"][0]

@@ -1,0 +1,27 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "fix_reach_v4_fallback",
+  "date_utc": "2026-12-04T18:16:00Z",
+  "branch": "exp-fix-reach-v4-fallback",
+  "track": "track2",
+  "title": "Hotfix #22 live NameError, #59 FLARE short-index bug, and streaming PredictedParentIndex RAM",
+  "verdict": "INFRA",
+  "hypothesis": "Fixing the live NameError in #22 _apply_formula_rescue_fallback, the boolean-vs-index bug in #59 FLARE v2 prefilter, and streaming #59 PredictedParentIndex eliminates the Kaggle hidden-test crash and 12 GB RAM spike on 30 GB VMs.",
+  "outcome": "Fixed #22 NameError (score_novel_candidates_live -> VNS._score_virtual_candidates_runtime), fixed #59 flare_scorer.score_shortlist short-index bug (bool mask -> int64 arange), added Arrow-type-safe scores.parquet reading, refactored PredictedParentIndex to stream float32 batches (peak RSS delta 11,881.1 MB -> 1,817.8 MB, load 76.95s -> 7.66s, bit-exact parity 0.0 diff, 254.2 MB after del), and verified unmocked live smoke on 5 unpromoted Enveda molecules (both #59 and #22 scored live, 14.06 GB total peak RSS, submission.check PASS).",
+  "metrics": {
+    "ppi_peak_delta_mb_before": 11881.1,
+    "ppi_peak_delta_mb_after": 1817.8,
+    "ppi_load_s_before": 76.95,
+    "ppi_load_s_after": 7.66,
+    "ppi_parity_max_modcos_diff": 0.0,
+    "smoke_p59_n_scored": 39,
+    "smoke_p59_n_admitted": 4,
+    "smoke_fb22_n_scored": 4,
+    "smoke_peak_rss_mb": 14397.8
+  },
+  "record_path": "pipeline/results/fix_reach_v4_fallback/README.md",
+  "commit": "d5801d48",
+  "merged": false,
+  "profile": "wave_d_s4_t1a_v2_t1c_reach_v4_shift_p59_fb",
+  "submission_id": "59353025"
+}

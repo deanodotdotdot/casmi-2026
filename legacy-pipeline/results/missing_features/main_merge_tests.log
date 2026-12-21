@@ -1,0 +1,64 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+.................................................s...s.................. [ 18%]
+......................s...................s............................. [ 24%]
+.................................................s...................... [ 30%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+................................s....................................... [ 49%]
+............................s.............ss............................ [ 55%]
+.....................................................ssssss.s........s.. [ 61%]
+...............s........................................................ [ 67%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+............................................s........................... [ 86%]
+............s......................s................s....s.............. [ 92%]
+.......................................s.....................s.....s.... [ 98%]
+..............                                                           [100%]
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_casmi2022.py ___________________
+tests/test_casmi2022.py:10: in <module>
+    from clean.sources import SOURCES
+clean/sources.py:151: in <module>
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": _mona("BEH_C18_2_1_mm_Natural_Products_Pos", "yes", "unspecified", "none", None),
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clean/sources.py:102: in _mona
+    return Source(f"mona_natural_products:{short}", group, [(z, R.zip_member(z, ".msp"), "msp")], licence, energy,
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+clean/readers.py:164: in zip_member
+    with zipfile.ZipFile(path) as z:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/zipfile/__init__.py:1347: in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-main/data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip'
+________________ ERROR collecting tests/test_readers_convert.py ________________
+tests/test_readers_convert.py:11: in <module>
+    from clean.sources import Source
+clean/sources.py:151: in <module>
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": _mona("BEH_C18_2_1_mm_Natural_Products_Pos", "yes", "unspecified", "none", None),
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clean/sources.py:102: in _mona
+    return Source(f"mona_natural_products:{short}", group, [(z, R.zip_member(z, ".msp"), "msp")], licence, energy,
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+clean/readers.py:164: in zip_member
+    with zipfile.ZipFile(path) as z:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/zipfile/__init__.py:1347: in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-main/data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip'
+=============================== warnings summary ===============================
+tests/test_rerank_trees.py::test_compiled_equals_numpy[rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json]
+  /home/dean/mass-spec-main/tests/test_rerank_trees.py:29: RuntimeWarning: overflow encountered in nextafter
+    col = np.where(kind == 0, pick, np.where(kind == 1, np.nextafter(pick, np.float32(-np.inf)),
+
+tests/test_stab.py: 10 warnings
+  /home/dean/mass-spec-main/predict/scorers/stab.py:246: DeprecationWarning: This process (pid=2483461) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_casmi2022.py - FileNotFoundError: [Errno 2] No such file or ...
+ERROR tests/test_readers_convert.py - FileNotFoundError: [Errno 2] No such fi...
+1140 passed, 26 skipped, 11 warnings, 2 errors in 151.99s (0:02:31)

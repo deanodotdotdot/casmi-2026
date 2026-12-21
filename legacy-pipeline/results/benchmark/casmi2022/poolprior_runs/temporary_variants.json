@@ -1,0 +1,92 @@
+{
+ "merge_rerank_combined3_regroup_top300_poolevid": {
+  "model": "/Users/dean/dev/mass-spec/.claude/worktrees/integrate-poolprior-casmi/build/rankers/poolprior/models/rerank_model_combined3_regroup_top300_poolevid.json",
+  "md5": "68b55daea260e4e6deb65fb9c49d62a1",
+  "variant": {
+   "submission": "NOT A SUBMISSION CANDIDATE: do not submit (temporary, the CASMI read only: results/benchmark/casmi2022/poolprior_rule.md). merge_rerank + frag2+glacier+analogue (rankers/README.md), trained with tier 2's regrouped lists (resample, weight share 0.20); scope: S4's first 300, GLACIER's first 100 (results/rankers/scope/README.md); with poolevid, scorers frag2, glacier, analogue, poolevid",
+   "tiers": "AB",
+   "library": true,
+   "order": "prior",
+   "prior_weight": 0.15,
+   "window_ppm_A": 10.0,
+   "rerank": {
+    "model": "/Users/dean/dev/mass-spec/.claude/worktrees/integrate-poolprior-casmi/build/rankers/poolprior/models/rerank_model_combined3_regroup_top300_poolevid.json",
+    "top": 300,
+    "variant": "A",
+    "extra": [
+     "frag2",
+     "glacier",
+     "analogue",
+     "poolevid"
+    ],
+    "keep": 350,
+    "scorer_extra": {
+     "glacier_top_positions": 100
+    }
+   },
+   "kaggle": {
+    "datasets": [
+     {
+      "slug": "mass-spec-glacier",
+      "local": "build/rankers/glacier/kaggle_dataset"
+     },
+     {
+      "slug": "mass-spec-analogue",
+      "local": "build/rankers/analogue/kaggle_dataset"
+     },
+     {
+      "slug": "mass-spec-poolprior",
+      "local": "build/rankers/poolprior/kaggle_dataset"
+     }
+    ],
+    "gpu": false,
+    "pip": []
+   }
+  }
+ },
+ "merge_rerank_combined3_regroup_top300_poolprior": {
+  "model": "/Users/dean/dev/mass-spec/.claude/worktrees/integrate-poolprior-casmi/build/rankers/poolprior/models/rerank_model_combined3_regroup_top300_poolprior.json",
+  "md5": "d444703498f3677062656a3a2f3c0b69",
+  "variant": {
+   "submission": "NOT A SUBMISSION CANDIDATE: do not submit (temporary, the CASMI read only: results/benchmark/casmi2022/poolprior_rule.md). merge_rerank + frag2+glacier+analogue (rankers/README.md), trained with tier 2's regrouped lists (resample, weight share 0.20); scope: S4's first 300, GLACIER's first 100 (results/rankers/scope/README.md); with poolprior, scorers frag2, glacier, analogue, poolprior",
+   "tiers": "AB",
+   "library": true,
+   "order": "prior",
+   "prior_weight": 0.15,
+   "window_ppm_A": 10.0,
+   "rerank": {
+    "model": "/Users/dean/dev/mass-spec/.claude/worktrees/integrate-poolprior-casmi/build/rankers/poolprior/models/rerank_model_combined3_regroup_top300_poolprior.json",
+    "top": 300,
+    "variant": "A",
+    "extra": [
+     "frag2",
+     "glacier",
+     "analogue",
+     "poolprior"
+    ],
+    "keep": 350,
+    "scorer_extra": {
+     "glacier_top_positions": 100
+    }
+   },
+   "kaggle": {
+    "datasets": [
+     {
+      "slug": "mass-spec-glacier",
+      "local": "build/rankers/glacier/kaggle_dataset"
+     },
+     {
+      "slug": "mass-spec-analogue",
+      "local": "build/rankers/analogue/kaggle_dataset"
+     },
+     {
+      "slug": "mass-spec-poolprior",
+      "local": "build/rankers/poolprior/kaggle_dataset"
+     }
+    ],
+    "gpu": false,
+    "pip": []
+   }
+  }
+ }
+}

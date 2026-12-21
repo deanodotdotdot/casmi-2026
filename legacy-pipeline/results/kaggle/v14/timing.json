@@ -1,0 +1,115 @@
+{
+ "method": "merge_rerank_combined3",
+ "spectra": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+ "library": "/tmp/mass-spec-data/library.parquet",
+ "pool": "/tmp/mass-spec-data/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/tmp/mass-spec-data/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "merge_rerank + frag2+glacier+analogue (rankers/README.md)",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3.json",
+   "top": 100,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue"
+   ]
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "pool_counts": {
+  "file": "/tmp/mass-spec-data/pool_counts.parquet",
+  "keys": 2549554
+ },
+ "n_spectra": 1213,
+ "spectra_counts": {
+  "spectra": 1213,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 400,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 400,
+ "guesses_min": 25,
+ "guesses_mean": 25.0,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_B_rows": 2793335,
+  "tier_B_rows_without_fingerprint": 162,
+  "tier_B_rows_embedded": 2793173,
+  "molecules": 400,
+  "fill_windows": 0
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.6,
+  "tier_B_read_s": 23.0,
+  "tier_B_fingerprints_s": 502.5,
+  "tier_B_embed_s": 484.0,
+  "tier_B_score_s": 5.1,
+  "order_s": 4.2,
+  "prepare_s": 1019.6
+ },
+ "stages_s": {
+  "load": 1.3,
+  "index": 26.9,
+  "ranker_load": 15.8,
+  "embed_queries": 199.3,
+  "pool_counts": 4.2,
+  "windows": 1019.6,
+  "lists": 1970.4,
+  "rerank": {
+   "top_s": 0.0,
+   "fragments_s": 38.8,
+   "features_s": 1911.1,
+   "model_s": 2.4,
+   "extra_frag2_s": 44.8,
+   "extra_glacier_s": 1731.7,
+   "extra_analogue_s": 134.2,
+   "fragmented": 39408,
+   "fragment_s": 29.9
+  }
+ },
+ "total_s": 3237.5
+}

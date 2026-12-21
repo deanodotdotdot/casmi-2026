@@ -1,0 +1,187 @@
+{
+ "radius_structures": {
+  "library": {
+   "molecules": 274785,
+   "fp_from_analogue_structures": 274634,
+   "fp_computed": 151,
+   "acyclic": 14003,
+   "unreadable": 0,
+   "seconds": 9.4
+  },
+  "poolA": {
+   "rows": 1140414,
+   "without_pool_row_info": 0,
+   "empty_fp": 6,
+   "seconds": 51.1
+  }
+ },
+ "radius_deep_dump": {
+  "git_commit": "c0e712d",
+  "depth": 1000,
+  "processes": 16,
+  "molecules": 2146,
+  "visible_rows": 2150196,
+  "search_s": 48.7,
+  "analogues_per_molecule": {
+   "median": 1000.0,
+   "min": 0,
+   "max": 1000,
+   "at_depth": 1809,
+   "without": 82
+  },
+  "prefix_check": {
+   "molecules": 100,
+   "identical": 100
+  },
+  "seconds": 52.1
+ },
+ "analogue_dump": {
+  "git_commit": "c0e712d",
+  "processes": 16,
+  "runs": {
+   "t2_class3": {
+    "molecules": 699,
+    "visible_rows": 2128252,
+    "molecules_with_analogues": 677,
+    "analogues_median": 100.0,
+    "seconds": 24.0
+   },
+   "t1_class1": {
+    "molecules": 1619,
+    "visible_rows": 2229057,
+    "molecules_with_analogues": 1546,
+    "analogues_median": 100.0,
+    "seconds": 12.5
+   }
+  },
+  "seconds": 37.5
+ },
+ "tables_t1_exact_r07": {
+  "git_commit": "c0e712d",
+  "molecules": 1619,
+  "conditions": [
+   "exact",
+   "r0.7"
+  ],
+  "jobs": 1827,
+  "rows": 32262,
+  "depth": 1000,
+  "settings": {
+   "relatives": 20,
+   "max_candidates": 300,
+   "pairs": true,
+   "processes": 16,
+   "torch_threads": 4
+  },
+  "seconds": {
+   "generation_worker": 22.0,
+   "features_worker": 113.0,
+   "ranker": 10.5,
+   "wall": 32.3
+  }
+ },
+ "tables_t2_class3": {
+  "tier": 2,
+  "mask": "class3",
+  "query_embeddings": {
+   "embedded": "build/simfeat/query_embeddings_t2_clean.npy",
+   "spectra": 3106,
+   "seconds": 253.9,
+   "check_tier1_first64_max_abs_difference": 0.0
+  },
+  "molecules": 699,
+  "rows": 41649,
+  "molecules_with_candidates": 433,
+  "molecules_with_answer": 223,
+  "settings": {
+   "relatives": 20,
+   "max_candidates": 300,
+   "pairs": true,
+   "processes": 16,
+   "torch_threads": 4
+  },
+  "seconds": {
+   "generation_worker": 53.7,
+   "features_worker": 210.6,
+   "ranker": 19.9,
+   "wall": 303.7
+  }
+ },
+ "tables_t1_class1": {
+  "tier": 1,
+  "mask": "class1",
+  "query_embeddings": "build/merge/query_embeddings_t1.npy",
+  "molecules": 1619,
+  "rows": 28878,
+  "molecules_with_candidates": 613,
+  "molecules_with_answer": 119,
+  "settings": {
+   "relatives": 20,
+   "max_candidates": 300,
+   "pairs": true,
+   "processes": 16,
+   "torch_threads": 4
+  },
+  "seconds": {
+   "generation_worker": 31.2,
+   "features_worker": 147.0,
+   "ranker": 15.1,
+   "wall": 38.8
+  }
+ },
+ "simulate": {
+  "git_commit": "343739d",
+  "layout": "4x4",
+  "adduct": "[M+H]+",
+  "energy_ev": 35.0,
+  "instrument": "QTOF",
+  "tables": {
+   "t2_class3": {
+    "rows": 41649,
+    "molecules": 433,
+    "molecules_with_h_spectra": 280,
+    "rows_simulated": 26910,
+    "distinct_smiles_simulated": 26323,
+    "rows_with_gl_cos": 26910
+   },
+   "t1radius": {
+    "rows": 32262,
+    "molecules": 576,
+    "molecules_with_h_spectra": 572,
+    "rows_simulated": 32021,
+    "distinct_smiles_simulated": 22264,
+    "rows_with_gl_cos": 32021
+   },
+   "t1_class1": {
+    "rows": 28878,
+    "molecules": 613,
+    "molecules_with_h_spectra": 608,
+    "rows_simulated": 28657,
+    "distinct_smiles_simulated": 22713,
+    "rows_with_gl_cos": 28657
+   }
+  },
+  "distinct_simulations": 52979,
+  "simulate": {
+   "cached_before": 0,
+   "simulated": 52979,
+   "seconds": 894.4,
+   "layout": [
+    4,
+    4
+   ],
+   "refused": 0
+  },
+  "seconds": 911.1
+ },
+ "sim_cache_parts": 27,
+ "sources": {
+  "radius_structures": "build/radius/structures.json",
+  "radius_deep_dump": "build/radius/dump.json",
+  "analogue_dump": "build/simfeat/dump.json",
+  "tables_t1_exact_r07": "build/simfeat/t1radius/tables.json",
+  "tables_t2_class3": "build/simfeat/cands_t2_class3.json",
+  "tables_t1_class1": "build/simfeat/cands_t1_class1.json",
+  "simulate": "build/simfeat/simulate.json"
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "lcho_01_survival_yield",
+  "date_utc": "2026-12-04T17:50:00Z",
+  "branch": "exp-lcho-01-survival-yield",
+  "track": "track3",
+  "title": "LCHO-01 Energy-Resolved Precursor Survival Yield & Breakdown Slope Specialist",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Predict intact precursor survival yield I_prec/(I_prec+I_frag) and multi-CE breakdown slopes from 29 stereo-stripped topological/rigidity/FG features via a pure-NumPy HGBR+Ridge forward kinetic ensemble to break light-CHO (<=350 Da) isomer ties.",
+  "outcome": "Forward kinetic ensemble achieves Spearman 0.5378 on held-out leak-free timsTOF CHO and 0.5188 on QTOF/Orbitrap CHO, with within-formula AUC 0.5508 (62.7% win rate over group mean) and r=0.0092 vs tot_base; however, against the rank-1 decoy already selected by wave_d_s4_t1a_v2_t1c it wins 51/97 (52.6%), yielding a small positive OOF lift np_cho_light_le348 noref +0.00053 [-0.00002, +0.00157] (+2/-2, null control -0.000622 PASS, np_chno +0.00000 exact) that does not clear 95% CI > 0 standalone.",
+  "metrics": {
+    "delta_np_cho_light_le348_noref": 0.00053,
+    "delta_np_cho_noref": 0.00025,
+    "delta_np_0_4_noref": 0.00017,
+    "delta_enveda_0_4_noref": -0.00001,
+    "delta_np_chno_noref": 0.0,
+    "val_timstof_cho_spearman": 0.5378,
+    "within_formula_auc_sy": 0.5508,
+    "null_control_noref_mean": -0.000622
+  },
+  "record_path": "pipeline/results/lcho_survival_yield/README.md",
+  "commit": "e068f421",
+  "merged": false,
+  "notes": "0-CU local CPU only; zero CASMI reads; pure-NumPy JSON parity 0.000e+00; aligned 396,292-row oof_scores.parquet saved for optional LCHO-10 bundling."
+}

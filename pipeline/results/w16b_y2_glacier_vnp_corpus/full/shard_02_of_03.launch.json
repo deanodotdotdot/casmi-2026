@@ -1,0 +1,92 @@
+{
+  "mode": "full",
+  "label": "shard_02_of_03",
+  "gpu_procs": 3,
+  "rows": 350000,
+  "rows_to_simulate": 350000,
+  "input": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/sim/full/shard_02_of_03.input.parquet",
+  "input_sha256": "9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054",
+  "inputs": {
+    "structures_sha256": "b25792999bcab4eb109987e4a149bf9c0bd323115cc2fc415ae3dedffe7dfa89",
+    "pos_ckpt_sha256": "64efd4b9ecbf91ce9788a7eda15990ff6895a2f3c265811ffe53e1afccb7456a",
+    "neg_ckpt_sha256": "4cad8b0dcf53cce3619d5237f6a599182a83906241314d9dc3b8303feb2822e9"
+  },
+  "gpus": [
+    "L4"
+  ],
+  "timeout_s": 8700,
+  "sim_timeout_s": 7568,
+  "max_cu_budget": 6.6,
+  "simulator_abort_cu": 33.33,
+  "code_tarball": "/content/job_code_shard_02_of_03.tar.gz",
+  "skip_chunks": {
+    "shard_02_of_03_p0": [],
+    "shard_02_of_03_p1": [],
+    "shard_02_of_03_p2": []
+  },
+  "remote_cmd": "( cd /content/code || exit 3; pids=''; timeout --signal=TERM --kill-after=60 7568 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/shard_02_of_03.input.parquet --out-dir /content/job/out --label shard_02_of_03_p0 --shard-idx 0 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 2000 --max-shard-minutes 123.1 --max-total-cu 33.33 --expect-sha256 9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054 & pids=\"$pids $!\"; timeout --signal=TERM --kill-after=60 7568 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/shard_02_of_03.input.parquet --out-dir /content/job/out --label shard_02_of_03_p1 --shard-idx 1 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 2000 --max-shard-minutes 123.1 --max-total-cu 33.33 --expect-sha256 9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054 & pids=\"$pids $!\"; timeout --signal=TERM --kill-after=60 7568 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/shard_02_of_03.input.parquet --out-dir /content/job/out --label shard_02_of_03_p2 --shard-idx 2 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 2000 --max-shard-minutes 123.1 --max-total-cu 33.33 --expect-sha256 9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054 & pids=\"$pids $!\"; rc=0; for p in $pids; do wait $p || rc=$?; done; exit $rc )",
+  "dry_run": false,
+  "reviewed_commit": "3827a99f056fe64aded4ad0cb2aa4f74f900e87e",
+  "result": {
+    "schema_version": "colab_job/v1",
+    "session": "w16b-y2-vnp-shard-02-of-03",
+    "gpus": [
+      "L4"
+    ],
+    "timeout_seconds": 8700,
+    "stall_timeout_seconds": 900,
+    "max_cu_budget": 6.6,
+    "cumulative_cu_check": {
+      "prior_cu": 27.0616,
+      "segment_worst_cu": 6.597,
+      "startup_buffer_cu": 0.5,
+      "projected_cumulative_cu": 34.1586,
+      "hard_cap_cu": 100.0
+    },
+    "ledger_path": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/sim/full/colab_cu_ledger.jsonl",
+    "tarball_path": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/sim/full/job_code_shard_02_of_03.tar.gz",
+    "tarball_bytes": 1089041,
+    "simulable_mask": {
+      "present": false,
+      "path": null
+    },
+    "job_prefix": "/content/job/run_shard_02_of_03",
+    "remote_cmd": "( cd /content/code || exit 3; pids=''; timeout --signal=TERM --kill-after=60 7568 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/shard_02_of_03.input.parquet --out-dir /content/job/out --label shard_02_of_03_p0 --shard-idx 0 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 2000 --max-shard-minutes 123.1 --max-total-cu 33.33 --expect-sha256 9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054 & pids=\"$pids $!\"; timeout --signal=TERM --kill-after=60 7568 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/shard_02_of_03.input.parquet --out-dir /content/job/out --label shard_02_of_03_p1 --shard-idx 1 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 2000 --max-shard-minutes 123.1 --max-total-cu 33.33 --expect-sha256 9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054 & pids=\"$pids $!\"; timeout --signal=TERM --kill-after=60 7568 python -I pipeline/glacier_vnp_corpus/simulate.py --structures /content/job/shard_02_of_03.input.parquet --out-dir /content/job/out --label shard_02_of_03_p2 --shard-idx 2 --num-shards 3 --parallel-on-gpu --pos-ckpt /content/job/s3_arm3_v2.pt --neg-ckpt /content/job/s3_neg_v2.pt --polarities pos,neg --device cuda --gpu-type auto --batch-size 96 --chunk-size 2000 --max-shard-minutes 123.1 --max-total-cu 33.33 --expect-sha256 9d438cd8ae40bee7c4fdbccb3e97a037e574254f3ff28ca4aa702a0de05e5054 & pids=\"$pids $!\"; rc=0; for p in $pids; do wait $p || rc=$?; done; exit $rc )",
+    "dry_run": false,
+    "status": "ok",
+    "allocated_gpu": "L4",
+    "static_pack_results": [],
+    "poll_result": {
+      "rc": 0,
+      "polls": 126,
+      "elapsed_s": 4926.98,
+      "n_lines": 1293,
+      "checkpoint_syncs": []
+    },
+    "log_downloaded": true,
+    "local_log_path": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/sim/full/run_shard_02_of_03.log",
+    "downloaded_artifacts": [
+      "/content/job/out/shard_02_of_03_p0.tar",
+      "/content/job/out/shard_02_of_03_p0.manifest.json",
+      "/content/job/out/shard_02_of_03_p1.tar",
+      "/content/job/out/shard_02_of_03_p1.manifest.json",
+      "/content/job/out/shard_02_of_03_p2.tar",
+      "/content/job/out/shard_02_of_03_p2.manifest.json"
+    ],
+    "download_errors": []
+  },
+  "throughput": {
+    "n_manifests": 3,
+    "n_computed": 350000,
+    "slowest_compute_sec": 4913.7,
+    "mols_per_sec_wall": 71.229,
+    "mols_per_sec_steady": 71.892,
+    "statuses": [
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "gpu_name": "NVIDIA L4",
+    "n_ok_computed": 350000
+  }
+}

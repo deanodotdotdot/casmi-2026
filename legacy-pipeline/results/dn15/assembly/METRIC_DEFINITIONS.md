@@ -1,0 +1,13 @@
+# Reading the evidence
+
+`paired_coverage.csv` contains all 4,901 jobs: 2,146 DEV molecules under each class3 mask plus 609 class1 jobs for insertion costs. Class3 summaries separate A, B and the 1,010 hard would-be-3 molecules. A match requires the competition metric key and heavy-atom composition.
+
+The control is the frozen mass-feasible list capped at 300. **Raw reach** means this fixed control plus the new mechanism's metric-key-deduplicated output before its additional 1,000-candidate cap, within the fixed search limits. It is not the reach of an unlimited historical edit grammar. **Capped reach** uses the retained control plus at most 1,000 new keys. These experiments change both the construction rule and its declared donor/search/candidate budget; they do not isolate an equal-budget causal effect.
+
+`valid_products` counts successful chemical joins, including repeated structures or provenance. `distinct_smiles` counts canonical structures before competition-key deduplication; `raw_new` counts new valid metric keys after removing control keys; `added` applies the new-candidate cap. Saturation flags identify actual truncation by the specified limit. Every query's diagnostics and retained-control status remain in the paired table.
+
+The `seconds` column measures elapsed wall time around assembly within a worker. The summary's historically named `assembly_cpu_seconds` is the sum of those worker wall times, **not measured operating-system CPU time**. Stage JSON files record elapsed generation, feature or ranking loops, excluding some input/model loading. They are not billing measurements. All local work uses affinity 0,1,2; frozen torch numerics use four threads. No GPU job or paid external source was used.
+
+Coverage and ranking are different outcomes. Paired score tables use the frozen channel with explicitly missing undefined assembly provenance features, the published threshold .02, and slots 2/5/10. Costs are paired against mass-feasible using the same 609 held-out crossfit2 predictions; the five groups overlap. Negative cost deltas mean worse insertion damage. The conservative alias subset removes one documented possible negative-exposure pathway and is not a complete audit of inherited model provenance.
+
+Radius t=.7 uses the documented depth1000 post-filter approximation. Scaffold grafting supports only Murcko decompositions with one to four exits and topological attachment-distance matching; this is neither a three-dimensional geometry check nor a test of unrestricted scaffold replacement. All readings are adaptive DEV, with descriptive bootstrap intervals unadjusted for selection across the 15-arm round. No public-board improvement is inferred from these results.

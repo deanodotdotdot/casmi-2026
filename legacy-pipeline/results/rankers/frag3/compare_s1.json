@@ -1,0 +1,424 @@
+{
+ "keep_ids": "/Users/dean/dev/mass-spec/.claude/worktrees/frag3/build/rankers/regroup/dev_glacier_clean.txt",
+ "git_commit": "9b025ff-dirty",
+ "set": "dev set: tier 1 without the final slice (benchmark/frozen/final_slice_t1.txt)",
+ "final_slice_md5": "17a8b76f9649527754297aaee448260f",
+ "pairs": {
+  "combined3_regroup_top300_frag3@top300 - combined3_regroup_top300@top300": {
+   "a": {
+    "label": "combined3_regroup_top300_frag3",
+    "top": 300,
+    "scorers": [
+     "frag2",
+     "glacier",
+     "analogue",
+     "frag3"
+    ],
+    "model": "predict/rerank_model_combined3_regroup_top300_frag3.json",
+    "md5": "ecdc4b1f633dd03008e28d3df102e9ad"
+   },
+   "b": {
+    "label": "combined3_regroup_top300",
+    "top": 300,
+    "scorers": [
+     "frag2",
+     "glacier",
+     "analogue"
+    ],
+    "model": "predict/rerank_model_combined3_regroup_top300.json",
+    "md5": "df7fe8ef0e253916777e1e92dc8cae2c"
+   },
+   "realistic": {
+    "set": "dev set: tier 1 without the final slice (benchmark/frozen/final_slice_t1.txt)",
+    "n": {
+     "class1, refs >= 1": 485,
+     "class2, would-be A": 379,
+     "class2, would-be B": 230,
+     "class2, regrouped would-be B": 220
+    },
+    "mrr": {
+     "class1, refs >= 1": {
+      "combined3_regroup_top300_frag3@top300": {
+       "mrr": 0.9117,
+       "ci95": [
+        0.8892,
+        0.9311
+       ]
+      },
+      "combined3_regroup_top300@top300": {
+       "mrr": 0.9195,
+       "ci95": [
+        0.8976,
+        0.9387
+       ]
+      }
+     },
+     "class2, would-be A": {
+      "combined3_regroup_top300_frag3@top300": {
+       "mrr": 0.8264,
+       "ci95": [
+        0.7917,
+        0.8577
+       ]
+      },
+      "combined3_regroup_top300@top300": {
+       "mrr": 0.8373,
+       "ci95": [
+        0.8039,
+        0.8674
+       ]
+      }
+     },
+     "class2, would-be B": {
+      "combined3_regroup_top300_frag3@top300": {
+       "mrr": 0.7694,
+       "ci95": [
+        0.7215,
+        0.8142
+       ]
+      },
+      "combined3_regroup_top300@top300": {
+       "mrr": 0.7792,
+       "ci95": [
+        0.7299,
+        0.8225
+       ]
+      }
+     },
+     "class2, regrouped would-be B": {
+      "combined3_regroup_top300_frag3@top300": {
+       "mrr": 0.5904,
+       "ci95": [
+        0.5363,
+        0.6408
+       ]
+      },
+      "combined3_regroup_top300@top300": {
+       "mrr": 0.5767,
+       "ci95": [
+        0.524,
+        0.6259
+       ]
+      }
+     }
+    },
+    "paired": {
+     "combined3_regroup_top300_frag3@top300 - combined3_regroup_top300@top300": {
+      "class1, refs >= 1": {
+       "n": 485,
+       "difference": -0.0078,
+       "ci95": [
+        -0.0141,
+        -0.0022
+       ],
+       "share_positive": 0.002,
+       "width": 0.0119
+      },
+      "class2, would-be A": {
+       "n": 379,
+       "difference": -0.0109,
+       "ci95": [
+        -0.0232,
+        -0.0005
+       ],
+       "share_positive": 0.018,
+       "width": 0.0227
+      },
+      "class2, would-be B": {
+       "n": 230,
+       "difference": -0.0098,
+       "ci95": [
+        -0.0268,
+        0.0062
+       ],
+       "share_positive": 0.143,
+       "width": 0.033
+      },
+      "class2, regrouped would-be B": {
+       "n": 220,
+       "difference": 0.0137,
+       "ci95": [
+        -0.0049,
+        0.0354
+       ],
+       "share_positive": 0.926,
+       "width": 0.0403
+      }
+     }
+    },
+    "expected_board": {
+     "combined3_regroup_top300_frag3@top300 - combined3_regroup_top300@top300": {
+      "0": {
+       "delta": -0.0045,
+       "ci95": [
+        -0.0083,
+        -0.0009
+       ]
+      },
+      "0.1": {
+       "delta": -0.0032,
+       "ci95": [
+        -0.0076,
+        0.0013
+       ]
+      },
+      "0.2": {
+       "delta": -0.0018,
+       "ci95": [
+        -0.0074,
+        0.0041
+       ]
+      },
+      "0.3": {
+       "delta": -0.0004,
+       "ci95": [
+        -0.0077,
+        0.0072
+       ]
+      }
+     }
+    },
+    "shares": {
+     "p1": 0.19,
+     "p2A": 0.28,
+     "p2B": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+     ],
+     "source": "results/kaggle/README.md, The readings of 29 October 2026"
+    }
+   },
+   "boards": {
+    "kept": {
+     "0": {
+      "delta": -0.0045,
+      "ci95": [
+       -0.0083,
+       -0.0009
+      ]
+     },
+     "0.1": {
+      "delta": -0.0032,
+      "ci95": [
+       -0.0076,
+       0.0013
+      ]
+     },
+     "0.2": {
+      "delta": -0.0018,
+      "ci95": [
+       -0.0074,
+       0.0041
+      ]
+     },
+     "0.3": {
+      "delta": -0.0004,
+      "ci95": [
+       -0.0077,
+       0.0072
+      ]
+     }
+    },
+    "resampled": {
+     "0": {
+      "delta": -0.0045,
+      "ci95": [
+       -0.0083,
+       -0.0009
+      ]
+     },
+     "0.1": {
+      "delta": -0.0022,
+      "ci95": [
+       -0.0065,
+       0.0022
+      ]
+     },
+     "0.2": {
+      "delta": 0.0,
+      "ci95": [
+       -0.0055,
+       0.0059
+      ]
+     },
+     "0.3": {
+      "delta": 0.0023,
+      "ci95": [
+       -0.0049,
+       0.0098
+      ]
+     }
+    },
+    "mean of kept and resampled": {
+     "0": {
+      "delta": -0.0045,
+      "ci95": [
+       -0.0083,
+       -0.0009
+      ]
+     },
+     "0.1": {
+      "delta": -0.0027,
+      "ci95": [
+       -0.0071,
+       0.0017
+      ]
+     },
+     "0.2": {
+      "delta": -0.0009,
+      "ci95": [
+       -0.0064,
+       0.0049
+      ]
+     },
+     "0.3": {
+      "delta": 0.001,
+      "ci95": [
+       -0.0061,
+       0.0082
+      ]
+     }
+    }
+   },
+   "secondary": {
+    "tier1 conditions": {
+     "combined3_regroup_top300_frag3@top300": {
+      "class1": {
+       "mrr": 0.6288
+      },
+      "class1_k1": {
+       "mrr": 0.6252
+      },
+      "class1_k3": {
+       "mrr": 0.6279
+      },
+      "class1_k10": {
+       "mrr": 0.6324
+      },
+      "class2": {
+       "mrr": 0.6092
+      }
+     },
+     "combined3_regroup_top300@top300": {
+      "class1": {
+       "mrr": 0.6355
+      },
+      "class1_k1": {
+       "mrr": 0.6301
+      },
+      "class1_k3": {
+       "mrr": 0.634
+      },
+      "class1_k10": {
+       "mrr": 0.6381
+      },
+      "class2": {
+       "mrr": 0.6152
+      }
+     }
+    },
+    "tier1 paired, all dev molecules": {
+     "class1": {
+      "n": 1619,
+      "difference": -0.0067,
+      "ci95": [
+       -0.0116,
+       -0.0015
+      ],
+      "share_positive": 0.001
+     },
+     "class1_k1": {
+      "n": 1619,
+      "difference": -0.0049,
+      "ci95": [
+       -0.0102,
+       0.0003
+      ],
+      "share_positive": 0.032
+     },
+     "class1_k3": {
+      "n": 1619,
+      "difference": -0.0061,
+      "ci95": [
+       -0.0114,
+       -0.0011
+      ],
+      "share_positive": 0.007
+     },
+     "class1_k10": {
+      "n": 1619,
+      "difference": -0.0057,
+      "ci95": [
+       -0.0109,
+       -0.0007
+      ],
+      "share_positive": 0.01
+     },
+     "class2": {
+      "n": 1619,
+      "difference": -0.006,
+      "ci95": [
+       -0.0115,
+       -0.0006
+      ],
+      "share_positive": 0.016
+     },
+     "even": {
+      "n": 1619,
+      "difference": -0.0042,
+      "ci95": [
+       -0.0075,
+       -0.0011
+      ],
+      "share_positive": 0.005
+     },
+     "50/30/20": {
+      "n": 1619,
+      "difference": -0.0051,
+      "ci95": [
+       -0.009,
+       -0.0014
+      ],
+      "share_positive": 0.001
+     },
+     "20/40/40": {
+      "n": 1619,
+      "difference": -0.0037,
+      "ci95": [
+       -0.0068,
+       -0.0008
+      ],
+      "share_positive": 0.005
+     },
+     "60/40/0": {
+      "n": 1619,
+      "difference": -0.0064,
+      "ci95": [
+       -0.0113,
+       -0.0017
+      ],
+      "share_positive": 0.002
+     }
+    },
+    "regrouped, counts resampled (not in the rule)": {
+     "n": 220,
+     "combined3_regroup_top300_frag3@top300": 0.5629,
+     "combined3_regroup_top300@top300": 0.54,
+     "paired": {
+      "n": 220,
+      "difference": 0.0229,
+      "ci95": [
+       0.0039,
+       0.0443
+      ],
+      "share_positive": 0.989,
+      "width": 0.0404
+     }
+    }
+   }
+  }
+ },
+ "command": "rankers/scope.py compare --pair combined3_regroup_top300_frag3 300 combined3_regroup_top300 300 --no-rule --name compare_s1 --out-dir results/rankers/frag3"
+}

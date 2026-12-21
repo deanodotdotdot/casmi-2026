@@ -1,0 +1,95 @@
+{
+ "written": "2026-11-26 13:10:29",
+ "enveda_stage_parity": {
+  "twins": {
+   "molecules": 171,
+   "exact_top25_matches": 171,
+   "parity_pct": 100.0,
+   "max_abs_score_diff": 0.0,
+   "stage_seconds": 111.6,
+   "e180_excluded_candidates": 1488,
+   "n_promoted": 120
+  },
+  "noref": {
+   "molecules": 171,
+   "exact_top25_matches": 171,
+   "parity_pct": 100.0,
+   "max_abs_score_diff": 0.0,
+   "stage_seconds": 43.1,
+   "e180_excluded_candidates": 1488,
+   "n_promoted": 22
+  }
+ },
+ "test_parquet_smoke": {
+  "n_smoke_molecules": 12,
+  "n_smoke_spectra": 53,
+  "submission_check_parse_passed": true,
+  "n_fallback": 0,
+  "timings_smoke12_cpu_s": {
+   "formula": 0.0,
+   "formula_rank": 1.8,
+   "formula_to_isomer": 0.7,
+   "isomer_rank_total": 149.3,
+   "isomer_rank_detail": {
+    "read_candidates": 0.0,
+    "read_spectra": 0.0,
+    "spectral": 23.8,
+    "natural_product_likeness_share": 4.9,
+    "score": 5.0,
+    "simulated": 112.5,
+    "fragment": 1.7,
+    "analogue": 5.9,
+    "library": 0.2,
+    "listnet": 0.03,
+    "order": 0.0,
+    "write_ranked": 0.0,
+    "library_detail": {
+     "pairs": 0.0,
+     "cosines": 0.02,
+     "reduce": 0.0,
+     "open": 0.04
+    },
+    "total": 149.3
+   },
+   "end_to_end_total": 151.9
+  },
+  "listnet_record": {
+   "source": "/home/dean/mass-spec-exp-wave2-listnet/pipeline/isomer_rank/weight_sets/wave2_listnet_v2clean.json",
+   "version": "wave2_listnet_v1",
+   "architecture": "L0_zero_identity_linear_listnet",
+   "n_params": 73,
+   "ranker_names": [
+    "v2_a_clean",
+    "sim67",
+    "final30b"
+   ],
+   "stage_b": {
+    "delta_max": 8.0,
+    "center_prior": true
+   },
+   "library_promotion": {
+    "mode": "hybrid_exact",
+    "cutoff": 0.85,
+    "tie_band": 0.05
+   },
+   "e180_exclude_keys": {
+    "path": "/home/dean/mass-spec-exp-wave2-listnet/build/wave2_listnet/e180_only_keys.npy",
+    "sha256": "b1db9b0a460a89a089cbf28039fa99506898cbfce681adbe969b92d2d151d7c1",
+    "keys_loaded": 180650,
+    "candidates_excluded": 1830
+   },
+   "seconds": 0.03
+  },
+  "kaggle_ranker_dataset_bytes": {
+   "ranker_v2_clean.pt": 424526363,
+   "sim67.pt": 424531291,
+   "final30B.pt": 424531099,
+   "s3_arm3.pt": 70354293,
+   "s2_neg.pt": 70380853,
+   "e180_only_keys.npy": 2529228,
+   "rdkit_wheels_3x": 111633027
+  },
+  "kaggle_ranker_dataset_gib": 1.424,
+  "kaggle_notebook_compiles": true
+ }
+}

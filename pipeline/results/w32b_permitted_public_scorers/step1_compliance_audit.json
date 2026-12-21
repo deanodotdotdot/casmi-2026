@@ -1,0 +1,308 @@
+{
+  "schema_version": "w32b_step1_audit/v1",
+  "created_utc": "2026-12-13T17:59:28Z",
+  "casmi_read": false,
+  "sealed_1_3_read": false,
+  "models": {
+    "fpnet_fold_safe": {
+      "slug": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "license": "other (competition data terms non-commercial w/ attribution; training/eval scripts Apache-2.0)",
+      "training_code_files": [
+        "train_fivefold.py",
+        "train_fpnet.py",
+        "make_split.py"
+      ],
+      "architecture_code_source": "ahmedberatozer/casmi26-v3-models/code/casmi/fpnet.py (SHA-256 0ea6e372...)",
+      "has_pickle_files": false,
+      "architecture": "8-layer Pre-LN Transformer (d=512, 8 heads, 160 peaks, multi-scale sinusoidal m/z + NL + prec + CE, 60-adduct emb) -> 10,226-bit composite FP logits (ECFP4/6 + FCFP4 + RDK6 + AP + TT + MACCS) + 10-element head; linear dot-product scoring f @ z",
+      "training_data": "Competition train.parquet ONLY (275,810 rows); each fold k holds out ~55.1k identity-disjoint fold-k structures AND ALL 250 enveda-np-examples natural products (panel_training_overlap=0 verified)",
+      "total_checkpoint_mb": 993.95,
+      "all_weights_only_safe": true,
+      "checkpoints": [
+        {
+          "file": "fpnet_fold0.pt",
+          "bytes": 198789484,
+          "mb": 198.79,
+          "sha256": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0",
+          "weights_only_safe": true,
+          "n_params": 49687612,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        },
+        {
+          "file": "fpnet_fold1.pt",
+          "bytes": 198791276,
+          "mb": 198.79,
+          "sha256": "1739d5683fa94fd73fe3b37db98ac364cb5dfdc22ad5bea9789be9c48d7cadc4",
+          "weights_only_safe": true,
+          "n_params": 49687612,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        },
+        {
+          "file": "fpnet_fold2.pt",
+          "bytes": 198791276,
+          "mb": 198.79,
+          "sha256": "257062cb6ece333226027de6e313792e7b364517adf42a05e0df950b8e27bbe2",
+          "weights_only_safe": true,
+          "n_params": 49687612,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        },
+        {
+          "file": "fpnet_fold3.pt",
+          "bytes": 198791276,
+          "mb": 198.79,
+          "sha256": "ac61125ef34415d857d58a115e017e0af2aede044e3a5d524029dd1364cbd58c",
+          "weights_only_safe": true,
+          "n_params": 49687612,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        },
+        {
+          "file": "fpnet_fold4.pt",
+          "bytes": 198791276,
+          "mb": 198.79,
+          "sha256": "ad0b2a43343287f7deb4334c4ad766e8aa236d7f0bbeb91e3702910ee49aabe7",
+          "weights_only_safe": true,
+          "n_params": 49687612,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        }
+      ]
+    },
+    "fr3to25_clean": {
+      "slug": "taeyangg4/casmi26-fr3to25-clean",
+      "license": "CC-BY-NC-SA-4.0",
+      "training_code_files": [
+        "fr_train_clean_v1.py",
+        "fragfeat.py",
+        "model.py"
+      ],
+      "architecture_code_source": "Bundled fragfeat.py + model.py (from agentili/casmi26-fr-reranker-blend, architecture only)",
+      "has_pickle_files": false,
+      "architecture": "FRNet: 5-layer GINE GNN (d=128) over Numba 1-cut/2-cut combinatorial fragment-annotated molecular graph + 2-layer Peak Transformer (48 merged peaks) + 12 global fragment-explanation features",
+      "training_data": "Competition train.parquet ONLY (254,971 train queries = 96%; 10,812 val queries = 4% held out by SHA-256 hash of metric IK14); negatives from train + public structure DBs (COCONUT/LOTUS/PubChemLite/ChEBI/LIPID MAPS/NPAtlas); includes 98.2% of enveda-np-examples and 100% of TIMS Bench train-library copies",
+      "total_checkpoint_mb": 3.1,
+      "all_weights_only_safe": true,
+      "checkpoints": [
+        {
+          "file": "fr_model.pt",
+          "bytes": 3096109,
+          "mb": 3.1,
+          "sha256": "4888123625bfff8b56ee631b4048a402c5620ab5e7d403132de39814687443df",
+          "weights_only_safe": true,
+          "n_params": 767942,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        }
+      ]
+    },
+    "sanpier_v1": {
+      "slug": "sanpier/casmi-spectrum-model-v1",
+      "license": "apache-2.0",
+      "training_code_files": [
+        "train.py",
+        "prepare.py",
+        "model.py",
+        "features.py",
+        "inference.py"
+      ],
+      "architecture_code_source": "Bundled model.py + features.py (Apache-2.0)",
+      "has_pickle_files": false,
+      "architecture": "SpectrumCandidateModel: 3-layer Pre-LN Transformer (d=192, 6 heads, 96 peaks, 10-octave Fourier m/z & NL, 11-class adduct emb) + 2-layer Morgan-2048 MLP; score = cos(Z,M)/0.1 + 2.0*(P@F)/2048",
+      "training_data": "Competition train.parquet ONLY (2,430,327 accepted spectra / 273,833 identities; external_paths=[]). best_validation_model.pt: 16 epochs on 90% split (27,383 held-out val identities); final_model.pt: 16 epochs refit on 100% of train.parquet (includes 100% of enveda-np-examples & TIMS Bench train copies)",
+      "total_checkpoint_mb": 23.75,
+      "all_weights_only_safe": true,
+      "checkpoints": [
+        {
+          "file": "best_validation_model.pt",
+          "bytes": 11873492,
+          "mb": 11.87,
+          "sha256": "969d13443fcf168eae1e00e56a8e0ae87dcb16f337cb6dbac959e7cd218f089c",
+          "weights_only_safe": true,
+          "n_params": 2963850,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        },
+        {
+          "file": "final_model.pt",
+          "bytes": 11872818,
+          "mb": 11.87,
+          "sha256": "44436b2daec64373e66f9120dd2389c24fc83dd9430ebeeac18e3cb49dcb9642",
+          "weights_only_safe": true,
+          "n_params": 2963850,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        }
+      ]
+    },
+    "popwenman_v80": {
+      "slug": "popwenman/casmi26-scorer-train-v80",
+      "license": "Public Kaggle kernel output using sanpier/casmi-spectrum-model-v1 (Apache-2.0) + competition train.parquet",
+      "training_code_files": [
+        "casmi26-scorer-train-v80.py (reproduces kit train.py with epochs=80, early stop ep 52)"
+      ],
+      "architecture_code_source": "sanpier/casmi-spectrum-model-v1 (Apache-2.0)",
+      "has_pickle_files": false,
+      "architecture": "Identical to sanpier_v1 (SpectrumCandidateModel, 2.96M params), trained 52 epochs (val MRR 0.6603 vs 0.4844 for v1) then refit 52 epochs on 100% of train.parquet",
+      "training_data": "Competition train.parquet ONLY (external_paths=[]). Same seed=20261023 90/10 split for best_validation_model.pt; 100% of train.parquet for final_model.pt",
+      "total_checkpoint_mb": 23.75,
+      "all_weights_only_safe": true,
+      "checkpoints": [
+        {
+          "file": "best_validation_model.pt",
+          "bytes": 11873492,
+          "mb": 11.87,
+          "sha256": "f7e2383fe5fc0cc85e7333d308bc7201144574f2eef6b59000570d171e0758a7",
+          "weights_only_safe": true,
+          "n_params": 2963850,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        },
+        {
+          "file": "final_model.pt",
+          "bytes": 11872818,
+          "mb": 11.87,
+          "sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+          "weights_only_safe": true,
+          "n_params": 2963850,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        }
+      ]
+    },
+    "ishankarnick_x1full": {
+      "slug": "ishankarnick/casmi-scorer-x1full",
+      "license": "CC-BY-NC-SA-4.0",
+      "training_code_files": [
+        "NO .py bundled inside dataset (references deleted bgunshui/casmi26-scorer-train-public wrapper around sanpier/casmi-spectrum-model-v1; ships config_used.json + refit_history.json + training_result.json)"
+      ],
+      "architecture_code_source": "sanpier/casmi-spectrum-model-v1 (Apache-2.0)",
+      "has_pickle_files": false,
+      "architecture": "Identical to sanpier_v1 (SpectrumCandidateModel, 2.96M params), trained 210 epochs (model_seed=1) directly on 100% of train.parquet (no validation checkpoint shipped)",
+      "training_data": "Competition train.parquet ONLY (external_paths=[] per config_used.json); 210 epochs on 100% of train identities (includes 100% of enveda-np-examples & TIMS Bench train copies; NO holdout checkpoint)",
+      "total_checkpoint_mb": 11.87,
+      "all_weights_only_safe": true,
+      "checkpoints": [
+        {
+          "file": "final_model.pt",
+          "bytes": 11872818,
+          "mb": 11.87,
+          "sha256": "67dcec2aafe2020abf4e2d1f8ac489ca5b22c3266cd691a89cb2976f63cd8a15",
+          "weights_only_safe": true,
+          "n_params": 2963850,
+          "dtypes": [
+            "torch.float32"
+          ],
+          "error": null
+        }
+      ]
+    }
+  },
+  "final_slice_t1_overlap": {
+    "n_final_slice_t1_keys": 488,
+    "in_competition_train_parquet_sanpier": 424,
+    "in_competition_train_parquet_fpnet": 488,
+    "note": "final_slice_t1.txt is a held-out benchmark subset of competition train.parquet itself; every public model trained on competition train.parquet includes these structures (never used for evaluation or tuning here)."
+  },
+  "full_dev04_and_metasci_exposure": {
+    "metasci_47": {
+      "n": 47,
+      "in_train_parquet": 2,
+      "fpnet_all5_unseen": 45,
+      "fpnet_oof_unseen_available": 47,
+      "fr3to25_exposed_train": 2,
+      "fr3to25_unseen_val_or_absent": 45,
+      "sanpier_v80_val_unseen": 45,
+      "sanpier_v80_x1full_final_exposed": 2,
+      "sanpier_v80_x1full_final_unseen": 45
+    },
+    "enveda_168": {
+      "n": 168,
+      "in_train_parquet": 168,
+      "fpnet_all5_unseen": 168,
+      "fpnet_oof_unseen_available": 168,
+      "fr3to25_exposed_train": 165,
+      "fr3to25_unseen_val_or_absent": 3,
+      "sanpier_v80_val_unseen": 9,
+      "sanpier_v80_x1full_final_exposed": 168,
+      "sanpier_v80_x1full_final_unseen": 0
+    },
+    "timsbench_17": {
+      "n": 17,
+      "in_train_parquet": 17,
+      "fpnet_all5_unseen": 0,
+      "fpnet_oof_unseen_available": 17,
+      "fr3to25_exposed_train": 17,
+      "fr3to25_unseen_val_or_absent": 0,
+      "sanpier_v80_val_unseen": 2,
+      "sanpier_v80_x1full_final_exposed": 17,
+      "sanpier_v80_x1full_final_unseen": 0
+    },
+    "pubnp_843": {
+      "n": 843,
+      "in_train_parquet": 840,
+      "fpnet_all5_unseen": 108,
+      "fpnet_oof_unseen_available": 843,
+      "fr3to25_exposed_train": 811,
+      "fr3to25_unseen_val_or_absent": 32,
+      "sanpier_v80_val_unseen": 95,
+      "sanpier_v80_x1full_final_exposed": 840,
+      "sanpier_v80_x1full_final_unseen": 3
+    },
+    "gnps_2330": {
+      "n": 2330,
+      "in_train_parquet": 2330,
+      "fpnet_all5_unseen": 53,
+      "fpnet_oof_unseen_available": 2330,
+      "fr3to25_exposed_train": 2257,
+      "fr3to25_unseen_val_or_absent": 73,
+      "sanpier_v80_val_unseen": 238,
+      "sanpier_v80_x1full_final_exposed": 2319,
+      "sanpier_v80_x1full_final_unseen": 11
+    }
+  },
+  "benchmark_cohort": {
+    "dev04_n_mols": 675,
+    "dev04_n_cands": 67279,
+    "dev04_unique_smiles": 62639,
+    "dev04_n_scans": 3080,
+    "dev04_by_dataset": {
+      "gnps_timstof_stress": 299,
+      "public_natural_products": 191,
+      "enveda_natural_products": 168,
+      "timsbench_plant_standards": 17
+    },
+    "dev04_pubchem_only_count": 139,
+    "dev04_s_sel_count": 488,
+    "dev04_sp_val_count": 208,
+    "dev04_fr_val_count": 105,
+    "dev04_not_in_train_pq_count": 3,
+    "metasci_n_mols": 47,
+    "metasci_strict_unseen_n_mols": 45,
+    "metasci_n_cands_top50": 1994,
+    "metasci_n_cands_index_only": 1949
+  },
+  "elapsed_s": 27.53
+}

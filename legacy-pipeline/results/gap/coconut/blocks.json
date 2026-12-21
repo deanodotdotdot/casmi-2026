@@ -1,0 +1,293 @@
+{
+ "what": "gap-coconut blocks (rankers/gap_coconut/build.py)",
+ "columns": [
+  "coco_in",
+  "coco_collections",
+  "coco_organisms",
+  "coco_dois",
+  "coco_synonyms",
+  "coco_annotation",
+  "coco_has_cas",
+  "coco_doc",
+  "coco_doc_rank",
+  "coco_doc_gap"
+ ],
+ "coconut": {
+  "file": "/home/dean/mass-spec/data/coconut/coconut_csv-10-2026.csv",
+  "sha256": "ad4b174454c16dded7cbb40e96dd045b8d4203bc9e96473bb6d0c1c87ea4b46a",
+  "licence": "CC0 1.0 (data/coconut/SOURCE.md)",
+  "rows": 738794,
+  "rows_without_a_key": 0,
+  "blocks": 479690,
+  "rows_sharing_a_block": 259104,
+  "fields_read": [
+   "standard_inchi_key",
+   "annotation_level",
+   "organisms",
+   "collections",
+   "dois",
+   "synonyms",
+   "cas"
+  ],
+  "field_not_used": "name (none of the ten fixed columns needs it)",
+  "annotation_levels": {
+   "0.0": 37846,
+   "1.0": 127735,
+   "2.0": 100567,
+   "3.0": 122325,
+   "4.0": 44629,
+   "5.0": 46588
+  },
+  "share_of_blocks": {
+   "coco_organisms": 0.3892,
+   "coco_dois": 0.3582,
+   "coco_has_cas": 0.0981,
+   "coco_synonyms": 0.5984
+  }
+ },
+ "tables": {
+  "t2_ordinary": {
+   "table": "/home/dean/mass-spec/build/lab/bundles/9f91b972317fd6c8c057909cefd29318162ea3ce146cc2b46d38642dc58c23df/candidates_t2_ordinary/candidates.parquet",
+   "rows": 996532,
+   "lists": 3495,
+   "molecules": 699,
+   "conditions": {
+    "class1": 199307,
+    "class1_k3": 199307,
+    "class1_k10": 199307,
+    "class1_k1": 199306,
+    "class2": 199305
+   },
+   "share_rows_coco_in": 0.1712,
+   "nan_rows_gap": 0,
+   "block": {
+    "path": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t2_ordinary.parquet",
+    "sha256": "829d7258551a3f7af51df373d15209fdf199b42f976c35e576ad781b9db4cb5a"
+   }
+  },
+  "t2_resampled": {
+   "table": "/home/dean/mass-spec/build/lab/bundles/9f91b972317fd6c8c057909cefd29318162ea3ce146cc2b46d38642dc58c23df/candidates_t2_resampled/candidates.parquet",
+   "rows": 194849,
+   "lists": 682,
+   "molecules": 682,
+   "conditions": {
+    "class2": 194849
+   },
+   "share_rows_coco_in": 0.1726,
+   "resample": {
+    "retiered_answers": 616,
+    "took_a_donor": 616,
+    "no_donor_kept_own": 0,
+    "answers_own_coco_in": 0.8977,
+    "answers_coco_in_after": 0.0,
+    "answers_own_coco_doc_mean": 2.8262,
+    "answers_coco_doc_mean_after": 0.0,
+    "donor": "one tier-B non-answer row of the same list, rankers.regroup.donor(molecule_id, keys), drawn from the list's rows (the tables' own donor came from the whole 5 ppm window and is not recorded)"
+   },
+   "nan_rows_gap": 0,
+   "block": {
+    "path": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t2_resampled.parquet",
+    "sha256": "cb0784d8feefb40b1251d274cc2775168f36aa7698b50911929ebb4a499c2a06"
+   }
+  },
+  "t1_ordinary": {
+   "table": "/home/dean/mass-spec/build/merge/rerank_t1_top300.parquet",
+   "rows": 940665,
+   "lists": 3238,
+   "molecules": 1619,
+   "conditions": {
+    "class1": 470333,
+    "class2": 470332
+   },
+   "share_rows_coco_in": 0.068,
+   "nan_rows_gap": 0,
+   "block": {
+    "path": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t1_ordinary.parquet",
+    "sha256": "3402bd09f06f3d672af11be711f4208d2b950efa70b3569503f0615025a09878"
+   }
+  },
+  "t1_kept": {
+   "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_top300.parquet",
+   "rows": 64996,
+   "lists": 220,
+   "molecules": 220,
+   "conditions": {
+    "class2": 64996
+   },
+   "share_rows_coco_in": 0.0471,
+   "nan_rows_gap": 0,
+   "block": {
+    "path": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t1_kept.parquet",
+    "sha256": "085631645e38d5ae42e89a9b3e0782eb64f24d4c0a54ceee66a80d8e4781b454"
+   }
+  },
+  "t1_resampled": {
+   "table": "/home/dean/mass-spec/build/merge/rerank_t1_retier_resample_top300.parquet",
+   "rows": 64996,
+   "lists": 220,
+   "molecules": 220,
+   "conditions": {
+    "class2": 64996
+   },
+   "share_rows_coco_in": 0.0471,
+   "resample": {
+    "retiered_answers": 196,
+    "took_a_donor": 196,
+    "no_donor_kept_own": 0,
+    "answers_own_coco_in": 0.0,
+    "answers_coco_in_after": 0.0,
+    "answers_own_coco_doc_mean": 0.0,
+    "answers_coco_doc_mean_after": 0.0,
+    "donor": "one tier-B non-answer row of the same list, rankers.regroup.donor(molecule_id, keys), drawn from the list's rows (the tables' own donor came from the whole 5 ppm window and is not recorded)"
+   },
+   "nan_rows_gap": 0,
+   "block": {
+    "path": "/home/dean/mass-spec-gap-coconut/build/gap_coconut/blocks/t1_resampled.parquet",
+    "sha256": "250b1f8f2254f253bd8c2add87a27a0b9ea7b6587d2ab76b5e528386a47a27e6"
+   }
+  }
+ },
+ "step1": {
+  "what": "tier-1 ordinary table (rerank_t1_top300), class-2 lists of the GLACIER-clean dev molecules; each list ordered by one column alone, MRR@25 with ties at the mean rank, 0 when the answer is not in the list, no metric-key deduplication; intervals: bootstrap over molecules, 2000 resamples, seed 0",
+  "groups": {
+   "would-be A, refs == 0": {
+    "lists": 51,
+    "lists_with_the_answer": 46,
+    "answers_coco_in": 0.4565,
+    "rivals_coco_in": 0.0694,
+    "answer_strictly_highest_coco_doc": 0.0,
+    "answer_highest_or_tied_coco_doc": 0.0588,
+    "mrr_by_coco_doc": 0.0684,
+    "mrr_by_coco_doc_ci95": [
+     0.036,
+     0.1051
+    ],
+    "mrr_by_pop": 0.4048,
+    "mrr_by_pop_ci95": [
+     0.2972,
+     0.5193
+    ],
+    "coco_doc_minus_pop": -0.3365,
+    "coco_doc_minus_pop_ci95": [
+     -0.4554,
+     -0.2216
+    ]
+   },
+   "would-be A, refs >= 1": {
+    "lists": 328,
+    "lists_with_the_answer": 324,
+    "answers_coco_in": 0.3981,
+    "rivals_coco_in": 0.0717,
+    "answer_strictly_highest_coco_doc": 0.0732,
+    "answer_highest_or_tied_coco_doc": 0.1341,
+    "mrr_by_coco_doc": 0.1334,
+    "mrr_by_coco_doc_ci95": [
+     0.1045,
+     0.163
+    ],
+    "mrr_by_pop": 0.5956,
+    "mrr_by_pop_ci95": [
+     0.5556,
+     0.6353
+    ],
+    "coco_doc_minus_pop": -0.4622,
+    "coco_doc_minus_pop_ci95": [
+     -0.5096,
+     -0.4146
+    ]
+   },
+   "would-be B, refs == 0": {
+    "lists": 78,
+    "lists_with_the_answer": 68,
+    "answers_coco_in": 0.0,
+    "rivals_coco_in": 0.0564,
+    "answer_strictly_highest_coco_doc": 0.0,
+    "answer_highest_or_tied_coco_doc": 0.0256,
+    "mrr_by_coco_doc": 0.0,
+    "mrr_by_coco_doc_ci95": [
+     0.0,
+     0.0
+    ],
+    "mrr_by_pop": 0.0592,
+    "mrr_by_pop_ci95": [
+     0.0291,
+     0.0968
+    ],
+    "coco_doc_minus_pop": -0.0592,
+    "coco_doc_minus_pop_ci95": [
+     -0.0968,
+     -0.0291
+    ]
+   },
+   "would-be B, refs >= 1": {
+    "lists": 152,
+    "lists_with_the_answer": 150,
+    "answers_coco_in": 0.0,
+    "rivals_coco_in": 0.0418,
+    "answer_strictly_highest_coco_doc": 0.0,
+    "answer_highest_or_tied_coco_doc": 0.0197,
+    "mrr_by_coco_doc": 0.0,
+    "mrr_by_coco_doc_ci95": [
+     0.0,
+     0.0
+    ],
+    "mrr_by_pop": 0.0605,
+    "mrr_by_pop_ci95": [
+     0.0415,
+     0.0816
+    ],
+    "coco_doc_minus_pop": -0.0605,
+    "coco_doc_minus_pop_ci95": [
+     -0.0816,
+     -0.0415
+    ]
+   }
+  }
+ },
+ "join_coverage": {
+  "what": "candidate rows the pool flags in_coconut (build/pool/pool.parquet) that the 14-character join matched, by the row's own key, before any donor substitution; the rest was not repaired",
+  "t2_ordinary": {
+   "rows_pool_in_coconut": 186744,
+   "of_which_joined": 169428,
+   "share_joined": 0.9073,
+   "rows_joined_but_not_flagged": 1135,
+   "rows_with_key_not_in_pool": 0
+  },
+  "t2_resampled": {
+   "rows_pool_in_coconut": 36826,
+   "of_which_joined": 33396,
+   "share_joined": 0.9069,
+   "rows_joined_but_not_flagged": 226,
+   "rows_with_key_not_in_pool": 0
+  },
+  "t1_ordinary": {
+   "rows_pool_in_coconut": 71852,
+   "of_which_joined": 63654,
+   "share_joined": 0.8859,
+   "rows_joined_but_not_flagged": 338,
+   "rows_with_key_not_in_pool": 0
+  },
+  "t1_kept": {
+   "rows_pool_in_coconut": 3383,
+   "of_which_joined": 3048,
+   "share_joined": 0.901,
+   "rows_joined_but_not_flagged": 13,
+   "rows_with_key_not_in_pool": 0
+  },
+  "t1_resampled": {
+   "rows_pool_in_coconut": 3383,
+   "of_which_joined": 3048,
+   "share_joined": 0.901,
+   "rows_joined_but_not_flagged": 13,
+   "rows_with_key_not_in_pool": 0
+  },
+  "all": {
+   "rows_pool_in_coconut": 302188,
+   "of_which_joined": 272574,
+   "share_joined": 0.902,
+   "rows_joined_but_not_flagged": 1725,
+   "rows_with_key_not_in_pool": 0
+  }
+ },
+ "seconds": 13.7
+}

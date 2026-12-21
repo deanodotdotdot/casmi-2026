@@ -1,0 +1,25 @@
+{
+ "what": "pc-evidence: seven query-level evidence-strength columns appended to the champion's recipe, quick screen (rankers/quickscreen.py) against the shared base arm",
+ "branch_base": "f682b18312ec892ea585859a205e1d9723f1b6df",
+ "candidate_fit": "build/quickscreen/pc_evidence (seed 0, 720 rounds = the base arm's, 8 threads)",
+ "base_arm": "/home/dean/mass-spec/build/quickscreen/base (seed 0, 720 rounds, 8 threads)",
+ "columns_script": "rankers/pc_evidence/blocks.py",
+ "split_script": "rankers/pc_evidence/split.py",
+ "files": {"fit": "fit.json", "screen": "screen.json", "few_peak_split": "split.json", "blocks": "blocks_summary.json"},
+ "headline": {
+  "gain_share_new": 0.00228,
+  "expected_board_delta_mean_p2B_0.2": {"delta": -0.0011, "ci95": [-0.0053, 0.0028]},
+  "test_like_board_delta": {"delta": -0.0038, "ci95": [-0.0158, 0.0078]}
+ },
+ "control": {
+  "source": "/home/dean/mass-spec/build/quickscreen/null_random_r720/screen.md and fit.json (a random column, same fit at 720 rounds)",
+  "gain_share_new": 0.00099,
+  "expected_board_delta_mean_p2B_0.2": {"delta": 0.0024, "ci95": [-0.0011, 0.0062]},
+  "test_like_board_delta": {"delta": 0.0029, "ci95": [-0.0074, 0.0136]}
+ },
+ "noise_floor": "results/gap/bag/README.md: seed alone moves a dev group by up to 0.017, a refs-0 subset by up to 0.032, the expected board delta by 0.0013, the test-like board delta by 0.003",
+ "integrity": {
+  "is_answer_read": false,
+  "note": "blocks.py reads only the key columns of the candidate tables and the stored query spectra; the columns depend on molecule_id only. They are not documentation columns, so the resampled tables' donor rule does not apply. Tier 2 fitted, tier-1 dev read; final slice excluded by the suite."
+ }
+}

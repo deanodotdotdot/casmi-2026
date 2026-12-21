@@ -1,0 +1,26 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "lcho_06_spec2fg_bank",
+  "date_utc": "2026-12-04T18:06:00Z",
+  "branch": "exp-lcho-06-spec2fg",
+  "track": "track3",
+  "title": "LCHO-06 24-Motif Platt-Calibrated CHO Classifier Bank on Frozen B_ema + MS2 Features",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Train a leak-free bank of 24 Platt-calibrated binary classifiers (50/50 blend of L2-LogisticRegression on frozen B_ema spectrum embeddings + shallow HGBC on 75 explicit MS2 features) and score light-CHO (<=350 Da) shortlisted isomers by reliability-weighted Bernoulli LL centered within (molecule_id, formula_key).",
+  "outcome": "24-motif bank achieves 0.9207 mean molecule-level AUROC on 4,839 leak-free IK14-disjoint CHO molecules and 0.6489 standalone within-formula AUC on dev04 light CHO (r=0.2132 vs tot_base), but strict 5-fold nested OOF CLL clamps w_lcho=0.0 on 5/5 folds (+0.00000 [+0.00000, +0.00000] across all slices, null control +0.000000 PASS); fixed-weight sensitivity peaks at w_std=0.05 (+0.00126 [-0.00086, +0.00499], enveda_0_4 -0.00001) and degrades for w_std>=0.20, confirming functional-group signal is already subsumed by ens4_AB_ema + GLACIER v2 + FLARE v1+v2.",
+  "metrics": {
+    "delta_np_cho_light_le348_noref": 0.0,
+    "delta_np_cho_noref": 0.0,
+    "delta_np_0_4_noref": 0.0,
+    "delta_enveda_0_4_noref": 0.0,
+    "delta_np_chno_noref": 0.0,
+    "cv_mean_mol_auroc_24motifs": 0.9207,
+    "within_formula_auc_np04": 0.6489,
+    "fixed_w005_np_cho_light_le348_noref": 0.001259,
+    "null_control_noref_mean": 0.0
+  },
+  "record_path": "pipeline/results/lcho_spec2fg/README.md",
+  "commit": "0cc5ee55",
+  "merged": false,
+  "notes": "0-CU local CPU only; zero CASMI reads; 0 leaks across 15,330 banned keys + RDKit IK14 check; pure-NumPy JSON parity 1.243e-14; aligned 396,292-row oof_scores.parquet archived."
+}

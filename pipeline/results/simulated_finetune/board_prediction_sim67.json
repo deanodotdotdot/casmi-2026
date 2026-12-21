@@ -1,0 +1,118 @@
+{
+ "what": "the public-board forecast for the submission of the sim67 checkpoint, written before it",
+ "written": "2026-11-12 10:52 CET",
+ "git_commit": "c7fececd1433b298b87e4723e61fe4f666358853-dirty",
+ "configuration": {
+  "pipeline": "main at c7fecec (the cut by share), tier 1, as notebook version 7",
+  "change": "the ranker checkpoint only: sim67 (build/isomer_rank/ranker/sim67.pt, SHA-256 247494853cca...) in place of sim50, with the tier-1 weights refitted on its dev cosines (fit.py --tier 1 --cache-name sim67; a 2.0887, lambda 0.0143, b 24.8251, against sim50's a 2.2023, lambda 0.015, b 25.8814)",
+  "sim67": "the same trainer and data as sim50, two thirds of each epoch's molecules simulated in place of half: 249,520 simulated molecules per epoch, 30 epochs, 43,920 steps"
+ },
+ "board_now": {
+  "score": 0.347,
+  "submission": "notebook version 7 (sim50), 2026-11-12 07:56 UTC"
+ },
+ "readings": {
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "board_like": {
+    "final30": 0.314,
+    "sim50": 0.3476,
+    "sim67": 0.3428,
+    "sim67_minus_sim50": [
+     -0.0048,
+     -0.0201,
+     0.0093
+    ],
+    "sim67_minus_final30": [
+     0.0288,
+     0.0072,
+     0.0512
+    ]
+   },
+   "never_seen_no_reference_left": {
+    "molecules": 374,
+    "final30": 0.1997,
+    "sim50": 0.2406,
+    "sim67": 0.2317,
+    "sim67_minus_sim50": [
+     -0.0089,
+     -0.0262,
+     0.0084
+    ]
+   }
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "board_like": {
+    "final30": 0.6454,
+    "sim50": 0.6739,
+    "sim67": 0.6567,
+    "sim67_minus_sim50": [
+     -0.0172,
+     -0.0408,
+     0.0033
+    ],
+    "sim67_minus_final30": [
+     0.0113,
+     -0.0183,
+     0.0414
+    ]
+   },
+   "never_seen_no_reference_left": {
+    "molecules": 20,
+    "final30": 0.2818,
+    "sim50": 0.2773,
+    "sim67": 0.2358,
+    "sim67_minus_sim50": [
+     -0.0415,
+     -0.1335,
+     0.0192
+    ]
+   }
+  },
+  "enveda_natural_products": {
+   "molecules": 171,
+   "board_like": {
+    "final30": 0.7964,
+    "sim50": 0.8142,
+    "sim67": 0.8036,
+    "sim67_minus_sim50": [
+     -0.0106,
+     -0.0335,
+     0.0092
+    ],
+    "sim67_minus_final30": [
+     0.0071,
+     -0.0206,
+     0.0347
+    ]
+   }
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "board_like": {
+    "final30": 0.8235,
+    "sim50": 0.8627,
+    "sim67": 0.8824,
+    "sim67_minus_sim50": [
+     0.0196,
+     -0.0686,
+     0.098
+    ],
+    "sim67_minus_final30": [
+     0.0588,
+     0.0098,
+     0.1275
+    ]
+   }
+  }
+ },
+ "reading_source": "build/simulated_finetune/readings_sim67/ and readings_sim50/ (pipeline_readings.py --reuse build/evaluation_runs), paired by molecule; board-like tier 1; final30 from pipeline/results/evaluation/pipeline_readings/per_molecule.csv",
+ "method": "the board now (sim50) times the CASMI 2022 transfer ratio sim67 / sim50 (board-like tier 1); the range from the paired difference's 95 % interval, scaled the same way",
+ "prediction": 0.342,
+ "range": [
+  0.327,
+  0.356
+ ],
+ "caveat": "the same method forecast 0.292 [0.274, 0.311] for sim50, which scored 0.347: CASMI 2022 has under-read this change's effect on the board"
+}

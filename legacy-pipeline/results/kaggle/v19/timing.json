@@ -1,0 +1,155 @@
+{
+ "method": "merge_rerank_combined3_regroup_top300_poolstruct_class3_ab",
+ "spectra": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+ "library": "/tmp/mass-spec-data/library.parquet",
+ "pool": "/tmp/mass-spec-data/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/tmp/mass-spec-data/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "The user's authorised submission of 6 November 2026 (results/rankers/class3_ab/README.md): the champion merge_rerank_combined3_regroup_top300_poolstruct unchanged, plus the class-3 channel (predict/class3/: candidates edited from the analogue search's library relatives, inserted at slots [2, 5, 10] after the pool's leader when the channel's P reaches 0.02, no library gate) with two additions measured on CPU on 6 November 2026: A, GLACIER simulated-spectrum features of the candidates ([M+H]+, 35 eV; results/rankers/class3_simfeat/README.md), and B, ISDB (CFM-ID 4 spectra of LOTUS structures) relatives beside the measured ones (the best 10 not among the measured analogues; results/rankers/class3_isdbref/README.md; Kaggle dataset mass-spec-isdbref). The channel's model predict/class3/channel_ab.json (41 columns: the channel's 35 FEATURES, isdb_only and five GLACIER columns) was fitted on the 699 GLACIER-clean tier-2 molecules by rankers/class3/fit.py's procedure. Not read on tier 1 for this submission (the scope the user set): the two additions read +0.001 and +0.002 class-3 MRR in their experiments, and the channel's expected board effect is below the board's 0.03 noise floor, so the board cannot select it.",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3_regroup_top300_poolstruct.json",
+   "top": 300,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct"
+   ],
+   "keep": 350,
+   "scorer_extra": {
+    "glacier_top_positions": 100
+   },
+   "class3": {
+    "model": "class3/channel_ab.json",
+    "slots": [
+     2,
+     5,
+     10
+    ],
+    "threshold": 0.02,
+    "gate_library": false,
+    "relatives": 20,
+    "max_candidates": 300,
+    "pairs": true,
+    "glacier": true,
+    "isdb": true
+   }
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-isdbref",
+     "local": "build/rankers/class3_ab/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "pool_counts": {
+  "file": "/tmp/mass-spec-data/pool_counts.parquet",
+  "keys": 2549554
+ },
+ "n_spectra": 1213,
+ "spectra_counts": {
+  "spectra": 1213,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 400,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 400,
+ "guesses_min": 25,
+ "guesses_mean": 25.0,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_B_rows": 2793335,
+  "tier_B_rows_without_fingerprint": 162,
+  "tier_B_rows_embedded": 2793173,
+  "molecules": 400,
+  "fill_windows": 0
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.5,
+  "tier_B_read_s": 20.1,
+  "tier_B_fingerprints_s": 332.3,
+  "tier_B_embed_s": 514.8,
+  "tier_B_score_s": 5.2,
+  "order_s": 5.2,
+  "prepare_s": 878.5
+ },
+ "stages_s": {
+  "load": 1.8,
+  "index": 19.8,
+  "ranker_load": 9.0,
+  "embed_queries": 222.3,
+  "pool_counts": 4.1,
+  "windows": 878.5,
+  "lists": 4084.1,
+  "rerank": {
+   "top_s": 0.1,
+   "fragments_s": 106.1,
+   "features_s": 3422.3,
+   "model_s": 39.8,
+   "extra_frag2_s": 130.7,
+   "extra_glacier_s": 3090.2,
+   "extra_analogue_s": 137.7,
+   "extra_poolstruct_s": 63.1,
+   "class3_s": 500.0,
+   "metric_keys_s": 36.0,
+   "fragmented": 118038,
+   "fragment_s": 88.1
+  },
+  "class3": {
+   "analogues_s": 0.0015377998352050781,
+   "generate_s": 8.67335295677185,
+   "features_s": 18.755476236343384,
+   "ranker_s": 3.850250244140625,
+   "select_s": 14.244372606277466,
+   "molecules": 400,
+   "candidates": 4282,
+   "inserted": 282,
+   "isdb_s": 108.95066905021667,
+   "glacier_s": 345.425710439682,
+   "glacier_simulations": 4094
+  }
+ },
+ "total_s": 5219.7
+}

@@ -1,0 +1,481 @@
+{
+  "schema_version": "w10a_token_decontam_audit/v1",
+  "casmi_files_read": 0,
+  "gpu_cu_spent": 0.0,
+  "verdict": "DROP",
+  "reason": "All 6 shipped stereo-intact checkpoints (ranker_v2_v2_{A,B}_best_ema.pt, sim67.pt, final30B.pt, flare_v1_last.pt, flare_v2_ema.pt) were trained with use_instrument_token=False and have ZERO instrument embedding parameters. Therefore ranker_instrument_override and flare_instrument_override (timsTOF->QTOF, timsTOF->unknown, or 0.5/0.5 interpolation) are exact bit-for-bit no-ops (max_abs_diff == 0.0) on the shipped stereo-intact stack.",
+  "checkpoint_audit": {
+    "shipped_rankers": [
+      {
+        "rel_path": "isomer_rank/ranker/ranker_v2_v2_A_best_ema.pt",
+        "bytes": 424558613,
+        "sha256": "1d9474e8c5ada65aaee0e3acdb05f92e2d2ac268a8dbcf6d30cd5229d2035018",
+        "use_instrument_token": false,
+        "instrument_vocab_size": 0,
+        "instrument_state_dict_keys": {},
+        "condition_state_dict_keys": {
+          "spectrum_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spectrum_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      },
+      {
+        "rel_path": "isomer_rank/ranker/ranker_v2_v2_B_best_ema.pt",
+        "bytes": 424558613,
+        "sha256": "6aa0d7ef2b46c331ca2c885bf6542fd12270fa9ca16d32dc8de7fd90e1bd4030",
+        "use_instrument_token": false,
+        "instrument_vocab_size": 0,
+        "instrument_state_dict_keys": {},
+        "condition_state_dict_keys": {
+          "spectrum_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spectrum_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      },
+      {
+        "rel_path": "isomer_rank/ranker/sim67.pt",
+        "bytes": 424531291,
+        "sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+        "use_instrument_token": false,
+        "instrument_vocab_size": 0,
+        "instrument_state_dict_keys": {},
+        "condition_state_dict_keys": {
+          "spectrum_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spectrum_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      },
+      {
+        "rel_path": "isomer_rank/ranker/final30B.pt",
+        "bytes": 424531099,
+        "sha256": "947dda5f617c20d124715e15040d1e50a3e6d3b7886e48b37f1ae2abd570c763",
+        "use_instrument_token": false,
+        "instrument_vocab_size": 0,
+        "instrument_state_dict_keys": {},
+        "condition_state_dict_keys": {
+          "spectrum_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spectrum_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      }
+    ],
+    "shipped_flares": [
+      {
+        "rel_path": "flare/flare_v1_last.pt",
+        "bytes": 399870361,
+        "sha256": "d159c14f94a6a483e00f78213c08bb797010719120eba02ea766f5e0062433cc",
+        "use_instrument_token": false,
+        "instrument_vocab_size": 0,
+        "instrument_state_dict_keys": {},
+        "condition_state_dict_keys": {
+          "spec_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spec_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      },
+      {
+        "rel_path": "flare/flare_v2_ema.pt",
+        "bytes": 399870973,
+        "sha256": "4036190d1cfbd2f0622d607a66292a83a5542cfeb6246148ff772fca7780ce0b",
+        "use_instrument_token": false,
+        "instrument_vocab_size": 0,
+        "instrument_state_dict_keys": {},
+        "condition_state_dict_keys": {
+          "spec_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spec_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      }
+    ],
+    "v31_reference_strip_stereo": [
+      {
+        "rel_path": "isomer_rank/ranker/ranker_v31_seedA_best_ema.pt",
+        "bytes": 460507213,
+        "sha256": "c9132100cd6ab0ef37e653f51e7e8528992fd48a3d31844ee13e22c50137e9b0",
+        "use_instrument_token": true,
+        "instrument_vocab_size": 8,
+        "instrument_state_dict_keys": {
+          "spectrum_encoder.tokens.instrument.weight": [
+            8,
+            1024
+          ]
+        },
+        "condition_state_dict_keys": {
+          "spectrum_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spectrum_encoder.tokens.instrument.weight": [
+            8,
+            1024
+          ],
+          "spectrum_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      },
+      {
+        "rel_path": "isomer_rank/ranker/ranker_v31_seedB_best_ema.pt",
+        "bytes": 460507213,
+        "sha256": "6468f3c3e10ac005cf1150c18603a1008ffae61a3e3b5fd6e580255bfc4ee84a",
+        "use_instrument_token": true,
+        "instrument_vocab_size": 8,
+        "instrument_state_dict_keys": {
+          "spectrum_encoder.tokens.instrument.weight": [
+            8,
+            1024
+          ]
+        },
+        "condition_state_dict_keys": {
+          "spectrum_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spectrum_encoder.tokens.instrument.weight": [
+            8,
+            1024
+          ],
+          "spectrum_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ]
+        }
+      },
+      {
+        "rel_path": "flare/flare_v31_seedB_best_ema.pt",
+        "bytes": 413281739,
+        "sha256": "b89f23dbe30ff9c12a9983849d9aac4571aa8c66073bfc1aa576f8e35be2ceff",
+        "use_instrument_token": true,
+        "instrument_vocab_size": 8,
+        "instrument_state_dict_keys": {
+          "spec_encoder.tokens.instrument.weight": [
+            8,
+            1024
+          ],
+          "mol_encoder.conditioner.in_instrument.weight": [
+            8,
+            256
+          ],
+          "mol_encoder.conditioner.out_instrument.weight": [
+            8,
+            128
+          ]
+        },
+        "condition_state_dict_keys": {
+          "spec_encoder.tokens.adduct.weight": [
+            52,
+            1024
+          ],
+          "spec_encoder.tokens.instrument.weight": [
+            8,
+            1024
+          ],
+          "spec_encoder.tokens.energy.weight": [
+            31,
+            1024
+          ],
+          "mol_encoder.conditioner.in_adduct.weight": [
+            52,
+            256
+          ],
+          "mol_encoder.conditioner.in_instrument.weight": [
+            8,
+            256
+          ],
+          "mol_encoder.conditioner.in_energy.weight": [
+            31,
+            256
+          ],
+          "mol_encoder.conditioner.out_adduct.weight": [
+            52,
+            128
+          ],
+          "mol_encoder.conditioner.out_instrument.weight": [
+            8,
+            128
+          ],
+          "mol_encoder.conditioner.out_energy.weight": [
+            31,
+            128
+          ],
+          "mol_encoder.conditioner.out_mlp.0.weight": [
+            128,
+            128
+          ],
+          "mol_encoder.conditioner.out_mlp.0.bias": [
+            128
+          ],
+          "mol_encoder.conditioner.out_film.weight": [
+            512,
+            128
+          ],
+          "mol_encoder.conditioner.out_film.bias": [
+            512
+          ]
+        }
+      }
+    ]
+  },
+  "ranker_verification": {
+    "cos_A_ema": {
+      "checkpoint": "isomer_rank/ranker/ranker_v2_v2_A_best_ema.pt",
+      "column": "cos_A_ema",
+      "use_instrument_token": false,
+      "instrument_vocab_size": 0,
+      "datasets": {
+        "enveda_natural_products": {
+          "n_mols": 171,
+          "n_rows": 19501,
+          "n_spectra": 432,
+          "instrument_counts": {
+            "timsTOF": 432
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 4.768e-07,
+          "cube_parity_lt_1e5": true
+        },
+        "timsbench_plant_standards": {
+          "n_mols": 17,
+          "n_rows": 2189,
+          "n_spectra": 44,
+          "instrument_counts": {
+            "timsTOF": 44
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 4.172e-07,
+          "cube_parity_lt_1e5": true
+        }
+      }
+    },
+    "cos_B_ema": {
+      "checkpoint": "isomer_rank/ranker/ranker_v2_v2_B_best_ema.pt",
+      "column": "cos_B_ema",
+      "use_instrument_token": false,
+      "instrument_vocab_size": 0,
+      "datasets": {
+        "enveda_natural_products": {
+          "n_mols": 171,
+          "n_rows": 19501,
+          "n_spectra": 432,
+          "instrument_counts": {
+            "timsTOF": 432
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 4.768e-07,
+          "cube_parity_lt_1e5": true
+        },
+        "timsbench_plant_standards": {
+          "n_mols": 17,
+          "n_rows": 2189,
+          "n_spectra": 44,
+          "instrument_counts": {
+            "timsTOF": 44
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 3.576e-07,
+          "cube_parity_lt_1e5": true
+        }
+      }
+    },
+    "cos_sim67": {
+      "checkpoint": "isomer_rank/ranker/sim67.pt",
+      "column": "cos_sim67",
+      "use_instrument_token": false,
+      "instrument_vocab_size": 0,
+      "datasets": {
+        "enveda_natural_products": {
+          "n_mols": 171,
+          "n_rows": 19501,
+          "n_spectra": 432,
+          "instrument_counts": {
+            "timsTOF": 432
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 5.364e-07,
+          "cube_parity_lt_1e5": true
+        },
+        "timsbench_plant_standards": {
+          "n_mols": 17,
+          "n_rows": 2189,
+          "n_spectra": 44,
+          "instrument_counts": {
+            "timsTOF": 44
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 2.98e-07,
+          "cube_parity_lt_1e5": true
+        }
+      }
+    },
+    "cos_final30B": {
+      "checkpoint": "isomer_rank/ranker/final30B.pt",
+      "column": "cos_final30B",
+      "use_instrument_token": false,
+      "instrument_vocab_size": 0,
+      "datasets": {
+        "enveda_natural_products": {
+          "n_mols": 171,
+          "n_rows": 19501,
+          "n_spectra": 432,
+          "instrument_counts": {
+            "timsTOF": 432
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 4.768e-07,
+          "cube_parity_lt_1e5": true
+        },
+        "timsbench_plant_standards": {
+          "n_mols": 17,
+          "n_rows": 2189,
+          "n_spectra": 44,
+          "instrument_counts": {
+            "timsTOF": 44
+          },
+          "query_vec_max_abs_diff_t2q": 0.0,
+          "query_vec_max_abs_diff_t2u": 0.0,
+          "cube_parity_max_abs_diff": 3.576e-07,
+          "cube_parity_lt_1e5": true
+        }
+      }
+    }
+  },
+  "flare_verification": {
+    "flare_v1_score_legacy": {
+      "checkpoint": "flare/flare_v1_last.pt",
+      "column": "flare_v1_score_legacy",
+      "adduct_weights": "legacy",
+      "use_instrument_token": false,
+      "instrument_vocab_size": 0,
+      "uses_molecule_conditioning": false,
+      "datasets": {
+        "enveda_natural_products": {
+          "n_mols_total": 171,
+          "n_spectra_total": 432,
+          "n_mols_shortlist_parity": 20,
+          "n_rows_shortlist_parity": 1969,
+          "spec_peak_tokens_max_abs_diff_t2q": 0.0,
+          "spec_global_vec_max_abs_diff_t2q": 0.0,
+          "spec_peak_tokens_max_abs_diff_t2u": 0.0,
+          "spec_global_vec_max_abs_diff_t2u": 0.0,
+          "shortlist_score_max_abs_diff_t2q": 0.0,
+          "cube_parity_max_abs_diff": 5.125999450683594e-06,
+          "cube_parity_lt_1e5": true
+        },
+        "timsbench_plant_standards": {
+          "n_mols_total": 17,
+          "n_spectra_total": 44,
+          "n_mols_shortlist_parity": 17,
+          "n_rows_shortlist_parity": 1700,
+          "spec_peak_tokens_max_abs_diff_t2q": 0.0,
+          "spec_global_vec_max_abs_diff_t2q": 0.0,
+          "spec_peak_tokens_max_abs_diff_t2u": 0.0,
+          "spec_global_vec_max_abs_diff_t2u": 0.0,
+          "shortlist_score_max_abs_diff_t2q": 0.0,
+          "cube_parity_max_abs_diff": 1.1920928955078125e-07,
+          "cube_parity_lt_1e5": true
+        }
+      }
+    },
+    "flare_v2_score_fe": {
+      "checkpoint": "flare/flare_v2_ema.pt",
+      "column": "flare_v2_score_fe",
+      "adduct_weights": "formate_equal",
+      "use_instrument_token": false,
+      "instrument_vocab_size": 0,
+      "uses_molecule_conditioning": false,
+      "datasets": {
+        "enveda_natural_products": {
+          "n_mols_total": 171,
+          "n_spectra_total": 432,
+          "n_mols_shortlist_parity": 20,
+          "n_rows_shortlist_parity": 1969,
+          "spec_peak_tokens_max_abs_diff_t2q": 0.0,
+          "spec_global_vec_max_abs_diff_t2q": 0.0,
+          "spec_peak_tokens_max_abs_diff_t2u": 0.0,
+          "spec_global_vec_max_abs_diff_t2u": 0.0,
+          "shortlist_score_max_abs_diff_t2q": 0.0,
+          "cube_parity_max_abs_diff": 3.159046173095703e-06,
+          "cube_parity_lt_1e5": true
+        },
+        "timsbench_plant_standards": {
+          "n_mols_total": 17,
+          "n_spectra_total": 44,
+          "n_mols_shortlist_parity": 17,
+          "n_rows_shortlist_parity": 1700,
+          "spec_peak_tokens_max_abs_diff_t2q": 0.0,
+          "spec_global_vec_max_abs_diff_t2q": 0.0,
+          "spec_peak_tokens_max_abs_diff_t2u": 0.0,
+          "spec_global_vec_max_abs_diff_t2u": 0.0,
+          "shortlist_score_max_abs_diff_t2q": 0.0,
+          "cube_parity_max_abs_diff": 1.1920928955078125e-07,
+          "cube_parity_lt_1e5": true
+        }
+      }
+    }
+  },
+  "k100_shortlist_recall": {
+    "enveda_0_4": {
+      "n_mols": 171,
+      "n_mols_with_answer_in_pool": 169,
+      "n_mols_with_answer_in_shortlist_k100": 169,
+      "recall_of_all_mols": 0.988304,
+      "recall_of_pool_present": 1.0,
+      "delta_under_instrument_override": 0.0
+    },
+    "timsbench": {
+      "n_mols": 17,
+      "n_mols_with_answer_in_pool": 17,
+      "n_mols_with_answer_in_shortlist_k100": 17,
+      "recall_of_all_mols": 1.0,
+      "recall_of_pool_present": 1.0,
+      "delta_under_instrument_override": 0.0
+    },
+    "np_0_4": {
+      "n_mols": 866,
+      "n_mols_with_answer_in_pool": 851,
+      "n_mols_with_answer_in_shortlist_k100": 818,
+      "recall_of_all_mols": 0.944573,
+      "recall_of_pool_present": 0.961222,
+      "delta_under_instrument_override": 0.0
+    }
+  },
+  "judge_record": "pipeline/results/track13_w10a_token_decontam/judge_cube_dev04_w10a_noop.json"
+}

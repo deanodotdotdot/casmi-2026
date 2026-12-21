@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_multispec_setformer",
+  "date_utc": "2026-12-02T09:10:00Z",
+  "branch": "exp-w3-multispec-setformer",
+  "track": "Track 3",
+  "title": "Joint Multi-Spectrum / Cross-Polarity Set-Transformer over frozen Ranker-v2 DreaMS embeddings",
+  "verdict": "DROP",
+  "hypothesis": "Training a permutation-invariant cross-polarity Set-Transformer with learned spectrum quality gating over bags of frozen Ranker-v2 DreaMS embeddings lifts np_cho and np_both_polarities on dev04 without hurting Enveda or TIMS Bench.",
+  "outcome": "NOT KEPT (DROP on official judge.py cube --tier dev04 vs wave_d_s4_t1a; 0.47 CU Colab T4, all ML/DL health gates PASS, 0 leaks, 0 CASMI reads). 0/5 variance-matched variants (0% shrinkage, w>=0) achieved KEEP: 5-fold OOF (mean w=0.22) read noref np_0_4 -0.0016 [-0.0047,+0.0014], np_cho -0.0024 [-0.0066,+0.0015], np_both_polarities +0.0009 [-0.0027,+0.0048], enveda_0_4 -0.0040 [-0.0149,+0.0059], timsbench +0.0000; replace_vm read DROP (np_0_4 -0.0079, np_cho -0.0116, enveda_0_4 -0.0155). Standalone MRR@25 was 0.3738 vs ens4 0.4004 (-0.0266, within-mol Spearman r=0.8609): frozen per-spectrum embeddings have already compressed peak-level cross-polarity cues, so Set-Transformer pooling cannot beat adduct-weighted averaging of the 4-checkpoint ens4 ensemble.",
+  "metrics": {
+    "delta_np_0_4_noref": -0.0016,
+    "delta_np_cho_noref": -0.0024,
+    "delta_np_chno_noref": 0.0004,
+    "delta_enveda_0_4_noref": -0.0040,
+    "delta_timsbench_noref": 0.0000,
+    "delta_dev_pubchem_only_noref": -0.0001,
+    "delta_np_both_polarities_noref": 0.0009,
+    "delta_np_0_4_twins": -0.0011,
+    "delta_np_0_4_nolib": -0.0015,
+    "delta_np_cho_nolib": -0.0029,
+    "replace_np_cho_noref": -0.0116,
+    "standalone_np_0_4_mrr25": 0.3738,
+    "within_mol_spearman_vs_ens4": 0.8609
+  },
+  "record_path": "pipeline/results/track3_multispec_setformer/judge_cube_dev04.json",
+  "commit": "f6deb712",
+  "merged": false,
+  "graveyard_id": null,
+  "profile": null,
+  "submission_id": null
+}

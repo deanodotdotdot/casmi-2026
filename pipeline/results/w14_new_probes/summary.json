@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "w14_new_probes",
+  "date_utc": "2026-12-06T04:08:00Z",
+  "branch": "exp-w14-new-probes",
+  "track": "infra",
+  "title": "Wave 14 Two New Zero-Noise Leaderboard Probes (zero-prior-rerank & preshortlist-rescues-only)",
+  "verdict": "INFRA",
+  "hypothesis": "Two zero-noise leaderboard probes (zero-prior-rerank on ranked.parquet and preshortlist-rescues-only via opt-in shortlist_zero_prior_probe=True) directly test on the hidden board whether frozen database priors over-penalize novel structures and whether a meaningful share of the missing 38% sits in in-DB answers truncated before Stage 2.",
+  "outcome": "Implemented both default-OFF probes with full submission/config/stage/notebook/kaggle_upload parity, safety guards, 7/7 new probe unit tests (65/65 targeted suites; 0.0 bit-exact diff when OFF, 0 overlap with S_base on Probe 2), and 0-CU local calibration on boardsim_ac dev_2_3 (0.492 & T33 w14_fast_bundle) and dev04 folds 0-4 (0 CASMI, 0 sealed_1_3, 0 Kaggle uploads).",
+  "metrics": {
+    "probe1_0492_default": 0.384233,
+    "probe1_0492_m6_joint": 0.435386,
+    "probe1_0492_sub1_wC2B_0132": 0.440401,
+    "probe1_t33_default": 0.38682,
+    "probe1_t33_m6_joint": 0.436955,
+    "probe1_t33_sub1_wC2B_0132": 0.44216,
+    "probe2_enveda_0_4_mrr25": 0.0,
+    "probe2_np_0_4_mrr25": 0.008293,
+    "probe2_dev_pubchem_only_mrr25": 0.022122,
+    "probe2_pseudo_unannotated_np_mrr25": 0.04093,
+    "probe2_board_conservative_sub1": 0.003397,
+    "probe2_board_optimistic_sub1": 0.008039,
+    "probe2_board_high_truncation_sub1": 0.017006
+  },
+  "record_path": "pipeline/results/w14_new_probes/README.md",
+  "commit": "47fd05b8",
+  "merged": false,
+  "profile": "w14_fast_bundle",
+  "notes": "0 CU local CPU only; 0 CASMI reads; 0 sealed_1_3 reads; no Kaggle upload/submission; commit points to branch implementation commit 47fd05b8."
+}

@@ -1,0 +1,2169 @@
+{
+ "variants": {
+  "a": "binary: g = log 3 if the key is in npobt's table (two or more collections and obtainable), else 0; no free weight (the vendor set)",
+  "b": "graded by vendors: g = w * log(1 + n_vendors), n_vendors = the vendor prefixes (VENDOR_PREFIXES) among the key's synonyms plus its vendors' collections; one free weight",
+  "c": "per source, shrunk: g = sum of w_s over the key's sources s (each vendor prefix of VENDOR_PREFIXES, each vendor's collection, each COCONUT collection but the spectral ones (GNPS, ReSpect, Spektraris NMR)), each w_s with a Gaussian prior of standard deviation 0.5 (L2 2 * w_s^2 on the summed log-likelihood)",
+  "d": "graded by collections: g = w * log(1 + n_collections); one free weight",
+  "c0": "per source, shrunk: g = sum of w_s over the key's sources s (each vendor prefix of VENDOR_PREFIXES, each vendor's collection, each COCONUT collection), each w_s with a Gaussian prior of standard deviation 0.5 (L2 2 * w_s^2 on the summed log-likelihood) (as first written: the spectral collections counted; information only)"
+ },
+ "fit": "The free weights: the conditional log-likelihood of the answer (its first accepted annotated row) among its molecule's annotated captured rows (the base's shortlist, 30 more, the answers), the offset the vendor set's final score without npobt; molecules: the timsTOF standards (Enveda natural products and TIMS Bench plant standards, folds 0 to 4, never seen); each fold read with the weights fitted on the other four (also for the Public natural products reading); L2 1e-4 for b and d.",
+ "rule": "Written before any ranking metric of a variant was read. The comparison: out-of-fold MRR@25 (an unreachable answer 0), paired by molecule against variant a, on the timsTOF standards (Enveda natural products and TIMS Bench plant standards, folds 0 to 4; 185 molecules), in two conditions: board-like (twins hidden) and no reference left; 95 % bootstrap intervals over molecules (2,000). Variant a, the simplest, is chosen unless another variant beats it with an interval that excludes zero in at least one condition, and its point estimate in the other condition is not below zero, and on Public natural products never seen (the second view) it does not lose with an interval that excludes zero in either condition. When more than one qualifies: the larger no-reference gain on the timsTOF standards; within 0.002 of it, the fewer free weights (b and d before c).",
+ "rows": {
+  "none minus a | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8499,
+   "diff": -0.0139,
+   "lo": -0.0255,
+   "hi": -0.0045,
+   "up": 0,
+   "down": 10
+  },
+  "none minus a | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.6866,
+   "diff": -0.0342,
+   "lo": -0.0506,
+   "hi": -0.0204,
+   "up": 0,
+   "down": 32
+  },
+  "none minus a | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8416,
+   "diff": -0.0144,
+   "lo": -0.0274,
+   "hi": -0.0045,
+   "up": 0,
+   "down": 9
+  },
+  "none minus a | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.6805,
+   "diff": -0.0332,
+   "lo": -0.0499,
+   "hi": -0.0195,
+   "up": 0,
+   "down": 29
+  },
+  "none minus a | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9314,
+   "diff": -0.0098,
+   "lo": -0.0294,
+   "hi": 0.0,
+   "up": 0,
+   "down": 1
+  },
+  "none minus a | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7475,
+   "diff": -0.0441,
+   "lo": -0.1078,
+   "hi": 0.0,
+   "up": 0,
+   "down": 3
+  },
+  "none minus a | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.6747,
+   "diff": -0.0198,
+   "lo": -0.0267,
+   "hi": -0.0136,
+   "up": 25,
+   "down": 106
+  },
+  "none minus a | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.527,
+   "diff": -0.0391,
+   "lo": -0.0481,
+   "hi": -0.0308,
+   "up": 32,
+   "down": 181
+  },
+  "none minus default | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8499,
+   "diff": 0.0147,
+   "lo": -0.0037,
+   "hi": 0.0349,
+   "up": 10,
+   "down": 11
+  },
+  "none minus default | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.6866,
+   "diff": 0.0185,
+   "lo": -0.0072,
+   "hi": 0.0472,
+   "up": 24,
+   "down": 26
+  },
+  "none minus default | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8416,
+   "diff": 0.0112,
+   "lo": -0.0067,
+   "hi": 0.033,
+   "up": 8,
+   "down": 10
+  },
+  "none minus default | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.6805,
+   "diff": 0.0109,
+   "lo": -0.0126,
+   "hi": 0.0364,
+   "up": 19,
+   "down": 23
+  },
+  "none minus default | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9314,
+   "diff": 0.049,
+   "lo": -0.0196,
+   "hi": 0.1373,
+   "up": 2,
+   "down": 1
+  },
+  "none minus default | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7475,
+   "diff": 0.0931,
+   "lo": -0.0441,
+   "hi": 0.2451,
+   "up": 5,
+   "down": 3
+  },
+  "none minus default | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.6747,
+   "diff": 0.0116,
+   "lo": 0.0021,
+   "hi": 0.0218,
+   "up": 94,
+   "down": 72
+  },
+  "none minus default | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.527,
+   "diff": 0.0206,
+   "lo": 0.0085,
+   "hi": 0.0326,
+   "up": 170,
+   "down": 127
+  },
+  "a minus none | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8638,
+   "diff": 0.0139,
+   "lo": 0.0045,
+   "hi": 0.0255,
+   "up": 10,
+   "down": 0
+  },
+  "a minus none | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7209,
+   "diff": 0.0342,
+   "lo": 0.0204,
+   "hi": 0.0506,
+   "up": 32,
+   "down": 0
+  },
+  "a minus none | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.856,
+   "diff": 0.0144,
+   "lo": 0.0045,
+   "hi": 0.0274,
+   "up": 9,
+   "down": 0
+  },
+  "a minus none | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7137,
+   "diff": 0.0332,
+   "lo": 0.0195,
+   "hi": 0.0499,
+   "up": 29,
+   "down": 0
+  },
+  "a minus none | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9412,
+   "diff": 0.0098,
+   "lo": 0.0,
+   "hi": 0.0294,
+   "up": 1,
+   "down": 0
+  },
+  "a minus none | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7917,
+   "diff": 0.0441,
+   "lo": 0.0,
+   "hi": 0.1078,
+   "up": 3,
+   "down": 0
+  },
+  "a minus none | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.6945,
+   "diff": 0.0198,
+   "lo": 0.0136,
+   "hi": 0.0267,
+   "up": 106,
+   "down": 25
+  },
+  "a minus none | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5661,
+   "diff": 0.0391,
+   "lo": 0.0308,
+   "hi": 0.0481,
+   "up": 181,
+   "down": 32
+  },
+  "a minus default | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8638,
+   "diff": 0.0286,
+   "lo": 0.0084,
+   "hi": 0.0506,
+   "up": 16,
+   "down": 4
+  },
+  "a minus default | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7209,
+   "diff": 0.0527,
+   "lo": 0.0271,
+   "hi": 0.0813,
+   "up": 37,
+   "down": 8
+  },
+  "a minus default | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.856,
+   "diff": 0.0256,
+   "lo": 0.0058,
+   "hi": 0.0491,
+   "up": 14,
+   "down": 4
+  },
+  "a minus default | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7137,
+   "diff": 0.0441,
+   "lo": 0.0192,
+   "hi": 0.0724,
+   "up": 32,
+   "down": 7
+  },
+  "a minus default | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9412,
+   "diff": 0.0588,
+   "lo": 0.0,
+   "hi": 0.1471,
+   "up": 2,
+   "down": 0
+  },
+  "a minus default | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7917,
+   "diff": 0.1373,
+   "lo": 0.0294,
+   "hi": 0.2745,
+   "up": 5,
+   "down": 1
+  },
+  "a minus default | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.6945,
+   "diff": 0.0314,
+   "lo": 0.0212,
+   "hi": 0.0421,
+   "up": 139,
+   "down": 42
+  },
+  "a minus default | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5661,
+   "diff": 0.0596,
+   "lo": 0.0464,
+   "hi": 0.0737,
+   "up": 248,
+   "down": 68
+  },
+  "b minus a | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8744,
+   "diff": 0.0105,
+   "lo": -0.0045,
+   "hi": 0.026,
+   "up": 9,
+   "down": 4
+  },
+  "b minus a | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7469,
+   "diff": 0.0261,
+   "lo": 0.0064,
+   "hi": 0.0482,
+   "up": 21,
+   "down": 9
+  },
+  "b minus a | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8676,
+   "diff": 0.0116,
+   "lo": -0.0024,
+   "hi": 0.028,
+   "up": 8,
+   "down": 3
+  },
+  "b minus a | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7414,
+   "diff": 0.0277,
+   "lo": 0.0078,
+   "hi": 0.0515,
+   "up": 19,
+   "down": 8
+  },
+  "b minus a | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9412,
+   "diff": 0.0,
+   "lo": -0.0882,
+   "hi": 0.0882,
+   "up": 1,
+   "down": 1
+  },
+  "b minus a | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8015,
+   "diff": 0.0098,
+   "lo": -0.0784,
+   "hi": 0.098,
+   "up": 2,
+   "down": 1
+  },
+  "b minus a | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7046,
+   "diff": 0.01,
+   "lo": 0.0006,
+   "hi": 0.0199,
+   "up": 91,
+   "down": 70
+  },
+  "b minus a | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5855,
+   "diff": 0.0194,
+   "lo": 0.0078,
+   "hi": 0.0312,
+   "up": 148,
+   "down": 107
+  },
+  "b minus none | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8744,
+   "diff": 0.0245,
+   "lo": 0.0044,
+   "hi": 0.0449,
+   "up": 13,
+   "down": 3
+  },
+  "b minus none | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7469,
+   "diff": 0.0603,
+   "lo": 0.034,
+   "hi": 0.0893,
+   "up": 36,
+   "down": 6
+  },
+  "b minus none | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8676,
+   "diff": 0.026,
+   "lo": 0.0069,
+   "hi": 0.0479,
+   "up": 12,
+   "down": 2
+  },
+  "b minus none | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7414,
+   "diff": 0.061,
+   "lo": 0.0341,
+   "hi": 0.0912,
+   "up": 33,
+   "down": 5
+  },
+  "b minus none | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9412,
+   "diff": 0.0098,
+   "lo": -0.0882,
+   "hi": 0.1176,
+   "up": 1,
+   "down": 1
+  },
+  "b minus none | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8015,
+   "diff": 0.0539,
+   "lo": -0.0588,
+   "hi": 0.1717,
+   "up": 3,
+   "down": 1
+  },
+  "b minus none | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7046,
+   "diff": 0.0299,
+   "lo": 0.0182,
+   "hi": 0.0418,
+   "up": 131,
+   "down": 57
+  },
+  "b minus none | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5855,
+   "diff": 0.0584,
+   "lo": 0.044,
+   "hi": 0.0734,
+   "up": 229,
+   "down": 91
+  },
+  "b minus default | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8744,
+   "diff": 0.0392,
+   "lo": 0.0185,
+   "hi": 0.0619,
+   "up": 19,
+   "down": 2
+  },
+  "b minus default | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7469,
+   "diff": 0.0788,
+   "lo": 0.0512,
+   "hi": 0.1108,
+   "up": 41,
+   "down": 4
+  },
+  "b minus default | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8676,
+   "diff": 0.0372,
+   "lo": 0.0161,
+   "hi": 0.0632,
+   "up": 17,
+   "down": 2
+  },
+  "b minus default | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7414,
+   "diff": 0.0719,
+   "lo": 0.0425,
+   "hi": 0.1067,
+   "up": 36,
+   "down": 4
+  },
+  "b minus default | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9412,
+   "diff": 0.0588,
+   "lo": 0.0,
+   "hi": 0.1471,
+   "up": 2,
+   "down": 0
+  },
+  "b minus default | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8015,
+   "diff": 0.1471,
+   "lo": 0.0392,
+   "hi": 0.2745,
+   "up": 5,
+   "down": 0
+  },
+  "b minus default | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7046,
+   "diff": 0.0414,
+   "lo": 0.0292,
+   "hi": 0.0551,
+   "up": 162,
+   "down": 58
+  },
+  "b minus default | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5855,
+   "diff": 0.079,
+   "lo": 0.0626,
+   "hi": 0.0964,
+   "up": 288,
+   "down": 96
+  },
+  "c minus a | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.885,
+   "diff": 0.0212,
+   "lo": 0.0085,
+   "hi": 0.0368,
+   "up": 11,
+   "down": 1
+  },
+  "c minus a | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7689,
+   "diff": 0.0481,
+   "lo": 0.029,
+   "hi": 0.0707,
+   "up": 26,
+   "down": 1
+  },
+  "c minus a | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8763,
+   "diff": 0.0203,
+   "lo": 0.0065,
+   "hi": 0.036,
+   "up": 10,
+   "down": 1
+  },
+  "c minus a | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7627,
+   "diff": 0.049,
+   "lo": 0.0271,
+   "hi": 0.0726,
+   "up": 24,
+   "down": 1
+  },
+  "c minus a | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0294,
+   "lo": 0.0,
+   "hi": 0.0882,
+   "up": 1,
+   "down": 0
+  },
+  "c minus a | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8309,
+   "diff": 0.0392,
+   "lo": 0.0,
+   "hi": 0.1078,
+   "up": 2,
+   "down": 0
+  },
+  "c minus a | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7084,
+   "diff": 0.0138,
+   "lo": 0.0033,
+   "hi": 0.0247,
+   "up": 107,
+   "down": 65
+  },
+  "c minus a | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5927,
+   "diff": 0.0266,
+   "lo": 0.0137,
+   "hi": 0.04,
+   "up": 175,
+   "down": 99
+  },
+  "c minus none | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.885,
+   "diff": 0.0351,
+   "lo": 0.0159,
+   "hi": 0.0565,
+   "up": 13,
+   "down": 1
+  },
+  "c minus none | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7689,
+   "diff": 0.0823,
+   "lo": 0.0552,
+   "hi": 0.1142,
+   "up": 37,
+   "down": 1
+  },
+  "c minus none | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8763,
+   "diff": 0.0347,
+   "lo": 0.0145,
+   "hi": 0.0576,
+   "up": 12,
+   "down": 1
+  },
+  "c minus none | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7627,
+   "diff": 0.0822,
+   "lo": 0.0516,
+   "hi": 0.1144,
+   "up": 34,
+   "down": 1
+  },
+  "c minus none | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0392,
+   "lo": 0.0,
+   "hi": 0.1176,
+   "up": 1,
+   "down": 0
+  },
+  "c minus none | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8309,
+   "diff": 0.0833,
+   "lo": 0.0,
+   "hi": 0.1864,
+   "up": 3,
+   "down": 0
+  },
+  "c minus none | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7084,
+   "diff": 0.0337,
+   "lo": 0.021,
+   "hi": 0.0467,
+   "up": 132,
+   "down": 62
+  },
+  "c minus none | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5927,
+   "diff": 0.0657,
+   "lo": 0.0506,
+   "hi": 0.0823,
+   "up": 243,
+   "down": 92
+  },
+  "c minus default | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.885,
+   "diff": 0.0498,
+   "lo": 0.026,
+   "hi": 0.0762,
+   "up": 20,
+   "down": 2
+  },
+  "c minus default | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7689,
+   "diff": 0.1008,
+   "lo": 0.0693,
+   "hi": 0.1374,
+   "up": 44,
+   "down": 2
+  },
+  "c minus default | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8763,
+   "diff": 0.0459,
+   "lo": 0.0213,
+   "hi": 0.0743,
+   "up": 17,
+   "down": 2
+  },
+  "c minus default | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7627,
+   "diff": 0.0931,
+   "lo": 0.0601,
+   "hi": 0.131,
+   "up": 38,
+   "down": 2
+  },
+  "c minus default | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0882,
+   "lo": 0.0,
+   "hi": 0.1765,
+   "up": 3,
+   "down": 0
+  },
+  "c minus default | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8309,
+   "diff": 0.1765,
+   "lo": 0.0686,
+   "hi": 0.3039,
+   "up": 6,
+   "down": 0
+  },
+  "c minus default | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7084,
+   "diff": 0.0452,
+   "lo": 0.0317,
+   "hi": 0.0602,
+   "up": 154,
+   "down": 60
+  },
+  "c minus default | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5927,
+   "diff": 0.0863,
+   "lo": 0.0689,
+   "hi": 0.1038,
+   "up": 281,
+   "down": 92
+  },
+  "d minus a | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8721,
+   "diff": 0.0083,
+   "lo": -0.0143,
+   "hi": 0.028,
+   "up": 12,
+   "down": 5
+  },
+  "d minus a | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7395,
+   "diff": 0.0186,
+   "lo": -0.0147,
+   "hi": 0.0501,
+   "up": 25,
+   "down": 8
+  },
+  "d minus a | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8621,
+   "diff": 0.0061,
+   "lo": -0.0165,
+   "hi": 0.0296,
+   "up": 11,
+   "down": 5
+  },
+  "d minus a | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7356,
+   "diff": 0.0219,
+   "lo": -0.0122,
+   "hi": 0.0531,
+   "up": 23,
+   "down": 7
+  },
+  "d minus a | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0294,
+   "lo": 0.0,
+   "hi": 0.0882,
+   "up": 1,
+   "down": 0
+  },
+  "d minus a | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7779,
+   "diff": -0.0137,
+   "lo": -0.149,
+   "hi": 0.0882,
+   "up": 2,
+   "down": 1
+  },
+  "d minus a | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.696,
+   "diff": 0.0015,
+   "lo": -0.0107,
+   "hi": 0.0138,
+   "up": 101,
+   "down": 86
+  },
+  "d minus a | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5717,
+   "diff": 0.0056,
+   "lo": -0.009,
+   "hi": 0.0217,
+   "up": 176,
+   "down": 133
+  },
+  "d minus none | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8721,
+   "diff": 0.0222,
+   "lo": -0.0048,
+   "hi": 0.0489,
+   "up": 14,
+   "down": 5
+  },
+  "d minus none | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7395,
+   "diff": 0.0528,
+   "lo": 0.0136,
+   "hi": 0.0907,
+   "up": 37,
+   "down": 8
+  },
+  "d minus none | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8621,
+   "diff": 0.0205,
+   "lo": -0.0064,
+   "hi": 0.0509,
+   "up": 13,
+   "down": 5
+  },
+  "d minus none | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7356,
+   "diff": 0.0551,
+   "lo": 0.0152,
+   "hi": 0.0942,
+   "up": 34,
+   "down": 7
+  },
+  "d minus none | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0392,
+   "lo": 0.0,
+   "hi": 0.1176,
+   "up": 1,
+   "down": 0
+  },
+  "d minus none | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7779,
+   "diff": 0.0304,
+   "lo": -0.1196,
+   "hi": 0.1667,
+   "up": 3,
+   "down": 1
+  },
+  "d minus none | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.696,
+   "diff": 0.0213,
+   "lo": 0.0077,
+   "hi": 0.0353,
+   "up": 136,
+   "down": 80
+  },
+  "d minus none | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5717,
+   "diff": 0.0446,
+   "lo": 0.0274,
+   "hi": 0.0636,
+   "up": 246,
+   "down": 119
+  },
+  "d minus default | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8721,
+   "diff": 0.0369,
+   "lo": 0.0084,
+   "hi": 0.0647,
+   "up": 21,
+   "down": 4
+  },
+  "d minus default | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7395,
+   "diff": 0.0713,
+   "lo": 0.0314,
+   "hi": 0.1135,
+   "up": 45,
+   "down": 8
+  },
+  "d minus default | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8621,
+   "diff": 0.0317,
+   "lo": 0.0031,
+   "hi": 0.063,
+   "up": 18,
+   "down": 4
+  },
+  "d minus default | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7356,
+   "diff": 0.066,
+   "lo": 0.0245,
+   "hi": 0.1097,
+   "up": 39,
+   "down": 7
+  },
+  "d minus default | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0882,
+   "lo": 0.0,
+   "hi": 0.1765,
+   "up": 3,
+   "down": 0
+  },
+  "d minus default | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.7779,
+   "diff": 0.1235,
+   "lo": -0.0472,
+   "hi": 0.2843,
+   "up": 6,
+   "down": 1
+  },
+  "d minus default | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.696,
+   "diff": 0.0329,
+   "lo": 0.0183,
+   "hi": 0.0488,
+   "up": 153,
+   "down": 79
+  },
+  "d minus default | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5717,
+   "diff": 0.0652,
+   "lo": 0.0456,
+   "hi": 0.0848,
+   "up": 276,
+   "down": 125
+  },
+  "c0 minus a | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8867,
+   "diff": 0.0229,
+   "lo": 0.0089,
+   "hi": 0.0396,
+   "up": 11,
+   "down": 1
+  },
+  "c0 minus a | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7689,
+   "diff": 0.048,
+   "lo": 0.0273,
+   "hi": 0.0711,
+   "up": 24,
+   "down": 1
+  },
+  "c0 minus a | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8782,
+   "diff": 0.0222,
+   "lo": 0.0072,
+   "hi": 0.0394,
+   "up": 10,
+   "down": 1
+  },
+  "c0 minus a | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7626,
+   "diff": 0.0489,
+   "lo": 0.0264,
+   "hi": 0.074,
+   "up": 22,
+   "down": 1
+  },
+  "c0 minus a | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0294,
+   "lo": 0.0,
+   "hi": 0.0882,
+   "up": 1,
+   "down": 0
+  },
+  "c0 minus a | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8309,
+   "diff": 0.0392,
+   "lo": 0.0,
+   "hi": 0.1078,
+   "up": 2,
+   "down": 0
+  },
+  "c0 minus a | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7098,
+   "diff": 0.0153,
+   "lo": 0.0047,
+   "hi": 0.026,
+   "up": 106,
+   "down": 63
+  },
+  "c0 minus a | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5942,
+   "diff": 0.0281,
+   "lo": 0.0154,
+   "hi": 0.0414,
+   "up": 179,
+   "down": 97
+  },
+  "c0 minus none | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8867,
+   "diff": 0.0368,
+   "lo": 0.0167,
+   "hi": 0.0601,
+   "up": 13,
+   "down": 1
+  },
+  "c0 minus none | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7689,
+   "diff": 0.0822,
+   "lo": 0.054,
+   "hi": 0.1138,
+   "up": 36,
+   "down": 1
+  },
+  "c0 minus none | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8782,
+   "diff": 0.0366,
+   "lo": 0.0146,
+   "hi": 0.0614,
+   "up": 12,
+   "down": 1
+  },
+  "c0 minus none | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7626,
+   "diff": 0.0821,
+   "lo": 0.0517,
+   "hi": 0.1154,
+   "up": 33,
+   "down": 1
+  },
+  "c0 minus none | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0392,
+   "lo": 0.0,
+   "hi": 0.1176,
+   "up": 1,
+   "down": 0
+  },
+  "c0 minus none | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8309,
+   "diff": 0.0833,
+   "lo": 0.0,
+   "hi": 0.1864,
+   "up": 3,
+   "down": 0
+  },
+  "c0 minus none | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7098,
+   "diff": 0.0351,
+   "lo": 0.0229,
+   "hi": 0.0482,
+   "up": 133,
+   "down": 60
+  },
+  "c0 minus none | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5942,
+   "diff": 0.0672,
+   "lo": 0.0526,
+   "hi": 0.084,
+   "up": 246,
+   "down": 89
+  },
+  "c0 minus default | timsTOF standards | twins": {
+   "n": 185,
+   "level": 0.8867,
+   "diff": 0.0515,
+   "lo": 0.0268,
+   "hi": 0.0788,
+   "up": 20,
+   "down": 2
+  },
+  "c0 minus default | timsTOF standards | noref": {
+   "n": 185,
+   "level": 0.7689,
+   "diff": 0.1007,
+   "lo": 0.0679,
+   "hi": 0.1378,
+   "up": 44,
+   "down": 3
+  },
+  "c0 minus default | Enveda natural products | twins": {
+   "n": 168,
+   "level": 0.8782,
+   "diff": 0.0478,
+   "lo": 0.0221,
+   "hi": 0.078,
+   "up": 17,
+   "down": 2
+  },
+  "c0 minus default | Enveda natural products | noref": {
+   "n": 168,
+   "level": 0.7626,
+   "diff": 0.0931,
+   "lo": 0.058,
+   "hi": 0.1327,
+   "up": 38,
+   "down": 3
+  },
+  "c0 minus default | TIMS Bench plant standards | twins": {
+   "n": 17,
+   "level": 0.9706,
+   "diff": 0.0882,
+   "lo": 0.0,
+   "hi": 0.1765,
+   "up": 3,
+   "down": 0
+  },
+  "c0 minus default | TIMS Bench plant standards | noref": {
+   "n": 17,
+   "level": 0.8309,
+   "diff": 0.1765,
+   "lo": 0.0686,
+   "hi": 0.3039,
+   "up": 6,
+   "down": 0
+  },
+  "c0 minus default | Public natural products never seen | twins": {
+   "n": 844,
+   "level": 0.7098,
+   "diff": 0.0467,
+   "lo": 0.0333,
+   "hi": 0.0614,
+   "up": 155,
+   "down": 61
+  },
+  "c0 minus default | Public natural products never seen | noref": {
+   "n": 844,
+   "level": 0.5942,
+   "diff": 0.0878,
+   "lo": 0.0705,
+   "hi": 0.1057,
+   "up": 282,
+   "down": 94
+  }
+ },
+ "weights": {
+  "a": {
+   "all": [
+    1.0986122886681098
+   ]
+  },
+  "b": {
+   "0": [
+    1.9853
+   ],
+   "1": [
+    2.1018
+   ],
+   "2": [
+    1.9233
+   ],
+   "3": [
+    1.9893
+   ],
+   "4": [
+    1.8844
+   ],
+   "all": [
+    1.9737
+   ]
+  },
+  "c": {
+   "0": {
+    "n_nonzero": 73,
+    "largest": [
+     [
+      0.708,
+      "collection: Australian natural products"
+     ],
+     [
+      0.613,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.609,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.606,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.6,
+      "NCGC"
+     ],
+     [
+      0.599,
+      "collection: ZINC NP"
+     ],
+     [
+      0.55,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.538,
+      "BRD"
+     ],
+     [
+      0.529,
+      "collection: NPASS"
+     ],
+     [
+      0.526,
+      "MFCD"
+     ],
+     [
+      0.489,
+      "collection: PhytoLab phyproof\u00ae Reference Substances"
+     ],
+     [
+      0.48,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.327,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.302,
+      "collection: InterBioScreen Ltd"
+     ],
+     [
+      -0.286,
+      "AS"
+     ],
+     [
+      -0.276,
+      "collection: BitterDB"
+     ],
+     [
+      -0.275,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.262,
+      "SPECPLUS"
+     ]
+    ]
+   },
+   "1": {
+    "n_nonzero": 74,
+    "largest": [
+     [
+      0.646,
+      "BRD"
+     ],
+     [
+      0.61,
+      "collection: ZINC NP"
+     ],
+     [
+      0.587,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.576,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.572,
+      "MFCD"
+     ],
+     [
+      0.492,
+      "collection: NPASS"
+     ],
+     [
+      0.488,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.477,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.461,
+      "collection: PhytoLab phyproof\u00ae Reference Substances"
+     ],
+     [
+      0.457,
+      "collection: Australian natural products"
+     ],
+     [
+      0.451,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.433,
+      "collection: NPEdia"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.33,
+      "collection: InflamNat"
+     ],
+     [
+      -0.268,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.236,
+      "collection: NPCARE"
+     ],
+     [
+      -0.231,
+      "SPECPLUS"
+     ],
+     [
+      -0.224,
+      "AS"
+     ],
+     [
+      -0.217,
+      "BS"
+     ]
+    ]
+   },
+   "2": {
+    "n_nonzero": 77,
+    "largest": [
+     [
+      0.748,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.74,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.719,
+      "BRD"
+     ],
+     [
+      0.62,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.601,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.594,
+      "collection: Australian natural products"
+     ],
+     [
+      0.566,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.544,
+      "collection: NPEdia"
+     ],
+     [
+      0.527,
+      "SR"
+     ],
+     [
+      0.511,
+      "NCGC"
+     ],
+     [
+      0.476,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.466,
+      "collection: ETM (Ethiopian Traditional Medicine) DB"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.35,
+      "AC"
+     ],
+     [
+      -0.33,
+      "collection: BitterDB"
+     ],
+     [
+      -0.307,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.287,
+      "AS"
+     ],
+     [
+      -0.268,
+      "collection: StreptomeDB"
+     ],
+     [
+      -0.259,
+      "collection: InflamNat"
+     ]
+    ]
+   },
+   "3": {
+    "n_nonzero": 78,
+    "largest": [
+     [
+      0.745,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.684,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.658,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.657,
+      "NCGC"
+     ],
+     [
+      0.575,
+      "BRD"
+     ],
+     [
+      0.554,
+      "collection: NPASS"
+     ],
+     [
+      0.544,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.524,
+      "collection: DrugBankNP"
+     ],
+     [
+      0.493,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.492,
+      "collection: Australian natural products"
+     ],
+     [
+      0.47,
+      "collection: ETM (Ethiopian Traditional Medicine) DB"
+     ],
+     [
+      0.467,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.326,
+      "AS"
+     ],
+     [
+      -0.299,
+      "collection: ChemSpider NPs"
+     ],
+     [
+      -0.282,
+      "collection: Phyto4Health"
+     ],
+     [
+      -0.279,
+      "collection: BitterDB"
+     ],
+     [
+      -0.273,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.271,
+      "collection: StreptomeDB"
+     ]
+    ]
+   },
+   "4": {
+    "n_nonzero": 74,
+    "largest": [
+     [
+      0.597,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.555,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.552,
+      "NCGC"
+     ],
+     [
+      0.508,
+      "collection: NPASS"
+     ],
+     [
+      0.494,
+      "collection: ETM (Ethiopian Traditional Medicine) DB"
+     ],
+     [
+      0.474,
+      "AKOS"
+     ],
+     [
+      0.467,
+      "collection: ZINC NP"
+     ],
+     [
+      0.433,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.43,
+      "BRD"
+     ],
+     [
+      0.412,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.409,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.407,
+      "collection: TCMDB-Taiwan (Traditional Chinese Medicine database)"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.258,
+      "collection: BitterDB"
+     ],
+     [
+      -0.255,
+      "AS"
+     ],
+     [
+      -0.235,
+      "collection: ChemSpider NPs"
+     ],
+     [
+      -0.217,
+      "BS"
+     ],
+     [
+      -0.195,
+      "collection: InflamNat"
+     ],
+     [
+      -0.176,
+      "collection: PubChem NPs"
+     ]
+    ]
+   },
+   "all": {
+    "n_nonzero": 77,
+    "largest": [
+     [
+      0.739,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.68,
+      "BRD"
+     ],
+     [
+      0.675,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.64,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.582,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.582,
+      "NCGC"
+     ],
+     [
+      0.557,
+      "collection: Australian natural products"
+     ],
+     [
+      0.552,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.547,
+      "collection: NPASS"
+     ],
+     [
+      0.521,
+      "collection: ZINC NP"
+     ],
+     [
+      0.496,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.462,
+      "collection: NPEdia"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.343,
+      "AS"
+     ],
+     [
+      -0.315,
+      "collection: BitterDB"
+     ],
+     [
+      -0.289,
+      "collection: InflamNat"
+     ],
+     [
+      -0.283,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.283,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.266,
+      "SPECPLUS"
+     ]
+    ]
+   }
+  },
+  "d": {
+   "0": [
+    3.2988
+   ],
+   "1": [
+    3.0982
+   ],
+   "2": [
+    3.3499
+   ],
+   "3": [
+    3.2322
+   ],
+   "4": [
+    2.964
+   ],
+   "all": [
+    3.1819
+   ]
+  },
+  "c0": {
+   "0": {
+    "n_nonzero": 75,
+    "largest": [
+     [
+      0.724,
+      "collection: Australian natural products"
+     ],
+     [
+      0.616,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.614,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.598,
+      "collection: ZINC NP"
+     ],
+     [
+      0.566,
+      "NCGC"
+     ],
+     [
+      0.551,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.54,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.531,
+      "BRD"
+     ],
+     [
+      0.525,
+      "MFCD"
+     ],
+     [
+      0.511,
+      "collection: NPASS"
+     ],
+     [
+      0.502,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.485,
+      "collection: PhytoLab phyproof\u00ae Reference Substances"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.335,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.312,
+      "collection: BitterDB"
+     ],
+     [
+      -0.309,
+      "collection: InterBioScreen Ltd"
+     ],
+     [
+      -0.281,
+      "AS"
+     ],
+     [
+      -0.278,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.267,
+      "SPECPLUS"
+     ]
+    ]
+   },
+   "1": {
+    "n_nonzero": 76,
+    "largest": [
+     [
+      0.637,
+      "BRD"
+     ],
+     [
+      0.614,
+      "collection: ZINC NP"
+     ],
+     [
+      0.595,
+      "MFCD"
+     ],
+     [
+      0.587,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.508,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.489,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.482,
+      "collection: NPASS"
+     ],
+     [
+      0.476,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.474,
+      "collection: Australian natural products"
+     ],
+     [
+      0.471,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.46,
+      "collection: PhytoLab phyproof\u00ae Reference Substances"
+     ],
+     [
+      0.42,
+      "collection: KNApSaCK"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.326,
+      "collection: InflamNat"
+     ],
+     [
+      -0.272,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.238,
+      "collection: NPCARE"
+     ],
+     [
+      -0.231,
+      "SPECPLUS"
+     ],
+     [
+      -0.218,
+      "BS"
+     ],
+     [
+      -0.216,
+      "AS"
+     ]
+    ]
+   },
+   "2": {
+    "n_nonzero": 78,
+    "largest": [
+     [
+      0.748,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.747,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.701,
+      "BRD"
+     ],
+     [
+      0.616,
+      "collection: Australian natural products"
+     ],
+     [
+      0.59,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.542,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.525,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.518,
+      "collection: NPEdia"
+     ],
+     [
+      0.517,
+      "SR"
+     ],
+     [
+      0.503,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.467,
+      "collection: GNPS (Global Natural Products Social Molecular Networking)"
+     ],
+     [
+      0.448,
+      "NCGC"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.38,
+      "collection: BitterDB"
+     ],
+     [
+      -0.35,
+      "AC"
+     ],
+     [
+      -0.331,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.283,
+      "AS"
+     ],
+     [
+      -0.273,
+      "collection: StreptomeDB"
+     ],
+     [
+      -0.272,
+      "collection: InflamNat"
+     ]
+    ]
+   },
+   "3": {
+    "n_nonzero": 80,
+    "largest": [
+     [
+      0.751,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.666,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.625,
+      "NCGC"
+     ],
+     [
+      0.6,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.577,
+      "BRD"
+     ],
+     [
+      0.533,
+      "collection: DrugBankNP"
+     ],
+     [
+      0.531,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.53,
+      "collection: NPASS"
+     ],
+     [
+      0.519,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.514,
+      "collection: Australian natural products"
+     ],
+     [
+      0.492,
+      "collection: GNPS (Global Natural Products Social Molecular Networking)"
+     ],
+     [
+      0.466,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.35,
+      "collection: Phyto4Health"
+     ],
+     [
+      -0.335,
+      "collection: ChemSpider NPs"
+     ],
+     [
+      -0.325,
+      "AS"
+     ],
+     [
+      -0.309,
+      "collection: BitterDB"
+     ],
+     [
+      -0.278,
+      "collection: StreptomeDB"
+     ],
+     [
+      -0.276,
+      "collection: UNPD (Universal Natural Products Database)"
+     ]
+    ]
+   },
+   "4": {
+    "n_nonzero": 72,
+    "largest": [
+     [
+      0.664,
+      "collection: GNPS (Global Natural Products Social Molecular Networking)"
+     ],
+     [
+      0.553,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.499,
+      "NCGC"
+     ],
+     [
+      0.488,
+      "collection: NPASS"
+     ],
+     [
+      0.487,
+      "collection: ZINC NP"
+     ],
+     [
+      0.485,
+      "collection: ETM (Ethiopian Traditional Medicine) DB"
+     ],
+     [
+      0.453,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.444,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.442,
+      "AKOS"
+     ],
+     [
+      0.422,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.409,
+      "collection: TCMDB-Taiwan (Traditional Chinese Medicine database)"
+     ],
+     [
+      0.403,
+      "collection: AfroCancer"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.319,
+      "collection: BitterDB"
+     ],
+     [
+      -0.263,
+      "AS"
+     ],
+     [
+      -0.259,
+      "collection: ChemSpider NPs"
+     ],
+     [
+      -0.203,
+      "BS"
+     ],
+     [
+      -0.192,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.191,
+      "collection: InflamNat"
+     ]
+    ]
+   },
+   "all": {
+    "n_nonzero": 77,
+    "largest": [
+     [
+      0.744,
+      "collection: BIOFACQUIM"
+     ],
+     [
+      0.664,
+      "BRD"
+     ],
+     [
+      0.644,
+      "collection: ChEBI NPs"
+     ],
+     [
+      0.582,
+      "collection: Australian natural products"
+     ],
+     [
+      0.572,
+      "collection: AnalytiCon Discovery NPs"
+     ],
+     [
+      0.567,
+      "collection: HIM (Herbal Ingredients in-vivo Metabolism database)"
+     ],
+     [
+      0.536,
+      "collection: TIPdb (database of Taiwan indigenous plants)"
+     ],
+     [
+      0.53,
+      "collection: Latin America dataset"
+     ],
+     [
+      0.529,
+      "NCGC"
+     ],
+     [
+      0.526,
+      "collection: ZINC NP"
+     ],
+     [
+      0.523,
+      "collection: NPASS"
+     ],
+     [
+      0.473,
+      "collection: GNPS (Global Natural Products Social Molecular Networking)"
+     ]
+    ],
+    "smallest": [
+     [
+      -0.368,
+      "collection: BitterDB"
+     ],
+     [
+      -0.342,
+      "AS"
+     ],
+     [
+      -0.304,
+      "collection: PubChem NPs"
+     ],
+     [
+      -0.289,
+      "collection: InflamNat"
+     ],
+     [
+      -0.287,
+      "collection: UNPD (Universal Natural Products Database)"
+     ],
+     [
+      -0.273,
+      "SPECPLUS"
+     ]
+    ]
+   }
+  }
+ },
+ "choice": {
+  "chosen": "c",
+  "why": "b and c beat a with an interval above zero (no reference left: b +0.0261 [+0.0064, +0.0482], c +0.0481 [+0.0290, +0.0707]); neither loses on Public natural products never seen; c has the larger no-reference gain on the timsTOF standards, by more than 0.002; d does not qualify",
+  "correction": "c as first written counted the spectral collections; read as c0 for information, it takes no part in the choice"
+ }
+}

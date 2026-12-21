@@ -1,0 +1,145 @@
+{
+ "written": "2026-11-26 23:38:00",
+ "fixes_enabled": {
+  "fix1": true,
+  "fix2": true,
+  "fix3": true
+ },
+ "enveda_live_run": {
+  "molecules": 171,
+  "molecules_unseen": 171,
+  "pipeline_seconds": 959.19,
+  "fallbacks": 0,
+  "nan_scores": 0,
+  "np_source": {
+   "source": "candidates_column",
+   "from_precomputed": 850949,
+   "computed_rdkit": 0
+  },
+  "timstof_calibrated_spectra": 432,
+  "gate2_hits": 171,
+  "gate3_fk_hits": 171,
+  "gate3_key_hits": 171,
+  "gate4_shortlist_hits": 171,
+  "formula_top1_hits": 145,
+  "total_candidates": 850949,
+  "e180_candidates_excluded_noref": 1691,
+  "mrr25_nolib": 0.89838,
+  "top1_nolib": 144,
+  "mrr25_noref": 0.86525,
+  "top1_noref": 134,
+  "mrr25_twins": 0.92313,
+  "top1_twins": 152,
+  "unseen_168": {
+   "mrr25_nolib": 0.89838,
+   "top1_nolib": 144,
+   "mrr25_noref": 0.86525,
+   "top1_noref": 134,
+   "mrr25_twins": 0.92313,
+   "top1_twins": 152
+  },
+  "stage_timings_s": {
+   "spectra": 0.0,
+   "formula": 3.5,
+   "formula_rank": 2.5,
+   "formula_to_isomer": 1.3,
+   "isomer_rank": 951.8
+  }
+ },
+ "test_parquet_smoke12": {
+  "n_smoke_molecules": 12,
+  "n_full_padded_rows": 400,
+  "n_smoke_spectra": 43,
+  "submission_check_parse_passed": true,
+  "smoke_fallbacks": 0,
+  "ranked_nan_score": 0,
+  "ranked_nan_spectral": 0,
+  "timstof_calibrated_spectra": 43,
+  "isomer_rank_np_source": {
+   "source": "candidates_column",
+   "from_precomputed": 129968,
+   "computed_rdkit": 0
+  },
+  "library_config": {
+   "mode": "continuous",
+   "cosine": "cosine.py: precursor-stripped (1.5 Da) entropy within 0.01 Da",
+   "per_candidate": "best match (max) across query spectra (cross_adduct=True, min_matched=3)",
+   "library_metric": "entropy",
+   "cross_adduct": true,
+   "min_matched_peaks": 3,
+   "lib_weight": 15.0,
+   "lib_floor": 0.75,
+   "multi_adduct_bonus": 0.0,
+   "compiled": true
+  },
+  "e180_candidates_excluded": 1232,
+  "shortlist_config": {
+   "name": "ranker-mean-of-three-sim67timstof-final30b-glacier-fragments-water-substructure-npshare-before-obtainable",
+   "scorers": [
+    "formula",
+    "cosine",
+    "glacier",
+    "frag",
+    "loss",
+    "ana",
+    "np_annotated",
+    "np_pubchem_only",
+    "npflag",
+    "npobt"
+   ],
+   "weights": {
+    "formula": "a",
+    "cosine": "b",
+    "glacier": "c",
+    "frag": "f",
+    "loss": "l",
+    "ana": "an",
+    "np_annotated": "np_annotated",
+    "np_pubchem_only": "np_pubchem_only",
+    "npflag": "npflag",
+    "npobt": "npobt"
+   },
+   "shortlist": 200,
+   "shortlist_strategy": "top",
+   "centring": "equal",
+   "pooling": "weighted-mean",
+   "shortlisted_first": false,
+   "order": "library cosine >= cutoff first, by the cosine descending; then every other candidate by score descending; ties: formula_rank, then the candidates' contract order",
+   "no_cosine_rule": "a molecule without a ranker cosine for any candidate (none of its spectra has a finite embedding) is scored with the formula-only set's a and lambda and no spectral term (b 0, the cosine 0, the spectral column null); every other scorer of the set, GLACIER's term included, applies to it as to the others, over its shortlist by that score",
+   "npflag_shortlist_scale": 0.5
+  },
+  "timings_s": {
+   "formula": 0.0,
+   "formula_rank": 0.8,
+   "formula_to_isomer": 0.3,
+   "isomer_rank_total": 165.8,
+   "isomer_rank_detail": {
+    "read_candidates": 0.0,
+    "read_spectra": 0.0,
+    "spectral": 21.6,
+    "natural_product_likeness_share": 0.0,
+    "score": 0.0,
+    "simulated": 131.5,
+    "fragment": 1.3,
+    "analogue": 5.5,
+    "flare": 5.68,
+    "library": 0.1,
+    "order": 0.0,
+    "write_ranked": 0.0,
+    "library_detail": {
+     "pairs": 0.0,
+     "cosines": 0.02,
+     "reduce": 0.0,
+     "open": 0.04
+    },
+    "total": 165.8
+   },
+   "end_to_end_smoke12": 167.05
+  }
+ },
+ "isolated_code_zip": {
+  "total_files": 150,
+  "results_files": 0,
+  "isolated_import_ok": true
+ }
+}

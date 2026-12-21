@@ -1,0 +1,666 @@
+{
+  "idea": 60,
+  "name": "LC-RT + IIMN/khipu Multi-Adduct Pseudo-Labelling on Real Bruker timsTOF Extracts",
+  "timestamp_utc": "2026-12-03T23:31:08Z",
+  "elapsed_s": 35.96,
+  "verdict": "KILL",
+  "kill_gate": {
+    "min_unique_cho_np_structures": 400,
+    "min_real_timstof_multi_adduct_spectra": 1500,
+    "max_decoy_fdr": 0.02,
+    "observed_unique_cho_np_structures_locked": 0,
+    "observed_unique_cho_np_structures_with_propagated_adduct": 0,
+    "observed_propagated_spectra_5ppm": 0,
+    "observed_multi_adduct_spectra_incl_paired_anchors_5ppm": 0,
+    "observed_decoy_fdr_5ppm": 0.0,
+    "passed_structures": false,
+    "passed_spectra": false,
+    "passed_fdr": true
+  },
+  "leakage_guard": {
+    "banned_stats": {
+      "casmi_files_read": 0,
+      "final_slice_t1_keys": 579,
+      "exclude_keys.txt": 5806,
+      "exclude_alias_keys.txt": 683,
+      "dev04_truth_keys": 12007,
+      "total_banned_keys": 15330
+    },
+    "eval_overlap_sources": {
+      "enveda_natural_products": 539,
+      "timsbench_plant_standards": 162,
+      "public_natural_products": 37108,
+      "gnps_timstof_stress": 24957,
+      "competition_test_parquet_pos": 987
+    },
+    "piper_extra_overlap_excluded_10ppm_cos085": 39
+  },
+  "piper_dataset": {
+    "path": "/home/dean/mass-spec/build/track3_timstof_ssl_piper/spectra.parquet",
+    "columns": [
+      "dataset",
+      "run",
+      "precursor_id",
+      "rt_s",
+      "im",
+      "precursor_mz",
+      "charge",
+      "charge_known",
+      "polarity",
+      "collision_energy_ev",
+      "isolation_mz",
+      "n_raw_points",
+      "discarded_share",
+      "mz",
+      "intensity",
+      "lsh",
+      "kept",
+      "excluded_overlap"
+    ],
+    "has_rt_s": true,
+    "has_im": true,
+    "total_rows": 244137,
+    "kept_non_overlap_rows": 228167,
+    "clean_after_dev04_test_overlap_rows": 228128,
+    "n_runs": 20,
+    "polarities": {
+      "+": 228128
+    },
+    "rt_s_min": 0.81,
+    "rt_s_max": 1139.88
+  },
+  "reference_library": {
+    "non_e180_unique_keys_before_ban": 94135,
+    "non_e180_unique_keys_after_ban": 79826,
+    "pos_known_adduct_spectra": 479686
+  },
+  "anchor_lock": {
+    "locked_spectra_total": 0,
+    "locked_unique_keys_total": 0,
+    "locked_unambiguous_spectra": 0,
+    "locked_unambiguous_unique_keys": 0,
+    "locked_cho_unique_keys": 0,
+    "locked_coconut_unique_keys": 0,
+    "locked_lotus_unique_keys": 0,
+    "locked_organism_annotated_unique_keys": 0,
+    "locked_piper_taxon_unique_keys": 0,
+    "locked_cho_or_np_unique_keys": 0,
+    "locked_anchor_adducts": {}
+  },
+  "propagation_5ppm_all": {
+    "ppm_tol": 5.0,
+    "n_anchor_spectra": 0,
+    "n_anchor_peaks_dedup": 0,
+    "real_hits_total": 0,
+    "decoy_hits_total": 0,
+    "fdr_overall": 0.0,
+    "unique_propagated_spectra": 0,
+    "unique_total_multi_adduct_spectra_incl_paired_anchors": 0,
+    "unique_keys_with_propagated_adduct": 0,
+    "unique_cho_np_keys_with_propagated_adduct": 0,
+    "per_adduct": {}
+  },
+  "propagation_10ppm_all": {
+    "ppm_tol": 10.0,
+    "n_anchor_spectra": 0,
+    "n_anchor_peaks_dedup": 0,
+    "real_hits_total": 0,
+    "decoy_hits_total": 0,
+    "fdr_overall": 0.0,
+    "unique_propagated_spectra": 0,
+    "unique_total_multi_adduct_spectra_incl_paired_anchors": 0,
+    "unique_keys_with_propagated_adduct": 0,
+    "unique_cho_np_keys_with_propagated_adduct": 0,
+    "per_adduct": {}
+  },
+  "propagation_5ppm_cho_np": {
+    "ppm_tol": 5.0,
+    "n_anchor_spectra": 0,
+    "n_anchor_peaks_dedup": 0,
+    "real_hits_total": 0,
+    "decoy_hits_total": 0,
+    "fdr_overall": 0.0,
+    "unique_propagated_spectra": 0,
+    "unique_total_multi_adduct_spectra_incl_paired_anchors": 0,
+    "unique_keys_with_propagated_adduct": 0,
+    "unique_cho_np_keys_with_propagated_adduct": 0,
+    "per_adduct": {}
+  },
+  "propagation_5ppm_unambiguous": {
+    "ppm_tol": 5.0,
+    "n_anchor_spectra": 0,
+    "n_anchor_peaks_dedup": 0,
+    "real_hits_total": 0,
+    "decoy_hits_total": 0,
+    "fdr_overall": 0.0,
+    "unique_propagated_spectra": 0,
+    "unique_total_multi_adduct_spectra_incl_paired_anchors": 0,
+    "unique_keys_with_propagated_adduct": 0,
+    "unique_cho_np_keys_with_propagated_adduct": 0,
+    "per_adduct": {}
+  },
+  "sensitivity_sweep": {
+    "ent_0.80_5ppm": {
+      "locked_spectra": 22,
+      "locked_unique_keys": 8,
+      "locked_cho_or_np_unique_keys": 8,
+      "propagation": {
+        "ppm_tol": 5.0,
+        "n_anchor_spectra": 22,
+        "n_anchor_peaks_dedup": 21,
+        "real_hits_total": 6,
+        "decoy_hits_total": 0,
+        "fdr_overall": 0.0,
+        "unique_propagated_spectra": 6,
+        "unique_decoy_spectra": 0,
+        "unique_anchor_spectra_with_partner": 4,
+        "unique_total_multi_adduct_spectra_incl_paired_anchors": 10,
+        "unique_keys_with_propagated_adduct": 3,
+        "unique_cho_np_keys_with_propagated_adduct": 3,
+        "per_adduct": {
+          "[M+H]+": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M+Na]+": {
+            "real_hits": 5,
+            "decoy_hits": 0,
+            "fdr": 0.0,
+            "unique_propagated_spectra": 5
+          },
+          "[M+K]+": {
+            "real_hits": 1,
+            "decoy_hits": 0,
+            "fdr": 0.0,
+            "unique_propagated_spectra": 1
+          },
+          "[M+NH4]+": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M-H2O+H]+": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M-2H2O+H]+": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M+CH2O2-H]-": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M+Cl]-": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          }
+        }
+      }
+    },
+    "ent_0.75_5ppm": {
+      "locked_spectra": 238,
+      "locked_unique_keys": 46,
+      "locked_cho_or_np_unique_keys": 42,
+      "propagation": {
+        "ppm_tol": 5.0,
+        "n_anchor_spectra": 238,
+        "n_anchor_peaks_dedup": 217,
+        "real_hits_total": 54,
+        "decoy_hits_total": 0,
+        "fdr_overall": 0.0,
+        "unique_propagated_spectra": 54,
+        "unique_decoy_spectra": 0,
+        "unique_anchor_spectra_with_partner": 40,
+        "unique_total_multi_adduct_spectra_incl_paired_anchors": 94,
+        "unique_keys_with_propagated_adduct": 15,
+        "unique_cho_np_keys_with_propagated_adduct": 15,
+        "per_adduct": {
+          "[M+H]+": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M+Na]+": {
+            "real_hits": 43,
+            "decoy_hits": 0,
+            "fdr": 0.0,
+            "unique_propagated_spectra": 43
+          },
+          "[M+K]+": {
+            "real_hits": 8,
+            "decoy_hits": 0,
+            "fdr": 0.0,
+            "unique_propagated_spectra": 8
+          },
+          "[M+NH4]+": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M-H2O+H]+": {
+            "real_hits": 1,
+            "decoy_hits": 0,
+            "fdr": 0.0,
+            "unique_propagated_spectra": 1
+          },
+          "[M-2H2O+H]+": {
+            "real_hits": 2,
+            "decoy_hits": 0,
+            "fdr": 0.0,
+            "unique_propagated_spectra": 2
+          },
+          "[M+CH2O2-H]-": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          },
+          "[M+Cl]-": {
+            "real_hits": 0,
+            "decoy_hits": 0,
+            "fdr": null,
+            "unique_propagated_spectra": 0
+          }
+        }
+      }
+    }
+  },
+  "w9g_metasci_timstof": {
+    "total_spectra": 846,
+    "non_banned_spectra": 406,
+    "non_banned_unique_keys": 265,
+    "non_banned_cho_unique_keys": 110,
+    "non_banned_adducts": {
+      "[M+H]+": 295,
+      "[M-H]-": 82,
+      "[M+NH4]+": 14,
+      "[M+Na]+": 12,
+      "[M-H2O+H]+": 3
+    },
+    "non_banned_non_mh_adduct_spectra": 29
+  },
+  "tims_bench_zenodo_20816379": {
+    "zenodo_record_id": 20816379,
+    "status": "ok",
+    "license": "cc-by-4.0",
+    "title": "Data Files for TIMS-Bench Towards community standards for benchmarking untargeted trapped ion mobility metabolomics tools and datasets",
+    "top_level_files": [
+      {
+        "key": "data_clean_2026-06-23.zip",
+        "size_bytes": 9122277960,
+        "checksum": "md5:89c87d04ffe2d2314f0ed474c2e11e8d"
+      }
+    ],
+    "zip_member_count": 368,
+    "study_mgf_count": 27,
+    "study_mgf_total_mb": 910.44,
+    "study_mgfs": [
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/raw/mzmine/MSV000095813_iimn_fbmn.mgf",
+        "uncompressed_bytes": 1153979,
+        "compressed_bytes": 252673,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/raw/metaboscape/MSV000095813.gnps.mgf",
+        "uncompressed_bytes": 544325,
+        "compressed_bytes": 216052,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/raw/mzmine/ST002402_iimn_fbmn.mgf",
+        "uncompressed_bytes": 24715210,
+        "compressed_bytes": 4109486,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/raw/metaboscape/ST002402.gnps.mgf",
+        "uncompressed_bytes": 15239130,
+        "compressed_bytes": 5917473,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096189/raw/mzmine/MSV000096189_iimn_fbmn.mgf",
+        "uncompressed_bytes": 2437735,
+        "compressed_bytes": 473256,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096189/raw/metaboscape/MSV000096189.gnps.mgf",
+        "uncompressed_bytes": 26495882,
+        "compressed_bytes": 10615525,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000097015/raw/mzmine/MSV000097015_iimn_fbmn.mgf",
+        "uncompressed_bytes": 4640439,
+        "compressed_bytes": 722212,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000097015/raw/metaboscape/MSV000097015-New.gnps.mgf",
+        "uncompressed_bytes": 25007498,
+        "compressed_bytes": 10274250,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000084402/raw/mzmine/MSV000084402_iimn_fbmn.mgf",
+        "uncompressed_bytes": 1506066,
+        "compressed_bytes": 300436,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000084402/raw/metaboscape/MSV000084402.gnps.mgf",
+        "uncompressed_bytes": 1238881,
+        "compressed_bytes": 468022,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000084402/raw/msdial/Mgf_SRM1950_20min_88_01_6950.mgf",
+        "uncompressed_bytes": 3041800,
+        "compressed_bytes": 738965,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000090327/raw/mzmine/MSV000090327_iimn_fbmn.mgf",
+        "uncompressed_bytes": 24278399,
+        "compressed_bytes": 6784468,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000090327/raw/metaboscape/MSV000090327.gnps.mgf",
+        "uncompressed_bytes": 49189469,
+        "compressed_bytes": 21070094,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096291/raw/mzmine/MSV000096291_iimn_fbmn.mgf",
+        "uncompressed_bytes": 26084931,
+        "compressed_bytes": 6428238,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096291/raw/metaboscape/MSV000096291.gnps.mgf",
+        "uncompressed_bytes": 52827878,
+        "compressed_bytes": 21894096,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000091642/raw/mzmine/MSV000091642_iimn_fbmn.mgf",
+        "uncompressed_bytes": 1537441,
+        "compressed_bytes": 308108,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000091642/raw/metaboscape/MSV000091642.gnps.mgf",
+        "uncompressed_bytes": 1130046,
+        "compressed_bytes": 442113,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MTBLS12332/raw/mzmine/MTBLS12332_iimn_fbmn.mgf",
+        "uncompressed_bytes": 113893946,
+        "compressed_bytes": 22735455,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MTBLS12332/raw/metaboscape/MTBLS12332-RP-C18-POS.gnps.mgf",
+        "uncompressed_bytes": 15668151,
+        "compressed_bytes": 6596796,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000097967/raw/mzmine/MSV000097967_iimn_fbmn.mgf",
+        "uncompressed_bytes": 47781996,
+        "compressed_bytes": 12267249,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000097967/raw/metaboscape/MSV000097967.gnps.mgf",
+        "uncompressed_bytes": 95512742,
+        "compressed_bytes": 40677880,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/groundtruth_dataset/NIST_SRM/raw/mzmine/NIST_SRM_iimn_fbmn.mgf",
+        "uncompressed_bytes": 38998727,
+        "compressed_bytes": 8297658,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/groundtruth_dataset/NIST_SRM/raw/metaboscape/NIST-SRM-C18-Pos-SpikeIn-Experiment.gnps.mgf",
+        "uncompressed_bytes": 21583023,
+        "compressed_bytes": 9233503,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/groundtruth_dataset/plant_spikein/raw/mzmine/plant_spikein_iimn_fbmn.mgf",
+        "uncompressed_bytes": 24201136,
+        "compressed_bytes": 4524485,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/groundtruth_dataset/plant_spikein/raw/metaboscape/NP Mix Reran Together 50-100-200 ng.gnps.mgf",
+        "uncompressed_bytes": 17581791,
+        "compressed_bytes": 7423595,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/groundtruth_dataset/MSV000098263/raw/mzmine/MSV000098263_iimn_fbmn.mgf",
+        "uncompressed_bytes": 112977418,
+        "compressed_bytes": 33405694,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/groundtruth_dataset/MSV000098263/raw/metaboscape/MSV000098263-Bruker-Suggested-Calibration-ON.gnps.mgf",
+        "uncompressed_bytes": 161170765,
+        "compressed_bytes": 68762183,
+        "excluded_nist": false
+      }
+    ],
+    "non_nist_tables": [
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/annotated_spectral_entropy/MSV000095813_msdial_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 96233,
+        "compressed_bytes": 83723,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/annotated_spectral_entropy/MSV000095813_mzmine_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 243063,
+        "compressed_bytes": 185604,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/annotated_spectral_entropy/MSV000095813_metaboscape_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 193487,
+        "compressed_bytes": 154605,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/harmonized/MSV000095813_mzmine_harmonized.parquet",
+        "uncompressed_bytes": 392091,
+        "compressed_bytes": 315854,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/harmonized/MSV000095813_metaboscape_harmonized.parquet",
+        "uncompressed_bytes": 386856,
+        "compressed_bytes": 327387,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/harmonized/MSV000095813_msdial_harmonized.parquet",
+        "uncompressed_bytes": 151190,
+        "compressed_bytes": 105613,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/annotated_cosine_similarity/MSV000095813_mzmine_annotated_cosine_similarity.parquet",
+        "uncompressed_bytes": 4400316,
+        "compressed_bytes": 3690791,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/annotated_cosine_similarity/MSV000095813_metaboscape_annotated_cosine_similarity.parquet",
+        "uncompressed_bytes": 10291890,
+        "compressed_bytes": 8443686,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/annotated_cosine_similarity/MSV000095813_msdial_annotated_cosine_similarity.parquet",
+        "uncompressed_bytes": 5333331,
+        "compressed_bytes": 4419632,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/raw/mzmine/MSV000095813_iimn_fbmn_quant.csv",
+        "uncompressed_bytes": 324462,
+        "compressed_bytes": 130505,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/raw/metaboscape/MSV000095813.csv",
+        "uncompressed_bytes": 311070,
+        "compressed_bytes": 80302,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/raw/msdial/PeakValues_1_2025_07_16_14_57_24.csv",
+        "uncompressed_bytes": 409841,
+        "compressed_bytes": 85760,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000095813/raw/msdial/PeakMaster_1_2025_07_16_14_57_24.csv",
+        "uncompressed_bytes": 253851,
+        "compressed_bytes": 53821,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/annotated_spectral_entropy/ST002402_metaboscape_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 12273666,
+        "compressed_bytes": 9876979,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/annotated_spectral_entropy/ST002402_mzmine_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 4832516,
+        "compressed_bytes": 3897434,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/annotated_spectral_entropy/ST002402_msdial_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 3804807,
+        "compressed_bytes": 3018613,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/harmonized/ST002402_mzmine_harmonized.parquet",
+        "uncompressed_bytes": 16963808,
+        "compressed_bytes": 14818389,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/harmonized/ST002402_msdial_harmonized.parquet",
+        "uncompressed_bytes": 4193809,
+        "compressed_bytes": 3460695,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/harmonized/ST002402_metaboscape_harmonized.parquet",
+        "uncompressed_bytes": 7626241,
+        "compressed_bytes": 6645592,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/annotated_cosine_similarity/ST002402_msdial_annotated_cosine_similarity.parquet",
+        "uncompressed_bytes": 75837406,
+        "compressed_bytes": 58113570,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/annotated_cosine_similarity/ST002402_metaboscape_annotated_cosine_similarity.parquet",
+        "uncompressed_bytes": 315723326,
+        "compressed_bytes": 249214305,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/annotated_cosine_similarity/ST002402_mzmine_annotated_cosine_similarity.parquet",
+        "uncompressed_bytes": 104353782,
+        "compressed_bytes": 82579066,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/raw/mzmine/ST002402_iimn_fbmn_quant.csv",
+        "uncompressed_bytes": 26759655,
+        "compressed_bytes": 10177248,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/raw/metaboscape/ST002402.csv",
+        "uncompressed_bytes": 6775369,
+        "compressed_bytes": 1197723,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/raw/msdial/PeakMaster_1_2025_07_17_20_15_34.csv",
+        "uncompressed_bytes": 6503768,
+        "compressed_bytes": 1510918,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/ST002402/raw/msdial/PeakValues_1_2025_07_17_20_15_34.csv",
+        "uncompressed_bytes": 51578487,
+        "compressed_bytes": 6932607,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096189/annotated_spectral_entropy/MSV000096189_metaboscape_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 3807565,
+        "compressed_bytes": 3113878,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096189/annotated_spectral_entropy/MSV000096189_mzmine_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 560166,
+        "compressed_bytes": 480533,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096189/annotated_spectral_entropy/MSV000096189_msdial_annotated_spectral_entropy.parquet",
+        "uncompressed_bytes": 1266321,
+        "compressed_bytes": 1040096,
+        "excluded_nist": false
+      },
+      {
+        "name": "data_clean_tmp/public_dataset/MSV000096189/harmonized/MSV000096189_msdial_harmonized.parquet",
+        "uncompressed_bytes": 1066055,
+        "compressed_bytes": 804371,
+        "excluded_nist": false
+      }
+    ],
+    "excluded_nist_members": [
+      {
+        "name": "data_clean_tmp/library_spectra/all_sorted_library_spectra.parquet",
+        "uncompressed_bytes": 2310807995,
+        "compressed_bytes": 1762171040,
+        "excluded_nist": true
+      }
+    ]
+  }
+}

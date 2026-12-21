@@ -1,0 +1,258 @@
+{
+ "S0_regression": {
+  "command": ".venv/bin/python -I benchmark/baselines.py --methods merge --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB_regress",
+  "code": "predict/merge.py with merge_prior's changes (tier_b returning every candidate, the order and the KEEP cut in windows())",
+  "compared_with": "build/benchmark/submissions/merge@poolAB_t{tier}_{condition}.csv of the S0 run of 29 October 2026",
+  "pairs": {
+   "t1 class1": {
+    "identical": true,
+    "sha256": "6653a71aa78d827a13656c28504d8bc9c512a10002f7a7be2056296eba6105b7"
+   },
+   "t1 class1_k1": {
+    "identical": true,
+    "sha256": "aa5510fd2d78d056e38f2524d2a50f2d4318494d1ef6df10cbe26d8a052428c5"
+   },
+   "t1 class1_k3": {
+    "identical": true,
+    "sha256": "a629a1f0e49035cb9f281f3af7fdf47189244aa8a5e4bdbd2f51c145aa2ad607"
+   },
+   "t1 class1_k10": {
+    "identical": true,
+    "sha256": "acdda13915afb2129fa3d8cbe0ac9e24eceec84d16783ec0b5c989333a9a0f43"
+   },
+   "t1 class2": {
+    "identical": true,
+    "sha256": "0aa9deb885a2fb34bf2acb131c1b5f091f41a9bbaa9d358bd2c0cfa8ff52b47b"
+   },
+   "t1 class3": {
+    "identical": true,
+    "sha256": "b133625b17affd00fec69a54d692f0956626d81989bb07010476922df7fbc377"
+   },
+   "t2 class1": {
+    "identical": true,
+    "sha256": "67ba06ea0d239df6e87804e47ae0bcc32fb420afe7b17250997cb937612daf75"
+   },
+   "t2 class1_k1": {
+    "identical": true,
+    "sha256": "d79d71d2d4316b14314a4efeeecd8df2260db21f1ebf08cbdb35c853bb5c8313"
+   },
+   "t2 class1_k3": {
+    "identical": true,
+    "sha256": "db8b6a106642218366b8fcf133ce4e54c331bd3880fe36e4ac26ab8549a8be37"
+   },
+   "t2 class1_k10": {
+    "identical": true,
+    "sha256": "742a28ad5149c253eb2cef613f297bd4577060b05504ba65e704a3d172689fbc"
+   },
+   "t2 class2": {
+    "identical": true,
+    "sha256": "00bb8188445c70cbc51ad562b0e86579cfa5c571070bcf9c76ba828a693ff9c2"
+   },
+   "t2 class3": {
+    "identical": true,
+    "sha256": "86b355d4267186bc3d9f2c72d4d624b11a16cb56a30bb08694e2e29bc93e8c30"
+   }
+  },
+  "all_identical": true,
+  "seconds": {
+   "t1@poolAB_regress": 158.5,
+   "t2@poolAB_regress": 282.9
+  }
+ },
+ "t1@poolAB": {
+  "tier": 1,
+  "methods": [
+   "merge_prior"
+  ],
+  "pool": "build/pool/pool.parquet",
+  "pool_tiers": "AB",
+  "label_suffix": "@poolAB",
+  "checkpoint": "/Users/dean/dev/mass-spec/build/ranker/checkpoints/final/best.pt",
+  "stages_s": {
+   "ranker_load_and_queries": 1.9,
+   "windows": 92.5,
+   "tier_total": 153.8
+  },
+  "conditions": {
+   "class1": {
+    "visible_library_rows": 2229057,
+    "molecules_with_promoted_hit": 1152,
+    "lists_s": 9.8,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class1_k1": {
+    "visible_library_rows": 2151639,
+    "molecules_with_promoted_hit": 759,
+    "lists_s": 8.2,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class1_k3": {
+    "visible_library_rows": 2153699,
+    "molecules_with_promoted_hit": 970,
+    "lists_s": 8.4,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class1_k10": {
+    "visible_library_rows": 2159138,
+    "molecules_with_promoted_hit": 1087,
+    "lists_s": 8.6,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class2": {
+    "visible_library_rows": 2150196,
+    "molecules_with_promoted_hit": 248,
+    "lists_s": 7.8,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class3": {
+    "visible_library_rows": 2150196,
+    "molecules_with_promoted_hit": 248,
+    "lists_s": 7.8,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   }
+  },
+  "query_embeddings": {
+   "cache": "build/merge/query_embeddings_t1.npy",
+   "spectra": 6913,
+   "sample_max_abs_difference": 0.0,
+   "reused": true
+  },
+  "pool_counts": {
+   "file": "build/pool/pool.parquet",
+   "keys": 2430711
+  },
+  "ranker_stages_s": {
+   "tier_A_s": 0.5,
+   "tier_B_read_s": 8.9,
+   "tier_B_fingerprints_s": 10.3,
+   "tier_B_embed_s": 65.0,
+   "tier_B_score_s": 1.9,
+   "order_s": 3.4,
+   "prepare_s": 90.2
+  },
+  "ranker_counts": {
+   "tier_B_rows": 6976837,
+   "tier_B_rows_without_fingerprint": 704,
+   "tier_B_rows_embedded": 6976133,
+   "molecules": 2634,
+   "fill_windows": 24
+  },
+  "window_size": {
+   "median": 1736.5,
+   "mean": 3314.2,
+   "p90": 8405.0,
+   "empty": 0
+  },
+  "finished": "2026-10-29 23:17:02"
+ },
+ "t2@poolAB": {
+  "tier": 2,
+  "methods": [
+   "merge_prior"
+  ],
+  "pool": "build/pool/pool.parquet",
+  "pool_tiers": "AB",
+  "label_suffix": "@poolAB",
+  "checkpoint": "/Users/dean/dev/mass-spec/build/ranker/checkpoints/final/best.pt",
+  "stages_s": {
+   "ranker_load_and_queries": 1.8,
+   "windows": 130.2,
+   "tier_total": 276.6
+  },
+  "conditions": {
+   "class1": {
+    "visible_library_rows": 2216356,
+    "molecules_with_promoted_hit": 2683,
+    "lists_s": 25.7,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class1_k1": {
+    "visible_library_rows": 2131424,
+    "molecules_with_promoted_hit": 1552,
+    "lists_s": 22.1,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class1_k3": {
+    "visible_library_rows": 2136891,
+    "molecules_with_promoted_hit": 1982,
+    "lists_s": 22.9,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class1_k10": {
+    "visible_library_rows": 2150906,
+    "molecules_with_promoted_hit": 2370,
+    "lists_s": 23.9,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class2": {
+    "visible_library_rows": 2128252,
+    "molecules_with_promoted_hit": 622,
+    "lists_s": 20.4,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   },
+   "class3": {
+    "visible_library_rows": 2128252,
+    "molecules_with_promoted_hit": 622,
+    "lists_s": 20.4,
+    "scoring_s": {
+     "merge_prior": 1.4
+    }
+   }
+  },
+  "query_embeddings": {
+   "cache": "build/merge/query_embeddings_t2.npy",
+   "spectra": 19614,
+   "sample_max_abs_difference": 0.0,
+   "reused": true
+  },
+  "pool_counts": {
+   "file": "build/pool/pool.parquet",
+   "keys": 2430711
+  },
+  "ranker_stages_s": {
+   "tier_A_s": 0.6,
+   "tier_B_read_s": 10.2,
+   "tier_B_fingerprints_s": 16.3,
+   "tier_B_embed_s": 92.5,
+   "tier_B_score_s": 2.9,
+   "order_s": 4.9,
+   "prepare_s": 127.8
+  },
+  "ranker_counts": {
+   "tier_B_rows": 10213426,
+   "tier_B_rows_without_fingerprint": 1329,
+   "tier_B_rows_embedded": 10212097,
+   "molecules": 3172,
+   "fill_windows": 32
+  },
+  "window_size": {
+   "median": 3219.5,
+   "mean": 4382.4,
+   "p90": 9804.300000000005,
+   "empty": 0
+  },
+  "finished": "2026-10-29 23:21:38"
+ }
+}

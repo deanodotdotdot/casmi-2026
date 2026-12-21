@@ -1,0 +1,93 @@
+{
+  "schema_version": "ma0b_verification/v1",
+  "checked_commit": "e202f82e27965b151699705df10fd08886a01a14",
+  "date_utc": "2026-12-06T18:32:29.762670+00:00",
+  "checks": [
+    {
+      "name": "focused",
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "/home/dean/mass-spec-6-513da9-ma0b-hygiene/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "pipeline/tests/test_repo_invariants.py",
+        "pipeline/tests/test_w15_ma0b_hygiene.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.24974167504115,
+      "log_path": "/home/dean/mass-spec-6-513da9-ma0b-hygiene/build/w15_ma0b_hygiene/focused_final.log",
+      "log_sha256": "4b92599591ef43752e1f465b942f56e83af5588f29918742abb4b0dc54409324",
+      "output_tail": [
+        "............................................                             [100%]",
+        "44 passed in 5.75s"
+      ],
+      "log_retained": false
+    },
+    {
+      "name": "fast",
+      "argv": [
+        "/home/dean/mass-spec-6-513da9-ma0b-hygiene/scripts/run_tests.sh",
+        "fast"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 520.7446523740073,
+      "log_path": "/home/dean/mass-spec-6-513da9-ma0b-hygiene/build/w15_ma0b_hygiene/fast_final.log",
+      "log_sha256": "012c0a8bdc8dd0a45db7d4bbc3be1d7863dfdcadb71a9374b5b008e19e7d65f1",
+      "output_tail": [
+        "pipeline/tests/test_pos_energy.py::test_routed_cosines_multiprocessing_fork_and_spawn_parity",
+        "pipeline/tests/test_qm01_mobile_proton.py::test_conformer_and_aimnet_cache_roundtrip",
+        "pipeline/tests/test_qm01_mobile_proton.py::test_conformer_and_aimnet_cache_roundtrip",
+        "pipeline/tests/test_qm01_mobile_proton.py::test_conformer_and_aimnet_cache_roundtrip",
+        "pipeline/tests/test_wave1_stack.py::test_native_neg_fork_and_spawn_multiprocessing_parity",
+        "pipeline/tests/test_wave1_stack.py::test_native_neg_fork_and_spawn_multiprocessing_parity",
+        "  /home/dean/.local/share/uv/python/cpython-3.12.3-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2923901) is multi-threaded, use of fork() may lead to deadlocks in the child.",
+        "    self.pid = os.fork()",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "1 test(s) skipped because a built input is missing from /home/dean/mass-spec/build (pipeline/paths.py); --require-inputs makes them fail",
+        "1464 passed, 16 skipped, 9 warnings in 519.81s (0:08:39)"
+      ],
+      "log_retained": false
+    },
+    {
+      "name": "preflight",
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "/home/dean/mass-spec-6-513da9-ma0b-hygiene/.venv/bin/python",
+        "-I",
+        "scripts/preflight_branch.py",
+        "--base",
+        "main",
+        "--result-dir",
+        "pipeline/results/w15_ma0b_hygiene"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.5247640679590404,
+      "log_path": "/home/dean/mass-spec-6-513da9-ma0b-hygiene/build/w15_ma0b_hygiene/preflight_final.log",
+      "log_sha256": "87bcdf39948e1053481ec839f409cb69cf9aa5721154ac1fa00364e764e7ab06",
+      "output_tail": [
+        "preflight_branch: FAIL (base=main, head=e202f82e)",
+        "  [PASS] final_slice_t1_protected: All `final_slice_t1.txt` code references resolve via `identity.load_protected()`.",
+        "  [FAIL] no_forbidden_casmi_reads: Found 1 forbidden CASMI / external_check read(s).",
+        "         ERROR: pipeline/results/w15_ma0b_hygiene/read_guard.py:68: forbidden CASMI / external_check reference (`if \"sealed_1_3\" in text or text.startswith(str(INPUTS/\"evaluation/casmi\").lower()) or text.startswith(str(INPUTS/\"casmi_reach_v2_cache\").lower()):`). Dev scripts must never read CASMI spectra or evaluate external_check; mining scripts excluding answer keys must use `catalog.answers()` with an explicit `# casmi-exclusion-only` / `answer keys ONLY` annotation (or a committed `rev_*_pass.json` record for post-PASS locked external checks).",
+        "  [PASS] no_shortlist_bool_cast: No `np.asarray(ctx['short'], dtype=bool)` anti-pattern found.",
+        "  [FAIL] summary_json_valid: `summary.json` validation failed with 1 error(s).",
+        "         ERROR: pipeline/results/w15_ma0b_hygiene/summary.json: untracked file in result directory `pipeline/results/w15_ma0b_hygiene/verification.json` (git add & commit it)",
+        "  [PASS] graveyard_schema_valid: Validated 1 added graveyard entry line(s) against exact 9-key schema.",
+        "  [PASS] production_invariance_and_parity: No production code modified (check not applicable).",
+        "  [PASS] readme_judge_baseline_framing: Checked 1 changed `pipeline/results/*/README.md` file(s) citing `judge.py`; baseline framing explicit."
+      ],
+      "log_retained": false
+    }
+  ],
+  "passed": false,
+  "casmi_files_read": 0,
+  "sealed_1_3_read": false,
+  "external_check_read": false,
+  "notes": "Historical first verification attempt. Its log paths were reused by the final successful run; original exit codes, hashes and output tails remain here, while verification.json binds the retained final logs."
+}

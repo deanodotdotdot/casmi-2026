@@ -1,0 +1,28 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "pregate_pg02_subformula_audit",
+  "date_utc": "2026-12-04T18:28:00Z",
+  "branch": "exp-pg02-subformula-tokenizer-audit",
+  "track": "track3",
+  "title": "PG-02 10-Adduct Parent-Constrained Subformula Tokenizer Coverage, Ambiguity & Close-Isomer Audit",
+  "verdict": "INFRA",
+  "hypothesis": "Measure parent-constrained subformula coverage, multi-subformula ambiguity, and close-isomer discriminating peak coverage across all 10 adducts and >500 Da bins to lock W13-C1 tokenizer_spec.json.",
+  "outcome": "Audited 45,767 dev04 non-CASMI spectra, 9,958 stratified w13_unified_timstof_pack real spectra, 3,000 simulated parity spectra, and 117,497 close-isomer discriminating peaks (1,913 pairs, Tanimoto >= 0.5) in 33.02s on CPU (0 CU, 0 CASMI reads). Locked tokenizer_spec.json: M2 grammar (carrier-loss + radical/H-transfer shifts), max(15 ppm, 2 mDa) tolerance, top_k=4 candidate pooling, and REQUIRED continuous Fourier m/z residual embedding (unassigned TIC > 10% on 8/10 adducts in w13_real up to 54.33% on [M+K]+ and 45.57% on [M+Na]+, 15.69% on w13_real >500 Da, and 28.17% of close-isomer discriminating peaks). Flagged 79x sim-vs-real unassigned-TIC gap (0.31% sim vs 24.38% real) requiring 15-25% subformula-token dropout on sim_spectra.",
+  "metrics": {
+    "enveda_m2_15ppm_flr_all_tic_assigned": 0.899708,
+    "enveda_m2_15ppm_flr_top32_tic_assigned": 0.93508,
+    "w13_real_m2_15ppm_flr_all_tic_assigned": 0.756189,
+    "w13_real_m2_15ppm_flr_gt500_unassigned_tic": 0.156943,
+    "w13_sim_m2_15ppm_flr_all_tic_assigned": 0.996915,
+    "dev04_all_m2_15ppm_flr_max_adduct_unassigned_tic": 0.572706,
+    "w13_real_m2_15ppm_flr_max_adduct_unassigned_tic": 0.543328,
+    "close_isomer_disc_peaks_unique_1_frac": 0.637223,
+    "close_isomer_disc_peaks_zero_frac": 0.281715,
+    "close_isomer_pairs_audited": 1913,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/pregate_pg02_subformula_audit/README.md",
+  "commit": "1a926416",
+  "merged": false,
+  "notes": "0-CU local CPU pre-gate for W13-C1; zero CASMI reads; continuous Fourier m/z residual embedding REQUIRED."
+}

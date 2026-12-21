@@ -1,0 +1,90 @@
+{
+ "subset": {
+  "file": "build/gap_final/subset_40.parquet",
+  "molecules": 40,
+  "sha256": "49ff15aa10ca5a53c86bd055d92cd2eb452e288797499cb7a0e8fc1976657083",
+  "equals_the_earlier_records": true
+ },
+ "settings": "rankers/gap_final/subset_run.sh: predict/run.py, --processes 24, --threads 4, GLACIER_WORKERS=6x4, an empty GLACIER cache per run",
+ "variant": {
+  "submission": "NOT SUBMITTED (built on the user's instruction of 6 November 2026, 'build the experiment-8 model'; a submission needs its own authorization): the champion's variant with the trees rerank_model_combined3_regroup_top300_poolstruct_t1.json, gap-crossfit2's recipe with no fold held out (rankers/gap_final/fit.py): the champion's 92 columns and setting fitted on tier 2 plus the 609 GLACIER-clean would-be A and B tier-1 dev molecules, the regrouped lists' share of the class-2 weight held at 0.2, 720 rounds, 8 threads. No dev reading of its own (it trained on the dev molecules); the cross-fit of results/gap/crossfit2 is its estimate: expected board +0.017 [+0.010, +0.024] at p2B 0.2, under the board's 0.03 noise floor. The final slice has not been read.",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3_regroup_top300_poolstruct_t1.json",
+   "top": 300,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct"
+   ],
+   "keep": 350,
+   "scorer_extra": {
+    "glacier_top_positions": 100
+   }
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "runs": {
+  "p": {
+   "method": "merge_rerank_combined3_regroup_top300_poolstruct",
+   "commit": "e52f2e1",
+   "wall_s": 106,
+   "sha256": "3f756904b9fe0d1035db7f67d69a122283c2ab0770e499eec63541eebe75302b",
+   "valid_molecules": 40,
+   "all_subset_molecules": true,
+   "guesses_min": 25,
+   "guesses_max": 25,
+   "placeholder_over_the_40": {
+    "n": 40,
+    "mrr": 1.0,
+    "hit@1": 1.0,
+    "hit@25": 1.0
+   }
+  },
+  "t1": {
+   "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+   "commit": "e52f2e1",
+   "wall_s": 94,
+   "sha256": "6cf45127435fe3afa40b9c1c2294efc1731935150c3cb48be946ab87e999c661",
+   "valid_molecules": 40,
+   "all_subset_molecules": true,
+   "guesses_min": 25,
+   "guesses_max": 25,
+   "placeholder_over_the_40": {
+    "n": 40,
+    "mrr": 1.0,
+    "hit@1": 1.0,
+    "hit@25": 1.0
+   }
+  }
+ },
+ "p_unchanged": {
+  "sha256_here": "3f756904b9fe0d1035db7f67d69a122283c2ab0770e499eec63541eebe75302b",
+  "sha256_earlier_record": "3f756904b9fe0d1035db7f67d69a122283c2ab0770e499eec63541eebe75302b",
+  "identical": true,
+  "earlier_record": "results/rankers/class3_ab/subset.json, runs.p_main48479bf (main at 48479bf, the same subset and settings)"
+ },
+ "t1_completes": true,
+ "t1_lists_differing_from_p": 40,
+ "t1_first_guess_differing_from_p": 0,
+ "model_sha256": "b3b0619b2c0a4af837d88c502a07923fb7c34f734e7194389f681cb738d5f42f"
+}

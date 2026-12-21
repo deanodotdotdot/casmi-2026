@@ -1,0 +1,37 @@
+merge_rerank_combined3_regroup_top300_poolstruct on /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/data/competition/test.parquet: 4 cpus, GLACIER_SIM_CACHE /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/perf/runs/base_full/sim_cache
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (0.2 s); method merge_rerank_combined3_regroup_top300_poolstruct: tiers AB, library True, order prior
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (3.0 s)
+ranker /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/perf/data/ranker.pt: tier-A pool 1,140,414 rows (2.0 s)
+embedded 1,213 query spectra (9.7 s)
+pool counts pool_counts.parquet: 2,549,554 keys with a PubMed or patent count or taxa (0.5 s)
+pool windows: 2,793,335 rows within 5 ppm of 400 masses, tiers B (53 of 89 row groups opened, 55,574,528 rows scanned, 3.4 s)
+fingerprinting 2,793,335 structures (0 from no cache, 4 processes)
+merge windows (AB): 400 molecules, 5 ppm window size median 6738, empty 0; 0 fill windows at 10 ppm (95.6 s)
+fragments: 118,037 candidates fragmented in 10.2 s on 4 processes (0.35 ms per candidate per process)
+frag2: 118,037 structures in 11.8 s on 4 processes
+glacier: /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt on cpu
+glacier: 2,000/37,565 simulations (44 s)
+glacier: 4,000/37,565 simulations (87 s)
+glacier: 6,000/37,565 simulations (129 s)
+glacier: 8,000/37,565 simulations (171 s)
+glacier: 10,000/37,565 simulations (214 s)
+glacier: 12,000/37,565 simulations (258 s)
+glacier: 14,000/37,565 simulations (301 s)
+glacier: 16,000/37,565 simulations (344 s)
+glacier: 18,000/37,565 simulations (387 s)
+glacier: 20,000/37,565 simulations (429 s)
+glacier: 22,000/37,565 simulations (472 s)
+glacier: 24,000/37,565 simulations (514 s)
+glacier: 26,000/37,565 simulations (557 s)
+glacier: 28,000/37,565 simulations (600 s)
+glacier: 30,000/37,565 simulations (644 s)
+glacier: 32,000/37,565 simulations (689 s)
+glacier: 34,000/37,565 simulations (731 s)
+glacier: 36,000/37,565 simulations (774 s)
+glacier: 37,565 simulations in 807.5 s (21.5 ms each)
+analogue index: 1,389,374 positive rows (38,683,966 prefilter entries), 517,019 negative rows (10,899,481 prefilter entries) (5 s)
+analogue structures: 274,634 library molecules (0 s)
+poolstruct: NP-likeness model /Users/dean/dev/mass-spec/build/rankers/perf/venv/lib/python3.13/site-packages/rdkit/Contrib/NP_Score/publicnp.model.gz (npscorer /Users/dean/dev/mass-spec/build/rankers/perf/venv/lib/python3.13/site-packages/rdkit/Contrib/NP_Score/npscorer.py); SA scorer /Users/dean/dev/mass-spec/build/rankers/perf/venv/lib/python3.13/site-packages/rdkit/Contrib/SA_Score/sascorer.py
+re-ranked 400 molecules: {'top_s': 0.0, 'fragments_s': 14.0, 'features_s': 882.8, 'model_s': 15.0, 'extra_frag2_s': 19.8, 'extra_glacier_s': 812.8, 'extra_analogue_s': 28.5, 'extra_poolstruct_s': 21.5, 'fragmented': 118037, 'fragment_s': 10.2}
+wrote /Users/dean/dev/mass-spec/.claude/worktrees/perf-baseline/build/rankers/perf/runs/base_full/submission.csv: 400 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 400 with a promoted hit; 1027.0 s
+done in 1027.1 s; total_s 1027.0

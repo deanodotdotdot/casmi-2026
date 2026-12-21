@@ -1,0 +1,5339 @@
+{
+ "what": "the pipeline's sets of weights formula-only, ranker-glacier, ranker-fragments-analogues and ranker-glacier-fragments-analogues (the default) over the evaluation datasets (pipeline/results/evaluation/scripts/pipeline_readings.py), collated",
+ "date": "2026-11-17",
+ "runs": "/home/dean/mass-spec-pubchem-only-share/build/evaluation_runs/branches/pubchem-only-share",
+ "pipeline": {
+  "formula_stages_reused_from": "/home/dean/mass-spec/build/evaluation_runs/enveda_natural_products/up_to_3_spectra",
+  "isomer_stage": {
+   "version": "4",
+   "rule": "share",
+   "top": 100,
+   "min_share": 1.4e-05,
+   "posterior_a": 4.8,
+   "git_commit": "4f8bead92d9df1921c77749baf52255de2393493"
+  },
+  "weights": {
+   "formula_only": {
+    "a": 3.891,
+    "lambda": 0.0999
+   },
+   "ranker_glacier": {
+    "a": 2.0887,
+    "lambda": 0.0143,
+    "b": 24.8251
+   },
+   "ranker_fragments_analogues": {
+    "a": 2.0887,
+    "lambda": 0.0143,
+    "b": 24.8251,
+    "f": 2.3578,
+    "l": 0.2871,
+    "an": 3.1566
+   },
+   "ranker_glacier_fragments_analogues": {
+    "a": 2.0887,
+    "lambda": 0.0143,
+    "b": 24.8251,
+    "c": 17.767,
+    "f": 3.0212,
+    "l": -0.1639,
+    "an": 2.2037,
+    "centring": "equal"
+   }
+  },
+  "simulated": {
+   "c": 17.767,
+   "top": 100,
+   "adduct": "[M+H]+",
+   "energy_ev": 35.0
+  }
+ },
+ "library_only_molecules": {
+  "enveda_natural_products": 0,
+  "timsbench_plant_standards": 0,
+  "casmi2017": 0,
+  "casmi2022_transfer": 1,
+  "public_natural_products": 22,
+  "gnps_timstof_stress": 1795
+ },
+ "configurations": {
+  "formula_only": "formula-only: the class prior, the literature counts and the formula score",
+  "ranker_glacier": "ranker-glacier, the default until 17 November 2026: formula-only's terms on the ranker's weights, the contrastive ranker's cosine and GLACIER's term (`pipeline.simulated`)",
+  "ranker_fragments_analogues": "ranker-fragments-analogues: the ranker's terms without GLACIER's, the fragment terms and the analogue term (the analogue search with the molecule's own reference spectra hidden)",
+  "ranker_glacier_fragments_analogues": "ranker-glacier-fragments-analogues, the default since the user's decisions of 16 to 17 November 2026: the ranker's terms, GLACIER's term and the fragment, loss and analogue terms, f, l and an fitted around GLACIER's term (the equal centring)",
+  "nolib": "library rule off",
+  "noref": "every reference spectrum of the molecule hidden",
+  "twins": "the query's own library twins hidden"
+ },
+ "board": {
+  "formula_only": 0.188,
+  "ranker": 0.264,
+  "hit@25": 0.544,
+  "source": "pipeline/deploy/README.md (submissions 58216323, 58227709); pipeline/results/isomer_rank/shuffle_probe.md"
+ },
+ "board_current": {
+  "ranker_glacier": {
+   "public_score": 0.392,
+   "date_utc": "2026-11-13 19:54",
+   "ref": 58319770,
+   "notebook": "mass-spec-pipeline-submit-glacier",
+   "notebook_version": 1,
+   "predicted": 0.387,
+   "range": [
+    0.369,
+    0.404
+   ],
+   "prediction": "pipeline/results/simulated_feature/board_prediction.json",
+   "without_the_term": "sim67 without GLACIER's term scored 0.348 (submission 58269500, notebook mass-spec-pipeline-submit version 8)"
+  },
+  "ranker_fragments_analogues": {
+   "public_score": 0.386,
+   "date_utc": "2026-11-13 17:23",
+   "ref": 58316440,
+   "notebook": "mass-spec-pipeline-submit",
+   "notebook_version": 12,
+   "predicted": 0.39,
+   "range": [
+    0.37,
+    0.41
+   ],
+   "prediction": "pipeline/results/isomer_rank/board_prediction_tier3_joint.json"
+  },
+  "ranker_glacier_fragments_analogues": {
+   "public_score": 0.409,
+   "date_utc": "2026-11-15 02:57",
+   "ref": 58365931,
+   "notebook": "mass-spec-pipeline-submit-refit",
+   "notebook_version": 1,
+   "predicted": 0.42,
+   "range": [
+    0.405,
+    0.435
+   ],
+   "prediction": "pipeline/results/isomer_rank/combined_set.json"
+  }
+ },
+ "board_previous": {
+  "the pipeline of 12 November 2026": {
+   "what": "sim67's ranker without GLACIER's term, on the weights the fragment and analogue set still stands on",
+   "page": "pipeline_readings/submitted_2026-11-12/pipeline_readings.md",
+   "scores": {
+    "ranker": 0.348
+   },
+   "notebook_versions": {
+    "ranker": 8
+   }
+  },
+  "the pipeline of 13 November 2026 (morning)": {
+   "what": "the ranker's \u03bb and b chosen by MRR@25 on the development folds (\u03bb = 0.5, b = 70), and the fragment and analogue weights fitted one on another on those",
+   "page": "pipeline_readings/submitted_2026-11-13/pipeline_readings.md",
+   "scores": {
+    "ranker": 0.328,
+    "ranker_fragments_analogues": 0.371
+   },
+   "notebook_versions": {
+    "ranker": 10,
+    "ranker_fragments_analogues": 9
+   }
+  }
+ },
+ "datasets": {
+  "enveda_natural_products": {
+   "up_to_3_spectra": {
+    "molecules": 171,
+    "with_a_spectrum": 171,
+    "answer_among_candidates": 0.9883,
+    "answer_formula_first": 0.7836,
+    "candidates_median": 3012.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.7531,
+     "hit@1": 0.6491,
+     "hit@5": 0.8889,
+     "hit@25": 0.9591,
+     "hit@100": 0.9766
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.7218,
+     "hit@1": 0.614,
+     "hit@5": 0.883,
+     "hit@25": 0.9474,
+     "hit@100": 0.9883
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.6345,
+     "hit@1": 0.4678,
+     "hit@5": 0.8596,
+     "hit@25": 0.9532,
+     "hit@100": 0.9766
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.6202,
+     "hit@1": 0.462,
+     "hit@5": 0.8538,
+     "hit@25": 0.9474,
+     "hit@100": 0.9883
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.8317,
+     "hit@1": 0.7602,
+     "hit@5": 0.9181,
+     "hit@25": 0.9766,
+     "hit@100": 0.9825
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.8191,
+     "hit@1": 0.7427,
+     "hit@5": 0.9123,
+     "hit@25": 0.9649,
+     "hit@100": 0.9883
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.7208,
+     "hit@1": 0.5906,
+     "hit@5": 0.8889,
+     "hit@25": 0.9649,
+     "hit@100": 0.9883
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.6379,
+     "hit@1": 0.4678,
+     "hit@5": 0.8713,
+     "hit@25": 0.9649,
+     "hit@100": 0.9883
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.8235,
+     "hit@1": 0.7427,
+     "hit@5": 0.924,
+     "hit@25": 0.9766,
+     "hit@100": 0.9883
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.7646,
+     "hit@1": 0.6667,
+     "hit@5": 0.8947,
+     "hit@25": 0.9591,
+     "hit@100": 0.9883
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.6633,
+     "hit@1": 0.5088,
+     "hit@5": 0.8655,
+     "hit@25": 0.9591,
+     "hit@100": 0.9883
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.8295,
+     "hit@1": 0.7485,
+     "hit@5": 0.924,
+     "hit@25": 0.9708,
+     "hit@100": 0.9883
+    }
+   },
+   "up_to_1_spectrum": {
+    "molecules": 171,
+    "with_a_spectrum": 171,
+    "answer_among_candidates": 0.9883,
+    "answer_formula_first": 0.7193,
+    "candidates_median": 2632.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.7401,
+     "hit@1": 0.6316,
+     "hit@5": 0.8772,
+     "hit@25": 0.9591,
+     "hit@100": 0.9766
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.614,
+     "hit@1": 0.4912,
+     "hit@5": 0.7719,
+     "hit@25": 0.883,
+     "hit@100": 0.9591
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.6438,
+     "hit@1": 0.4912,
+     "hit@5": 0.848,
+     "hit@25": 0.9532,
+     "hit@100": 0.9766
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.5312,
+     "hit@1": 0.3626,
+     "hit@5": 0.7661,
+     "hit@25": 0.883,
+     "hit@100": 0.9591
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.8923,
+     "hit@1": 0.8596,
+     "hit@5": 0.9357,
+     "hit@25": 0.9825,
+     "hit@100": 0.9883
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.8241,
+     "hit@1": 0.7836,
+     "hit@5": 0.8772,
+     "hit@25": 0.9123,
+     "hit@100": 0.9591
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.6301,
+     "hit@1": 0.5029,
+     "hit@5": 0.8129,
+     "hit@25": 0.9181,
+     "hit@100": 0.9591
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.558,
+     "hit@1": 0.3918,
+     "hit@5": 0.807,
+     "hit@25": 0.9181,
+     "hit@100": 0.9591
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.8304,
+     "hit@1": 0.7836,
+     "hit@5": 0.8947,
+     "hit@25": 0.9357,
+     "hit@100": 0.9649
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.6557,
+     "hit@1": 0.538,
+     "hit@5": 0.807,
+     "hit@25": 0.9064,
+     "hit@100": 0.9591
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.5799,
+     "hit@1": 0.4211,
+     "hit@5": 0.7953,
+     "hit@25": 0.9006,
+     "hit@100": 0.9591
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.8415,
+     "hit@1": 0.807,
+     "hit@5": 0.883,
+     "hit@25": 0.9181,
+     "hit@100": 0.9591
+    }
+   },
+   "up_to_8_spectra": {
+    "molecules": 171,
+    "with_a_spectrum": 171,
+    "answer_among_candidates": 0.9883,
+    "answer_formula_first": 0.7953,
+    "candidates_median": 3012.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.7541,
+     "hit@1": 0.6491,
+     "hit@5": 0.8889,
+     "hit@25": 0.9591,
+     "hit@100": 0.9766
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.7284,
+     "hit@1": 0.6316,
+     "hit@5": 0.8655,
+     "hit@25": 0.9415,
+     "hit@100": 0.9825
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.6443,
+     "hit@1": 0.4795,
+     "hit@5": 0.8655,
+     "hit@25": 0.9532,
+     "hit@100": 0.9766
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.6339,
+     "hit@1": 0.4854,
+     "hit@5": 0.8538,
+     "hit@25": 0.9415,
+     "hit@100": 0.9825
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.8393,
+     "hit@1": 0.7719,
+     "hit@5": 0.924,
+     "hit@25": 0.9766,
+     "hit@100": 0.9825
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.8354,
+     "hit@1": 0.7719,
+     "hit@5": 0.924,
+     "hit@25": 0.9591,
+     "hit@100": 0.9825
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.717,
+     "hit@1": 0.5789,
+     "hit@5": 0.8947,
+     "hit@25": 0.9649,
+     "hit@100": 0.9825
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.6485,
+     "hit@1": 0.4795,
+     "hit@5": 0.8889,
+     "hit@25": 0.9649,
+     "hit@100": 0.9825
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.8384,
+     "hit@1": 0.7661,
+     "hit@5": 0.9357,
+     "hit@25": 0.9766,
+     "hit@100": 0.9825
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.7574,
+     "hit@1": 0.655,
+     "hit@5": 0.8889,
+     "hit@25": 0.9532,
+     "hit@100": 0.9825
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.6653,
+     "hit@1": 0.5088,
+     "hit@5": 0.8713,
+     "hit@25": 0.9532,
+     "hit@100": 0.9825
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.8369,
+     "hit@1": 0.7602,
+     "hit@5": 0.9357,
+     "hit@25": 0.9649,
+     "hit@100": 0.9825
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "up_to_3_spectra": {
+    "molecules": 17,
+    "with_a_spectrum": 17,
+    "answer_among_candidates": 1.0,
+    "answer_formula_first": 0.8824,
+    "candidates_median": 4562.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.7598,
+     "hit@1": 0.5882,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.7206,
+     "hit@1": 0.5294,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.6397,
+     "hit@1": 0.4118,
+     "hit@5": 0.9412,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.6466,
+     "hit@1": 0.4706,
+     "hit@5": 0.9412,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.9118,
+     "hit@1": 0.8235,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.8824,
+     "hit@1": 0.7647,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.7157,
+     "hit@1": 0.4706,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.625,
+     "hit@1": 0.3529,
+     "hit@5": 0.9412,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.8824,
+     "hit@1": 0.7647,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.7941,
+     "hit@1": 0.6471,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.6544,
+     "hit@1": 0.4118,
+     "hit@5": 0.9412,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.8824,
+     "hit@1": 0.7647,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    }
+   }
+  },
+  "casmi2017": {
+   "up_to_3_spectra": {
+    "molecules": 164,
+    "with_a_spectrum": 164,
+    "answer_among_candidates": 0.9939,
+    "answer_formula_first": 0.6829,
+    "candidates_median": 3636.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.2526,
+     "hit@1": 0.128,
+     "hit@5": 0.372,
+     "hit@25": 0.7439,
+     "hit@100": 0.9207
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.5075,
+     "hit@1": 0.3841,
+     "hit@5": 0.6768,
+     "hit@25": 0.878,
+     "hit@100": 0.9634
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.2316,
+     "hit@1": 0.1159,
+     "hit@5": 0.3476,
+     "hit@25": 0.7195,
+     "hit@100": 0.9207
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.4134,
+     "hit@1": 0.2622,
+     "hit@5": 0.622,
+     "hit@25": 0.8659,
+     "hit@100": 0.9634
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.6174,
+     "hit@1": 0.5244,
+     "hit@5": 0.7378,
+     "hit@25": 0.8537,
+     "hit@100": 0.9573
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.6929,
+     "hit@1": 0.5976,
+     "hit@5": 0.8293,
+     "hit@25": 0.9329,
+     "hit@100": 0.9695
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.5022,
+     "hit@1": 0.3598,
+     "hit@5": 0.7073,
+     "hit@25": 0.8902,
+     "hit@100": 0.9512
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.4302,
+     "hit@1": 0.2744,
+     "hit@5": 0.6402,
+     "hit@25": 0.878,
+     "hit@100": 0.9512
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.7022,
+     "hit@1": 0.6098,
+     "hit@5": 0.8415,
+     "hit@25": 0.9207,
+     "hit@100": 0.9573
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.53,
+     "hit@1": 0.3963,
+     "hit@5": 0.7134,
+     "hit@25": 0.8902,
+     "hit@100": 0.9634
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.4392,
+     "hit@1": 0.2866,
+     "hit@5": 0.6463,
+     "hit@25": 0.872,
+     "hit@100": 0.9634
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.7082,
+     "hit@1": 0.6159,
+     "hit@5": 0.8354,
+     "hit@25": 0.9329,
+     "hit@100": 0.9695
+    }
+   },
+   "up_to_1_spectrum": {
+    "molecules": 164,
+    "with_a_spectrum": 164,
+    "answer_among_candidates": 0.9878,
+    "answer_formula_first": 0.6341,
+    "candidates_median": 3734.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.241,
+     "hit@1": 0.122,
+     "hit@5": 0.3537,
+     "hit@25": 0.7256,
+     "hit@100": 0.9146
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.4573,
+     "hit@1": 0.3171,
+     "hit@5": 0.6524,
+     "hit@25": 0.8537,
+     "hit@100": 0.9512
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.2151,
+     "hit@1": 0.1037,
+     "hit@5": 0.3293,
+     "hit@25": 0.7012,
+     "hit@100": 0.9146
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.3718,
+     "hit@1": 0.2073,
+     "hit@5": 0.5915,
+     "hit@25": 0.8354,
+     "hit@100": 0.9512
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.6122,
+     "hit@1": 0.5183,
+     "hit@5": 0.7317,
+     "hit@25": 0.8598,
+     "hit@100": 0.9512
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.6606,
+     "hit@1": 0.5549,
+     "hit@5": 0.7988,
+     "hit@25": 0.9207,
+     "hit@100": 0.9634
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.4472,
+     "hit@1": 0.2866,
+     "hit@5": 0.689,
+     "hit@25": 0.8598,
+     "hit@100": 0.939
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.3772,
+     "hit@1": 0.2012,
+     "hit@5": 0.622,
+     "hit@25": 0.8537,
+     "hit@100": 0.939
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.6544,
+     "hit@1": 0.5488,
+     "hit@5": 0.811,
+     "hit@25": 0.9024,
+     "hit@100": 0.9512
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.4656,
+     "hit@1": 0.311,
+     "hit@5": 0.6646,
+     "hit@25": 0.8659,
+     "hit@100": 0.9512
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.3825,
+     "hit@1": 0.2073,
+     "hit@5": 0.6037,
+     "hit@25": 0.8476,
+     "hit@100": 0.9512
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.6664,
+     "hit@1": 0.5549,
+     "hit@5": 0.8049,
+     "hit@25": 0.9207,
+     "hit@100": 0.9634
+    }
+   },
+   "up_to_8_spectra": {
+    "molecules": 164,
+    "with_a_spectrum": 164,
+    "answer_among_candidates": 0.9939,
+    "answer_formula_first": 0.6829,
+    "candidates_median": 3636.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.2526,
+     "hit@1": 0.128,
+     "hit@5": 0.372,
+     "hit@25": 0.7439,
+     "hit@100": 0.9207
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.5075,
+     "hit@1": 0.3841,
+     "hit@5": 0.6768,
+     "hit@25": 0.878,
+     "hit@100": 0.9634
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.2316,
+     "hit@1": 0.1159,
+     "hit@5": 0.3476,
+     "hit@25": 0.7195,
+     "hit@100": 0.9207
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.4134,
+     "hit@1": 0.2622,
+     "hit@5": 0.622,
+     "hit@25": 0.8659,
+     "hit@100": 0.9634
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.6174,
+     "hit@1": 0.5244,
+     "hit@5": 0.7378,
+     "hit@25": 0.8537,
+     "hit@100": 0.9573
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.6929,
+     "hit@1": 0.5976,
+     "hit@5": 0.8293,
+     "hit@25": 0.9329,
+     "hit@100": 0.9695
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.5022,
+     "hit@1": 0.3598,
+     "hit@5": 0.7073,
+     "hit@25": 0.8902,
+     "hit@100": 0.9512
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.4302,
+     "hit@1": 0.2744,
+     "hit@5": 0.6402,
+     "hit@25": 0.878,
+     "hit@100": 0.9512
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.7022,
+     "hit@1": 0.6098,
+     "hit@5": 0.8415,
+     "hit@25": 0.9207,
+     "hit@100": 0.9573
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.53,
+     "hit@1": 0.3963,
+     "hit@5": 0.7134,
+     "hit@25": 0.8902,
+     "hit@100": 0.9634
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.4392,
+     "hit@1": 0.2866,
+     "hit@5": 0.6463,
+     "hit@25": 0.872,
+     "hit@100": 0.9634
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.7082,
+     "hit@1": 0.6159,
+     "hit@5": 0.8354,
+     "hit@25": 0.9329,
+     "hit@100": 0.9695
+    }
+   }
+  },
+  "casmi2022_transfer": {
+   "up_to_3_spectra": {
+    "molecules": 468,
+    "with_a_spectrum": 467,
+    "answer_among_candidates": 0.9829,
+    "answer_formula_first": 0.6068,
+    "candidates_median": 2811.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.1915,
+     "hit@1": 0.1368,
+     "hit@5": 0.2543,
+     "hit@25": 0.4338,
+     "hit@100": 0.6709
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.3732,
+     "hit@1": 0.2692,
+     "hit@5": 0.485,
+     "hit@25": 0.6987,
+     "hit@100": 0.8226
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.1874,
+     "hit@1": 0.1325,
+     "hit@5": 0.2479,
+     "hit@25": 0.4316,
+     "hit@100": 0.6709
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.357,
+     "hit@1": 0.2457,
+     "hit@5": 0.4786,
+     "hit@25": 0.6987,
+     "hit@100": 0.8226
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.2334,
+     "hit@1": 0.1816,
+     "hit@5": 0.2906,
+     "hit@25": 0.4402,
+     "hit@100": 0.6709
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.381,
+     "hit@1": 0.2799,
+     "hit@5": 0.4915,
+     "hit@25": 0.6987,
+     "hit@100": 0.8226
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.3797,
+     "hit@1": 0.2607,
+     "hit@5": 0.515,
+     "hit@25": 0.7158,
+     "hit@100": 0.8269
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.3685,
+     "hit@1": 0.2479,
+     "hit@5": 0.5085,
+     "hit@25": 0.7158,
+     "hit@100": 0.8269
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.3946,
+     "hit@1": 0.2863,
+     "hit@5": 0.5171,
+     "hit@25": 0.7158,
+     "hit@100": 0.8269
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.4011,
+     "hit@1": 0.2906,
+     "hit@5": 0.5363,
+     "hit@25": 0.7201,
+     "hit@100": 0.8269
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.3858,
+     "hit@1": 0.2692,
+     "hit@5": 0.5278,
+     "hit@25": 0.7201,
+     "hit@100": 0.8269
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.4132,
+     "hit@1": 0.3098,
+     "hit@5": 0.5342,
+     "hit@25": 0.7201,
+     "hit@100": 0.8269
+    }
+   },
+   "up_to_1_spectrum": {
+    "molecules": 468,
+    "with_a_spectrum": 467,
+    "answer_among_candidates": 0.9786,
+    "answer_formula_first": 0.5769,
+    "candidates_median": 2789.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.1858,
+     "hit@1": 0.1282,
+     "hit@5": 0.25,
+     "hit@25": 0.4359,
+     "hit@100": 0.6517
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.3476,
+     "hit@1": 0.2436,
+     "hit@5": 0.4744,
+     "hit@25": 0.6581,
+     "hit@100": 0.8034
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.1796,
+     "hit@1": 0.1197,
+     "hit@5": 0.2457,
+     "hit@25": 0.4338,
+     "hit@100": 0.6517
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.3354,
+     "hit@1": 0.2286,
+     "hit@5": 0.4722,
+     "hit@25": 0.6581,
+     "hit@100": 0.8034
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.2249,
+     "hit@1": 0.1709,
+     "hit@5": 0.2842,
+     "hit@25": 0.4402,
+     "hit@100": 0.6517
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.3628,
+     "hit@1": 0.2671,
+     "hit@5": 0.4893,
+     "hit@25": 0.6581,
+     "hit@100": 0.8034
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.361,
+     "hit@1": 0.2479,
+     "hit@5": 0.4936,
+     "hit@25": 0.6731,
+     "hit@100": 0.8013
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.3529,
+     "hit@1": 0.2372,
+     "hit@5": 0.4915,
+     "hit@25": 0.6731,
+     "hit@100": 0.8013
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.3773,
+     "hit@1": 0.2735,
+     "hit@5": 0.5021,
+     "hit@25": 0.6731,
+     "hit@100": 0.8013
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.3747,
+     "hit@1": 0.265,
+     "hit@5": 0.5,
+     "hit@25": 0.6816,
+     "hit@100": 0.8034
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.3622,
+     "hit@1": 0.2479,
+     "hit@5": 0.4936,
+     "hit@25": 0.6816,
+     "hit@100": 0.8034
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.3912,
+     "hit@1": 0.2906,
+     "hit@5": 0.5085,
+     "hit@25": 0.6816,
+     "hit@100": 0.8034
+    }
+   },
+   "up_to_8_spectra": {
+    "molecules": 468,
+    "with_a_spectrum": 467,
+    "answer_among_candidates": 0.9915,
+    "answer_formula_first": 0.609,
+    "candidates_median": 2811.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.1914,
+     "hit@1": 0.1346,
+     "hit@5": 0.2543,
+     "hit@25": 0.4423,
+     "hit@100": 0.6774
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.3827,
+     "hit@1": 0.2735,
+     "hit@5": 0.5043,
+     "hit@25": 0.7158,
+     "hit@100": 0.8269
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.1873,
+     "hit@1": 0.1303,
+     "hit@5": 0.2479,
+     "hit@25": 0.4402,
+     "hit@100": 0.6774
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.3666,
+     "hit@1": 0.2521,
+     "hit@5": 0.5,
+     "hit@25": 0.7158,
+     "hit@100": 0.8269
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.2324,
+     "hit@1": 0.1795,
+     "hit@5": 0.2885,
+     "hit@25": 0.4466,
+     "hit@100": 0.6774
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.393,
+     "hit@1": 0.2906,
+     "hit@5": 0.5085,
+     "hit@25": 0.7158,
+     "hit@100": 0.8269
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.3882,
+     "hit@1": 0.2692,
+     "hit@5": 0.5235,
+     "hit@25": 0.7286,
+     "hit@100": 0.8333
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.3793,
+     "hit@1": 0.2607,
+     "hit@5": 0.5171,
+     "hit@25": 0.7286,
+     "hit@100": 0.8333
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.4045,
+     "hit@1": 0.3013,
+     "hit@5": 0.5214,
+     "hit@25": 0.7286,
+     "hit@100": 0.8333
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.4174,
+     "hit@1": 0.3034,
+     "hit@5": 0.5513,
+     "hit@25": 0.735,
+     "hit@100": 0.8312
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.4018,
+     "hit@1": 0.2821,
+     "hit@5": 0.547,
+     "hit@25": 0.7329,
+     "hit@100": 0.8312
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.4268,
+     "hit@1": 0.3205,
+     "hit@5": 0.5534,
+     "hit@25": 0.7329,
+     "hit@100": 0.8312
+    }
+   }
+  },
+  "public_natural_products": {
+   "up_to_3_spectra": {
+    "molecules": 3332,
+    "with_a_spectrum": 3332,
+    "answer_among_candidates": 0.982,
+    "answer_formula_first": 0.5972,
+    "candidates_median": 2730.5,
+    "formula_only_nolib": {
+     "mrr@25": 0.3561,
+     "hit@1": 0.2203,
+     "hit@5": 0.5153,
+     "hit@25": 0.8061,
+     "hit@100": 0.9406
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.6378,
+     "hit@1": 0.5087,
+     "hit@5": 0.8025,
+     "hit@25": 0.9295,
+     "hit@100": 0.9685
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.3196,
+     "hit@1": 0.1729,
+     "hit@5": 0.497,
+     "hit@25": 0.8034,
+     "hit@100": 0.9406
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.5763,
+     "hit@1": 0.4226,
+     "hit@5": 0.7767,
+     "hit@25": 0.9271,
+     "hit@100": 0.9685
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.5171,
+     "hit@1": 0.4046,
+     "hit@5": 0.6474,
+     "hit@25": 0.852,
+     "hit@100": 0.9496
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.6907,
+     "hit@1": 0.5717,
+     "hit@5": 0.8442,
+     "hit@25": 0.937,
+     "hit@100": 0.9697
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.6611,
+     "hit@1": 0.5267,
+     "hit@5": 0.8331,
+     "hit@25": 0.934,
+     "hit@100": 0.9667
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.6031,
+     "hit@1": 0.4442,
+     "hit@5": 0.8139,
+     "hit@25": 0.9322,
+     "hit@100": 0.9664
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.7089,
+     "hit@1": 0.587,
+     "hit@5": 0.8658,
+     "hit@25": 0.9409,
+     "hit@100": 0.9679
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.6645,
+     "hit@1": 0.5372,
+     "hit@5": 0.8253,
+     "hit@25": 0.9334,
+     "hit@100": 0.9685
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.6012,
+     "hit@1": 0.4454,
+     "hit@5": 0.8052,
+     "hit@25": 0.9322,
+     "hit@100": 0.9685
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.7073,
+     "hit@1": 0.5879,
+     "hit@5": 0.858,
+     "hit@25": 0.9394,
+     "hit@100": 0.9697
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "up_to_3_spectra": {
+    "molecules": 8033,
+    "with_a_spectrum": 8033,
+    "answer_among_candidates": 0.9115,
+    "answer_formula_first": 0.3212,
+    "candidates_median": 4998.0,
+    "formula_only_nolib": {
+     "mrr@25": 0.3282,
+     "hit@1": 0.2537,
+     "hit@5": 0.4196,
+     "hit@25": 0.5152,
+     "hit@100": 0.5974
+    },
+    "ranker_glacier_nolib": {
+     "mrr@25": 0.7226,
+     "hit@1": 0.662,
+     "hit@5": 0.7985,
+     "hit@25": 0.8581,
+     "hit@100": 0.8809
+    },
+    "formula_only_noref": {
+     "mrr@25": 0.3185,
+     "hit@1": 0.2389,
+     "hit@5": 0.4168,
+     "hit@25": 0.5152,
+     "hit@100": 0.5973
+    },
+    "ranker_glacier_noref": {
+     "mrr@25": 0.6979,
+     "hit@1": 0.6223,
+     "hit@5": 0.7941,
+     "hit@25": 0.858,
+     "hit@100": 0.8809
+    },
+    "formula_only_twins": {
+     "mrr@25": 0.5881,
+     "hit@1": 0.5638,
+     "hit@5": 0.6165,
+     "hit@25": 0.6468,
+     "hit@100": 0.6883
+    },
+    "ranker_glacier_twins": {
+     "mrr@25": 0.7417,
+     "hit@1": 0.6924,
+     "hit@5": 0.8046,
+     "hit@25": 0.8593,
+     "hit@100": 0.8822
+    },
+    "ranker_fragments_analogues_nolib": {
+     "mrr@25": 0.7161,
+     "hit@1": 0.6467,
+     "hit@5": 0.8044,
+     "hit@25": 0.8642,
+     "hit@100": 0.8817
+    },
+    "ranker_fragments_analogues_noref": {
+     "mrr@25": 0.6952,
+     "hit@1": 0.6137,
+     "hit@5": 0.8007,
+     "hit@25": 0.8642,
+     "hit@100": 0.8817
+    },
+    "ranker_fragments_analogues_twins": {
+     "mrr@25": 0.7476,
+     "hit@1": 0.6959,
+     "hit@5": 0.8139,
+     "hit@25": 0.8664,
+     "hit@100": 0.8831
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "mrr@25": 0.7349,
+     "hit@1": 0.6727,
+     "hit@5": 0.8103,
+     "hit@25": 0.8626,
+     "hit@100": 0.8807
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "mrr@25": 0.7103,
+     "hit@1": 0.6335,
+     "hit@5": 0.8065,
+     "hit@25": 0.8624,
+     "hit@100": 0.8807
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "mrr@25": 0.7525,
+     "hit@1": 0.702,
+     "hit@5": 0.816,
+     "hit@25": 0.8639,
+     "hit@100": 0.882
+    }
+   }
+  }
+ },
+ "board_like": {
+  "enveda_natural_products": {
+   "molecules": 171,
+   "unreachable_share": 0.0,
+   "formula_only": {
+    "n": 171,
+    "mean": 0.8317,
+    "interval": [
+     0.7817,
+     0.8773
+    ]
+   },
+   "ranker_glacier": {
+    "n": 171,
+    "mean": 0.8191,
+    "interval": [
+     0.7691,
+     0.8643
+    ]
+   },
+   "hit@25": {
+    "n": 171,
+    "mean": 0.9649,
+    "interval": [
+     0.9357,
+     0.9883
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 171,
+    "mean": -0.0126,
+    "interval": [
+     -0.0527,
+     0.0271
+    ]
+   },
+   "mrr_given_hit": 0.8489,
+   "scale_to_the_board": 0.3913,
+   "largest_relative_miss_at_that_scale": 0.7311,
+   "ranker_fragments_analogues": {
+    "n": 171,
+    "mean": 0.8235,
+    "interval": [
+     0.7762,
+     0.8718
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 171,
+    "mean": 0.9766,
+    "interval": [
+     0.9532,
+     0.9942
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 171,
+    "mean": 0.0044,
+    "interval": [
+     -0.0132,
+     0.0224
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.8432,
+   "ranker_glacier_fragments_analogues": {
+    "n": 171,
+    "mean": 0.8295,
+    "interval": [
+     0.7821,
+     0.8761
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 171,
+    "mean": 0.9708,
+    "interval": [
+     0.9415,
+     0.9942
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 171,
+    "mean": 0.0104,
+    "interval": [
+     -0.0005,
+     0.0238
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.8545
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "unreachable_share": 0.0,
+   "formula_only": {
+    "n": 17,
+    "mean": 0.9118,
+    "interval": [
+     0.8235,
+     1.0
+    ]
+   },
+   "ranker_glacier": {
+    "n": 17,
+    "mean": 0.8824,
+    "interval": [
+     0.7647,
+     0.9706
+    ]
+   },
+   "hit@25": {
+    "n": 17,
+    "mean": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 17,
+    "mean": -0.0294,
+    "interval": [
+     -0.1176,
+     0.0588
+    ]
+   },
+   "mrr_given_hit": 0.8824,
+   "scale_to_the_board": 0.3634,
+   "largest_relative_miss_at_that_scale": 0.7623,
+   "ranker_fragments_analogues": {
+    "n": 17,
+    "mean": 0.8824,
+    "interval": [
+     0.7647,
+     0.9706
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 17,
+    "mean": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 17,
+    "mean": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.8824,
+   "ranker_glacier_fragments_analogues": {
+    "n": 17,
+    "mean": 0.8824,
+    "interval": [
+     0.7647,
+     0.9706
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 17,
+    "mean": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 17,
+    "mean": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.8824
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "unreachable_share": 0.0,
+   "formula_only": {
+    "n": 164,
+    "mean": 0.6174,
+    "interval": [
+     0.5532,
+     0.6801
+    ]
+   },
+   "ranker_glacier": {
+    "n": 164,
+    "mean": 0.6929,
+    "interval": [
+     0.6291,
+     0.753
+    ]
+   },
+   "hit@25": {
+    "n": 164,
+    "mean": 0.9329,
+    "interval": [
+     0.8902,
+     0.9695
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 164,
+    "mean": 0.0755,
+    "interval": [
+     0.032,
+     0.1239
+    ]
+   },
+   "mrr_given_hit": 0.7427,
+   "scale_to_the_board": 0.4657,
+   "largest_relative_miss_at_that_scale": 0.5296,
+   "ranker_fragments_analogues": {
+    "n": 164,
+    "mean": 0.7022,
+    "interval": [
+     0.6409,
+     0.7614
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 164,
+    "mean": 0.9207,
+    "interval": [
+     0.878,
+     0.9634
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 164,
+    "mean": 0.0093,
+    "interval": [
+     -0.015,
+     0.0337
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.7626,
+   "ranker_glacier_fragments_analogues": {
+    "n": 164,
+    "mean": 0.7082,
+    "interval": [
+     0.6498,
+     0.7693
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 164,
+    "mean": 0.9329,
+    "interval": [
+     0.8963,
+     0.9695
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 164,
+    "mean": 0.0153,
+    "interval": [
+     0.0028,
+     0.0305
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.7591
+  },
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "unreachable_share": 0.0021,
+   "formula_only": {
+    "n": 468,
+    "mean": 0.2334,
+    "interval": [
+     0.2014,
+     0.2683
+    ]
+   },
+   "ranker_glacier": {
+    "n": 468,
+    "mean": 0.381,
+    "interval": [
+     0.3408,
+     0.4203
+    ]
+   },
+   "hit@25": {
+    "n": 468,
+    "mean": 0.6987,
+    "interval": [
+     0.6559,
+     0.7393
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 468,
+    "mean": 0.1476,
+    "interval": [
+     0.118,
+     0.1782
+    ]
+   },
+   "mrr_given_hit": 0.5452,
+   "scale_to_the_board": 0.7626,
+   "largest_relative_miss_at_that_scale": 0.1006,
+   "ranker_fragments_analogues": {
+    "n": 468,
+    "mean": 0.3946,
+    "interval": [
+     0.3561,
+     0.4319
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 468,
+    "mean": 0.7158,
+    "interval": [
+     0.6774,
+     0.7564
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 468,
+    "mean": 0.0136,
+    "interval": [
+     -0.003,
+     0.0303
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.5512,
+   "ranker_glacier_fragments_analogues": {
+    "n": 468,
+    "mean": 0.4132,
+    "interval": [
+     0.3739,
+     0.4492
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 468,
+    "mean": 0.7201,
+    "interval": [
+     0.6816,
+     0.7607
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 468,
+    "mean": 0.0322,
+    "interval": [
+     0.0212,
+     0.044
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.5738
+  },
+  "public_natural_products": {
+   "molecules": 3332,
+   "unreachable_share": 0.0066,
+   "formula_only": {
+    "n": 3332,
+    "mean": 0.5171,
+    "interval": [
+     0.5033,
+     0.5318
+    ]
+   },
+   "ranker_glacier": {
+    "n": 3332,
+    "mean": 0.6887,
+    "interval": [
+     0.6761,
+     0.7016
+    ]
+   },
+   "hit@25": {
+    "n": 3332,
+    "mean": 0.931,
+    "interval": [
+     0.9223,
+     0.9397
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 3332,
+    "mean": 0.1716,
+    "interval": [
+     0.158,
+     0.1847
+    ]
+   },
+   "mrr_given_hit": 0.7398,
+   "scale_to_the_board": 0.4884,
+   "largest_relative_miss_at_that_scale": 0.3432,
+   "ranker_fragments_analogues": {
+    "n": 3332,
+    "mean": 0.7062,
+    "interval": [
+     0.6939,
+     0.7182
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 3332,
+    "mean": 0.9346,
+    "interval": [
+     0.9259,
+     0.943
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 3332,
+    "mean": 0.0176,
+    "interval": [
+     0.0111,
+     0.0244
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.7557,
+   "ranker_glacier_fragments_analogues": {
+    "n": 3332,
+    "mean": 0.7048,
+    "interval": [
+     0.6919,
+     0.7164
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 3332,
+    "mean": 0.9331,
+    "interval": [
+     0.9247,
+     0.9412
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 3332,
+    "mean": 0.0161,
+    "interval": [
+     0.0118,
+     0.0202
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.7553
+  },
+  "gnps_timstof_stress": {
+   "molecules": 8033,
+   "unreachable_share": 0.2235,
+   "formula_only": {
+    "n": 8033,
+    "mean": 0.5876,
+    "interval": [
+     0.5772,
+     0.5975
+    ]
+   },
+   "ranker_glacier": {
+    "n": 8033,
+    "mean": 0.6593,
+    "interval": [
+     0.6489,
+     0.669
+    ]
+   },
+   "hit@25": {
+    "n": 8033,
+    "mean": 0.7121,
+    "interval": [
+     0.7024,
+     0.7219
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 8033,
+    "mean": 0.0716,
+    "interval": [
+     0.0662,
+     0.0775
+    ]
+   },
+   "mrr_given_hit": 0.9259,
+   "scale_to_the_board": 0.5221,
+   "largest_relative_miss_at_that_scale": 0.6318,
+   "ranker_fragments_analogues": {
+    "n": 8033,
+    "mean": 0.6615,
+    "interval": [
+     0.651,
+     0.6711
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 8033,
+    "mean": 0.7148,
+    "interval": [
+     0.7048,
+     0.7245
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 8033,
+    "mean": 0.0022,
+    "interval": [
+     -0.0,
+     0.0044
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.9254,
+   "ranker_glacier_fragments_analogues": {
+    "n": 8033,
+    "mean": 0.6632,
+    "interval": [
+     0.6533,
+     0.6739
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 8033,
+    "mean": 0.7141,
+    "interval": [
+     0.7042,
+     0.7239
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 8033,
+    "mean": 0.0039,
+    "interval": [
+     0.0027,
+     0.0052
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.9288
+  },
+  "casmi2022_transfer / the ranker never saw": {
+   "molecules": 396,
+   "unreachable_share": 0.0025,
+   "formula_only": {
+    "n": 396,
+    "mean": 0.1365,
+    "interval": [
+     0.1093,
+     0.1656
+    ]
+   },
+   "ranker_glacier": {
+    "n": 396,
+    "mean": 0.309,
+    "interval": [
+     0.2722,
+     0.3451
+    ]
+   },
+   "hit@25": {
+    "n": 396,
+    "mean": 0.6641,
+    "interval": [
+     0.6186,
+     0.7096
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 396,
+    "mean": 0.1725,
+    "interval": [
+     0.1387,
+     0.2061
+    ]
+   },
+   "mrr_given_hit": 0.4652,
+   "scale_to_the_board": 0.8439,
+   "largest_relative_miss_at_that_scale": 0.3873,
+   "ranker_fragments_analogues": {
+    "n": 396,
+    "mean": 0.3214,
+    "interval": [
+     0.2847,
+     0.3593
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 396,
+    "mean": 0.6793,
+    "interval": [
+     0.6363,
+     0.7273
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 396,
+    "mean": 0.0124,
+    "interval": [
+     -0.0078,
+     0.0321
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.4731,
+   "ranker_glacier_fragments_analogues": {
+    "n": 396,
+    "mean": 0.3448,
+    "interval": [
+     0.3068,
+     0.3859
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 396,
+    "mean": 0.6894,
+    "interval": [
+     0.6414,
+     0.7348
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 396,
+    "mean": 0.0358,
+    "interval": [
+     0.0229,
+     0.0501
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.5001
+  },
+  "casmi2022_transfer / absent from train, reference and MassSpecGym": {
+   "molecules": 373,
+   "unreachable_share": 0.0027,
+   "formula_only": {
+    "n": 373,
+    "mean": 0.099,
+    "interval": [
+     0.0749,
+     0.1241
+    ]
+   },
+   "ranker_glacier": {
+    "n": 373,
+    "mean": 0.2777,
+    "interval": [
+     0.2434,
+     0.3147
+    ]
+   },
+   "hit@25": {
+    "n": 373,
+    "mean": 0.6515,
+    "interval": [
+     0.6032,
+     0.6971
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 373,
+    "mean": 0.1788,
+    "interval": [
+     0.1437,
+     0.2156
+    ]
+   },
+   "mrr_given_hit": 0.4263,
+   "scale_to_the_board": 0.8728,
+   "largest_relative_miss_at_that_scale": 0.5406,
+   "ranker_fragments_analogues": {
+    "n": 373,
+    "mean": 0.2909,
+    "interval": [
+     0.2535,
+     0.3278
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 373,
+    "mean": 0.6676,
+    "interval": [
+     0.6193,
+     0.7131
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 373,
+    "mean": 0.0132,
+    "interval": [
+     -0.0077,
+     0.0333
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.4358,
+   "ranker_glacier_fragments_analogues": {
+    "n": 373,
+    "mean": 0.3158,
+    "interval": [
+     0.28,
+     0.3555
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 373,
+    "mean": 0.6783,
+    "interval": [
+     0.63,
+     0.7265
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 373,
+    "mean": 0.038,
+    "interval": [
+     0.0249,
+     0.0523
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.4655
+  },
+  "gnps_timstof_stress / the ranker never saw": {
+   "molecules": 2347,
+   "unreachable_share": 0.4376,
+   "formula_only": {
+    "n": 2347,
+    "mean": 0.4299,
+    "interval": [
+     0.4103,
+     0.4488
+    ]
+   },
+   "ranker_glacier": {
+    "n": 2347,
+    "mean": 0.4584,
+    "interval": [
+     0.4387,
+     0.4785
+    ]
+   },
+   "hit@25": {
+    "n": 2347,
+    "mean": 0.5087,
+    "interval": [
+     0.4891,
+     0.5292
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 2347,
+    "mean": 0.0284,
+    "interval": [
+     0.0193,
+     0.0378
+    ]
+   },
+   "mrr_given_hit": 0.901,
+   "scale_to_the_board": 0.7321,
+   "largest_relative_miss_at_that_scale": 0.6742,
+   "ranker_fragments_analogues": {
+    "n": 2347,
+    "mean": 0.4587,
+    "interval": [
+     0.4392,
+     0.4788
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 2347,
+    "mean": 0.5117,
+    "interval": [
+     0.4921,
+     0.533
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 2347,
+    "mean": 0.0003,
+    "interval": [
+     -0.0041,
+     0.0051
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.8964,
+   "ranker_glacier_fragments_analogues": {
+    "n": 2347,
+    "mean": 0.4611,
+    "interval": [
+     0.4422,
+     0.4802
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 2347,
+    "mean": 0.5117,
+    "interval": [
+     0.4921,
+     0.5326
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 2347,
+    "mean": 0.0027,
+    "interval": [
+     0.0005,
+     0.0051
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.901
+  },
+  "public_natural_products / the ranker never saw": {
+   "molecules": 867,
+   "unreachable_share": 0.0,
+   "formula_only": {
+    "n": 867,
+    "mean": 0.5906,
+    "interval": [
+     0.563,
+     0.6184
+    ]
+   },
+   "ranker_glacier": {
+    "n": 867,
+    "mean": 0.6405,
+    "interval": [
+     0.6131,
+     0.6686
+    ]
+   },
+   "hit@25": {
+    "n": 867,
+    "mean": 0.8916,
+    "interval": [
+     0.8708,
+     0.9124
+    ]
+   },
+   "ranker_glacier_minus_formula_only": {
+    "n": 867,
+    "mean": 0.0498,
+    "interval": [
+     0.0278,
+     0.0727
+    ]
+   },
+   "mrr_given_hit": 0.7183,
+   "scale_to_the_board": 0.4924,
+   "largest_relative_miss_at_that_scale": 0.5469,
+   "ranker_fragments_analogues": {
+    "n": 867,
+    "mean": 0.6561,
+    "interval": [
+     0.6299,
+     0.682
+    ]
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "n": 867,
+    "mean": 0.8962,
+    "interval": [
+     0.8766,
+     0.9158
+    ]
+   },
+   "ranker_fragments_analogues_minus_ranker_glacier": {
+    "n": 867,
+    "mean": 0.0157,
+    "interval": [
+     0.0041,
+     0.0274
+    ]
+   },
+   "mrr_given_hit_ranker_fragments_analogues": 0.7321,
+   "ranker_glacier_fragments_analogues": {
+    "n": 867,
+    "mean": 0.6607,
+    "interval": [
+     0.6347,
+     0.688
+    ]
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "n": 867,
+    "mean": 0.8985,
+    "interval": [
+     0.8789,
+     0.917
+    ]
+   },
+   "ranker_glacier_fragments_analogues_minus_ranker_glacier": {
+    "n": 867,
+    "mean": 0.0203,
+    "interval": [
+     0.0131,
+     0.0272
+    ]
+   },
+   "mrr_given_hit_ranker_glacier_fragments_analogues": 0.7354
+  }
+ },
+ "views": {
+  "enveda_natural_products": {
+   "mean_spectra": {
+    "up_to_3_spectra": 2.53,
+    "up_to_1_spectrum": 1.0,
+    "up_to_8_spectra": 4.29
+   },
+   "three_minus_one, molecules with several spectra": {
+    "formula_only_nolib": {
+     "n": 148,
+     "mean": 0.0151,
+     "interval": [
+      -0.0183,
+      0.0513
+     ]
+    },
+    "ranker_glacier_nolib": {
+     "n": 148,
+     "mean": 0.1245,
+     "interval": [
+      0.0598,
+      0.1893
+     ]
+    },
+    "formula_only_noref": {
+     "n": 148,
+     "mean": -0.0108,
+     "interval": [
+      -0.0514,
+      0.0344
+     ]
+    },
+    "ranker_glacier_noref": {
+     "n": 148,
+     "mean": 0.1028,
+     "interval": [
+      0.0429,
+      0.1636
+     ]
+    },
+    "formula_only_twins": {
+     "n": 148,
+     "mean": -0.07,
+     "interval": [
+      -0.1169,
+      -0.023
+     ]
+    },
+    "ranker_glacier_twins": {
+     "n": 148,
+     "mean": -0.0058,
+     "interval": [
+      -0.0686,
+      0.0569
+     ]
+    },
+    "ranker_fragments_analogues_nolib": {
+     "n": 148,
+     "mean": 0.1047,
+     "interval": [
+      0.0431,
+      0.1656
+     ]
+    },
+    "ranker_fragments_analogues_noref": {
+     "n": 148,
+     "mean": 0.0923,
+     "interval": [
+      0.0363,
+      0.1464
+     ]
+    },
+    "ranker_fragments_analogues_twins": {
+     "n": 148,
+     "mean": -0.0079,
+     "interval": [
+      -0.067,
+      0.054
+     ]
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "n": 148,
+     "mean": 0.1258,
+     "interval": [
+      0.06,
+      0.1941
+     ]
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "n": 148,
+     "mean": 0.0965,
+     "interval": [
+      0.0383,
+      0.1545
+     ]
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "n": 148,
+     "mean": -0.0138,
+     "interval": [
+      -0.0745,
+      0.0457
+     ]
+    }
+   },
+   "eight_minus_three": {
+    "formula_only_nolib": {
+     "n": 171,
+     "mean": 0.001,
+     "interval": [
+      0.0,
+      0.0029
+     ]
+    },
+    "ranker_glacier_nolib": {
+     "n": 171,
+     "mean": 0.0066,
+     "interval": [
+      -0.0147,
+      0.0274
+     ]
+    },
+    "formula_only_noref": {
+     "n": 171,
+     "mean": 0.0098,
+     "interval": [
+      -0.0019,
+      0.0234
+     ]
+    },
+    "ranker_glacier_noref": {
+     "n": 171,
+     "mean": 0.0137,
+     "interval": [
+      -0.0056,
+      0.0339
+     ]
+    },
+    "formula_only_twins": {
+     "n": 171,
+     "mean": 0.0076,
+     "interval": [
+      -0.0039,
+      0.0203
+     ]
+    },
+    "ranker_glacier_twins": {
+     "n": 171,
+     "mean": 0.0163,
+     "interval": [
+      -0.0038,
+      0.0386
+     ]
+    },
+    "ranker_fragments_analogues_nolib": {
+     "n": 171,
+     "mean": -0.0038,
+     "interval": [
+      -0.0241,
+      0.0162
+     ]
+    },
+    "ranker_fragments_analogues_noref": {
+     "n": 171,
+     "mean": 0.0106,
+     "interval": [
+      -0.0084,
+      0.0299
+     ]
+    },
+    "ranker_fragments_analogues_twins": {
+     "n": 171,
+     "mean": 0.0148,
+     "interval": [
+      -0.0021,
+      0.0343
+     ]
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "n": 171,
+     "mean": -0.0072,
+     "interval": [
+      -0.0251,
+      0.0091
+     ]
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "n": 171,
+     "mean": 0.002,
+     "interval": [
+      -0.0172,
+      0.0209
+     ]
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "n": 171,
+     "mean": 0.0074,
+     "interval": [
+      -0.0108,
+      0.0268
+     ]
+    }
+   },
+   "answer_first_under_formula_only_twins": {
+    "up_to_3_spectra": 0.7602,
+    "up_to_1_spectrum": 0.8596,
+    "up_to_8_spectra": 0.7719
+   }
+  },
+  "casmi2017": {
+   "mean_spectra": {
+    "up_to_3_spectra": 1.44,
+    "up_to_1_spectrum": 1.0,
+    "up_to_8_spectra": 1.44
+   },
+   "three_minus_one, molecules with several spectra": {
+    "formula_only_nolib": {
+     "n": 72,
+     "mean": 0.0263,
+     "interval": [
+      -0.0025,
+      0.0551
+     ]
+    },
+    "ranker_glacier_nolib": {
+     "n": 72,
+     "mean": 0.1145,
+     "interval": [
+      0.032,
+      0.1928
+     ]
+    },
+    "formula_only_noref": {
+     "n": 72,
+     "mean": 0.0376,
+     "interval": [
+      0.0067,
+      0.0711
+     ]
+    },
+    "ranker_glacier_noref": {
+     "n": 72,
+     "mean": 0.0947,
+     "interval": [
+      0.0266,
+      0.1647
+     ]
+    },
+    "formula_only_twins": {
+     "n": 72,
+     "mean": 0.0119,
+     "interval": [
+      -0.0833,
+      0.1005
+     ]
+    },
+    "ranker_glacier_twins": {
+     "n": 72,
+     "mean": 0.0735,
+     "interval": [
+      -0.0104,
+      0.1576
+     ]
+    },
+    "ranker_fragments_analogues_nolib": {
+     "n": 72,
+     "mean": 0.1253,
+     "interval": [
+      0.0398,
+      0.2078
+     ]
+    },
+    "ranker_fragments_analogues_noref": {
+     "n": 72,
+     "mean": 0.1208,
+     "interval": [
+      0.0524,
+      0.1957
+     ]
+    },
+    "ranker_fragments_analogues_twins": {
+     "n": 72,
+     "mean": 0.1089,
+     "interval": [
+      0.0258,
+      0.193
+     ]
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "n": 72,
+     "mean": 0.1469,
+     "interval": [
+      0.0597,
+      0.2412
+     ]
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "n": 72,
+     "mean": 0.1291,
+     "interval": [
+      0.0506,
+      0.2032
+     ]
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "n": 72,
+     "mean": 0.0951,
+     "interval": [
+      0.0147,
+      0.1822
+     ]
+    }
+   },
+   "eight_minus_three": {
+    "formula_only_nolib": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_glacier_nolib": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "formula_only_noref": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_glacier_noref": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "formula_only_twins": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_glacier_twins": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_fragments_analogues_nolib": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_fragments_analogues_noref": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_fragments_analogues_twins": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "answer_first_under_formula_only_twins": {
+    "up_to_3_spectra": 0.5244,
+    "up_to_1_spectrum": 0.5183,
+    "up_to_8_spectra": 0.5244
+   }
+  },
+  "casmi2022_transfer": {
+   "mean_spectra": {
+    "up_to_3_spectra": 2.96,
+    "up_to_1_spectrum": 1.0,
+    "up_to_8_spectra": 7.12
+   },
+   "three_minus_one, molecules with several spectra": {
+    "formula_only_nolib": {
+     "n": 462,
+     "mean": 0.0058,
+     "interval": [
+      -0.0031,
+      0.0146
+     ]
+    },
+    "ranker_glacier_nolib": {
+     "n": 462,
+     "mean": 0.026,
+     "interval": [
+      0.0112,
+      0.0422
+     ]
+    },
+    "formula_only_noref": {
+     "n": 462,
+     "mean": 0.0079,
+     "interval": [
+      -0.0014,
+      0.0174
+     ]
+    },
+    "ranker_glacier_noref": {
+     "n": 462,
+     "mean": 0.0219,
+     "interval": [
+      0.0074,
+      0.0369
+     ]
+    },
+    "formula_only_twins": {
+     "n": 462,
+     "mean": 0.0086,
+     "interval": [
+      -0.003,
+      0.0207
+     ]
+    },
+    "ranker_glacier_twins": {
+     "n": 462,
+     "mean": 0.0184,
+     "interval": [
+      0.0046,
+      0.0334
+     ]
+    },
+    "ranker_fragments_analogues_nolib": {
+     "n": 462,
+     "mean": 0.0189,
+     "interval": [
+      0.0042,
+      0.0353
+     ]
+    },
+    "ranker_fragments_analogues_noref": {
+     "n": 462,
+     "mean": 0.0158,
+     "interval": [
+      0.002,
+      0.0311
+     ]
+    },
+    "ranker_fragments_analogues_twins": {
+     "n": 462,
+     "mean": 0.0176,
+     "interval": [
+      0.0038,
+      0.0328
+     ]
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "n": 462,
+     "mean": 0.0267,
+     "interval": [
+      0.0103,
+      0.042
+     ]
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "n": 462,
+     "mean": 0.0239,
+     "interval": [
+      0.009,
+      0.0392
+     ]
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "n": 462,
+     "mean": 0.0222,
+     "interval": [
+      0.0074,
+      0.0368
+     ]
+    }
+   },
+   "eight_minus_three": {
+    "formula_only_nolib": {
+     "n": 468,
+     "mean": -0.0001,
+     "interval": [
+      -0.0061,
+      0.0065
+     ]
+    },
+    "ranker_glacier_nolib": {
+     "n": 468,
+     "mean": 0.0094,
+     "interval": [
+      -0.0014,
+      0.0203
+     ]
+    },
+    "formula_only_noref": {
+     "n": 468,
+     "mean": -0.0001,
+     "interval": [
+      -0.0062,
+      0.0064
+     ]
+    },
+    "ranker_glacier_noref": {
+     "n": 468,
+     "mean": 0.0096,
+     "interval": [
+      -0.0006,
+      0.0205
+     ]
+    },
+    "formula_only_twins": {
+     "n": 468,
+     "mean": -0.001,
+     "interval": [
+      -0.0091,
+      0.007
+     ]
+    },
+    "ranker_glacier_twins": {
+     "n": 468,
+     "mean": 0.012,
+     "interval": [
+      0.0031,
+      0.0221
+     ]
+    },
+    "ranker_fragments_analogues_nolib": {
+     "n": 468,
+     "mean": 0.0085,
+     "interval": [
+      -0.0029,
+      0.0214
+     ]
+    },
+    "ranker_fragments_analogues_noref": {
+     "n": 468,
+     "mean": 0.0108,
+     "interval": [
+      -0.0005,
+      0.0219
+     ]
+    },
+    "ranker_fragments_analogues_twins": {
+     "n": 468,
+     "mean": 0.0099,
+     "interval": [
+      -0.002,
+      0.021
+     ]
+    },
+    "ranker_glacier_fragments_analogues_nolib": {
+     "n": 468,
+     "mean": 0.0164,
+     "interval": [
+      0.0048,
+      0.0292
+     ]
+    },
+    "ranker_glacier_fragments_analogues_noref": {
+     "n": 468,
+     "mean": 0.016,
+     "interval": [
+      0.0055,
+      0.027
+     ]
+    },
+    "ranker_glacier_fragments_analogues_twins": {
+     "n": 468,
+     "mean": 0.0136,
+     "interval": [
+      0.0029,
+      0.0236
+     ]
+    }
+   },
+   "answer_first_under_formula_only_twins": {
+    "up_to_3_spectra": 0.1816,
+    "up_to_1_spectrum": 0.1709,
+    "up_to_8_spectra": 0.1795
+   }
+  }
+ },
+ "exposure": {
+  "trained_on_by_dataset": {
+   "enveda_natural_products": {
+    "molecules": 171,
+    "trained_on": 0
+   },
+   "timsbench_plant_standards": {
+    "molecules": 17,
+    "trained_on": 0
+   },
+   "casmi2017": {
+    "molecules": 164,
+    "trained_on": 115
+   },
+   "casmi2022_transfer": {
+    "molecules": 468,
+    "trained_on": 72
+   },
+   "public_natural_products": {
+    "molecules": 3332,
+    "trained_on": 2465
+   },
+   "gnps_timstof_stress": {
+    "molecules": 8033,
+    "trained_on": 5686
+   }
+  },
+  "population": "reachable molecules whose answer is among the candidates; library off",
+  "pooled_by_pubmed_records": {
+   "0": {
+    "never_seen": {
+     "molecules": 618,
+     "formula_only": 0.0633,
+     "ranker_glacier": 0.4859,
+     "gain": {
+      "n": 618,
+      "mean": 0.4226,
+      "interval": [
+       0.3893,
+       0.4561
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 1704,
+     "formula_only": 0.1247,
+     "ranker_glacier": 0.7555,
+     "gain": {
+      "n": 1704,
+      "mean": 0.6308,
+      "interval": [
+       0.6133,
+       0.6495
+      ]
+     }
+    }
+   },
+   "1-9": {
+    "never_seen": {
+     "molecules": 682,
+     "formula_only": 0.2678,
+     "ranker_glacier": 0.5525,
+     "gain": {
+      "n": 682,
+      "mean": 0.2846,
+      "interval": [
+       0.2518,
+       0.3187
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 2615,
+     "formula_only": 0.3054,
+     "ranker_glacier": 0.7967,
+     "gain": {
+      "n": 2615,
+      "mean": 0.4913,
+      "interval": [
+       0.4749,
+       0.508
+      ]
+     }
+    }
+   },
+   "10-99": {
+    "never_seen": {
+     "molecules": 558,
+     "formula_only": 0.5288,
+     "ranker_glacier": 0.7248,
+     "gain": {
+      "n": 558,
+      "mean": 0.1961,
+      "interval": [
+       0.1579,
+       0.2349
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 1835,
+     "formula_only": 0.5706,
+     "ranker_glacier": 0.8793,
+     "gain": {
+      "n": 1835,
+      "mean": 0.3087,
+      "interval": [
+       0.2886,
+       0.3289
+      ]
+     }
+    }
+   },
+   "100+": {
+    "never_seen": {
+     "molecules": 883,
+     "formula_only": 0.8175,
+     "ranker_glacier": 0.7436,
+     "gain": {
+      "n": 883,
+      "mean": -0.074,
+      "interval": [
+       -0.1036,
+       -0.0425
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 1012,
+     "formula_only": 0.7859,
+     "ranker_glacier": 0.8723,
+     "gain": {
+      "n": 1012,
+      "mean": 0.0864,
+      "interval": [
+       0.0628,
+       0.1116
+      ]
+     }
+    }
+   }
+  },
+  "by_dataset_and_pubmed_records": {
+   "enveda_natural_products": {
+    "0": {
+     "never_seen": {
+      "molecules": 6,
+      "gain": 0.3944
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 17,
+      "gain": 0.2836
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 30,
+      "gain": 0.1096
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 116,
+      "gain": -0.1365
+     }
+    }
+   },
+   "timsbench_plant_standards": {
+    "0": {},
+    "1-9": {},
+    "10-99": {
+     "never_seen": {
+      "molecules": 8,
+      "gain": -0.0938
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 9,
+      "gain": 0.0093
+     }
+    }
+   },
+   "casmi2017": {
+    "0": {
+     "never_seen": {
+      "molecules": 11,
+      "gain": 0.3868
+     },
+     "trained_on": {
+      "molecules": 20,
+      "gain": 0.6576
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 29,
+      "gain": 0.1143
+     },
+     "trained_on": {
+      "molecules": 58,
+      "gain": 0.2115
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 8,
+      "gain": 0.572
+     },
+     "trained_on": {
+      "molecules": 31,
+      "gain": 0.1521
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 1,
+      "gain": -0.3333
+     },
+     "trained_on": {
+      "molecules": 5,
+      "gain": -0.025
+     }
+    }
+   },
+   "casmi2022_transfer": {
+    "0": {
+     "never_seen": {
+      "molecules": 261,
+      "gain": 0.2226
+     },
+     "trained_on": {
+      "molecules": 7,
+      "gain": 0.3978
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 96,
+      "gain": 0.1403
+     },
+     "trained_on": {
+      "molecules": 21,
+      "gain": 0.166
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 14,
+      "gain": 0.1201
+     },
+     "trained_on": {
+      "molecules": 17,
+      "gain": 0.22
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 19,
+      "gain": -0.0119
+     },
+     "trained_on": {
+      "molecules": 24,
+      "gain": 0.0843
+     }
+    }
+   },
+   "public_natural_products": {
+    "0": {
+     "never_seen": {
+      "molecules": 102,
+      "gain": 0.4729
+     },
+     "trained_on": {
+      "molecules": 546,
+      "gain": 0.5944
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 317,
+      "gain": 0.2306
+     },
+     "trained_on": {
+      "molecules": 1087,
+      "gain": 0.4225
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 173,
+      "gain": 0.0918
+     },
+     "trained_on": {
+      "molecules": 458,
+      "gain": 0.178
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 259,
+      "gain": -0.1714
+     },
+     "trained_on": {
+      "molecules": 308,
+      "gain": -0.0852
+     }
+    }
+   },
+   "gnps_timstof_stress": {
+    "0": {
+     "never_seen": {
+      "molecules": 238,
+      "gain": 0.6227
+     },
+     "trained_on": {
+      "molecules": 1131,
+      "gain": 0.6494
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 223,
+      "gain": 0.4459
+     },
+     "trained_on": {
+      "molecules": 1449,
+      "gain": 0.5588
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 325,
+      "gain": 0.2607
+     },
+     "trained_on": {
+      "molecules": 1329,
+      "gain": 0.3585
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 479,
+      "gain": -0.0097
+     },
+     "trained_on": {
+      "molecules": 675,
+      "gain": 0.1656
+     }
+    }
+   }
+  },
+  "all_molecules_by_dataset": {
+   "enveda_natural_products": {
+    "never_seen": {
+     "molecules": 171,
+     "formula_only_nolib": 0.7531,
+     "ranker_glacier_nolib": 0.7218,
+     "gain_nolib": {
+      "n": 171,
+      "mean": -0.0314,
+      "interval": [
+       -0.1032,
+       0.0391
+      ]
+     },
+     "formula_only_twins": 0.8317,
+     "ranker_glacier_twins": 0.8191
+    }
+   },
+   "timsbench_plant_standards": {
+    "never_seen": {
+     "molecules": 17,
+     "formula_only_nolib": 0.7598,
+     "ranker_glacier_nolib": 0.7206,
+     "gain_nolib": {
+      "n": 17,
+      "mean": -0.0392,
+      "interval": [
+       -0.2206,
+       0.1325
+      ]
+     },
+     "formula_only_twins": 0.9118,
+     "ranker_glacier_twins": 0.8824
+    }
+   },
+   "casmi2017": {
+    "never_seen": {
+     "molecules": 49,
+     "formula_only_nolib": 0.1907,
+     "ranker_glacier_nolib": 0.4318,
+     "gain_nolib": {
+      "n": 49,
+      "mean": 0.241,
+      "interval": [
+       0.1156,
+       0.3709
+      ]
+     },
+     "formula_only_twins": 0.4286,
+     "ranker_glacier_twins": 0.5848
+    },
+    "trained_on": {
+     "molecules": 115,
+     "formula_only_nolib": 0.2789,
+     "ranker_glacier_nolib": 0.5398,
+     "gain_nolib": {
+      "n": 115,
+      "mean": 0.2609,
+      "interval": [
+       0.1745,
+       0.3471
+      ]
+     },
+     "formula_only_twins": 0.6979,
+     "ranker_glacier_twins": 0.7389
+    }
+   },
+   "casmi2022_transfer": {
+    "never_seen": {
+     "molecules": 396,
+     "formula_only_nolib": 0.1294,
+     "ranker_glacier_nolib": 0.3138,
+     "gain_nolib": {
+      "n": 396,
+      "mean": 0.1844,
+      "interval": [
+       0.1465,
+       0.2228
+      ]
+     },
+     "formula_only_twins": 0.1365,
+     "ranker_glacier_twins": 0.309
+    },
+    "trained_on": {
+     "molecules": 72,
+     "formula_only_nolib": 0.5331,
+     "ranker_glacier_nolib": 0.7002,
+     "gain_nolib": {
+      "n": 72,
+      "mean": 0.1671,
+      "interval": [
+       0.0721,
+       0.2656
+      ]
+     },
+     "formula_only_twins": 0.7661,
+     "ranker_glacier_twins": 0.7771
+    }
+   },
+   "public_natural_products": {
+    "never_seen": {
+     "molecules": 867,
+     "formula_only_nolib": 0.4262,
+     "ranker_glacier_nolib": 0.5333,
+     "gain_nolib": {
+      "n": 867,
+      "mean": 0.1071,
+      "interval": [
+       0.074,
+       0.1396
+      ]
+     },
+     "formula_only_twins": 0.5906,
+     "ranker_glacier_twins": 0.6405
+    },
+    "trained_on": {
+     "molecules": 2465,
+     "formula_only_nolib": 0.3314,
+     "ranker_glacier_nolib": 0.6745,
+     "gain_nolib": {
+      "n": 2465,
+      "mean": 0.3431,
+      "interval": [
+       0.3255,
+       0.3613
+      ]
+     },
+     "formula_only_twins": 0.4912,
+     "ranker_glacier_twins": 0.7084
+    }
+   },
+   "gnps_timstof_stress": {
+    "never_seen": {
+     "molecules": 2347,
+     "formula_only_nolib": 0.2851,
+     "ranker_glacier_nolib": 0.5606,
+     "gain_nolib": {
+      "n": 2347,
+      "mean": 0.2755,
+      "interval": [
+       0.2584,
+       0.2935
+      ]
+     },
+     "formula_only_twins": 0.4313,
+     "ranker_glacier_twins": 0.5779
+    },
+    "trained_on": {
+     "molecules": 5686,
+     "formula_only_nolib": 0.346,
+     "ranker_glacier_nolib": 0.7895,
+     "gain_nolib": {
+      "n": 5686,
+      "mean": 0.4435,
+      "interval": [
+       0.4322,
+       0.4551
+      ]
+     },
+     "formula_only_twins": 0.6529,
+     "ranker_glacier_twins": 0.8093
+    }
+   }
+  }
+ },
+ "casmi2022": {
+  "shares": {
+   "no_pubmed_record": 0.5791,
+   "pubchem_only": 0.4658,
+   "no_reference_left": 0.7991,
+   "never_seen_by_the_ranker": 0.8462,
+   "answer_among_candidates": 0.9829,
+   "answer_formula_first": 0.6068
+  },
+  "by_class": {
+   "annotated": {
+    "molecules": 250,
+    "found": 0.976,
+    "formula_only": 0.334,
+    "ranker_glacier": 0.4678,
+    "ranker_fragments_analogues": 0.4993,
+    "ranker_glacier_fragments_analogues": 0.5047,
+    "hit@25": 0.836,
+    "hit@100": 0.904
+   },
+   "pubchem_only": {
+    "molecules": 218,
+    "found": 0.9908,
+    "formula_only": 0.118,
+    "ranker_glacier": 0.2814,
+    "ranker_fragments_analogues": 0.2745,
+    "ranker_glacier_fragments_analogues": 0.3082,
+    "hit@25": 0.578,
+    "hit@100": 0.7385
+   }
+  },
+  "by_pubmed_records": {
+   "0": {
+    "molecules": 271,
+    "formula_only": 0.0523,
+    "ranker_glacier": 0.2554,
+    "ranker_fragments_analogues": 0.2507,
+    "ranker_glacier_fragments_analogues": 0.2876,
+    "hit@25": 0.6199
+   },
+   "1-9": {
+    "molecules": 120,
+    "formula_only": 0.2981,
+    "ranker_glacier": 0.4061,
+    "ranker_fragments_analogues": 0.4601,
+    "ranker_glacier_fragments_analogues": 0.4469,
+    "hit@25": 0.8083
+   },
+   "10-99": {
+    "molecules": 32,
+    "formula_only": 0.6334,
+    "ranker_glacier": 0.7122,
+    "ranker_fragments_analogues": 0.7318,
+    "ranker_glacier_fragments_analogues": 0.7545,
+    "hit@25": 0.8438
+   },
+   "100+": {
+    "molecules": 45,
+    "formula_only": 0.8667,
+    "ranker_glacier": 0.8347,
+    "ranker_fragments_analogues": 0.8467,
+    "ranker_glacier_fragments_analogues": 0.837,
+    "hit@25": 0.9556
+   }
+  },
+  "by_subgroup": {
+   "Analyticon": {
+    "molecules": 391,
+    "found": 0.9872,
+    "answer_formula_first": 0.6496,
+    "formula_only": 0.1277,
+    "ranker_glacier": 0.3007,
+    "ranker_fragments_analogues": 0.3143,
+    "ranker_glacier_fragments_analogues": 0.3372
+   },
+   "Emolcules": {
+    "molecules": 77,
+    "found": 0.961,
+    "answer_formula_first": 0.3896,
+    "formula_only": 0.77,
+    "ranker_glacier": 0.7887,
+    "ranker_fragments_analogues": 0.8025,
+    "ranker_glacier_fragments_analogues": 0.7991
+   }
+  },
+  "found_but_outside_the_25": {
+   "molecules": 125,
+   "within_100": 52,
+   "pubchem_only_share": 0.72,
+   "answer_formula_rank_median": 1.0
+  },
+  "the_archived_pipeline_on_its_392_new_molecules": {
+   "source": "legacy-pipeline/results/benchmark/casmi2022/README.md; boards from legacy-pipeline/results/kaggle/submissions.csv",
+   "cosine_padded": {
+    "casmi": 0.04,
+    "board": 0.169
+   },
+   "S4 merge_prior": {
+    "casmi": 0.198,
+    "board": 0.253
+   },
+   "combined3": {
+    "casmi": 0.297,
+    "board": 0.359
+   },
+   "S1 (combined3_regroup_top300)": {
+    "casmi": 0.331,
+    "board": 0.387
+   }
+  }
+ },
+ "gnps_chemistry_groups": {
+  "confirmed_multiplex_product": {
+   "molecules": 1566,
+   "reachable": 0.2637,
+   "found": 0.8838,
+   "formula_only": 0.041,
+   "ranker_glacier": 0.104,
+   "ranker_fragments_analogues": 0.1151,
+   "ranker_glacier_fragments_analogues": 0.1131,
+   "hit@25": 0.2126
+  },
+  "multiplex_related_structure": {
+   "molecules": 633,
+   "reachable": 0.248,
+   "found": 0.7646,
+   "formula_only": 0.0746,
+   "ranker_glacier": 0.1299,
+   "ranker_fragments_analogues": 0.1312,
+   "ranker_glacier_fragments_analogues": 0.1358,
+   "hit@25": 0.1912
+  },
+  "other_or_unresolved_provenance": {
+   "molecules": 5834,
+   "reachable": 0.9715,
+   "found": 0.9349,
+   "formula_only": 0.7901,
+   "ranker_glacier": 0.8658,
+   "ranker_fragments_analogues": 0.8657,
+   "ranker_glacier_fragments_analogues": 0.8681,
+   "hit@25": 0.9064
+  }
+ },
+ "since_submitted": {
+  "enveda_natural_products": {
+   "molecules": 171,
+   "answer_among_candidates": [
+    0.9825,
+    0.9883
+   ],
+   "candidates_median": [
+    3504.0,
+    3012.0
+   ],
+   "candidates_mean": [
+    5429.6,
+    4600.1
+   ],
+   "formula_only": {
+    "submitted": 0.8259,
+    "now": 0.8317,
+    "difference": {
+     "n": 171,
+     "mean": 0.0058,
+     "interval": [
+      0.0,
+      0.0175
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.7887,
+    "now": 0.8191,
+    "difference": {
+     "n": 171,
+     "mean": 0.0304,
+     "interval": [
+      -0.0018,
+      0.0614
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.9474,
+    "now": 0.9649,
+    "difference": {
+     "n": 171,
+     "mean": 0.0175,
+     "interval": [
+      -0.0117,
+      0.0468
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.7512,
+    "now": 0.7531,
+    "difference": {
+     "n": 171,
+     "mean": 0.0019,
+     "interval": [
+      0.0,
+      0.0058
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.5628,
+    "now": 0.7218,
+    "difference": {
+     "n": 171,
+     "mean": 0.159,
+     "interval": [
+      0.0977,
+      0.2189
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.7887,
+    "now": 0.8235,
+    "difference": {
+     "n": 171,
+     "mean": 0.0348,
+     "interval": [
+      0.0064,
+      0.0638
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.9474,
+    "now": 0.9766,
+    "difference": {
+     "n": 171,
+     "mean": 0.0292,
+     "interval": [
+      0.0058,
+      0.0585
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.5628,
+    "now": 0.7208,
+    "difference": {
+     "n": 171,
+     "mean": 0.1579,
+     "interval": [
+      0.1026,
+      0.2127
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.7887,
+    "now": 0.8295,
+    "difference": {
+     "n": 171,
+     "mean": 0.0408,
+     "interval": [
+      0.0126,
+      0.0731
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.9474,
+    "now": 0.9708,
+    "difference": {
+     "n": 171,
+     "mean": 0.0234,
+     "interval": [
+      -0.0058,
+      0.0526
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.5628,
+    "now": 0.7646,
+    "difference": {
+     "n": 171,
+     "mean": 0.2017,
+     "interval": [
+      0.1465,
+      0.2601
+     ]
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "answer_among_candidates": [
+    1.0,
+    1.0
+   ],
+   "candidates_median": [
+    4894.0,
+    4562.0
+   ],
+   "candidates_mean": [
+    8073.4,
+    6671.9
+   ],
+   "formula_only": {
+    "submitted": 0.9118,
+    "now": 0.9118,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.8235,
+    "now": 0.8824,
+    "difference": {
+     "n": 17,
+     "mean": 0.0588,
+     "interval": [
+      -0.049,
+      0.1765
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 1.0,
+    "now": 1.0,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.7598,
+    "now": 0.7598,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.5642,
+    "now": 0.7206,
+    "difference": {
+     "n": 17,
+     "mean": 0.1563,
+     "interval": [
+      -0.0784,
+      0.4009
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.8235,
+    "now": 0.8824,
+    "difference": {
+     "n": 17,
+     "mean": 0.0588,
+     "interval": [
+      -0.049,
+      0.1765
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 1.0,
+    "now": 1.0,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.5642,
+    "now": 0.7157,
+    "difference": {
+     "n": 17,
+     "mean": 0.1514,
+     "interval": [
+      -0.0882,
+      0.3804
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.8235,
+    "now": 0.8824,
+    "difference": {
+     "n": 17,
+     "mean": 0.0588,
+     "interval": [
+      -0.049,
+      0.1667
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 1.0,
+    "now": 1.0,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.5642,
+    "now": 0.7941,
+    "difference": {
+     "n": 17,
+     "mean": 0.2299,
+     "interval": [
+      -0.0427,
+      0.4975
+     ]
+    }
+   }
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "answer_among_candidates": [
+    0.9756,
+    0.9939
+   ],
+   "candidates_median": [
+    3944.0,
+    3636.0
+   ],
+   "candidates_mean": [
+    5167.1,
+    4540.0
+   ],
+   "formula_only": {
+    "submitted": 0.5986,
+    "now": 0.6174,
+    "difference": {
+     "n": 164,
+     "mean": 0.0188,
+     "interval": [
+      0.0005,
+      0.0427
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.6237,
+    "now": 0.6929,
+    "difference": {
+     "n": 164,
+     "mean": 0.0692,
+     "interval": [
+      0.0324,
+      0.1097
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8354,
+    "now": 0.9329,
+    "difference": {
+     "n": 164,
+     "mean": 0.0976,
+     "interval": [
+      0.0549,
+      0.1463
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.245,
+    "now": 0.2526,
+    "difference": {
+     "n": 164,
+     "mean": 0.0076,
+     "interval": [
+      0.0002,
+      0.0209
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.4182,
+    "now": 0.5075,
+    "difference": {
+     "n": 164,
+     "mean": 0.0894,
+     "interval": [
+      0.0299,
+      0.1476
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.6237,
+    "now": 0.7022,
+    "difference": {
+     "n": 164,
+     "mean": 0.0785,
+     "interval": [
+      0.0415,
+      0.1184
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.8354,
+    "now": 0.9207,
+    "difference": {
+     "n": 164,
+     "mean": 0.0854,
+     "interval": [
+      0.0366,
+      0.1402
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.4182,
+    "now": 0.5022,
+    "difference": {
+     "n": 164,
+     "mean": 0.0841,
+     "interval": [
+      0.0261,
+      0.1438
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.6237,
+    "now": 0.7082,
+    "difference": {
+     "n": 164,
+     "mean": 0.0845,
+     "interval": [
+      0.0456,
+      0.1273
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.8354,
+    "now": 0.9329,
+    "difference": {
+     "n": 164,
+     "mean": 0.0976,
+     "interval": [
+      0.0488,
+      0.1463
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.4182,
+    "now": 0.53,
+    "difference": {
+     "n": 164,
+     "mean": 0.1119,
+     "interval": [
+      0.0496,
+      0.1746
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "answer_among_candidates": [
+    0.9594,
+    0.9829
+   ],
+   "candidates_median": [
+    2535.0,
+    2811.0
+   ],
+   "candidates_mean": [
+    4259.1,
+    3670.5
+   ],
+   "formula_only": {
+    "submitted": 0.2152,
+    "now": 0.2334,
+    "difference": {
+     "n": 468,
+     "mean": 0.0181,
+     "interval": [
+      0.0043,
+      0.0323
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.3016,
+    "now": 0.381,
+    "difference": {
+     "n": 468,
+     "mean": 0.0794,
+     "interval": [
+      0.0504,
+      0.1091
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.6154,
+    "now": 0.6987,
+    "difference": {
+     "n": 468,
+     "mean": 0.0833,
+     "interval": [
+      0.0491,
+      0.1197
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.1787,
+    "now": 0.1915,
+    "difference": {
+     "n": 468,
+     "mean": 0.0127,
+     "interval": [
+      0.0027,
+      0.0249
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.2784,
+    "now": 0.3732,
+    "difference": {
+     "n": 468,
+     "mean": 0.0948,
+     "interval": [
+      0.0634,
+      0.1276
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.3016,
+    "now": 0.3946,
+    "difference": {
+     "n": 468,
+     "mean": 0.093,
+     "interval": [
+      0.0652,
+      0.1222
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.6154,
+    "now": 0.7158,
+    "difference": {
+     "n": 468,
+     "mean": 0.1004,
+     "interval": [
+      0.0684,
+      0.1368
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.2784,
+    "now": 0.3797,
+    "difference": {
+     "n": 468,
+     "mean": 0.1013,
+     "interval": [
+      0.0701,
+      0.1311
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.3016,
+    "now": 0.4132,
+    "difference": {
+     "n": 468,
+     "mean": 0.1116,
+     "interval": [
+      0.0808,
+      0.1431
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.6154,
+    "now": 0.7201,
+    "difference": {
+     "n": 468,
+     "mean": 0.1047,
+     "interval": [
+      0.0705,
+      0.141
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.2784,
+    "now": 0.4011,
+    "difference": {
+     "n": 468,
+     "mean": 0.1227,
+     "interval": [
+      0.0906,
+      0.1558
+     ]
+    }
+   }
+  },
+  "public_natural_products": {
+   "molecules": 3332,
+   "answer_among_candidates": [
+    0.9298,
+    0.982
+   ],
+   "candidates_median": [
+    2488.0,
+    2730.5
+   ],
+   "candidates_mean": [
+    4156.2,
+    4048.8
+   ],
+   "formula_only": {
+    "submitted": 0.497,
+    "now": 0.5171,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0201,
+     "interval": [
+      0.0154,
+      0.0247
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.6403,
+    "now": 0.6887,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0484,
+     "interval": [
+      0.0379,
+      0.0594
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8773,
+    "now": 0.931,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0537,
+     "interval": [
+      0.0438,
+      0.0642
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.3431,
+    "now": 0.3561,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0129,
+     "interval": [
+      0.0097,
+      0.0162
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.5667,
+    "now": 0.6378,
+    "difference": {
+     "n": 3332,
+     "mean": 0.071,
+     "interval": [
+      0.057,
+      0.0853
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.6403,
+    "now": 0.7062,
+    "difference": {
+     "n": 3332,
+     "mean": 0.066,
+     "interval": [
+      0.0562,
+      0.0763
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.8773,
+    "now": 0.9346,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0573,
+     "interval": [
+      0.0474,
+      0.0675
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.5667,
+    "now": 0.6611,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0944,
+     "interval": [
+      0.0813,
+      0.1075
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.6403,
+    "now": 0.7048,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0645,
+     "interval": [
+      0.0536,
+      0.0753
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.8773,
+    "now": 0.9331,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0558,
+     "interval": [
+      0.0462,
+      0.066
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.5667,
+    "now": 0.6645,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0978,
+     "interval": [
+      0.0834,
+      0.1113
+     ]
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "molecules": 8033,
+   "answer_among_candidates": [
+    0.7886,
+    0.9115
+   ],
+   "candidates_median": [
+    3605.0,
+    4998.0
+   ],
+   "candidates_mean": [
+    6011.4,
+    6062.2
+   ],
+   "formula_only": {
+    "submitted": 0.4921,
+    "now": 0.5876,
+    "difference": {
+     "n": 8033,
+     "mean": 0.0955,
+     "interval": [
+      0.0884,
+      0.1022
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.5347,
+    "now": 0.6593,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1246,
+     "interval": [
+      0.1168,
+      0.1323
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.5948,
+    "now": 0.7121,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1173,
+     "interval": [
+      0.1095,
+      0.1252
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.2965,
+    "now": 0.3282,
+    "difference": {
+     "n": 8033,
+     "mean": 0.0317,
+     "interval": [
+      0.028,
+      0.0351
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.5471,
+    "now": 0.7226,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1755,
+     "interval": [
+      0.1664,
+      0.1844
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.5347,
+    "now": 0.6615,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1268,
+     "interval": [
+      0.1189,
+      0.1342
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.5948,
+    "now": 0.7148,
+    "difference": {
+     "n": 8033,
+     "mean": 0.12,
+     "interval": [
+      0.1122,
+      0.1285
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.5471,
+    "now": 0.7161,
+    "difference": {
+     "n": 8033,
+     "mean": 0.169,
+     "interval": [
+      0.1606,
+      0.1777
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.5347,
+    "now": 0.6632,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1285,
+     "interval": [
+      0.121,
+      0.1365
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.5948,
+    "now": 0.7141,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1193,
+     "interval": [
+      0.1117,
+      0.1272
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.5471,
+    "now": 0.7349,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1878,
+     "interval": [
+      0.1788,
+      0.1967
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer / the ranker never saw": {
+   "molecules": 396,
+   "answer_among_candidates": [
+    0.9848,
+    0.9874
+   ],
+   "candidates_median": [
+    2646.0,
+    2755.0
+   ],
+   "candidates_mean": [
+    4386.3,
+    3733.2
+   ],
+   "formula_only": {
+    "submitted": 0.1357,
+    "now": 0.1365,
+    "difference": {
+     "n": 396,
+     "mean": 0.0008,
+     "interval": [
+      -0.0058,
+      0.0084
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.2386,
+    "now": 0.309,
+    "difference": {
+     "n": 396,
+     "mean": 0.0704,
+     "interval": [
+      0.042,
+      0.1004
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.5909,
+    "now": 0.6641,
+    "difference": {
+     "n": 396,
+     "mean": 0.0732,
+     "interval": [
+      0.0354,
+      0.1111
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.1286,
+    "now": 0.1294,
+    "difference": {
+     "n": 396,
+     "mean": 0.0008,
+     "interval": [
+      -0.0056,
+      0.0081
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.2331,
+    "now": 0.3138,
+    "difference": {
+     "n": 396,
+     "mean": 0.0807,
+     "interval": [
+      0.0477,
+      0.1129
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.2386,
+    "now": 0.3214,
+    "difference": {
+     "n": 396,
+     "mean": 0.0828,
+     "interval": [
+      0.0553,
+      0.11
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.5909,
+    "now": 0.6793,
+    "difference": {
+     "n": 396,
+     "mean": 0.0884,
+     "interval": [
+      0.0505,
+      0.1263
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.2331,
+    "now": 0.3243,
+    "difference": {
+     "n": 396,
+     "mean": 0.0912,
+     "interval": [
+      0.0612,
+      0.123
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.2386,
+    "now": 0.3448,
+    "difference": {
+     "n": 396,
+     "mean": 0.1062,
+     "interval": [
+      0.0745,
+      0.1384
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.5909,
+    "now": 0.6894,
+    "difference": {
+     "n": 396,
+     "mean": 0.0985,
+     "interval": [
+      0.0606,
+      0.1389
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.2331,
+    "now": 0.3466,
+    "difference": {
+     "n": 396,
+     "mean": 0.1135,
+     "interval": [
+      0.0807,
+      0.145
+     ]
+    }
+   }
+  },
+  "public_natural_products / the ranker never saw": {
+   "molecules": 867,
+   "answer_among_candidates": [
+    0.9377,
+    0.9815
+   ],
+   "candidates_median": [
+    3067.0,
+    3063.0
+   ],
+   "candidates_mean": [
+    4673.3,
+    4547.3
+   ],
+   "formula_only": {
+    "submitted": 0.5744,
+    "now": 0.5906,
+    "difference": {
+     "n": 867,
+     "mean": 0.0162,
+     "interval": [
+      0.0078,
+      0.0253
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.5779,
+    "now": 0.6405,
+    "difference": {
+     "n": 867,
+     "mean": 0.0626,
+     "interval": [
+      0.0442,
+      0.0807
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8466,
+    "now": 0.8916,
+    "difference": {
+     "n": 867,
+     "mean": 0.045,
+     "interval": [
+      0.0254,
+      0.0634
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.4172,
+    "now": 0.4262,
+    "difference": {
+     "n": 867,
+     "mean": 0.009,
+     "interval": [
+      0.0041,
+      0.0145
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.4161,
+    "now": 0.5333,
+    "difference": {
+     "n": 867,
+     "mean": 0.1171,
+     "interval": [
+      0.0911,
+      0.1433
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.5779,
+    "now": 0.6561,
+    "difference": {
+     "n": 867,
+     "mean": 0.0782,
+     "interval": [
+      0.06,
+      0.097
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.8466,
+    "now": 0.8962,
+    "difference": {
+     "n": 867,
+     "mean": 0.0496,
+     "interval": [
+      0.0311,
+      0.0692
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.4161,
+    "now": 0.5504,
+    "difference": {
+     "n": 867,
+     "mean": 0.1343,
+     "interval": [
+      0.1086,
+      0.16
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.5779,
+    "now": 0.6607,
+    "difference": {
+     "n": 867,
+     "mean": 0.0829,
+     "interval": [
+      0.0633,
+      0.1018
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.8466,
+    "now": 0.8985,
+    "difference": {
+     "n": 867,
+     "mean": 0.0519,
+     "interval": [
+      0.0311,
+      0.0727
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.4161,
+    "now": 0.569,
+    "difference": {
+     "n": 867,
+     "mean": 0.1529,
+     "interval": [
+      0.1263,
+      0.1789
+     ]
+    }
+   }
+  },
+  "gnps_timstof_stress / the ranker never saw": {
+   "molecules": 2347,
+   "answer_among_candidates": [
+    0.8453,
+    0.9071
+   ],
+   "candidates_median": [
+    1609.0,
+    2462.0
+   ],
+   "candidates_mean": [
+    4574.7,
+    4473.0
+   ],
+   "formula_only": {
+    "submitted": 0.3939,
+    "now": 0.4299,
+    "difference": {
+     "n": 2347,
+     "mean": 0.036,
+     "interval": [
+      0.0283,
+      0.0445
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.3953,
+    "now": 0.4584,
+    "difference": {
+     "n": 2347,
+     "mean": 0.063,
+     "interval": [
+      0.0528,
+      0.0735
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.4525,
+    "now": 0.5087,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0562,
+     "interval": [
+      0.0452,
+      0.0669
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.2665,
+    "now": 0.2851,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0187,
+     "interval": [
+      0.0139,
+      0.0237
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.3732,
+    "now": 0.5606,
+    "difference": {
+     "n": 2347,
+     "mean": 0.1874,
+     "interval": [
+      0.1732,
+      0.2024
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.3953,
+    "now": 0.4587,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0634,
+     "interval": [
+      0.0532,
+      0.0736
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.4525,
+    "now": 0.5117,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0592,
+     "interval": [
+      0.0486,
+      0.0699
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.3732,
+    "now": 0.5318,
+    "difference": {
+     "n": 2347,
+     "mean": 0.1585,
+     "interval": [
+      0.1439,
+      0.1726
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.3953,
+    "now": 0.4611,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0658,
+     "interval": [
+      0.0554,
+      0.076
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.4525,
+    "now": 0.5117,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0592,
+     "interval": [
+      0.0481,
+      0.0699
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.3732,
+    "now": 0.5874,
+    "difference": {
+     "n": 2347,
+     "mean": 0.2142,
+     "interval": [
+      0.1979,
+      0.2306
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer / never seen, no reference left": {
+   "molecules": 373,
+   "answer_among_candidates": [
+    0.9893,
+    0.9893
+   ],
+   "candidates_median": [
+    2651.5,
+    2812.5
+   ],
+   "candidates_mean": [
+    4449.8,
+    3784.6
+   ],
+   "formula_only": {
+    "submitted": 0.101,
+    "now": 0.0991,
+    "difference": {
+     "n": 373,
+     "mean": -0.0018,
+     "interval": [
+      -0.0069,
+      0.0033
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.2097,
+    "now": 0.2804,
+    "difference": {
+     "n": 373,
+     "mean": 0.0707,
+     "interval": [
+      0.0394,
+      0.1022
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.5791,
+    "now": 0.6542,
+    "difference": {
+     "n": 373,
+     "mean": 0.0751,
+     "interval": [
+      0.0375,
+      0.1126
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.103,
+    "now": 0.1012,
+    "difference": {
+     "n": 373,
+     "mean": -0.0018,
+     "interval": [
+      -0.0072,
+      0.0031
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.2158,
+    "now": 0.2899,
+    "difference": {
+     "n": 373,
+     "mean": 0.0741,
+     "interval": [
+      0.041,
+      0.1091
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.2097,
+    "now": 0.2936,
+    "difference": {
+     "n": 373,
+     "mean": 0.0839,
+     "interval": [
+      0.0543,
+      0.1145
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.5791,
+    "now": 0.6702,
+    "difference": {
+     "n": 373,
+     "mean": 0.0912,
+     "interval": [
+      0.0536,
+      0.1287
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.2158,
+    "now": 0.2998,
+    "difference": {
+     "n": 373,
+     "mean": 0.084,
+     "interval": [
+      0.0553,
+      0.1144
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.2097,
+    "now": 0.3184,
+    "difference": {
+     "n": 373,
+     "mean": 0.1087,
+     "interval": [
+      0.0757,
+      0.1417
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.5791,
+    "now": 0.681,
+    "difference": {
+     "n": 373,
+     "mean": 0.1019,
+     "interval": [
+      0.0617,
+      0.1421
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.2158,
+    "now": 0.3261,
+    "difference": {
+     "n": 373,
+     "mean": 0.1103,
+     "interval": [
+      0.0755,
+      0.1429
+     ]
+    }
+   }
+  },
+  "public_natural_products / never seen, no reference left": {
+   "molecules": 35,
+   "answer_among_candidates": [
+    0.9429,
+    0.9714
+   ],
+   "candidates_median": [
+    1083.0,
+    2033.0
+   ],
+   "candidates_mean": [
+    2313.8,
+    2440.4
+   ],
+   "formula_only": {
+    "submitted": 0.3812,
+    "now": 0.3812,
+    "difference": {
+     "n": 35,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.4217,
+    "now": 0.4796,
+    "difference": {
+     "n": 35,
+     "mean": 0.0579,
+     "interval": [
+      -0.0452,
+      0.1641
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8571,
+    "now": 0.9143,
+    "difference": {
+     "n": 35,
+     "mean": 0.0571,
+     "interval": [
+      0.0,
+      0.1429
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.3884,
+    "now": 0.3884,
+    "difference": {
+     "n": 35,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.4288,
+    "now": 0.5034,
+    "difference": {
+     "n": 35,
+     "mean": 0.0746,
+     "interval": [
+      -0.0339,
+      0.1698
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.4217,
+    "now": 0.4966,
+    "difference": {
+     "n": 35,
+     "mean": 0.0749,
+     "interval": [
+      -0.0329,
+      0.1853
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.8571,
+    "now": 0.9143,
+    "difference": {
+     "n": 35,
+     "mean": 0.0571,
+     "interval": [
+      0.0,
+      0.1429
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.4288,
+    "now": 0.5303,
+    "difference": {
+     "n": 35,
+     "mean": 0.1014,
+     "interval": [
+      -0.0154,
+      0.2211
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.4217,
+    "now": 0.5237,
+    "difference": {
+     "n": 35,
+     "mean": 0.102,
+     "interval": [
+      0.0079,
+      0.1933
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.8571,
+    "now": 0.9143,
+    "difference": {
+     "n": 35,
+     "mean": 0.0571,
+     "interval": [
+      0.0,
+      0.1429
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.4288,
+    "now": 0.5584,
+    "difference": {
+     "n": 35,
+     "mean": 0.1296,
+     "interval": [
+      0.0371,
+      0.2302
+     ]
+    }
+   }
+  },
+  "gnps_timstof_stress / never seen, no reference left": {
+   "molecules": 138,
+   "answer_among_candidates": [
+    0.8478,
+    0.8768
+   ],
+   "candidates_median": [
+    1825.5,
+    2087.5
+   ],
+   "candidates_mean": [
+    4188.4,
+    3689.7
+   ],
+   "formula_only": {
+    "submitted": 0.1452,
+    "now": 0.1557,
+    "difference": {
+     "n": 138,
+     "mean": 0.0105,
+     "interval": [
+      -0.0,
+      0.0271
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.2815,
+    "now": 0.3952,
+    "difference": {
+     "n": 138,
+     "mean": 0.1137,
+     "interval": [
+      0.0585,
+      0.1731
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.587,
+    "now": 0.7174,
+    "difference": {
+     "n": 138,
+     "mean": 0.1304,
+     "interval": [
+      0.0725,
+      0.1957
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.1644,
+    "now": 0.1749,
+    "difference": {
+     "n": 138,
+     "mean": 0.0105,
+     "interval": [
+      -0.0,
+      0.0279
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.3236,
+    "now": 0.45,
+    "difference": {
+     "n": 138,
+     "mean": 0.1264,
+     "interval": [
+      0.0658,
+      0.1882
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.2815,
+    "now": 0.4057,
+    "difference": {
+     "n": 138,
+     "mean": 0.1242,
+     "interval": [
+      0.0778,
+      0.1748
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.587,
+    "now": 0.7174,
+    "difference": {
+     "n": 138,
+     "mean": 0.1304,
+     "interval": [
+      0.0652,
+      0.1957
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.3236,
+    "now": 0.4468,
+    "difference": {
+     "n": 138,
+     "mean": 0.1232,
+     "interval": [
+      0.0677,
+      0.1766
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.2815,
+    "now": 0.4196,
+    "difference": {
+     "n": 138,
+     "mean": 0.1381,
+     "interval": [
+      0.0872,
+      0.1923
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.587,
+    "now": 0.7391,
+    "difference": {
+     "n": 138,
+     "mean": 0.1522,
+     "interval": [
+      0.087,
+      0.2246
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.3236,
+    "now": 0.4699,
+    "difference": {
+     "n": 138,
+     "mean": 0.1463,
+     "interval": [
+      0.0849,
+      0.2091
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer / never seen, no reference left, annotated answer": {
+   "molecules": 172,
+   "answer_among_candidates": [
+    0.9826,
+    0.9767
+   ],
+   "candidates_median": [
+    2442.0,
+    2811.0
+   ],
+   "candidates_mean": [
+    3774.7,
+    3409.4
+   ],
+   "formula_only": {
+    "submitted": 0.1432,
+    "now": 0.1468,
+    "difference": {
+     "n": 172,
+     "mean": 0.0036,
+     "interval": [
+      -0.001,
+      0.0119
+     ]
+    }
+   },
+   "ranker_glacier": {
+    "submitted": 0.2863,
+    "now": 0.33,
+    "difference": {
+     "n": 172,
+     "mean": 0.0436,
+     "interval": [
+      -0.0079,
+      0.0939
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.7616,
+    "now": 0.7733,
+    "difference": {
+     "n": 172,
+     "mean": 0.0116,
+     "interval": [
+      -0.0465,
+      0.064
+     ]
+    }
+   },
+   "formula_only_library_off": {
+    "submitted": 0.1467,
+    "now": 0.1503,
+    "difference": {
+     "n": 172,
+     "mean": 0.0036,
+     "interval": [
+      -0.001,
+      0.012
+     ]
+    }
+   },
+   "ranker_glacier_library_off": {
+    "submitted": 0.2995,
+    "now": 0.3466,
+    "difference": {
+     "n": 172,
+     "mean": 0.0471,
+     "interval": [
+      -0.0071,
+      0.1022
+     ]
+    }
+   },
+   "ranker_fragments_analogues": {
+    "submitted": 0.2863,
+    "now": 0.3673,
+    "difference": {
+     "n": 172,
+     "mean": 0.0809,
+     "interval": [
+      0.0308,
+      0.1278
+     ]
+    }
+   },
+   "hit@25_ranker_fragments_analogues": {
+    "submitted": 0.7616,
+    "now": 0.8081,
+    "difference": {
+     "n": 172,
+     "mean": 0.0465,
+     "interval": [
+      -0.0058,
+      0.0988
+     ]
+    }
+   },
+   "ranker_fragments_analogues_library_off": {
+    "submitted": 0.2995,
+    "now": 0.3798,
+    "difference": {
+     "n": 172,
+     "mean": 0.0804,
+     "interval": [
+      0.0293,
+      0.1321
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues": {
+    "submitted": 0.2863,
+    "now": 0.3784,
+    "difference": {
+     "n": 172,
+     "mean": 0.0921,
+     "interval": [
+      0.041,
+      0.1419
+     ]
+    }
+   },
+   "hit@25_ranker_glacier_fragments_analogues": {
+    "submitted": 0.7616,
+    "now": 0.8023,
+    "difference": {
+     "n": 172,
+     "mean": 0.0407,
+     "interval": [
+      -0.0174,
+      0.0988
+     ]
+    }
+   },
+   "ranker_glacier_fragments_analogues_library_off": {
+    "submitted": 0.2995,
+    "now": 0.3886,
+    "difference": {
+     "n": 172,
+     "mean": 0.0892,
+     "interval": [
+      0.0382,
+      0.1417
+     ]
+    }
+   }
+  }
+ }
+}

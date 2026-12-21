@@ -1,0 +1,692 @@
+{
+ "git_commit": "e4ccc51-dirty",
+ "stage1": "leakfree",
+ "clean_tier2_molecules": 699,
+ "design": {
+  "pairs": "each (answer, non-answer rival) of the answer's group (one composition) among the GLACIER-scored candidates of a class-2 list",
+  "lists": "the clean tier-2 molecules' plain class-2 lists and their resample regrouped lists",
+  "list_weight": {
+   "plain": 1.0,
+   "retier": 0.25
+  },
+  "pair_weight": "list weight / (answers x rivals of the group)",
+  "features": [
+   "d_margin",
+   "d_cos",
+   "d_cos_max",
+   "d_cos_multi"
+  ],
+  "n_min": 2,
+  "C_grid": [
+   0.001,
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0
+  ],
+  "cv": "5-fold GroupKFold over molecules, mean held-out weighted log-loss"
+ },
+ "fit": {
+  "pairs": 17950,
+  "lists": 621,
+  "molecules": 404,
+  "lists_by_table": {
+   "plain": 404,
+   "retier": 217
+  },
+  "weight_by_table": {
+   "plain": 404.0,
+   "retier": 54.25
+  },
+  "scale": {
+   "d_margin": 5.84646886322056,
+   "d_cos": 0.30589392511244434,
+   "d_cos_max": 0.3325855184598249,
+   "d_cos_multi": 0.20974999378537584
+  },
+  "cv": [
+   {
+    "C": 0.001,
+    "heldout_logloss": 0.511852,
+    "by_fold": [
+     0.504277,
+     0.509545,
+     0.511294,
+     0.525086,
+     0.509059
+    ]
+   },
+   {
+    "C": 0.01,
+    "heldout_logloss": 0.293345,
+    "by_fold": [
+     0.283047,
+     0.291702,
+     0.290553,
+     0.31065,
+     0.290773
+    ]
+   },
+   {
+    "C": 0.1,
+    "heldout_logloss": 0.17697,
+    "by_fold": [
+     0.168647,
+     0.172392,
+     0.17387,
+     0.187716,
+     0.182225
+    ]
+   },
+   {
+    "C": 1.0,
+    "heldout_logloss": 0.150471,
+    "by_fold": [
+     0.136041,
+     0.146406,
+     0.14812,
+     0.157182,
+     0.164605
+    ]
+   },
+   {
+    "C": 10.0,
+    "heldout_logloss": 0.14982,
+    "by_fold": [
+     0.131703,
+     0.146907,
+     0.14783,
+     0.15438,
+     0.16828
+    ]
+   },
+   {
+    "C": 100.0,
+    "heldout_logloss": 0.150127,
+    "by_fold": [
+     0.131497,
+     0.147241,
+     0.147983,
+     0.154133,
+     0.169781
+    ]
+   },
+   {
+    "C": 1000.0,
+    "heldout_logloss": 0.150173,
+    "by_fold": [
+     0.131493,
+     0.14728,
+     0.147996,
+     0.154105,
+     0.169991
+    ]
+   }
+  ],
+  "C": 10.0,
+  "beta_scaled": {
+   "d_margin": 4.764863982558578,
+   "d_cos": 0.07108774276888333,
+   "d_cos_max": 1.439103116400378,
+   "d_cos_multi": -0.026994119805568925
+  },
+  "beta": {
+   "d_margin": 0.8149986075413436,
+   "d_cos": 0.23239344404355855,
+   "d_cos_max": 4.327016771700528,
+   "d_cos_multi": -0.12869664174193174
+  },
+  "gamma": {
+   "cos": 0.2851458172973254,
+   "cos_max": 5.309232103787399,
+   "cos_multi": -0.15791025966311625
+  },
+  "train_logloss": 0.145516,
+  "null_logloss": 0.693147,
+  "margin_only_logloss": 0.155867
+ },
+ "config": {
+  "kind": "glacier_groups",
+  "columns": {
+   "cos": "glacier_cos",
+   "cos_max": "glacier_cos_max",
+   "n": "glacier_n"
+  },
+  "n_min": 2,
+  "weights": {
+   "cos": 0.2851458172973254,
+   "cos_max": 5.309232103787399,
+   "cos_multi": -0.15791025966311625
+  },
+  "fit": "results/rankers/twostage/adjust_fit.json"
+ },
+ "per_unit_cosine": {
+  "note": "the adjustment's gap per unit of cosine gap between two members, in stage-1 margin units",
+  "n = 1 (cos_max = cos)": 5.5944,
+  "n >= 2, cos_max moving with cos": 5.4365,
+  "n >= 2, mean cosine alone": 0.1272
+ },
+ "stage1_margin_sd_within_class2_lists_oof": {
+  "median": 1.7767,
+  "quartiles": [
+   1.4699,
+   2.1293
+  ]
+ },
+ "tier2_out_of_fold_clean": {
+  "molecules": 699,
+  "regrouped_molecules": 682,
+  "readings": {
+   "stage 1": {
+    "n": 699,
+    "conditions": {
+     "class1": {
+      "mrr": 0.8372,
+      "ci95": [
+       0.8153,
+       0.8603
+      ]
+     },
+     "class1_k1": {
+      "mrr": 0.7717,
+      "ci95": [
+       0.7464,
+       0.7976
+      ]
+     },
+     "class1_k3": {
+      "mrr": 0.8012,
+      "ci95": [
+       0.7796,
+       0.825
+      ]
+     },
+     "class1_k10": {
+      "mrr": 0.8278,
+      "ci95": [
+       0.8056,
+       0.8512
+      ]
+     },
+     "class2": {
+      "mrr": 0.7196,
+      "ci95": [
+       0.6912,
+       0.7496
+      ]
+     }
+    },
+    "mixes": {
+     "even": {
+      "mrr": 0.5189,
+      "ci95": [
+       0.5042,
+       0.5334
+      ]
+     },
+     "50/30/20": {
+      "mrr": 0.6345,
+      "ci95": [
+       0.6179,
+       0.6509
+      ]
+     },
+     "20/40/40": {
+      "mrr": 0.4553,
+      "ci95": [
+       0.4413,
+       0.4691
+      ]
+     },
+     "60/40/0": {
+      "mrr": 0.7902,
+      "ci95": [
+       0.7696,
+       0.8107
+      ]
+     }
+    }
+   },
+   "two-stage (stage 2 cross-fitted)": {
+    "n": 699,
+    "conditions": {
+     "class1": {
+      "mrr": 0.839,
+      "ci95": [
+       0.8163,
+       0.862
+      ]
+     },
+     "class1_k1": {
+      "mrr": 0.7751,
+      "ci95": [
+       0.7502,
+       0.8011
+      ]
+     },
+     "class1_k3": {
+      "mrr": 0.805,
+      "ci95": [
+       0.7818,
+       0.8294
+      ]
+     },
+     "class1_k10": {
+      "mrr": 0.83,
+      "ci95": [
+       0.8073,
+       0.8537
+      ]
+     },
+     "class2": {
+      "mrr": 0.721,
+      "ci95": [
+       0.6922,
+       0.7507
+      ]
+     }
+    },
+    "mixes": {
+     "even": {
+      "mrr": 0.52,
+      "ci95": [
+       0.5054,
+       0.5341
+      ]
+     },
+     "50/30/20": {
+      "mrr": 0.6358,
+      "ci95": [
+       0.6187,
+       0.6526
+      ]
+     },
+     "20/40/40": {
+      "mrr": 0.4562,
+      "ci95": [
+       0.4419,
+       0.4699
+      ]
+     },
+     "60/40/0": {
+      "mrr": 0.7918,
+      "ci95": [
+       0.7703,
+       0.8126
+      ]
+     }
+    }
+   },
+   "uncentred (information)": {
+    "n": 699,
+    "conditions": {
+     "class1": {
+      "mrr": 0.8388,
+      "ci95": [
+       0.8161,
+       0.862
+      ]
+     },
+     "class1_k1": {
+      "mrr": 0.7756,
+      "ci95": [
+       0.7507,
+       0.8018
+      ]
+     },
+     "class1_k3": {
+      "mrr": 0.805,
+      "ci95": [
+       0.782,
+       0.8291
+      ]
+     },
+     "class1_k10": {
+      "mrr": 0.8291,
+      "ci95": [
+       0.8064,
+       0.8529
+      ]
+     },
+     "class2": {
+      "mrr": 0.7202,
+      "ci95": [
+       0.6912,
+       0.7499
+      ]
+     }
+    },
+    "mixes": {
+     "even": {
+      "mrr": 0.5197,
+      "ci95": [
+       0.5051,
+       0.5336
+      ]
+     },
+     "50/30/20": {
+      "mrr": 0.6355,
+      "ci95": [
+       0.6183,
+       0.6524
+      ]
+     },
+     "20/40/40": {
+      "mrr": 0.4558,
+      "ci95": [
+       0.4416,
+       0.4697
+      ]
+     },
+     "60/40/0": {
+      "mrr": 0.7914,
+      "ci95": [
+       0.7698,
+       0.8124
+      ]
+     }
+    }
+   }
+  },
+  "paired": {
+   "two-stage (stage 2 cross-fitted) - stage 1": {
+    "class1": {
+     "n": 699,
+     "difference": 0.0018,
+     "ci95": [
+      -0.006,
+      0.0087
+     ],
+     "share_positive": 0.684
+    },
+    "class1_k1": {
+     "n": 699,
+     "difference": 0.0034,
+     "ci95": [
+      -0.0035,
+      0.01
+     ],
+     "share_positive": 0.829
+    },
+    "class1_k3": {
+     "n": 699,
+     "difference": 0.0038,
+     "ci95": [
+      -0.0034,
+      0.0114
+     ],
+     "share_positive": 0.837
+    },
+    "class1_k10": {
+     "n": 699,
+     "difference": 0.0022,
+     "ci95": [
+      -0.0053,
+      0.0096
+     ],
+     "share_positive": 0.718
+    },
+    "class2": {
+     "n": 699,
+     "difference": 0.0014,
+     "ci95": [
+      -0.0061,
+      0.0088
+     ],
+     "share_positive": 0.633
+    },
+    "even": {
+     "n": 699,
+     "difference": 0.001,
+     "ci95": [
+      -0.0028,
+      0.0048
+     ],
+     "share_positive": 0.699
+    },
+    "50/30/20": {
+     "n": 699,
+     "difference": 0.0013,
+     "ci95": [
+      -0.0035,
+      0.0059
+     ],
+     "share_positive": 0.709
+    },
+    "20/40/40": {
+     "n": 699,
+     "difference": 0.0009,
+     "ci95": [
+      -0.0027,
+      0.0044
+     ],
+     "share_positive": 0.69
+    },
+    "60/40/0": {
+     "n": 699,
+     "difference": 0.0016,
+     "ci95": [
+      -0.0044,
+      0.0072
+     ],
+     "share_positive": 0.71
+    }
+   },
+   "uncentred (information) - stage 1": {
+    "class1": {
+     "n": 699,
+     "difference": 0.0016,
+     "ci95": [
+      -0.0062,
+      0.0087
+     ],
+     "share_positive": 0.668
+    },
+    "class1_k1": {
+     "n": 699,
+     "difference": 0.0039,
+     "ci95": [
+      -0.0032,
+      0.0111
+     ],
+     "share_positive": 0.858
+    },
+    "class1_k3": {
+     "n": 699,
+     "difference": 0.0038,
+     "ci95": [
+      -0.0036,
+      0.0115
+     ],
+     "share_positive": 0.833
+    },
+    "class1_k10": {
+     "n": 699,
+     "difference": 0.0014,
+     "ci95": [
+      -0.0063,
+      0.009
+     ],
+     "share_positive": 0.643
+    },
+    "class2": {
+     "n": 699,
+     "difference": 0.0006,
+     "ci95": [
+      -0.0072,
+      0.0084
+     ],
+     "share_positive": 0.555
+    },
+    "even": {
+     "n": 699,
+     "difference": 0.0007,
+     "ci95": [
+      -0.0032,
+      0.0044
+     ],
+     "share_positive": 0.647
+    },
+    "50/30/20": {
+     "n": 699,
+     "difference": 0.001,
+     "ci95": [
+      -0.0038,
+      0.0056
+     ],
+     "share_positive": 0.657
+    },
+    "20/40/40": {
+     "n": 699,
+     "difference": 0.0005,
+     "ci95": [
+      -0.0033,
+      0.0041
+     ],
+     "share_positive": 0.627
+    },
+    "60/40/0": {
+     "n": 699,
+     "difference": 0.0012,
+     "ci95": [
+      -0.0048,
+      0.0069
+     ],
+     "share_positive": 0.657
+    }
+   }
+  },
+  "regrouped_class2": {
+   "stage 1": {
+    "mrr": 0.3106,
+    "ci95": [
+     0.2817,
+     0.3382
+    ]
+   },
+   "two-stage (stage 2 cross-fitted)": {
+    "mrr": 0.3247,
+    "ci95": [
+     0.2953,
+     0.3536
+    ]
+   },
+   "uncentred (information)": {
+    "mrr": 0.3175,
+    "ci95": [
+     0.2887,
+     0.3457
+    ]
+   }
+  },
+  "regrouped_paired": {
+   "two-stage (stage 2 cross-fitted) - stage 1": {
+    "n": 682,
+    "difference": 0.014,
+    "ci95": [
+     0.0051,
+     0.0228
+    ],
+    "share_positive": 0.999
+   },
+   "uncentred (information) - stage 1": {
+    "n": 682,
+    "difference": 0.0069,
+    "ci95": [
+     -0.0032,
+     0.0164
+    ],
+    "share_positive": 0.903
+   }
+  },
+  "cross_fit": [
+   {
+    "fold": 0,
+    "molecules": 318,
+    "C": 10.0,
+    "gamma": {
+     "cos": -0.11593379154593832,
+     "cos_max": 4.274753787599662,
+     "cos_multi": 1.531733431836524
+    }
+   },
+   {
+    "fold": 1,
+    "molecules": 323,
+    "C": 10.0,
+    "gamma": {
+     "cos": -0.46684983700882693,
+     "cos_max": 6.81961510653266,
+     "cos_multi": -3.0992329324734875
+    }
+   },
+   {
+    "fold": 2,
+    "molecules": 318,
+    "C": 10.0,
+    "gamma": {
+     "cos": -0.18128328223994097,
+     "cos_max": 5.852707062432806,
+     "cos_multi": 0.21803425476424218
+    }
+   },
+   {
+    "fold": 3,
+    "molecules": 337,
+    "C": 10.0,
+    "gamma": {
+     "cos": 1.4797164237382554,
+     "cos_max": 3.6657383772854635,
+     "cos_multi": 2.3406958631738335
+    }
+   },
+   {
+    "fold": 4,
+    "molecules": 320,
+    "C": 10.0,
+    "gamma": {
+     "cos": 1.62472445201673,
+     "cos_max": 5.356259268197428,
+     "cos_multi": -1.728465515409523
+    }
+   }
+  ]
+ },
+ "groups_of_two_tier2_oof": {
+  "plain": {
+   "groups": 271,
+   "reversed": 15,
+   "share_reversed": 0.0554,
+   "margin_gap_median": 0.4616,
+   "adjustment_gap_median": 0.0774,
+   "adjustment_gap_quartiles": [
+    0.0213,
+    0.2166
+   ],
+   "with_one_answer": 4,
+   "answer_first_before": 4,
+   "answer_first_after": 4,
+   "answer_promoted": 0,
+   "answer_demoted": 0
+  },
+  "retier": {
+   "groups": 259,
+   "reversed": 16,
+   "share_reversed": 0.0618,
+   "margin_gap_median": 0.4563,
+   "adjustment_gap_median": 0.0778,
+   "adjustment_gap_quartiles": [
+    0.021,
+    0.2229
+   ],
+   "with_one_answer": 1,
+   "answer_first_before": 1,
+   "answer_first_after": 1,
+   "answer_promoted": 0,
+   "answer_demoted": 0
+  }
+ },
+ "seconds": 8.7
+}

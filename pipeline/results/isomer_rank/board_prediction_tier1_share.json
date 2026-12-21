@@ -1,0 +1,115 @@
+{
+ "written_utc": "2026-11-12T03:37:06+00:00",
+ "written_before_the_submission": true,
+ "git_commit": "ccc167b",
+ "what": "tier 1 of the ranking stage on the pipeline's default since 12 November 2026: the isomer stage's cut by share (a formula is handed on while one of its known structures keeps a posterior of at least 1.4e-5, at most 100 formulas) in place of the first 20 formulas, and the ranking weights fitted on its lists (a = 2.4293, lambda = 0.018, b = 24.4764; 1.5915, 0.0119, 24.4288 before). The library rule and the ranker's checkpoint are unchanged. Submitted with --tier 1; tier 0 is the default tier in code",
+ "the_submission_it_is_read_against": {
+  "notebook_version": 4,
+  "date_utc": "2026-11-11 06:12",
+  "public_score": 0.264,
+  "what": "tier 1 with the fixed cut of 20 formulas and the weights of that day"
+ },
+ "readings_behind_it": {
+  "source": "pipeline/results/evaluation/pipeline_readings/summary.json (since_submitted) and submitted_2026-11-11/summary.json; pipeline/results/evaluation/pipeline_readings.md",
+  "casmi2022_transfer_board_like_tier1": {
+   "submitted": 0.3016,
+   "now": 0.314,
+   "paired_difference": {
+    "n": 468,
+    "mean": 0.0124,
+    "interval": [
+     -0.0019,
+     0.0276
+    ]
+   }
+  },
+  "casmi2022_transfer_the_molecules_the_ranker_never_saw": {
+   "molecules": 396,
+   "submitted": 0.2386,
+   "now": 0.2322,
+   "paired_difference": {
+    "n": 396,
+    "mean": -0.0064,
+    "interval": [
+     -0.0156,
+     0.0025
+    ]
+   }
+  },
+  "factor_that_mapped_casmi2022_transfer_onto_the_board_for_the_submitted_pipeline": 0.8815,
+  "other_datasets_tier1_board_like_on_the_molecules_the_ranker_never_saw": {
+   "public_natural_products": {
+    "submitted": 0.5779,
+    "now": 0.599,
+    "difference": {
+     "n": 867,
+     "mean": 0.0211,
+     "interval": [
+      0.0124,
+      0.0305
+     ]
+    }
+   },
+   "gnps_timstof_stress": {
+    "submitted": 0.3953,
+    "now": 0.4339,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0386,
+     "interval": [
+      0.0302,
+      0.047
+     ]
+    }
+   }
+  }
+ },
+ "estimates": {
+  "1_the_factor_times_the_current_reading": 0.2768,
+  "2_the_board_plus_the_factor_times_the_paired_gain": 0.2749,
+  "3_if_the_test_is_like_casmi2022s_never_seen_molecules": 0.2584,
+  "4_the_relative_gain_on_never_seen_public_natural_products_applied_to_the_board": 0.2736,
+  "5_the_relative_gain_on_never_seen_gnps_timstof_stress_applied_to_the_board": 0.2898
+ },
+ "predicted_public_score": {
+  "central": 0.275,
+  "central_rule": "the board's 0.264 for the submitted tier 1 plus the paired gain on CASMI 2022 transfer at the factor that maps that set onto the board (estimate 2), which is also the factor times the set's current reading (estimate 1)",
+  "range": [
+   0.25,
+   0.29
+  ],
+  "range_rule": "low: 0.264 plus the factor times the lower end of the paired interval on CASMI 2022 transfer's molecules the ranker never saw (0.264 + 0.8815 x -0.0156 = 0.250); high: 0.264 plus the factor times the upper end of the paired interval on the whole set (0.264 + 0.8815 x 0.0276 = 0.288), which is also about the relative gain on GNPS timsTOF stress's never-seen molecules applied to the board (estimate 5)",
+  "against_the_submitted_tier_1": "0.264 before; the prediction is a gain of 0.011, between -0.014 and +0.026. A public-board difference of this size is within what one submission can resolve only weakly"
+ },
+ "notebook_run_on_the_public_test_file": {
+  "notebook_version": 6,
+  "datasets": "mass-spec-pipeline-code version 5 (commit ccc167b); mass-spec-ranker version 1, the index and the reference spectra as before",
+  "isomer_stage": {
+   "rule": "share",
+   "min_share": 1.4e-05,
+   "top": 100,
+   "stage_version": "4",
+   "candidates": 3694256,
+   "candidates_under_the_fixed_cut_of_20": 4175112
+  },
+  "seconds": {
+   "pipeline": 1287.0,
+   "isomer_rank": 1259.0,
+   "isomer_rank_notebook_version_4": 1278.7
+  },
+  "against_the_local_run": "399 of the 400 molecules have the local run's 25 guesses in the same order; the other differs from the sixth place on (Kaggle's torch 2.11 against this box's 2.14, as in notebook version 4)",
+  "submission_csv_sha256": "38d14caf3f1cdd33c1eb129d7edb0234f5f42cedf7f6cc424dc517e0de47ad68",
+  "against_notebook_version_4_locally": "the same first guess for 93.8 % of the 400 public-file molecules; the same 25 in the same order for 30.8 %; a mean 23.3 of 25 guesses shared"
+ },
+ "outcome": {
+  "public_score": 0.264,
+  "submission_ref": 58259583,
+  "notebook_version": 6,
+  "submitted_utc": "2026-11-12T03:37:22",
+  "scored_by_utc": "2026-11-12T04:01",
+  "against_the_prediction": "inside the range (0.25 to 0.29), 0.011 below the central 0.275",
+  "against_the_submitted_tier_1": "the same score to the board's three decimals: 0.264 and 0.264",
+  "against_the_estimates": "0.006 above estimate 3 (the test read as CASMI 2022 transfer's molecules the ranker never saw, 0.258) and 0.011 to 0.013 below estimates 1 and 2 (the whole set)",
+  "reading": "the change did not move the public board. The gain read on the evaluation datasets comes from molecules with reference spectra, molecules the ranker was trained on, and sets whose fixed cut lost many answers; on CASMI 2022 transfer's molecules the ranker never saw it read flat to slightly lower, and the board agrees with that reading. The board prints three decimals, so a difference under 0.0005 either way would look the same"
+ }
+}

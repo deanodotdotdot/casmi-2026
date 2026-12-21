@@ -1,0 +1,2155 @@
+{
+ "what": "pipeline/results/isomer_rank/annotated_subclass.md, follow-up: in_library as a prior in the class-share form, its weight derived from base rates",
+ "prepare": {
+  "enveda_natural_products": {
+   "molecules": 168,
+   "candidates": 777098,
+   "answers_flagged_in_the_index": 1.0,
+   "answers_with_a_surviving_reference": 1.0,
+   "noref_extra_rows": 0,
+   "seconds": 3.1
+  },
+  "public_natural_products": {
+   "molecules": 844,
+   "candidates": 3844026,
+   "answers_flagged_in_the_index": 1.0,
+   "answers_with_a_surviving_reference": 0.9597,
+   "noref_extra_rows": 0,
+   "seconds": 19.5
+  },
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "candidates": 1717803,
+   "answers_flagged_in_the_index": 0.1957,
+   "answers_with_a_surviving_reference": 0.2009,
+   "noref_extra_rows": 0,
+   "seconds": 6.5
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "candidates": 744558,
+   "answers_flagged_in_the_index": 0.8773,
+   "answers_with_a_surviving_reference": 0.878,
+   "noref_extra_rows": 0,
+   "seconds": 2.3
+  },
+  "gnps_timstof_stress": {
+   "molecules": 2341,
+   "candidates": 10449931,
+   "answers_flagged_in_the_index": 1.0,
+   "answers_with_a_surviving_reference": 0.5045,
+   "noref_extra_rows": 0,
+   "seconds": 49.8
+  }
+ },
+ "derive": {
+  "derived_on": [
+   "casmi2022_transfer",
+   "enveda_natural_products"
+  ],
+  "molecules": 635,
+  "classes": {
+   "annotated": {
+    "class_share_of_the_prior": 0.6667,
+    "candidates": 69078,
+    "library_candidates": 3848,
+    "molecules": 631,
+    "molecules_with_a_library_candidate": 535,
+    "f_pooled": 0.055705,
+    "f_median_over_molecules_with_one": 0.057471,
+    "weights": {
+     "0.15": {
+      "p_class": 0.0753,
+      "w": 0.2899,
+      "w_from_the_pooled_share": 0.3229
+     },
+     "0.2": {
+      "p_class": 0.1005,
+      "w": 0.6051,
+      "w_from_the_pooled_share": 0.6382
+     },
+     "0.3": {
+      "p_class": 0.1507,
+      "w": 1.068,
+      "w_from_the_pooled_share": 1.1011
+     }
+    }
+   },
+   "pubchem_only": {
+    "class_share_of_the_prior": 0.3333,
+    "candidates": 2425197,
+    "library_candidates": 7644,
+    "molecules": 635,
+    "molecules_with_a_library_candidate": 404,
+    "f_pooled": 0.003152,
+    "f_median_over_molecules_with_one": 0.001537,
+    "weights": {
+     "0.15": {
+      "p_class": 0.2993,
+      "w": 5.6261,
+      "w_from_the_pooled_share": 4.9061
+     },
+     "0.2": {
+      "p_class": 0.3991,
+      "w": 6.0674,
+      "w_from_the_pooled_share": 5.3474
+     },
+     "0.3": {
+      "p_class": 0.5986,
+      "w": 6.8764,
+      "w_from_the_pooled_share": 6.1564
+     }
+    }
+   }
+  },
+  "library_candidates_annotated_share": 0.3348,
+  "library_candidates_per_molecule": {
+   "median": 7.0,
+   "p90": 38.0,
+   "candidates_median": 2813.0,
+   "pooled_share": 0.00461
+  },
+  "annotated_only": {
+   "0.15": {
+    "p_class": 0.225,
+    "w": 1.5605
+   },
+   "0.2": {
+    "p_class": 0.3,
+    "w": 1.95
+   },
+   "0.3": {
+    "p_class": 0.45,
+    "w": 2.5966
+   }
+  },
+  "rule": "p_class = p * (the share of library-flagged candidates in the class) / (the class's share of the prior); f_class = the median, over the molecules whose class holds a library candidate, of the share of the class's wrong candidates that carry the flag; w_class = log(odds(p_class) / odds(f_class)): the flagged candidates of the class then hold p_class of the class's share in a molecule at the median"
+ },
+ "registered": {
+  "date": "2026-11-17 15:46",
+  "written": "before any reading of ranks with the library prior (development, guard or external)",
+  "form": "the annotated class only: its share divided in proportion to exp(w * in_library); the PubChem-only class untouched",
+  "why_the_annotated_class_only": "the derivation over both classes takes the class mix of the library answers to be that of the library-flagged candidates, of which only 33.5 % are annotated (7,644 PubChem-only of 11,492); it would give the PubChem-only class's library candidates w 6.07 (40 % of that class's third on a median 0.15 % of its candidates). The hidden test's answers are natural products, and the manager's premise was that library answers are annotated: the registered form takes every library answer as annotated, p_annotated = p / (2/3), and the both-classes form is read beside it at 0.20 as information",
+  "p": 0.2,
+  "w_annotated": 1.95,
+  "sensitivity": {
+   "0.15": 1.5605,
+   "0.3": 2.5966
+  },
+  "answer_flag": "the index's in_library is set for every development answer (100 % of Enveda natural products, Public natural products and GNPS timsTOF stress), so it was built from the whole library; the harness sets the answer's flag by the condition: twins (board-like) true iff n_target_references_surviving > 0, noref false; competitors keep the index's flag",
+  "rule_for_step_5": "a named set if, on CASMI 2022 transfer at p = 0.20, the whole-dataset row gains and the key row does not lose beyond its interval (its interval's upper end below 0)"
+ },
+ "development": {
+  "library p=0.15": {
+   "w_annotated": 1.5605,
+   "w_pubchem_only": 0.0,
+   "npflag": 0.0,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0263,
+    "lo": 0.0115,
+    "hi": 0.0447,
+    "up": 15,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0425,
+    "lo": 0.0342,
+    "hi": 0.0518,
+    "up": 164,
+    "down": 6
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0398,
+    "lo": 0.0322,
+    "hi": 0.0477,
+    "up": 179,
+    "down": 6
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0417,
+    "lo": 0.0335,
+    "hi": 0.0499,
+    "up": 179,
+    "down": 0
+   },
+   "_mean twins surv": 0.041725549788650416,
+   "_mean twins": 0.03980493630009808,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.0444,
+    "lo": -0.0647,
+    "hi": -0.0259,
+    "up": 0,
+    "down": 30
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.0373,
+    "lo": -0.0459,
+    "hi": -0.0293,
+    "up": 0,
+    "down": 186
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.0385,
+    "lo": -0.0461,
+    "hi": -0.0318,
+    "up": 0,
+    "down": 216
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.0393,
+    "lo": -0.0473,
+    "hi": -0.032,
+    "up": 0,
+    "down": 210
+   },
+   "_mean noref surv": -0.03926147013710509,
+   "_mean noref": -0.03846117584159054,
+   "mix at 20 % with references": -0.0224
+  },
+  "library p=0.15 + npflag": {
+   "w_annotated": 1.5605,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0325,
+    "lo": 0.0157,
+    "hi": 0.0515,
+    "up": 17,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0468,
+    "lo": 0.0378,
+    "hi": 0.0567,
+    "up": 170,
+    "down": 5
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0445,
+    "lo": 0.0365,
+    "hi": 0.0539,
+    "up": 187,
+    "down": 5
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0465,
+    "lo": 0.038,
+    "hi": 0.0556,
+    "up": 185,
+    "down": 0
+   },
+   "_mean twins surv": 0.046527057953967874,
+   "_mean twins": 0.044454650013462174,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.0369,
+    "lo": -0.0555,
+    "hi": -0.0188,
+    "up": 4,
+    "down": 27
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.024,
+    "lo": -0.0342,
+    "hi": -0.0147,
+    "up": 58,
+    "down": 160
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.0262,
+    "lo": -0.0346,
+    "hi": -0.0178,
+    "up": 62,
+    "down": 187
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.0265,
+    "lo": -0.0353,
+    "hi": -0.0179,
+    "up": 60,
+    "down": 182
+   },
+   "_mean noref surv": -0.026545458664920654,
+   "_mean noref": -0.02616286110637279,
+   "mix at 20 % with references": -0.0116
+  },
+  "library p=0.2": {
+   "w_annotated": 1.95,
+   "w_pubchem_only": 0.0,
+   "npflag": 0.0,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0321,
+    "lo": 0.0155,
+    "hi": 0.0511,
+    "up": 17,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0482,
+    "lo": 0.0393,
+    "hi": 0.0577,
+    "up": 167,
+    "down": 8
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0455,
+    "lo": 0.0374,
+    "hi": 0.0542,
+    "up": 184,
+    "down": 8
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0478,
+    "lo": 0.0397,
+    "hi": 0.0571,
+    "up": 184,
+    "down": 0
+   },
+   "_mean twins surv": 0.04775350552486168,
+   "_mean twins": 0.04554153104092464,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.0459,
+    "lo": -0.0651,
+    "hi": -0.0275,
+    "up": 0,
+    "down": 31
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.0444,
+    "lo": -0.0529,
+    "hi": -0.0361,
+    "up": 0,
+    "down": 219
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.0446,
+    "lo": -0.052,
+    "hi": -0.0368,
+    "up": 0,
+    "down": 250
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.0455,
+    "lo": -0.0539,
+    "hi": -0.0373,
+    "up": 0,
+    "down": 242
+   },
+   "_mean noref surv": -0.04553810920798051,
+   "_mean noref": -0.04461578043014223,
+   "mix at 20 % with references": -0.0261
+  },
+  "library p=0.2 + npflag": {
+   "w_annotated": 1.95,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.038,
+    "lo": 0.0184,
+    "hi": 0.0599,
+    "up": 18,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0525,
+    "lo": 0.0423,
+    "hi": 0.0626,
+    "up": 172,
+    "down": 6
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0501,
+    "lo": 0.0413,
+    "hi": 0.0592,
+    "up": 190,
+    "down": 6
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0524,
+    "lo": 0.0436,
+    "hi": 0.0618,
+    "up": 189,
+    "down": 0
+   },
+   "_mean twins surv": 0.05241941214128844,
+   "_mean twins": 0.050064555704866995,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.0383,
+    "lo": -0.0583,
+    "hi": -0.0206,
+    "up": 4,
+    "down": 28
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.0317,
+    "lo": -0.0418,
+    "hi": -0.0218,
+    "up": 54,
+    "down": 191
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.0328,
+    "lo": -0.0417,
+    "hi": -0.0238,
+    "up": 58,
+    "down": 219
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.0333,
+    "lo": -0.0432,
+    "hi": -0.0239,
+    "up": 57,
+    "down": 213
+   },
+   "_mean noref surv": -0.03331724524607333,
+   "_mean noref": -0.0327916210983344,
+   "mix at 20 % with references": -0.0157
+  },
+  "library p=0.3": {
+   "w_annotated": 2.5966,
+   "w_pubchem_only": 0.0,
+   "npflag": 0.0,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0369,
+    "lo": 0.0185,
+    "hi": 0.0603,
+    "up": 17,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0575,
+    "lo": 0.0476,
+    "hi": 0.0685,
+    "up": 179,
+    "down": 9
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0541,
+    "lo": 0.0446,
+    "hi": 0.0635,
+    "up": 196,
+    "down": 9
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0568,
+    "lo": 0.0471,
+    "hi": 0.0671,
+    "up": 196,
+    "down": 0
+   },
+   "_mean twins surv": 0.05684808218427916,
+   "_mean twins": 0.05405658446794875,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.0529,
+    "lo": -0.0763,
+    "hi": -0.0322,
+    "up": 0,
+    "down": 35
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.0614,
+    "lo": -0.0722,
+    "hi": -0.0517,
+    "up": 0,
+    "down": 273
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.06,
+    "lo": -0.0691,
+    "hi": -0.0508,
+    "up": 0,
+    "down": 308
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.0611,
+    "lo": -0.0713,
+    "hi": -0.0519,
+    "up": 0,
+    "down": 299
+   },
+   "_mean noref surv": -0.06113684160608851,
+   "_mean noref": -0.05996441895792042,
+   "mix at 20 % with references": -0.0366
+  },
+  "library p=0.3 + npflag": {
+   "w_annotated": 2.5966,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0399,
+    "lo": 0.0192,
+    "hi": 0.0635,
+    "up": 18,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0599,
+    "lo": 0.0496,
+    "hi": 0.0709,
+    "up": 184,
+    "down": 8
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0566,
+    "lo": 0.0468,
+    "hi": 0.0665,
+    "up": 202,
+    "down": 8
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0594,
+    "lo": 0.0498,
+    "hi": 0.0702,
+    "up": 201,
+    "down": 0
+   },
+   "_mean twins surv": 0.05939942802148162,
+   "_mean twins": 0.05658930933610748,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.0468,
+    "lo": -0.0689,
+    "hi": -0.0253,
+    "up": 4,
+    "down": 33
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.0488,
+    "lo": -0.0604,
+    "hi": -0.037,
+    "up": 45,
+    "down": 242
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.0484,
+    "lo": -0.0584,
+    "hi": -0.0383,
+    "up": 49,
+    "down": 275
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.0493,
+    "lo": -0.0598,
+    "hi": -0.0391,
+    "up": 48,
+    "down": 267
+   },
+   "_mean noref surv": -0.04928535665119807,
+   "_mean noref": -0.04844401023887348,
+   "mix at 20 % with references": -0.0269
+  },
+  "library p=0.2, both classes": {
+   "w_annotated": 0.6051,
+   "w_pubchem_only": 6.0674,
+   "npflag": 0.0,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0088,
+    "lo": -0.0024,
+    "hi": 0.0203,
+    "up": 11,
+    "down": 2
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0179,
+    "lo": 0.0127,
+    "hi": 0.0235,
+    "up": 121,
+    "down": 8
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0164,
+    "lo": 0.0114,
+    "hi": 0.0216,
+    "up": 132,
+    "down": 10
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0172,
+    "lo": 0.012,
+    "hi": 0.0223,
+    "up": 131,
+    "down": 6
+   },
+   "_mean twins surv": 0.017198804691856504,
+   "_mean twins": 0.01636112161626457,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": -0.018,
+    "lo": -0.0322,
+    "hi": -0.007,
+    "up": 2,
+    "down": 16
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": -0.0153,
+    "lo": -0.0211,
+    "hi": -0.0103,
+    "up": 17,
+    "down": 95
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": -0.0157,
+    "lo": -0.0211,
+    "hi": -0.0108,
+    "up": 19,
+    "down": 111
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": -0.016,
+    "lo": -0.0217,
+    "hi": -0.011,
+    "up": 18,
+    "down": 107
+   },
+   "_mean noref surv": -0.016014173152763052,
+   "_mean noref": -0.015736005194049583,
+   "mix at 20 % with references": -0.0091
+  },
+  "npflag alone": {
+   "w_annotated": 0.0,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "enveda_natural_products twins": {
+    "n": 168,
+    "mean": 0.0043,
+    "lo": 0.0001,
+    "hi": 0.012,
+    "up": 4,
+    "down": 0
+   },
+   "public_natural_products twins": {
+    "n": 844,
+    "mean": 0.0077,
+    "lo": 0.0041,
+    "hi": 0.0122,
+    "up": 47,
+    "down": 0
+   },
+   "pooled twins": {
+    "n": 1012,
+    "mean": 0.0071,
+    "lo": 0.0037,
+    "hi": 0.0109,
+    "up": 51,
+    "down": 0
+   },
+   "pooled twins, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0073,
+    "lo": 0.0039,
+    "hi": 0.0113,
+    "up": 49,
+    "down": 0
+   },
+   "_mean twins surv": 0.007335502236529508,
+   "_mean twins": 0.00710530771124118,
+   "enveda_natural_products noref": {
+    "n": 168,
+    "mean": 0.0064,
+    "lo": 0.001,
+    "hi": 0.0142,
+    "up": 7,
+    "down": 0
+   },
+   "public_natural_products noref": {
+    "n": 844,
+    "mean": 0.014,
+    "lo": 0.0091,
+    "hi": 0.0195,
+    "up": 83,
+    "down": 0
+   },
+   "pooled noref": {
+    "n": 1012,
+    "mean": 0.0127,
+    "lo": 0.0084,
+    "hi": 0.0173,
+    "up": 90,
+    "down": 0
+   },
+   "pooled noref, answer with a surviving reference": {
+    "n": 978,
+    "mean": 0.0131,
+    "lo": 0.0088,
+    "hi": 0.0177,
+    "up": 88,
+    "down": 0
+   },
+   "_mean noref surv": 0.013119725395876232,
+   "_mean noref": 0.012695199262467559,
+   "mix at 20 % with references": 0.0116
+  }
+ },
+ "guard": {
+  "library p=0.15": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0075,
+    "lo": 0.0048,
+    "hi": 0.0105,
+    "up": 58,
+    "down": 5
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.0014,
+    "lo": -0.0016,
+    "hi": 0.005,
+    "up": 10,
+    "down": 6
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.0127,
+    "lo": 0.0084,
+    "hi": 0.0172,
+    "up": 66,
+    "down": 2
+   }
+  },
+  "library p=0.15 + npflag": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0104,
+    "lo": 0.0073,
+    "hi": 0.014,
+    "up": 66,
+    "down": 3
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": -0.0065,
+    "lo": -0.0133,
+    "hi": 0.0002,
+    "up": 17,
+    "down": 15
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.015,
+    "lo": 0.0095,
+    "hi": 0.0211,
+    "up": 73,
+    "down": 8
+   }
+  },
+  "library p=0.2": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0091,
+    "lo": 0.0059,
+    "hi": 0.0125,
+    "up": 58,
+    "down": 5
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.0017,
+    "lo": -0.0015,
+    "hi": 0.0056,
+    "up": 10,
+    "down": 7
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.0154,
+    "lo": 0.0107,
+    "hi": 0.0209,
+    "up": 66,
+    "down": 2
+   }
+  },
+  "library p=0.2 + npflag": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0119,
+    "lo": 0.0085,
+    "hi": 0.0157,
+    "up": 66,
+    "down": 3
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": -0.0051,
+    "lo": -0.012,
+    "hi": 0.0013,
+    "up": 18,
+    "down": 15
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.0179,
+    "lo": 0.0121,
+    "hi": 0.024,
+    "up": 73,
+    "down": 7
+   }
+  },
+  "library p=0.3": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0108,
+    "lo": 0.0075,
+    "hi": 0.0144,
+    "up": 59,
+    "down": 5
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.003,
+    "lo": -0.0009,
+    "hi": 0.0073,
+    "up": 12,
+    "down": 7
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.0187,
+    "lo": 0.0131,
+    "hi": 0.0247,
+    "up": 68,
+    "down": 2
+   }
+  },
+  "library p=0.3 + npflag": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0136,
+    "lo": 0.0098,
+    "hi": 0.0179,
+    "up": 67,
+    "down": 4
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": -0.0043,
+    "lo": -0.0112,
+    "hi": 0.0017,
+    "up": 18,
+    "down": 15
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.021,
+    "lo": 0.0143,
+    "hi": 0.0281,
+    "up": 74,
+    "down": 6
+   }
+  },
+  "library p=0.2, both classes": {
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0027,
+    "lo": 0.0012,
+    "hi": 0.0043,
+    "up": 43,
+    "down": 5
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.0133,
+    "lo": 0.0032,
+    "hi": 0.0241,
+    "up": 24,
+    "down": 18
+   },
+   "answer with a surviving reference": {
+    "n": 1181,
+    "mean": 0.0127,
+    "lo": 0.0084,
+    "hi": 0.0174,
+    "up": 66,
+    "down": 2
+   }
+  }
+ },
+ "external": {
+  "library p=0.15": {
+   "w_annotated": 1.5605,
+   "w_pubchem_only": 0.0,
+   "npflag": 0.0,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4081,
+     "difference": {
+      "n": 468,
+      "mean": -0.0051,
+      "lo": -0.0115,
+      "hi": 0.0007,
+      "up": 21,
+      "down": 49
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.3076,
+     "difference": {
+      "n": 373,
+      "mean": -0.0109,
+      "lo": -0.018,
+      "hi": -0.0056,
+      "up": 11,
+      "down": 49
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.3552,
+     "difference": {
+      "n": 172,
+      "mean": -0.0232,
+      "lo": -0.0376,
+      "hi": -0.0114,
+      "up": 0,
+      "down": 44
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2668,
+     "difference": {
+      "n": 201,
+      "mean": -0.0004,
+      "lo": -0.0019,
+      "hi": 0.001,
+      "up": 11,
+      "down": 5
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8111,
+     "difference": {
+      "n": 94,
+      "mean": 0.0176,
+      "lo": 0.0045,
+      "hi": 0.0353,
+      "up": 10,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.5623,
+     "difference": {
+      "n": 32,
+      "mean": 0.0518,
+      "lo": 0.0152,
+      "hi": 0.1024,
+      "up": 10,
+      "down": 0
+     }
+    }
+   },
+   "manager_regression": -0.0104,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7416,
+     "difference": {
+      "n": 164,
+      "mean": 0.0334,
+      "lo": 0.0143,
+      "hi": 0.0553,
+      "up": 24,
+      "down": 2
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.3741,
+     "difference": {
+      "n": 20,
+      "mean": -0.0252,
+      "lo": -0.0759,
+      "hi": 0.0014,
+      "up": 1,
+      "down": 2
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3661,
+     "difference": {
+      "n": 16,
+      "mean": -0.0324,
+      "lo": -0.096,
+      "hi": 0.0,
+      "up": 0,
+      "down": 2
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.4062,
+     "difference": {
+      "n": 4,
+      "mean": 0.0035,
+      "lo": 0.0,
+      "hi": 0.0104,
+      "up": 1,
+      "down": 0
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.7926,
+     "difference": {
+      "n": 144,
+      "mean": 0.0415,
+      "lo": 0.0208,
+      "hi": 0.0641,
+      "up": 23,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.6131,
+     "difference": {
+      "n": 51,
+      "mean": 0.1173,
+      "lo": 0.0647,
+      "hi": 0.1768,
+      "up": 23,
+      "down": 0
+     }
+    }
+   }
+  },
+  "library p=0.15 + npflag": {
+   "w_annotated": 1.5605,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4125,
+     "difference": {
+      "n": 468,
+      "mean": -0.0007,
+      "lo": -0.0095,
+      "hi": 0.0079,
+      "up": 39,
+      "down": 51
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.3129,
+     "difference": {
+      "n": 373,
+      "mean": -0.0055,
+      "lo": -0.0147,
+      "hi": 0.0039,
+      "up": 29,
+      "down": 51
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.367,
+     "difference": {
+      "n": 172,
+      "mean": -0.0114,
+      "lo": -0.0282,
+      "hi": 0.0048,
+      "up": 11,
+      "down": 38
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2666,
+     "difference": {
+      "n": 201,
+      "mean": -0.0006,
+      "lo": -0.0114,
+      "hi": 0.0108,
+      "up": 18,
+      "down": 13
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8119,
+     "difference": {
+      "n": 94,
+      "mean": 0.0184,
+      "lo": 0.0047,
+      "hi": 0.0354,
+      "up": 10,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.5647,
+     "difference": {
+      "n": 32,
+      "mean": 0.0542,
+      "lo": 0.0178,
+      "hi": 0.1038,
+      "up": 10,
+      "down": 0
+     }
+    }
+   },
+   "manager_regression": -0.0054,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7433,
+     "difference": {
+      "n": 164,
+      "mean": 0.0351,
+      "lo": 0.0158,
+      "hi": 0.0576,
+      "up": 25,
+      "down": 2
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.3818,
+     "difference": {
+      "n": 20,
+      "mean": -0.0176,
+      "lo": -0.0759,
+      "hi": 0.0199,
+      "up": 2,
+      "down": 2
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3765,
+     "difference": {
+      "n": 16,
+      "mean": -0.0219,
+      "lo": -0.0938,
+      "hi": 0.0226,
+      "up": 2,
+      "down": 2
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.4028,
+     "difference": {
+      "n": 4,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "up": 0,
+      "down": 0
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.7935,
+     "difference": {
+      "n": 144,
+      "mean": 0.0425,
+      "lo": 0.0225,
+      "hi": 0.0656,
+      "up": 23,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.6157,
+     "difference": {
+      "n": 51,
+      "mean": 0.1199,
+      "lo": 0.0676,
+      "hi": 0.1757,
+      "up": 23,
+      "down": 0
+     }
+    }
+   }
+  },
+  "library p=0.2": {
+   "w_annotated": 1.95,
+   "w_pubchem_only": 0.0,
+   "npflag": 0.0,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4084,
+     "difference": {
+      "n": 468,
+      "mean": -0.0048,
+      "lo": -0.012,
+      "hi": 0.002,
+      "up": 25,
+      "down": 52
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.3064,
+     "difference": {
+      "n": 373,
+      "mean": -0.012,
+      "lo": -0.019,
+      "hi": -0.0063,
+      "up": 15,
+      "down": 52
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.3518,
+     "difference": {
+      "n": 172,
+      "mean": -0.0266,
+      "lo": -0.0421,
+      "hi": -0.0138,
+      "up": 0,
+      "down": 47
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2676,
+     "difference": {
+      "n": 201,
+      "mean": 0.0005,
+      "lo": -0.0012,
+      "hi": 0.0022,
+      "up": 15,
+      "down": 5
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8171,
+     "difference": {
+      "n": 94,
+      "mean": 0.0236,
+      "lo": 0.0053,
+      "hi": 0.0476,
+      "up": 10,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.5799,
+     "difference": {
+      "n": 32,
+      "mean": 0.0694,
+      "lo": 0.0149,
+      "hi": 0.1403,
+      "up": 10,
+      "down": 0
+     }
+    }
+   },
+   "manager_regression": -0.0114,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7497,
+     "difference": {
+      "n": 164,
+      "mean": 0.0415,
+      "lo": 0.0203,
+      "hi": 0.066,
+      "up": 24,
+      "down": 3
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.373,
+     "difference": {
+      "n": 20,
+      "mean": -0.0263,
+      "lo": -0.0772,
+      "hi": 0.0,
+      "up": 0,
+      "down": 3
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3655,
+     "difference": {
+      "n": 16,
+      "mean": -0.0329,
+      "lo": -0.096,
+      "hi": 0.0,
+      "up": 0,
+      "down": 3
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.4028,
+     "difference": {
+      "n": 4,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "up": 0,
+      "down": 0
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.802,
+     "difference": {
+      "n": 144,
+      "mean": 0.0509,
+      "lo": 0.0276,
+      "hi": 0.0785,
+      "up": 24,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.6396,
+     "difference": {
+      "n": 51,
+      "mean": 0.1438,
+      "lo": 0.0844,
+      "hi": 0.2152,
+      "up": 24,
+      "down": 0
+     }
+    }
+   }
+  },
+  "library p=0.2 + npflag": {
+   "w_annotated": 1.95,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4106,
+     "difference": {
+      "n": 468,
+      "mean": -0.0026,
+      "lo": -0.0112,
+      "hi": 0.0064,
+      "up": 38,
+      "down": 54
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.3089,
+     "difference": {
+      "n": 373,
+      "mean": -0.0095,
+      "lo": -0.0195,
+      "hi": -0.0001,
+      "up": 28,
+      "down": 54
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.361,
+     "difference": {
+      "n": 172,
+      "mean": -0.0174,
+      "lo": -0.0332,
+      "hi": -0.0021,
+      "up": 10,
+      "down": 41
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2643,
+     "difference": {
+      "n": 201,
+      "mean": -0.0029,
+      "lo": -0.015,
+      "hi": 0.0087,
+      "up": 18,
+      "down": 13
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8184,
+     "difference": {
+      "n": 94,
+      "mean": 0.0249,
+      "lo": 0.0068,
+      "hi": 0.0491,
+      "up": 10,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.5836,
+     "difference": {
+      "n": 32,
+      "mean": 0.0731,
+      "lo": 0.0192,
+      "hi": 0.139,
+      "up": 10,
+      "down": 0
+     }
+    }
+   },
+   "manager_regression": -0.0094,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7515,
+     "difference": {
+      "n": 164,
+      "mean": 0.0434,
+      "lo": 0.0205,
+      "hi": 0.0696,
+      "up": 26,
+      "down": 3
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.3813,
+     "difference": {
+      "n": 20,
+      "mean": -0.018,
+      "lo": -0.0755,
+      "hi": 0.0204,
+      "up": 2,
+      "down": 3
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3759,
+     "difference": {
+      "n": 16,
+      "mean": -0.0225,
+      "lo": -0.0949,
+      "hi": 0.0243,
+      "up": 2,
+      "down": 3
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.4028,
+     "difference": {
+      "n": 4,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "up": 0,
+      "down": 0
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.803,
+     "difference": {
+      "n": 144,
+      "mean": 0.0519,
+      "lo": 0.0266,
+      "hi": 0.08,
+      "up": 24,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.6423,
+     "difference": {
+      "n": 51,
+      "mean": 0.1465,
+      "lo": 0.0886,
+      "hi": 0.2169,
+      "up": 24,
+      "down": 0
+     }
+    }
+   }
+  },
+  "library p=0.3": {
+   "w_annotated": 2.5966,
+   "w_pubchem_only": 0.0,
+   "npflag": 0.0,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4045,
+     "difference": {
+      "n": 468,
+      "mean": -0.0086,
+      "lo": -0.0177,
+      "hi": 0.0001,
+      "up": 29,
+      "down": 62
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.2999,
+     "difference": {
+      "n": 373,
+      "mean": -0.0185,
+      "lo": -0.0279,
+      "hi": -0.0109,
+      "up": 18,
+      "down": 62
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.3408,
+     "difference": {
+      "n": 172,
+      "mean": -0.0376,
+      "lo": -0.0553,
+      "hi": -0.0223,
+      "up": 0,
+      "down": 55
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.265,
+     "difference": {
+      "n": 201,
+      "mean": -0.0022,
+      "lo": -0.0084,
+      "hi": 0.0021,
+      "up": 18,
+      "down": 7
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.824,
+     "difference": {
+      "n": 94,
+      "mean": 0.0305,
+      "lo": 0.0103,
+      "hi": 0.0565,
+      "up": 11,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.6001,
+     "difference": {
+      "n": 32,
+      "mean": 0.0895,
+      "lo": 0.0311,
+      "hi": 0.1629,
+      "up": 11,
+      "down": 0
+     }
+    }
+   },
+   "manager_regression": -0.0179,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7546,
+     "difference": {
+      "n": 164,
+      "mean": 0.0465,
+      "lo": 0.0224,
+      "hi": 0.0724,
+      "up": 27,
+      "down": 3
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.3746,
+     "difference": {
+      "n": 20,
+      "mean": -0.0247,
+      "lo": -0.0766,
+      "hi": 0.004,
+      "up": 2,
+      "down": 3
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3647,
+     "difference": {
+      "n": 16,
+      "mean": -0.0338,
+      "lo": -0.0977,
+      "hi": 0.0,
+      "up": 0,
+      "down": 3
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.4146,
+     "difference": {
+      "n": 4,
+      "mean": 0.0118,
+      "lo": 0.0,
+      "hi": 0.025,
+      "up": 2,
+      "down": 0
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.8074,
+     "difference": {
+      "n": 144,
+      "mean": 0.0563,
+      "lo": 0.0308,
+      "hi": 0.0855,
+      "up": 25,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.6549,
+     "difference": {
+      "n": 51,
+      "mean": 0.1591,
+      "lo": 0.0938,
+      "hi": 0.2299,
+      "up": 25,
+      "down": 0
+     }
+    }
+   }
+  },
+  "library p=0.3 + npflag": {
+   "w_annotated": 2.5966,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4082,
+     "difference": {
+      "n": 468,
+      "mean": -0.005,
+      "lo": -0.0143,
+      "hi": 0.004,
+      "up": 43,
+      "down": 61
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.3043,
+     "difference": {
+      "n": 373,
+      "mean": -0.0141,
+      "lo": -0.0241,
+      "hi": -0.0043,
+      "up": 32,
+      "down": 61
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.3481,
+     "difference": {
+      "n": 172,
+      "mean": -0.0303,
+      "lo": -0.0485,
+      "hi": -0.0139,
+      "up": 7,
+      "down": 50
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2669,
+     "difference": {
+      "n": 201,
+      "mean": -0.0003,
+      "lo": -0.0116,
+      "hi": 0.0107,
+      "up": 25,
+      "down": 11
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8248,
+     "difference": {
+      "n": 94,
+      "mean": 0.0313,
+      "lo": 0.01,
+      "hi": 0.0589,
+      "up": 11,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.6026,
+     "difference": {
+      "n": 32,
+      "mean": 0.092,
+      "lo": 0.0326,
+      "hi": 0.1614,
+      "up": 11,
+      "down": 0
+     }
+    }
+   },
+   "manager_regression": -0.0135,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7563,
+     "difference": {
+      "n": 164,
+      "mean": 0.0481,
+      "lo": 0.0256,
+      "hi": 0.0741,
+      "up": 28,
+      "down": 3
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.3813,
+     "difference": {
+      "n": 20,
+      "mean": -0.018,
+      "lo": -0.0759,
+      "hi": 0.019,
+      "up": 3,
+      "down": 3
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3751,
+     "difference": {
+      "n": 16,
+      "mean": -0.0234,
+      "lo": -0.0932,
+      "hi": 0.0212,
+      "up": 2,
+      "down": 3
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.4062,
+     "difference": {
+      "n": 4,
+      "mean": 0.0035,
+      "lo": 0.0,
+      "hi": 0.0104,
+      "up": 1,
+      "down": 0
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.8084,
+     "difference": {
+      "n": 144,
+      "mean": 0.0573,
+      "lo": 0.032,
+      "hi": 0.0863,
+      "up": 25,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.6577,
+     "difference": {
+      "n": 51,
+      "mean": 0.1619,
+      "lo": 0.0995,
+      "hi": 0.2348,
+      "up": 25,
+      "down": 0
+     }
+    }
+   }
+  },
+  "library p=0.2, both classes": {
+   "w_annotated": 0.6051,
+   "w_pubchem_only": 6.0674,
+   "npflag": 0.0,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.4073,
+     "difference": {
+      "n": 468,
+      "mean": -0.0058,
+      "lo": -0.0116,
+      "hi": -0.0011,
+      "up": 11,
+      "down": 45
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.3091,
+     "difference": {
+      "n": 373,
+      "mean": -0.0093,
+      "lo": -0.0161,
+      "hi": -0.0044,
+      "up": 4,
+      "down": 44
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.3692,
+     "difference": {
+      "n": 172,
+      "mean": -0.0092,
+      "lo": -0.0199,
+      "hi": -0.002,
+      "up": 3,
+      "down": 18
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2577,
+     "difference": {
+      "n": 201,
+      "mean": -0.0094,
+      "lo": -0.0189,
+      "hi": -0.0034,
+      "up": 1,
+      "down": 26
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8014,
+     "difference": {
+      "n": 94,
+      "mean": 0.008,
+      "lo": -0.0023,
+      "hi": 0.0213,
+      "up": 7,
+      "down": 1
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.5339,
+     "difference": {
+      "n": 32,
+      "mean": 0.0234,
+      "lo": -0.0053,
+      "hi": 0.062,
+      "up": 7,
+      "down": 1
+     }
+    }
+   },
+   "manager_regression": -0.01,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7163,
+     "difference": {
+      "n": 164,
+      "mean": 0.0081,
+      "lo": -0.0027,
+      "hi": 0.0207,
+      "up": 18,
+      "down": 2
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.3742,
+     "difference": {
+      "n": 20,
+      "mean": -0.0251,
+      "lo": -0.0792,
+      "hi": 0.004,
+      "up": 1,
+      "down": 2
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.3697,
+     "difference": {
+      "n": 16,
+      "mean": -0.0288,
+      "lo": -0.0938,
+      "hi": 0.0075,
+      "up": 1,
+      "down": 1
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.3924,
+     "difference": {
+      "n": 4,
+      "mean": -0.0104,
+      "lo": -0.0312,
+      "hi": 0.0,
+      "up": 0,
+      "down": 1
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.7638,
+     "difference": {
+      "n": 144,
+      "mean": 0.0127,
+      "lo": 0.0044,
+      "hi": 0.0254,
+      "up": 17,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.5317,
+     "difference": {
+      "n": 51,
+      "mean": 0.0359,
+      "lo": 0.013,
+      "hi": 0.0716,
+      "up": 17,
+      "down": 0
+     }
+    }
+   }
+  },
+  "npflag alone": {
+   "w_annotated": 0.0,
+   "w_pubchem_only": 0.0,
+   "npflag": 3.4011973816621555,
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "default": 0.4132,
+     "variant": 0.418,
+     "difference": {
+      "n": 468,
+      "mean": 0.0048,
+      "lo": -0.0014,
+      "hi": 0.0113,
+      "up": 38,
+      "down": 20
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3184,
+     "variant": 0.322,
+     "difference": {
+      "n": 373,
+      "mean": 0.0035,
+      "lo": -0.0038,
+      "hi": 0.0111,
+      "up": 32,
+      "down": 19
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3784,
+     "variant": 0.3912,
+     "difference": {
+      "n": 172,
+      "mean": 0.0128,
+      "lo": 0.0046,
+      "hi": 0.0229,
+      "up": 19,
+      "down": 0
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.2671,
+     "variant": 0.2627,
+     "difference": {
+      "n": 201,
+      "mean": -0.0044,
+      "lo": -0.0161,
+      "hi": 0.0066,
+      "up": 13,
+      "down": 19
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7935,
+     "variant": 0.8033,
+     "difference": {
+      "n": 94,
+      "mean": 0.0099,
+      "lo": -0.0026,
+      "hi": 0.0276,
+      "up": 6,
+      "down": 1
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.5105,
+     "variant": 0.5395,
+     "difference": {
+      "n": 32,
+      "mean": 0.029,
+      "lo": -0.0076,
+      "hi": 0.0782,
+      "up": 6,
+      "down": 1
+     }
+    }
+   },
+   "manager_regression": 0.0028,
+   "casmi2017": {
+    "whole dataset": {
+     "default": 0.7082,
+     "variant": 0.7151,
+     "difference": {
+      "n": 164,
+      "mean": 0.0069,
+      "lo": 0.0008,
+      "hi": 0.018,
+      "up": 9,
+      "down": 1
+     }
+    },
+    "never seen, no reference left (stratum)": {
+     "default": 0.3993,
+     "variant": 0.4065,
+     "difference": {
+      "n": 20,
+      "mean": 0.0071,
+      "lo": -0.0024,
+      "hi": 0.0226,
+      "up": 2,
+      "down": 1
+     }
+    },
+    "key row: stratum, annotated answer": {
+     "default": 0.3985,
+     "variant": 0.4089,
+     "difference": {
+      "n": 16,
+      "mean": 0.0104,
+      "lo": 0.0,
+      "hi": 0.0295,
+      "up": 2,
+      "down": 0
+     }
+    },
+    "stratum, PubChem-only answer": {
+     "default": 0.4028,
+     "variant": 0.3968,
+     "difference": {
+      "n": 4,
+      "mean": -0.006,
+      "lo": -0.0179,
+      "hi": 0.0,
+      "up": 0,
+      "down": 1
+     }
+    },
+    "answer with a surviving reference": {
+     "default": 0.7511,
+     "variant": 0.7579,
+     "difference": {
+      "n": 144,
+      "mean": 0.0069,
+      "lo": 0.0005,
+      "hi": 0.019,
+      "up": 7,
+      "down": 0
+     }
+    },
+    "surviving reference, answer not promoted by the library rule": {
+     "default": 0.4958,
+     "variant": 0.5152,
+     "difference": {
+      "n": 51,
+      "mean": 0.0194,
+      "lo": 0.0014,
+      "hi": 0.0499,
+      "up": 7,
+      "down": 0
+     }
+    }
+   }
+  }
+ },
+ "outcome": "the step-5 rule is not met (CASMI 2022 transfer at p = 0.20: whole dataset -0.0048 [-0.0120, +0.0020], key row -0.0266 [-0.0421, -0.0138]); no set written"
+}

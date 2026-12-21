@@ -1,0 +1,88 @@
+{
+  "cu_checks": {
+    "A100": {
+      "approx_cu_per_hr": {
+        "A100": 12.0
+      },
+      "candidate_gpus": [
+        "A100"
+      ],
+      "effective_timeout_seconds": 5100,
+      "job_timeout_seconds": 4500,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 1.417,
+      "timeout_seconds": 5100,
+      "within_budget": true,
+      "worst_case_cu": 17.0,
+      "worst_case_cu_by_gpu": {
+        "A100": 17.0
+      }
+    },
+    "L4": {
+      "approx_cu_per_hr": {
+        "L4": 2.73
+      },
+      "candidate_gpus": [
+        "L4"
+      ],
+      "effective_timeout_seconds": 11400,
+      "job_timeout_seconds": 10800,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 3.167,
+      "timeout_seconds": 11400,
+      "within_budget": true,
+      "worst_case_cu": 8.645,
+      "worst_case_cu_by_gpu": {
+        "L4": 8.645
+      }
+    },
+    "T4": {
+      "approx_cu_per_hr": {
+        "T4": 1.2
+      },
+      "candidate_gpus": [
+        "T4"
+      ],
+      "effective_timeout_seconds": 11400,
+      "job_timeout_seconds": 10800,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 3.167,
+      "timeout_seconds": 11400,
+      "within_budget": true,
+      "worst_case_cu": 3.8,
+      "worst_case_cu_by_gpu": {
+        "T4": 3.8
+      }
+    }
+  },
+  "dry_run": true,
+  "e180_share": 0.28,
+  "eval_every": 600,
+  "gnps_timstof_train_inst": "QTOF",
+  "gpus": [
+    "A100",
+    "L4",
+    "T4"
+  ],
+  "init_ckpt": "/home/dean/mass-spec/build/glacier/s3_neg_v2.pt",
+  "init_ckpt_sha256": "4cad8b0dcf53cce3619d5237f6a599182a83906241314d9dc3b8303feb2822e9",
+  "max_cu_budget": 18.0,
+  "pack_dir": "/home/dean/mass-spec-w26a-glacier-v2-timstof-np/build/w26a_glacier_v2_timstof_np/pack",
+  "polarity": "negative",
+  "pub_np_share": 0.18,
+  "remote_command": "{ cd /content/w26a_glacier_negative && python3 -u pipeline/glacier_w26a/train_glacier_w26a.py --polarity negative --pack /content/w26a_glacier_negative/pack --init-ckpt /content/w26a_glacier_negative/init/s3_neg_v2.pt --expected-init-sha256 4cad8b0dcf53cce3619d5237f6a599182a83906241314d9dc3b8303feb2822e9 --out /content/w26a_glacier_negative/ckpt --steps 3200 --effective-groups 32 --batch-groups 16 --tau 0.1 --lambda-rank 0.6 --lambda-recon 1.0 --lambda-anchor 0.45 --lambda-anchor-rival 0.18 --inten-enc-lr 3e-05 --inten-dec-lr 5e-05 --cond-mapper-lr 0.00012 --cond-embed-lr 0.0005 --warmup 250 --timstof-np-share 0.0 --pub-np-share 0.18 --e180-share 0.28 --gnps-timstof-train-inst QTOF --eval-every 600 --val-limit 1200 --val-rank-limit 300 --workers 4 --device cuda --amp-dtype auto --seed 20261213 && (python3 -u pipeline/model_health.py /content/w26a_glacier_negative/ckpt/glacier_w26a_negative_best.record.json || echo 'WARN: model_health.py returned non-zero; continuing to holdout scoring (merge strictly gated)') && python3 -u pipeline/glacier_w26a/train_glacier_w26a.py --score-holdout --polarity negative --pack /content/w26a_glacier_negative/pack --init-ckpt /content/w26a_glacier_negative/init/s3_neg_v2.pt --best-ckpt /content/w26a_glacier_negative/ckpt/glacier_w26a_negative_best.pt --out /content/w26a_glacier_negative/eval --device cuda; }",
+  "schema_version": "w26a_colab_launch_plan/v1",
+  "session": "w26a-glacier-v2-neg",
+  "session_overhead_seconds": 600,
+  "stall_timeout_seconds": 1500,
+  "steps": 3200,
+  "timstof_np_share": 0.0,
+  "uploads_mb": {
+    "code_tar": 0.16,
+    "data_tar": 126.48,
+    "init_ckpt": 70.38
+  }
+}

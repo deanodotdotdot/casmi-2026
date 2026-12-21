@@ -1,0 +1,63 @@
+{
+ "run_commit": "67ac8db4",
+ "reviewed_commit": "991469ee",
+ "build_reach_pool": {
+  "changed_definitions": [
+   "main",
+   "run_plan"
+  ],
+  "added_definitions": [
+   "PLAN_FALLBACK_GPU",
+   "PLAN_GPU",
+   "PLAN_MAX_CU_BUDGET",
+   "PLAN_TIMEOUT_SECONDS",
+   "POOL_COMPOSITIONS",
+   "TABLE_COLS",
+   "TABLE_DIR",
+   "run_export_tables"
+  ],
+  "removed_definitions": [],
+  "stage1_entry_points_unchanged": true,
+  "stage1_entry_points": [
+   "run_stage1",
+   "_seeds_from_df",
+   "_raw_rows",
+   "_filter_seeds_with_ens4",
+   "gen_path",
+   "_log",
+   "WIDE_CFG",
+   "UNIFIED_CFG",
+   "UNIFIED_RECALL_SWEEP",
+   "POOL_FILES",
+   "MODES",
+   "CACHE_DIR",
+   "STAGE1_DIR"
+  ]
+ },
+ "deep_reach_wide": {
+  "sha256_run_commit": "2027f1d56da76c9c08f0f413cfdb2871d33b40af6f09a316cd5f0102a47589b9",
+  "sha256_reviewed": "2027f1d56da76c9c08f0f413cfdb2871d33b40af6f09a316cd5f0102a47589b9",
+  "sha256_disk": "2027f1d56da76c9c08f0f413cfdb2871d33b40af6f09a316cd5f0102a47589b9",
+  "identical": true
+ },
+ "branch_changed_pipeline_modules": [
+  "pipeline/isomer_rank/deep_reach_stage.py",
+  "pipeline/isomer_rank/deep_reach_wide.py",
+  "pipeline/isomer_rank/local_isomer_reranker.py"
+ ],
+ "pipeline_modules_imported_by_stage1": [
+  "pipeline.evaluation",
+  "pipeline.flare",
+  "pipeline.formula",
+  "pipeline.formula_to_isomer",
+  "pipeline.formula_to_isomer.lookup",
+  "pipeline.isomer_rank",
+  "pipeline.isomer_rank.cosine",
+  "pipeline.isomer_rank.library_match",
+  "pipeline.isomer_rank.reference",
+  "pipeline.isomer_rank.stage",
+  "pipeline.paths",
+  "pipeline.threading_guard"
+ ],
+ "note": "build_reach_pool imports deep_reach_stage only inside run_export_tables (not Stage-1); local_isomer_reranker is imported by neither file"
+}

@@ -1,0 +1,141 @@
+{
+ "tier": 1,
+ "stage": "build/isomers/tier1",
+ "stage_record": {
+  "stage": "isomers",
+  "version": {
+   "stage": "1",
+   "index": {
+    "index": "2",
+    "structures": "1",
+    "key_layout": "u64-C7H11N7O7P6S6F6Cl6Br4I4-v1",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.0"
+   }
+  },
+  "config": {
+   "top": 20,
+   "kept": "rank <= top; a row without a rank is dropped",
+   "read": [
+    "molecule_id",
+    "formula_key",
+    "rank",
+    "llr"
+   ],
+   "window": null,
+   "source_filter": null,
+   "generated": null,
+   "ranking": null
+  },
+  "input": {
+   "shortlist": "build/isomers/shortlist_t1.parquet",
+   "held_out": "legacy-pipeline/benchmark/frozen/final_slice_t1.txt"
+  },
+  "index": {
+   "path": "/home/dean/mass-spec/build/isomers/index",
+   "rows": 90476057,
+   "formulas": 2857800,
+   "git_commit": "5ad786be627ffe873d493dc3a02a4089391bf028-dirty"
+  },
+  "counts": {
+   "rows_in_input": 38870,
+   "rows_without_rank": 11,
+   "rows_beyond_top": 378,
+   "rows_kept": 38481,
+   "molecules": 2031,
+   "molecules_with_formulas": 2020,
+   "molecules_with_candidates": 2005,
+   "formulas": 38481,
+   "formulas_with_isomers": 18939,
+   "candidates": 7438242,
+   "candidates_per_molecule": {
+    "median": 935.0,
+    "p90": 11383.0,
+    "max": 36669
+   }
+  },
+  "timing_s": {
+   "total": 3.6,
+   "lookup": 1.1
+  },
+  "git_commit": "5ad786be627ffe873d493dc3a02a4089391bf028-dirty",
+  "outputs": [
+   "candidates.parquet",
+   "molecules.parquet",
+   "record.json"
+  ]
+ },
+ "held_out_excluded": true,
+ "match": "candidate key == answers.molecule_key, exact",
+ "sets": {
+  "tier1_test_like": {
+   "molecules": 188,
+   "in_stage": 188,
+   "formula_in_top": 182,
+   "formula_in_top_share": 0.9681,
+   "answer_among_candidates": 182,
+   "answer_among_candidates_share": 0.9681,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 2802.5,
+    "p90": 13762.300000000007,
+    "max": 30417
+   },
+   "formulas_given_median": 20.0,
+   "formulas_with_isomers_median": 10.5
+  },
+  "tier1_gnps_in_a_database": {
+   "molecules": 948,
+   "in_stage": 929,
+   "formula_in_top": 761,
+   "formula_in_top_share": 0.8027,
+   "answer_among_candidates": 761,
+   "answer_among_candidates_share": 0.8027,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 2585.5,
+    "p90": 12849.2,
+    "max": 36330
+   },
+   "formulas_given_median": 20.0,
+   "formulas_with_isomers_median": 10.0
+  },
+  "tier1_gnps_in_no_database": {
+   "molecules": 1010,
+   "in_stage": 914,
+   "formula_in_top": 699,
+   "formula_in_top_share": 0.6921,
+   "answer_among_candidates": 699,
+   "answer_among_candidates_share": 0.6921,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 380.0,
+    "p90": 4353.600000000002,
+    "max": 36669
+   },
+   "formulas_given_median": 20.0,
+   "formulas_with_isomers_median": 8.0
+  },
+  "tier1_all": {
+   "molecules": 2146,
+   "in_stage": 2031,
+   "formula_in_top": 1642,
+   "formula_in_top_share": 0.7651,
+   "answer_among_candidates": 1642,
+   "answer_among_candidates_share": 0.7651,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 790.5,
+    "p90": 11058.0,
+    "max": 36669
+   },
+   "formulas_given_median": 20.0,
+   "formulas_with_isomers_median": 9.0
+  }
+ },
+ "seconds_reading": 0.4
+}

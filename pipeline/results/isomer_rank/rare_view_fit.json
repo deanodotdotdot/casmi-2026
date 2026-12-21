@@ -1,0 +1,314 @@
+{
+ "rule": "Written before any reading of step 3 (exp-rare-view, 18 November 2026): the prior-side weights (lambda, npflag, npobt, np_annotated, np_pubchem_only) are fitted by coordinate ascent over GRID from the vendor set's values (two passes at most; a tie within 1e-4 keeps the current value) on the mixture view (17.5 % plain, 82.5 % pseudo-rare under T1), MRR@25 with every reference of the answer hidden, pooled over the development molecules with an annotated answer; f, l, an held at the vendor set's. Each fold is read with the weights fitted on the other four. A new named set (the ascent on all five folds) is written only if the out-of-fold mixture view gains over the vendor set with a 95 % interval above zero; then it is read once on CASMI 2022 transfer and CASMI 2017. The same fit under T2 is reported on development only.",
+ "start": {
+  "npobt": 1.0986122886681098,
+  "npflag": 3.4011973816621555,
+  "lam": 0.0143,
+  "np_annotated": 0.5654,
+  "np_pubchem_only": 2.47
+ },
+ "grid": {
+  "lam": [
+   -0.1,
+   -0.05,
+   -0.02,
+   0.0,
+   0.0143,
+   0.05,
+   0.1
+  ],
+  "npflag": [
+   0.0,
+   1.0,
+   2.0,
+   3.4012,
+   4.5,
+   6.0
+  ],
+  "npobt": [
+   0.0,
+   0.5,
+   1.0986,
+   1.6,
+   2.2,
+   3.0
+  ],
+  "np_annotated": [
+   0.0,
+   0.3,
+   0.5654,
+   0.9,
+   1.3
+  ],
+  "np_pubchem_only": [
+   0.0,
+   1.2,
+   2.47,
+   3.5
+  ]
+ },
+ "draws": 8,
+ "fits": {
+  "T1": {
+   "by_fold": {
+    "0": {
+     "npobt": 1.6,
+     "npflag": 6.0,
+     "lam": 0.0,
+     "np_annotated": 0.5654,
+     "np_pubchem_only": 0.0
+    },
+    "1": {
+     "npobt": 2.2,
+     "npflag": 6.0,
+     "lam": -0.02,
+     "np_annotated": 0.3,
+     "np_pubchem_only": 0.0
+    },
+    "2": {
+     "npobt": 1.6,
+     "npflag": 6.0,
+     "lam": 0.0,
+     "np_annotated": 0.5654,
+     "np_pubchem_only": 0.0
+    },
+    "3": {
+     "npobt": 2.2,
+     "npflag": 6.0,
+     "lam": -0.02,
+     "np_annotated": 0.3,
+     "np_pubchem_only": 0.0
+    },
+    "4": {
+     "npobt": 1.6,
+     "npflag": 6.0,
+     "lam": 0.0143,
+     "np_annotated": 0.5654,
+     "np_pubchem_only": 0.0
+    }
+   },
+   "all_folds": {
+    "npobt": 2.2,
+    "npflag": 6.0,
+    "lam": -0.02,
+    "np_annotated": 0.3,
+    "np_pubchem_only": 0.0
+   },
+   "out_of_fold": {
+    "mixture": {
+     "fitted": 0.5859,
+     "vendor set": 0.5731,
+     "diff": 0.0128,
+     "lo": 0.0076,
+     "hi": 0.0179,
+     "up": 234,
+     "down": 108
+    },
+    "mixture | enveda_natural_products": {
+     "diff": 0.0104,
+     "lo": -0.0009,
+     "hi": 0.022,
+     "n": 166
+    },
+    "mixture | timsbench_plant_standards": {
+     "diff": -0.004,
+     "lo": -0.0212,
+     "hi": 0.0091,
+     "n": 17
+    },
+    "mixture | public_natural_products": {
+     "diff": 0.0136,
+     "lo": 0.0078,
+     "hi": 0.0197,
+     "n": 828
+    },
+    "plain": {
+     "fitted": 0.6211,
+     "vendor set": 0.6045,
+     "diff": 0.0166,
+     "lo": 0.0093,
+     "hi": 0.024,
+     "up": 143,
+     "down": 40
+    },
+    "plain | enveda_natural_products": {
+     "diff": 0.0194,
+     "lo": 0.0044,
+     "hi": 0.0366,
+     "n": 166
+    },
+    "plain | timsbench_plant_standards": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 17
+    },
+    "plain | public_natural_products": {
+     "diff": 0.0164,
+     "lo": 0.0082,
+     "hi": 0.0245,
+     "n": 828
+    },
+    "T1": {
+     "fitted": 0.5785,
+     "vendor set": 0.5665,
+     "diff": 0.012,
+     "lo": 0.0067,
+     "hi": 0.0171,
+     "up": 230,
+     "down": 106
+    },
+    "T1 | enveda_natural_products": {
+     "diff": 0.0084,
+     "lo": -0.0034,
+     "hi": 0.0202,
+     "n": 166
+    },
+    "T1 | timsbench_plant_standards": {
+     "diff": -0.0049,
+     "lo": -0.0257,
+     "hi": 0.011,
+     "n": 17
+    },
+    "T1 | public_natural_products": {
+     "diff": 0.0131,
+     "lo": 0.0069,
+     "hi": 0.019,
+     "n": 828
+    }
+   },
+   "write": true
+  },
+  "T2": {
+   "by_fold": {
+    "0": {
+     "npobt": 0.0,
+     "npflag": 6.0,
+     "lam": 0.1,
+     "np_annotated": 0.3,
+     "np_pubchem_only": 0.0
+    },
+    "1": {
+     "npobt": 0.0,
+     "npflag": 6.0,
+     "lam": 0.05,
+     "np_annotated": 0.5654,
+     "np_pubchem_only": 0.0
+    },
+    "2": {
+     "npobt": 0.0,
+     "npflag": 6.0,
+     "lam": 0.1,
+     "np_annotated": 0.3,
+     "np_pubchem_only": 0.0
+    },
+    "3": {
+     "npobt": 0.0,
+     "npflag": 6.0,
+     "lam": 0.1,
+     "np_annotated": 0.3,
+     "np_pubchem_only": 0.0
+    },
+    "4": {
+     "npobt": 0.0,
+     "npflag": 6.0,
+     "lam": 0.1,
+     "np_annotated": 0.5654,
+     "np_pubchem_only": 0.0
+    }
+   },
+   "all_folds": {
+    "npobt": 0.0,
+    "npflag": 6.0,
+    "lam": 0.1,
+    "np_annotated": 0.3,
+    "np_pubchem_only": 0.0
+   },
+   "out_of_fold": {
+    "mixture": {
+     "fitted": 0.5749,
+     "vendor set": 0.5545,
+     "diff": 0.0204,
+     "lo": 0.0145,
+     "hi": 0.027,
+     "up": 296,
+     "down": 137
+    },
+    "mixture | enveda_natural_products": {
+     "diff": 0.0219,
+     "lo": 0.0117,
+     "hi": 0.0344,
+     "n": 166
+    },
+    "mixture | timsbench_plant_standards": {
+     "diff": 0.0426,
+     "lo": -0.003,
+     "hi": 0.1002,
+     "n": 17
+    },
+    "mixture | public_natural_products": {
+     "diff": 0.0197,
+     "lo": 0.0123,
+     "hi": 0.0268,
+     "n": 828
+    },
+    "plain": {
+     "fitted": 0.6071,
+     "vendor set": 0.6045,
+     "diff": 0.0026,
+     "lo": -0.0057,
+     "hi": 0.0109,
+     "up": 131,
+     "down": 100
+    },
+    "plain | enveda_natural_products": {
+     "diff": 0.0141,
+     "lo": 0.003,
+     "hi": 0.0278,
+     "n": 166
+    },
+    "plain | timsbench_plant_standards": {
+     "diff": -0.0196,
+     "lo": -0.0882,
+     "hi": 0.0294,
+     "n": 17
+    },
+    "plain | public_natural_products": {
+     "diff": 0.0008,
+     "lo": -0.0084,
+     "hi": 0.01,
+     "n": 828
+    },
+    "T2": {
+     "fitted": 0.568,
+     "vendor set": 0.5438,
+     "diff": 0.0242,
+     "lo": 0.0177,
+     "hi": 0.031,
+     "up": 299,
+     "down": 117
+    },
+    "T2 | enveda_natural_products": {
+     "diff": 0.0236,
+     "lo": 0.0123,
+     "hi": 0.0377,
+     "n": 166
+    },
+    "T2 | timsbench_plant_standards": {
+     "diff": 0.0558,
+     "lo": -0.0012,
+     "hi": 0.1275,
+     "n": 17
+    },
+    "T2 | public_natural_products": {
+     "diff": 0.0237,
+     "lo": 0.0156,
+     "hi": 0.0315,
+     "n": 828
+    }
+   },
+   "write": true
+  }
+ },
+ "points_read": 169
+}

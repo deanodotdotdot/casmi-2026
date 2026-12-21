@@ -1,0 +1,26 @@
+[2026-11-04 13:40:17] start dump: .venv/bin/python -I rankers/class3/dump.py --tiers 2 1 --conditions class3 class2 class1 --processes 4 --casmi
+[2026-11-04 13:48:02] end dump (465 s) rc=0 watchdog=0
+[2026-11-04 13:48:13] start table_t2_class3: .venv/bin/python -I rankers/class3/table.py --tier 2 --mask class3 --processes 6
+[2026-11-04 13:50:37] end table_t2_class3 (143 s) rc=0 watchdog=0
+[2026-11-04 13:50:37] start table_t2_class1: .venv/bin/python -I rankers/class3/table.py --tier 2 --mask class1 --processes 6
+[2026-11-04 13:52:55] end table_t2_class1 (138 s) rc=0 watchdog=0
+[2026-11-04 13:52:55] start table_t1_class3: .venv/bin/python -I rankers/class3/table.py --tier 1 --mask class3 --processes 6
+[2026-11-04 13:53:46] end table_t1_class3 (51 s) rc=0 watchdog=0
+[2026-11-04 13:53:46] start table_t1_class1: .venv/bin/python -I rankers/class3/table.py --tier 1 --mask class1 --processes 6
+[2026-11-04 13:54:36] end table_t1_class1 (50 s) rc=0 watchdog=0
+[2026-11-04 13:54:36] start table_casmi: .venv/bin/python -I rankers/class3/table.py --casmi --processes 6
+[2026-11-04 13:55:32] end table_casmi (56 s) rc=0 watchdog=0
+[2026-11-04 13:55:47] start fit: .venv/bin/python -I rankers/class3/fit.py --label c3
+[2026-11-04 13:56:02] end fit (15 s) rc=0 watchdog=0
+[2026-11-04 13:56:09] start rule: .venv/bin/python -I rankers/class3/rule.py --label c3
+[2026-11-04 13:58:20] end rule (131 s) rc=0 watchdog=0
+[2026-11-04 13:58:57] start read: .venv/bin/python -I rankers/class3/read.py --label c3
+[2026-11-04 14:02:18] end read (201 s) rc=0 watchdog=0
+[2026-11-04 14:06:19] start e2e_class3: .venv/bin/python -I benchmark/baselines.py --methods merge_rerank_combined3_regroup_top300_poolstruct_class3_c3 --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB_c3 --tiers 1 --processes 7 --fragment-cache build/rankers/class3/fragments --key-cache build/rankers/class3/benchmark_key_cache.parquet --conditions class3
+[2026-11-04 14:08:46] end e2e_class3 (147 s) rc=143 watchdog=2
+[2026-11-04 14:09:09] start e2e_class3: .venv/bin/python -I benchmark/baselines.py --methods merge_rerank_combined3_regroup_top300_poolstruct_class3_c3 --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB_c3 --tiers 1 --processes 6 --fragment-cache build/rankers/class3/fragments --key-cache build/rankers/class3/benchmark_key_cache.parquet --conditions class3
+[2026-11-04 14:22:11] end e2e_class3 (782 s) rc=143 watchdog=2
+[2026-11-04 14:22:46] start e2e_class3: .venv/bin/python -I benchmark/baselines.py --methods merge_rerank_combined3_regroup_top300_poolstruct_class3_c3 --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB_c3 --tiers 1 --processes 3 --fragment-cache build/rankers/class3/fragments --key-cache build/rankers/class3/benchmark_key_cache.parquet --conditions class3
+[2026-11-04 14:40:48] end e2e_class3 (1082 s) rc=0 watchdog=0
+[2026-11-04 14:45:56] start e2e_all: .venv/bin/python -I benchmark/baselines.py --methods merge_rerank_combined3_regroup_top300_poolstruct_class3_c3 --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB_c3 --tiers 1 --processes 3 --fragment-cache build/rankers/class3/fragments --key-cache build/rankers/class3/benchmark_key_cache.parquet --conditions class3 class1 class2
+[2026-11-04 15:14:02] end e2e_all (1686 s) rc=0 watchdog=0

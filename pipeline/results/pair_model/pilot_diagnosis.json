@@ -1,0 +1,1350 @@
+{
+ "what": "a study of the pair model pilot's scores, made after the result (pipeline/results/pair_model/pilot_post_mortem.md)",
+ "written": "2026-11-22 16:39",
+ "inputs": {
+  "table": "/home/dean/mass-spec-design-pair-model/build/pair_model/table/read",
+  "capture": "/home/dean/mass-spec-dataset-answer-places-2-to-25/build/answers_at_places_2_to_25/capture",
+  "pair": {
+   "path": "/home/dean/mass-spec-design-pair-model/build/pair_model/scores/pair.parquet",
+   "sha256": "102670cbb3a441510f7938feee5aca9d8dbf5b51cecbdb3053e1f3ed28ffcbaf"
+  },
+  "twin": {
+   "path": "/home/dean/mass-spec-design-pair-model/build/pair_model/scores/twin.parquet",
+   "sha256": "ed6e44456200979f13df26926fb78acc31a113e9a4916efc17371c3fc61f7983"
+  }
+ },
+ "settings": {
+  "group": 16,
+  "draws": 20,
+  "seed": 0,
+  "sums": {
+   "glacier_plus_k_pair": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+   ],
+   "pair_minus_k_twin": [
+    0.5,
+    1.0
+   ]
+  },
+  "row_cosines": [
+   "the stage's rule on the model's rows: cut, 60 strongest, sqrt, max(0.01 Da, 15 ppm)",
+   "all 100 rows, no cut, sqrt, max(0.01 Da, 15 ppm)",
+   "all 100 rows, no cut, intensities as the model sees them, max(0.01 Da, 15 ppm)",
+   "all 100 rows, no cut, sqrt, 0.003 Da",
+   "all 100 rows, no cut, sqrt, 0.03 Da",
+   "all 100 rows, no cut, sqrt, 0.1 Da",
+   "all 100 rows, no cut, sqrt, 0.3 Da",
+   "all 100 rows, no cut, sqrt, 1 Da"
+  ]
+ },
+ "study": {
+  "orders": {
+   "the natural products / never seen": {
+    "molecules": 662,
+    "answers": 583,
+    "mrr25": {
+     "GLACIER's cosine": 0.43500119120490155,
+     "the pair model": 0.35335776384876905,
+     "the twin": 0.115757746321402,
+     "a random order": 0.06124025466799918
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.28851963746223563,
+     "the pair model": 0.2084592145015106,
+     "the twin": 0.04229607250755287
+    },
+    "pair_minus_glacier": {
+     "difference": -0.08164342735613252,
+     "interval": [
+      -0.11048222641425802,
+      -0.05342966411510656
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.23760001752736704,
+     "interval": [
+      0.20908584006790543,
+      0.26539753229137214
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 189,
+     "worse": 301,
+     "the same": 172
+    },
+    "first_places": {
+     "both": 95,
+     "GLACIER's cosine only": 96,
+     "the pair model only": 43,
+     "neither": 428
+    }
+   },
+   "the natural products / memory sample": {
+    "molecules": 250,
+    "answers": 250,
+    "mrr25": {
+     "GLACIER's cosine": 0.4517046028112269,
+     "the pair model": 0.6225201111590881,
+     "the twin": 0.49680300277727385,
+     "a random order": 0.10080287270354489
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.32,
+     "the pair model": 0.436,
+     "the twin": 0.34
+    },
+    "pair_minus_glacier": {
+     "difference": 0.17081550834786127,
+     "interval": [
+      0.11674883104959832,
+      0.22407743428701163
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.12571710838181427,
+     "interval": [
+      0.07611600554319224,
+      0.17620256267361506
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 134,
+     "worse": 47,
+     "the same": 69
+    },
+    "first_places": {
+     "both": 52,
+     "GLACIER's cosine only": 28,
+     "the pair model only": 57,
+     "neither": 113
+    }
+   },
+   "GNPS timsTOF stress / never seen": {
+    "molecules": 1923,
+    "answers": 1923,
+    "mrr25": {
+     "GLACIER's cosine": 0.5538977443977361,
+     "the pair model": 0.41895238254752365,
+     "the twin": 0.1378280009179629,
+     "a random order": 0.09424763723371332
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.39313572542901715,
+     "the pair model": 0.25377015080603227,
+     "the twin": 0.05876235049401976
+    },
+    "pair_minus_glacier": {
+     "difference": -0.13494536185021244,
+     "interval": [
+      -0.15221814728871824,
+      -0.11882335652661306
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.28112438162956077,
+     "interval": [
+      0.2648394303064671,
+      0.29795870886279596
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 420,
+     "worse": 947,
+     "the same": 556
+    },
+    "first_places": {
+     "both": 347,
+     "GLACIER's cosine only": 409,
+     "the pair model only": 141,
+     "neither": 1026
+    }
+   },
+   "GNPS timsTOF stress / memory sample": {
+    "molecules": 250,
+    "answers": 250,
+    "mrr25": {
+     "GLACIER's cosine": 0.6044509614362246,
+     "the pair model": 0.7787906204906205,
+     "the twin": 0.681411414141414,
+     "a random order": 0.12800289876121526
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.424,
+     "the pair model": 0.656,
+     "the twin": 0.54
+    },
+    "pair_minus_glacier": {
+     "difference": 0.17433965905439588,
+     "interval": [
+      0.12768174227234755,
+      0.22418414224226063
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.09737920634920635,
+     "interval": [
+      0.053040305194805196,
+      0.14448881746031744
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 110,
+     "worse": 35,
+     "the same": 105
+    },
+    "first_places": {
+     "both": 86,
+     "GLACIER's cosine only": 20,
+     "the pair model only": 78,
+     "neither": 66
+    }
+   }
+  },
+  "by_dataset": {
+   "Enveda natural products": {
+    "molecules": 130,
+    "answers": 130,
+    "mrr25": {
+     "GLACIER's cosine": 0.5057749250251011,
+     "the pair model": 0.4164976255122719,
+     "the twin": 0.10313593659390277,
+     "a random order": 0.05011147792218924
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.35384615384615387,
+     "the pair model": 0.23076923076923078,
+     "the twin": 0.023076923076923078
+    },
+    "pair_minus_glacier": {
+     "difference": -0.08927729951282921,
+     "interval": [
+      -0.1543101834521314,
+      -0.021401860340387793
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.3133616889183691,
+     "interval": [
+      0.2533775464004388,
+      0.37086156013914107
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 32,
+     "worse": 59,
+     "the same": 39
+    },
+    "first_places": {
+     "both": 21,
+     "GLACIER's cosine only": 25,
+     "the pair model only": 9,
+     "neither": 75
+    }
+   },
+   "GNPS timsTOF stress": {
+    "molecules": 1923,
+    "answers": 1923,
+    "mrr25": {
+     "GLACIER's cosine": 0.5538977443977361,
+     "the pair model": 0.41895238254752365,
+     "the twin": 0.1378280009179629,
+     "a random order": 0.09424763723371332
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.39313572542901715,
+     "the pair model": 0.25377015080603227,
+     "the twin": 0.05876235049401976
+    },
+    "pair_minus_glacier": {
+     "difference": -0.13494536185021244,
+     "interval": [
+      -0.15221814728871824,
+      -0.11882335652661306
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.28112438162956077,
+     "interval": [
+      0.2648394303064671,
+      0.29795870886279596
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 420,
+     "worse": 947,
+     "the same": 556
+    },
+    "first_places": {
+     "both": 347,
+     "GLACIER's cosine only": 409,
+     "the pair model only": 141,
+     "neither": 1026
+    }
+   },
+   "Public natural products": {
+    "molecules": 515,
+    "answers": 515,
+    "mrr25": {
+     "GLACIER's cosine": 0.4183742056130747,
+     "the pair model": 0.33747259504180166,
+     "the twin": 0.12008682199673355,
+     "a random order": 0.06465425438687075
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.2737864077669903,
+     "the pair model": 0.20194174757281552,
+     "the twin": 0.04660194174757282
+    },
+    "pair_minus_glacier": {
+     "difference": -0.08090161057127303,
+     "interval": [
+      -0.11071553853970449,
+      -0.05032203308398037
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.21738577304506812,
+     "interval": [
+      0.18631538201262204,
+      0.24786907154498616
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 152,
+     "worse": 235,
+     "the same": 128
+    },
+    "first_places": {
+     "both": 71,
+     "GLACIER's cosine only": 70,
+     "the pair model only": 33,
+     "neither": 341
+    }
+   },
+   "TIMS Bench plant standards": {
+    "molecules": 17,
+    "answers": 17,
+    "mrr25": {
+     "GLACIER's cosine": 0.3974901431557778,
+     "the pair model": 0.351750700280112,
+     "the twin": 0.08113193995546937,
+     "a random order": 0.04291855594661257
+    },
+    "answer_first": {
+     "GLACIER's cosine": 0.23529411764705882,
+     "the pair model": 0.23529411764705882,
+     "the twin": 0.058823529411764705
+    },
+    "pair_minus_glacier": {
+     "difference": -0.045739442875665795,
+     "interval": [
+      -0.16577396309400955,
+      0.07909635986648371
+     ]
+    },
+    "pair_minus_twin": {
+     "difference": 0.27061876032464266,
+     "interval": [
+      0.06501885369532427,
+      0.48027786755727914
+     ]
+    },
+    "pair_against_glacier": {
+     "better": 5,
+     "worse": 7,
+     "the same": 5
+    },
+    "first_places": {
+     "both": 3,
+     "GLACIER's cosine only": 1,
+     "the pair model only": 1,
+     "neither": 12
+    }
+   }
+  },
+  "agreement": {
+   "the natural products / never seen": {
+    "the pair model ~ GLACIER's cosine": 0.5340523822327629,
+    "the pair model ~ the twin": 0.30039936363984016,
+    "GLACIER's cosine ~ the twin": 0.11760469031449822
+   },
+   "the natural products / memory sample": {
+    "the pair model ~ GLACIER's cosine": 0.48994716129865024,
+    "the pair model ~ the twin": 0.45710848569309287,
+    "GLACIER's cosine ~ the twin": 0.2313233562002803
+   },
+   "GNPS timsTOF stress / never seen": {
+    "the pair model ~ GLACIER's cosine": 0.4301631646940768,
+    "the pair model ~ the twin": 0.2369029472454133,
+    "GLACIER's cosine ~ the twin": 0.03521177999912822
+   },
+   "GNPS timsTOF stress / memory sample": {
+    "the pair model ~ GLACIER's cosine": 0.575113249537939,
+    "the pair model ~ the twin": 0.47238824780681826,
+    "GLACIER's cosine ~ the twin": 0.30972459619265164
+   }
+  },
+  "sums": {
+   "the natural products / never seen": {
+    "z(GLACIER) + 0.25 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.45595846980077465,
+     "difference": 0.020957278595873104,
+     "interval": [
+      0.00669816753932513,
+      0.03438375941206041
+     ]
+    },
+    "z(GLACIER) + 0.5 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.4554251866692345,
+     "difference": 0.020423995464333017,
+     "interval": [
+      0.003759955830971267,
+      0.036936792398357995
+     ]
+    },
+    "z(GLACIER) + 1.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.4435285704295655,
+     "difference": 0.008527379224663975,
+     "interval": [
+      -0.01162456122153732,
+      0.02782234776628016
+     ]
+    },
+    "z(GLACIER) + 2.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.4280823646726967,
+     "difference": -0.0069188265322047806,
+     "interval": [
+      -0.03067635925994711,
+      0.01657045695210734
+     ]
+    },
+    "z(pair) - 0.5 z(twin), against the pair model": {
+     "mrr25": 0.24595644519161264,
+     "difference": -0.1074013186571564,
+     "interval": [
+      -0.13341014701619774,
+      -0.0829644567147664
+     ]
+    },
+    "z(pair) - 1.0 z(twin), against the pair model": {
+     "mrr25": 0.1429689364621709,
+     "difference": -0.2103888273865981,
+     "interval": [
+      -0.24035330853597506,
+      -0.18117047213250237
+     ]
+    }
+   },
+   "the natural products / memory sample": {
+    "z(GLACIER) + 0.25 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.5060112111779578,
+     "difference": 0.05430660836673086,
+     "interval": [
+      0.03143526147726057,
+      0.0783753136592024
+     ]
+    },
+    "z(GLACIER) + 0.5 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.5550568341540154,
+     "difference": 0.10335223134278863,
+     "interval": [
+      0.07190039103948054,
+      0.13605108119088472
+     ]
+    },
+    "z(GLACIER) + 1.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.6091400862244798,
+     "difference": 0.157435483413253,
+     "interval": [
+      0.11733734763570286,
+      0.198112475810597
+     ]
+    },
+    "z(GLACIER) + 2.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.6483968152187024,
+     "difference": 0.1966922124074756,
+     "interval": [
+      0.14899148101782678,
+      0.24467272536522944
+     ]
+    },
+    "z(pair) - 0.5 z(twin), against the pair model": {
+     "mrr25": 0.3234123995029514,
+     "difference": -0.29910771165613675,
+     "interval": [
+      -0.3396077060820344,
+      -0.25625655201242353
+     ]
+    },
+    "z(pair) - 1.0 z(twin), against the pair model": {
+     "mrr25": 0.09896690757306587,
+     "difference": -0.5235532035860223,
+     "interval": [
+      -0.5669444173054328,
+      -0.47993652663058733
+     ]
+    }
+   },
+   "GNPS timsTOF stress / never seen": {
+    "z(GLACIER) + 0.25 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.5627378454468264,
+     "difference": 0.008840101049090297,
+     "interval": [
+      0.0021064783186115397,
+      0.015399889787289987
+     ]
+    },
+    "z(GLACIER) + 0.5 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.5675766359910265,
+     "difference": 0.013678891593290388,
+     "interval": [
+      0.004389325012441347,
+      0.02267710057109728
+     ]
+    },
+    "z(GLACIER) + 1.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.5585961400648961,
+     "difference": 0.004698395667159981,
+     "interval": [
+      -0.0067209714175817635,
+      0.01569591079582887
+     ]
+    },
+    "z(GLACIER) + 2.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.5388609152030908,
+     "difference": -0.015036829194645393,
+     "interval": [
+      -0.028586340591103283,
+      -0.0020713469809265075
+     ]
+    },
+    "z(pair) - 0.5 z(twin), against the pair model": {
+     "mrr25": 0.3516436661357255,
+     "difference": -0.06730871641179813,
+     "interval": [
+      -0.08084724199361829,
+      -0.053749594346819085
+     ]
+    },
+    "z(pair) - 1.0 z(twin), against the pair model": {
+     "mrr25": 0.2440604283460808,
+     "difference": -0.17489195420144282,
+     "interval": [
+      -0.1921109305331007,
+      -0.1582484122588321
+     ]
+    }
+   },
+   "GNPS timsTOF stress / memory sample": {
+    "z(GLACIER) + 0.25 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.6471668661112597,
+     "difference": 0.04271590467503511,
+     "interval": [
+      0.02180969937112214,
+      0.06560451723987934
+     ]
+    },
+    "z(GLACIER) + 0.5 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.6756995984691637,
+     "difference": 0.0712486370329391,
+     "interval": [
+      0.0439872186876815,
+      0.0995423288406864
+     ]
+    },
+    "z(GLACIER) + 1.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.7070175047175048,
+     "difference": 0.10256654328128013,
+     "interval": [
+      0.07073889229776072,
+      0.13753153980814503
+     ]
+    },
+    "z(GLACIER) + 2.0 z(pair), against GLACIER's cosine": {
+     "mrr25": 0.748161976911977,
+     "difference": 0.14371101547575232,
+     "interval": [
+      0.1063418922700107,
+      0.18376737497298026
+     ]
+    },
+    "z(pair) - 0.5 z(twin), against the pair model": {
+     "mrr25": 0.3393211552087404,
+     "difference": -0.43946946528188013,
+     "interval": [
+      -0.4833552335952661,
+      -0.39773774729725037
+     ]
+    },
+    "z(pair) - 1.0 z(twin), against the pair model": {
+     "mrr25": 0.1075251776553863,
+     "difference": -0.6712654428352343,
+     "interval": [
+      -0.7123681403992501,
+      -0.6277596709464949
+     ]
+    }
+   }
+  },
+  "strata": {
+   "the natural products": {
+    "the answer's GLACIER cosine": [
+     {
+      "from": 0.0,
+      "to": 0.3743441730782133,
+      "molecules": 166,
+      "GLACIER's cosine": 0.18782171422128274,
+      "the pair model": 0.166970625449162,
+      "the twin": 0.12029800948936233
+     },
+     {
+      "from": 0.3743441730782133,
+      "to": 0.5698437842431784,
+      "molecules": 165,
+      "GLACIER's cosine": 0.43129764891163713,
+      "the pair model": 0.29285157415892005,
+      "the twin": 0.10289437575725953
+     },
+     {
+      "from": 0.5698437842431784,
+      "to": 0.7462665274787941,
+      "molecules": 165,
+      "GLACIER's cosine": 0.509053018480826,
+      "the pair model": 0.4570133809910056,
+      "the twin": 0.13084978823284482
+     },
+     {
+      "from": 0.7462665274787941,
+      "to": 0.9561511900722277,
+      "molecules": 166,
+      "GLACIER's cosine": 0.6122561680551535,
+      "the pair model": 0.49685541110594267,
+      "the twin": 0.10900223753714913
+     }
+    ],
+    "candidates of the answer's formula": [
+     {
+      "from": 1.0,
+      "to": 92.0,
+      "molecules": 165,
+      "GLACIER's cosine": 0.4761729100078322,
+      "the pair model": 0.44364565435430225,
+      "the twin": 0.20493006441350156
+     },
+     {
+      "from": 92.0,
+      "to": 100.0,
+      "molecules": 497,
+      "GLACIER's cosine": 0.42133251192425053,
+      "the pair model": 0.32338291086403465,
+      "the twin": 0.0861532543994776
+     }
+    ],
+    "precursor m/z": [
+     {
+      "from": 162.0541441161692,
+      "to": 275.0911000366211,
+      "molecules": 166,
+      "GLACIER's cosine": 0.4651139260004753,
+      "the pair model": 0.30325260590688974,
+      "the twin": 0.117644488324571
+     },
+     {
+      "from": 275.0911000366211,
+      "to": 340.6195350136144,
+      "molecules": 165,
+      "GLACIER's cosine": 0.44192667530560203,
+      "the pair model": 0.3816164883213856,
+      "the twin": 0.08451803538978493
+     },
+     {
+      "from": 340.6195350136144,
+      "to": 451.135125,
+      "molecules": 165,
+      "GLACIER's cosine": 0.4364327082537964,
+      "the pair model": 0.3377440232809364,
+      "the twin": 0.09065746372890367
+     },
+     {
+      "from": 451.135125,
+      "to": 1109.6134739296,
+      "molecules": 166,
+      "GLACIER's cosine": 0.39658179864015186,
+      "the pair model": 0.3908941124877005,
+      "the twin": 0.16987160029099832
+     }
+    ],
+    "measured peaks (mean over the spectra)": [
+     {
+      "from": 1.0,
+      "to": 28.0,
+      "molecules": 165,
+      "GLACIER's cosine": 0.42117733151859243,
+      "the pair model": 0.346822181617988,
+      "the twin": 0.13565440820858163
+     },
+     {
+      "from": 28.0,
+      "to": 62.66666666666667,
+      "molecules": 166,
+      "GLACIER's cosine": 0.47053605917377944,
+      "the pair model": 0.35972077083956494,
+      "the twin": 0.07460085323484537
+     },
+     {
+      "from": 62.66666666666667,
+      "to": 100.0,
+      "molecules": 331,
+      "GLACIER's cosine": 0.4240711270520534,
+      "the pair model": 0.35342456719501303,
+      "the twin": 0.12648008783494807
+     }
+    ],
+    "[M+H]+ spectra": [
+     {
+      "from": 1.0,
+      "to": 2.0,
+      "molecules": 464,
+      "GLACIER's cosine": 0.4203546281308283,
+      "the pair model": 0.3391041413332914,
+      "the twin": 0.10947038093904725
+     },
+     {
+      "from": 2.0,
+      "to": 3.0,
+      "molecules": 198,
+      "GLACIER's cosine": 0.46932445012596197,
+      "the pair model": 0.3867601923698884,
+      "the twin": 0.13049177428813236
+     }
+    ]
+   },
+   "GNPS timsTOF stress": {
+    "the answer's GLACIER cosine": [
+     {
+      "from": 0.0,
+      "to": 0.3794170286077213,
+      "molecules": 481,
+      "GLACIER's cosine": 0.3515519962719865,
+      "the pair model": 0.2670386804129052,
+      "the twin": 0.14263303059281915
+     },
+     {
+      "from": 0.3794170286077213,
+      "to": 0.5426530149878693,
+      "molecules": 480,
+      "GLACIER's cosine": 0.5100631146047652,
+      "the pair model": 0.39059570931108567,
+      "the twin": 0.11659652452316968
+     },
+     {
+      "from": 0.5426530149878693,
+      "to": 0.6865627281276413,
+      "molecules": 481,
+      "GLACIER's cosine": 0.6603273216395388,
+      "the pair model": 0.44996414030205717,
+      "the twin": 0.13098595697938709
+     },
+     {
+      "from": 0.6865627281276413,
+      "to": 0.950277677443743,
+      "molecules": 481,
+      "GLACIER's cosine": 0.693557412788182,
+      "the pair model": 0.5681520465814344,
+      "the twin": 0.16105235129291065
+     }
+    ],
+    "candidates of the answer's formula": [
+     {
+      "from": 1.0,
+      "to": 43.5,
+      "molecules": 481,
+      "GLACIER's cosine": 0.6831631668170131,
+      "the pair model": 0.567420175773821,
+      "the twin": 0.28368897209832417
+     },
+     {
+      "from": 43.5,
+      "to": 88.0,
+      "molecules": 473,
+      "GLACIER's cosine": 0.5366173978973321,
+      "the pair model": 0.40929840487128905,
+      "the twin": 0.0989904008577671
+     },
+     {
+      "from": 88.0,
+      "to": 100.0,
+      "molecules": 969,
+      "GLACIER's cosine": 0.49816702789723966,
+      "the pair model": 0.34996716366105296,
+      "the twin": 0.08438224002087191
+     }
+    ],
+    "precursor m/z": [
+     {
+      "from": 159.14,
+      "to": 348.1385,
+      "molecules": 481,
+      "GLACIER's cosine": 0.5081908936106364,
+      "the pair model": 0.42542393120361993,
+      "the twin": 0.1141917442105634
+     },
+     {
+      "from": 348.1385,
+      "to": 438.334,
+      "molecules": 480,
+      "GLACIER's cosine": 0.566030093470092,
+      "the pair model": 0.48454480113296916,
+      "the twin": 0.15280029717906826
+     },
+     {
+      "from": 438.334,
+      "to": 502.789,
+      "molecules": 481,
+      "GLACIER's cosine": 0.5632988188690634,
+      "the pair model": 0.3650688386737343,
+      "the twin": 0.1331818905148735
+     },
+     {
+      "from": 502.789,
+      "to": 841.322,
+      "molecules": 481,
+      "GLACIER's cosine": 0.5780963948200971,
+      "the pair model": 0.4009083259543773,
+      "the twin": 0.15116919920240068
+     }
+    ],
+    "measured peaks (mean over the spectra)": [
+     {
+      "from": 1.0,
+      "to": 29.666666666666668,
+      "molecules": 478,
+      "GLACIER's cosine": 0.5110427277883746,
+      "the pair model": 0.4346918886105628,
+      "the twin": 0.18486571046302472
+     },
+     {
+      "from": 29.666666666666668,
+      "to": 57.0,
+      "molecules": 476,
+      "GLACIER's cosine": 0.5815924102051543,
+      "the pair model": 0.475378920080345,
+      "the twin": 0.15467455128609647
+     },
+     {
+      "from": 57.0,
+      "to": 98.0,
+      "molecules": 484,
+      "GLACIER's cosine": 0.5661960258561388,
+      "the pair model": 0.42355397133318406,
+      "the twin": 0.11350072983450639
+     },
+     {
+      "from": 98.0,
+      "to": 100.0,
+      "molecules": 485,
+      "GLACIER's cosine": 0.5566805666432554,
+      "the pair model": 0.34346849649388395,
+      "the twin": 0.09921236394192544
+     }
+    ],
+    "[M+H]+ spectra": [
+     {
+      "from": 1.0,
+      "to": 3.0,
+      "molecules": 1923,
+      "GLACIER's cosine": 0.5538977443977361,
+      "the pair model": 0.41895238254752365,
+      "the twin": 0.1378280009179629
+     }
+    ]
+   }
+  },
+  "group_loss": {
+   "the pair model": {
+    "the natural products / never seen": {
+     "spectra": 935,
+     "loss": 1.7141902578107606,
+     "answer_first": 0.4716042780748663
+    },
+    "the natural products / memory sample": {
+     "spectra": 344,
+     "loss": 0.578011721273714,
+     "answer_first": 0.7934593023255815
+    },
+    "GNPS timsTOF stress / never seen": {
+     "spectra": 3312,
+     "loss": 1.6185804712188157,
+     "answer_first": 0.5305706521739131
+    },
+    "GNPS timsTOF stress / memory sample": {
+     "spectra": 469,
+     "loss": 0.27420949830691155,
+     "answer_first": 0.8959488272921109
+    }
+   },
+   "the twin": {
+    "the natural products / never seen": {
+     "spectra": 935,
+     "loss": 3.2836084412921176,
+     "answer_first": 0.16037433155080213
+    },
+    "the natural products / memory sample": {
+     "spectra": 344,
+     "loss": 0.9576030690069044,
+     "answer_first": 0.6962209302325582
+    },
+    "GNPS timsTOF stress / never seen": {
+     "spectra": 3312,
+     "loss": 4.30329664040073,
+     "answer_first": 0.12628321256038647
+    },
+    "GNPS timsTOF stress / memory sample": {
+     "spectra": 469,
+     "loss": 0.5236622888469556,
+     "answer_first": 0.8283582089552238
+    }
+   }
+  },
+  "kinds": {
+   "the natural products / never seen": {
+    "GLACIER's cosine": {
+     "the answer": 1.8554638449246617,
+     "annotated rivals": -0.07758060584496544,
+     "other rivals": 0.017512395416101532
+    },
+    "the pair model": {
+     "the answer": 1.3882812498296166,
+     "annotated rivals": -0.03341954609083069,
+     "other rivals": -0.004152396130353132
+    },
+    "the twin": {
+     "the answer": 0.5370748819533055,
+     "annotated rivals": 0.09636984606215793,
+     "other rivals": -0.07818791241482358
+    }
+   },
+   "the natural products / memory sample": {
+    "GLACIER's cosine": {
+     "the answer": 1.7442779077868409,
+     "annotated rivals": -0.041765295445368,
+     "other rivals": -0.008248594409647203
+    },
+    "the pair model": {
+     "the answer": 1.9798806670570366,
+     "annotated rivals": 0.023343624622433824,
+     "other rivals": -0.0697504288240261
+    },
+    "the twin": {
+     "the answer": 1.7497625224378042,
+     "annotated rivals": 0.10733716177993217,
+     "other rivals": -0.1356505360722263
+    }
+   },
+   "GNPS timsTOF stress / never seen": {
+    "GLACIER's cosine": {
+     "the answer": 2.329172249620193,
+     "annotated rivals": -0.19859486642176158,
+     "other rivals": 0.005152326434198092
+    },
+    "the pair model": {
+     "the answer": 1.5041906031641001,
+     "annotated rivals": -0.15360636122849575,
+     "other rivals": 0.009202056733655156
+    },
+    "the twin": {
+     "the answer": 0.3370643055423613,
+     "annotated rivals": 0.16425356477253672,
+     "other rivals": -0.04397396485608258
+    }
+   },
+   "GNPS timsTOF stress / memory sample": {
+    "GLACIER's cosine": {
+     "the answer": 2.408090840841983,
+     "annotated rivals": -0.44459170726638103,
+     "other rivals": 0.014271835022899238
+    },
+    "the pair model": {
+     "the answer": 2.1564033092479113,
+     "annotated rivals": -0.4401819685973627,
+     "other rivals": 0.01859034891485392
+    },
+    "the twin": {
+     "the answer": 2.0580113357537555,
+     "annotated rivals": -0.06127292351822098,
+     "other rivals": -0.031828443641028846
+    }
+   }
+  },
+  "row_cosines": {
+   "variants": [
+    {
+     "name": "the stage's rule on the model's rows: cut, 60 strongest, sqrt, max(0.01 Da, 15 ppm)",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.43857083940802516,
+       "against_glacier": {
+        "difference": 0.003569648203123552,
+        "interval": [
+         -0.003881252734923773,
+         0.010761157025192505
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.08521307555925604,
+        "interval": [
+         -0.11391506411165946,
+         -0.05662964838893723
+        ]
+       },
+       "spearman_with_the_pair_model": 0.5333807076582968,
+       "spearman_with_glacier": 0.9943590041857218
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.5554515752761437,
+       "against_glacier": {
+        "difference": 0.0015538308784077519,
+        "interval": [
+         -0.0013714259625395048,
+         0.00454286556667121
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.13649919272862016,
+        "interval": [
+         -0.1534665800920733,
+         -0.12020613855430544
+        ]
+       },
+       "spearman_with_the_pair_model": 0.43225126870222946,
+       "spearman_with_glacier": 0.9888079382318183
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, sqrt, max(0.01 Da, 15 ppm)",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.43085827679977673,
+       "against_glacier": {
+        "difference": -0.004142914405124761,
+        "interval": [
+         -0.017483641510869324,
+         0.008241654486652776
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.07750051295100774,
+        "interval": [
+         -0.10493180849149393,
+         -0.04856097111013384
+        ]
+       },
+       "spearman_with_the_pair_model": 0.5392883879655326,
+       "spearman_with_glacier": 0.9261020822603456
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.5385555820005307,
+       "against_glacier": {
+        "difference": -0.01534216239720547,
+        "interval": [
+         -0.023025557138206483,
+         -0.008123789979061154
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.11960319945300696,
+        "interval": [
+         -0.13726292964778922,
+         -0.10268276462640814
+        ]
+       },
+       "spearman_with_the_pair_model": 0.4231515167234118,
+       "spearman_with_glacier": 0.9168955715630519
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, intensities as the model sees them, max(0.01 Da, 15 ppm)",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.3199532232545859,
+       "against_glacier": {
+        "difference": -0.11504796795031563,
+        "interval": [
+         -0.1405075104625526,
+         -0.08839553182485461
+        ]
+       },
+       "pair_against_it": {
+        "difference": 0.0334045405941831,
+        "interval": [
+         0.0009528336672686019,
+         0.06396962544824515
+        ]
+       },
+       "spearman_with_the_pair_model": 0.4513525212815103,
+       "spearman_with_glacier": 0.8172003047482974
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.4361378809253736,
+       "against_glacier": {
+        "difference": -0.11775986347236249,
+        "interval": [
+         -0.13204304819895618,
+         -0.10463352635544307
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.017185498377849936,
+        "interval": [
+         -0.03602812965921617,
+         0.0006609470708804813
+        ]
+       },
+       "spearman_with_the_pair_model": 0.3400405473323593,
+       "spearman_with_glacier": 0.8040307516231091
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, sqrt, 0.003 Da",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.42575785194127813,
+       "against_glacier": {
+        "difference": -0.009243339263623434,
+        "interval": [
+         -0.022559848752925375,
+         0.004464310987448309
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.07240008809250907,
+        "interval": [
+         -0.10098292825588498,
+         -0.04319044776708251
+        ]
+       },
+       "spearman_with_the_pair_model": 0.5293967420970173,
+       "spearman_with_glacier": 0.9042469187880119
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.48801423457861764,
+       "against_glacier": {
+        "difference": -0.06588350981911845,
+        "interval": [
+         -0.07788212179020533,
+         -0.054793259887576905
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.069061852031094,
+        "interval": [
+         -0.08634971862375096,
+         -0.052095571118464065
+        ]
+       },
+       "spearman_with_the_pair_model": 0.4070392608089891,
+       "spearman_with_glacier": 0.8767402191383881
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, sqrt, 0.03 Da",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.4230840695835222,
+       "against_glacier": {
+        "difference": -0.011917121621379333,
+        "interval": [
+         -0.026755057950765698,
+         0.0014861196870705469
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.06972630573475316,
+        "interval": [
+         -0.09739565710633068,
+         -0.04154199117742433
+        ]
+       },
+       "spearman_with_the_pair_model": 0.5324677576741507,
+       "spearman_with_glacier": 0.8906518407702101
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.533100791164953,
+       "against_glacier": {
+        "difference": -0.020796953232783095,
+        "interval": [
+         -0.029410899724577912,
+         -0.012750100169360484
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.11414840861742935,
+        "interval": [
+         -0.1317722973851319,
+         -0.09672174779802056
+        ]
+       },
+       "spearman_with_the_pair_model": 0.417797066045652,
+       "spearman_with_glacier": 0.8664701551335349
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, sqrt, 0.1 Da",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.4025101458426533,
+       "against_glacier": {
+        "difference": -0.032491045362248235,
+        "interval": [
+         -0.04947652975718107,
+         -0.015560599581024835
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.04915238199388426,
+        "interval": [
+         -0.07640011096646565,
+         -0.022117954707220097
+        ]
+       },
+       "spearman_with_the_pair_model": 0.4957721194901592,
+       "spearman_with_glacier": 0.8158639199851
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.5185140852960487,
+       "against_glacier": {
+        "difference": -0.03538365910168743,
+        "interval": [
+         -0.04504078940492533,
+         -0.02569671508865855
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.099561702748525,
+        "interval": [
+         -0.11759622163287088,
+         -0.08208331412695788
+        ]
+       },
+       "spearman_with_the_pair_model": 0.37733187535648804,
+       "spearman_with_glacier": 0.797609655520827
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, sqrt, 0.3 Da",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.398909860448177,
+       "against_glacier": {
+        "difference": -0.03609133075672458,
+        "interval": [
+         -0.05369222805638343,
+         -0.019414716344545897
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.04555209659940792,
+        "interval": [
+         -0.07251480226078225,
+         -0.018744232918541628
+        ]
+       },
+       "spearman_with_the_pair_model": 0.4875045628874666,
+       "spearman_with_glacier": 0.8062034610912451
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.5184423827537246,
+       "against_glacier": {
+        "difference": -0.035455361644011495,
+        "interval": [
+         -0.04511099689590985,
+         -0.025802395429048035
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.09949000020620094,
+        "interval": [
+         -0.11752406499934212,
+         -0.08178478118034206
+        ]
+       },
+       "spearman_with_the_pair_model": 0.3741498631115086,
+       "spearman_with_glacier": 0.7942972839510565
+      }
+     }
+    },
+    {
+     "name": "all 100 rows, no cut, sqrt, 1 Da",
+     "populations": {
+      "the natural products": {
+       "mrr25": 0.3847363332919341,
+       "against_glacier": {
+        "difference": -0.05026485791296747,
+        "interval": [
+         -0.06775122360802718,
+         -0.03313905694639345
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.031378569443165034,
+        "interval": [
+         -0.05732035242839116,
+         -0.005570620402902527
+        ]
+       },
+       "spearman_with_the_pair_model": 0.46881757604571533,
+       "spearman_with_glacier": 0.7711655653979584
+      },
+      "GNPS timsTOF stress": {
+       "mrr25": 0.4938868794817391,
+       "against_glacier": {
+        "difference": -0.060010864915997,
+        "interval": [
+         -0.07120106962278845,
+         -0.048610898868653066
+        ]
+       },
+       "pair_against_it": {
+        "difference": -0.07493449693421544,
+        "interval": [
+         -0.09299350181012489,
+         -0.05722914416748476
+        ]
+       },
+       "spearman_with_the_pair_model": 0.35872969257736126,
+       "spearman_with_glacier": 0.7466191599570224
+      }
+     }
+    }
+   ],
+   "check": {
+    "what": "the first variant against glacier_mh, over the never-seen candidates of the answer's formula",
+    "candidates": 194281,
+    "mean_absolute_difference": 0.004884427003513118,
+    "pearson": 0.998165068687216
+   }
+  }
+ },
+ "training_last_pass": {
+  "the pair model": {
+   "pass": 12,
+   "loss": 0.5347529593694107,
+   "answer_first": 0.7931376080691642
+  },
+  "the twin": {
+   "pass": 12,
+   "loss": 0.902348005591277,
+   "answer_first": 0.694614553314121
+  }
+ },
+ "seconds": 25.5
+}

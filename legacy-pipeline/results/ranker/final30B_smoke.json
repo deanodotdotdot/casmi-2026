@@ -1,0 +1,260 @@
+{
+ "run": "final30B_smoke",
+ "config": {
+  "preset": "E2",
+  "run_name": "final30B_smoke",
+  "regime": "all",
+  "structure_encoder": "fingerprint",
+  "backbone_init": "dreams",
+  "condition_mode": "additive",
+  "use_instrument_token": false,
+  "fourier_periods": [
+   2000.0,
+   4000.0
+  ],
+  "hard_negatives": true,
+  "k_negatives": 16,
+  "negative_library_share": 0.5,
+  "negative_pool_tiers": "AB",
+  "negative_tier_b_share": 0.5,
+  "negative_tier_b_processes": 12,
+  "curriculum_final_share": 0.1,
+  "curriculum_lr_restart": 0.3,
+  "curriculum_warmup_steps": 200,
+  "batch_size": 32,
+  "synthetic_cap": 0.3,
+  "match_polarity_molecules": false,
+  "batch_mode": "mixed",
+  "lr_pretrained": 1e-05,
+  "lr_new": 0.001,
+  "lr_scratch": 0.0001,
+  "scratch_warmup_steps": 5000,
+  "weight_decay": 0.01,
+  "warmup_epochs": 1,
+  "epochs": 2,
+  "patience": 3,
+  "temperature": 0.05,
+  "learn_temperature": false,
+  "condition_dropout": 0.1,
+  "energy_dropout": 0.5,
+  "grad_clip": 1.0,
+  "mixed_precision": true,
+  "n_val_molecules": 200,
+  "n_train_molecules": 2000,
+  "pool_tiers": "A",
+  "ppm": 5.0,
+  "seed": 0,
+  "device": "cuda",
+  "processes": 16,
+  "smoke": true,
+  "max_steps_per_epoch": null,
+  "log_every": 10,
+  "dreams_checkpoint": "/vol/ssl_model.ckpt",
+  "library": "/vol/combined.parquet",
+  "pool": "/vol/pool.parquet",
+  "exclude_keys": "/root/mass-spec/benchmark/frozen/exclude_keys.txt",
+  "fingerprints_dir": "/vol/fingerprints",
+  "checkpoints_dir": "/vol/checkpoints",
+  "results_dir": "/vol/results",
+  "pool_cache_dir": "/vol",
+  "backbone_args_override": null
+ },
+ "hardware": {
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "python": "3.12.10",
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "device_name": "NVIDIA A100-SXM4-40GB",
+  "cpu_count": 32
+ },
+ "backbone": {
+  "d_model": 1024,
+  "n_layers": 7,
+  "n_heads": 8,
+  "d_fourier": 980,
+  "d_peak": 44
+ },
+ "data": {
+  "train_molecules": 2000,
+  "val_molecules": 200,
+  "spectra": 17299,
+  "pool_rows": 1140414,
+  "enveda180_train_molecules": 1356,
+  "enveda180_train_spectra": 8483,
+  "train_spectra": 15814,
+  "enveda180_val_molecules": 131,
+  "train_window_negatives": 214538,
+  "train_window_negatives_library_share": 0.5999589816256328,
+  "tier_b": {
+   "rows": 91863037,
+   "benchmark_rows": 0,
+   "library_rows": 0,
+   "train_windows_without_tier_b": 16,
+   "train_window_median": 5824.0,
+   "train_window_p90": 13471.0
+  },
+  "epoch_molecules": 920,
+  "epoch_enveda180_molecules": 276
+ },
+ "regime_counts": {
+  "regime": "frozen",
+  "backbone_trainable": 0,
+  "backbone_total": 95549381,
+  "additions_trainable": 87040
+ },
+ "schedule": {
+  "steps_per_epoch": 30,
+  "total_steps": 60,
+  "curriculum_start_step": 54,
+  "curriculum_warmup_steps": 3,
+  "scratch_warmup_steps": 0,
+  "lr": {
+   "pretrained": 1e-05,
+   "new": 0.001
+  }
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "steps": 30,
+   "loss": 2.866289726893107,
+   "val": {
+    "n": 200,
+    "mrr@25": 0.17493655662587215,
+    "hit@1": 0.085,
+    "hit@25": 0.605,
+    "answer_absent": 0,
+    "window_median": 77.5,
+    "groups": {
+     "rest": {
+      "n": 69,
+      "mrr@25": 0.283950576277942,
+      "hit@1": 0.17391304347826086,
+      "hit@25": 0.6521739130434783
+     },
+     "enveda180": {
+      "n": 131,
+      "mrr@25": 0.11751695848852237,
+      "hit@1": 0.03816793893129771,
+      "hit@25": 0.5801526717557252
+     }
+    }
+   },
+   "negatives_used": 0,
+   "temperature": 0.05000000074505806,
+   "lr_mult": 0.526167978121472,
+   "lr": {
+    "pretrained": 5.2616797812147205e-06,
+    "new": 0.000526167978121472
+   },
+   "train_s": 1.5,
+   "val_s": 0.4
+  },
+  {
+   "epoch": 2,
+   "steps": 60,
+   "loss": 2.0437108000119526,
+   "val": {
+    "n": 200,
+    "mrr@25": 0.2031510227250502,
+    "hit@1": 0.105,
+    "hit@25": 0.65,
+    "answer_absent": 0,
+    "window_median": 77.5,
+    "groups": {
+     "rest": {
+      "n": 69,
+      "mrr@25": 0.2959456927935189,
+      "hit@1": 0.17391304347826086,
+      "hit@25": 0.7391304347826086
+     },
+     "enveda180": {
+      "n": 131,
+      "mrr@25": 0.15427444078058955,
+      "hit@1": 0.06870229007633588,
+      "hit@25": 0.6030534351145038
+     }
+    }
+   },
+   "negatives_used": 2381,
+   "temperature": 0.05000000074505806,
+   "lr_mult": 0.07500000000000002,
+   "lr": {
+    "pretrained": 7.500000000000003e-07,
+    "new": 7.500000000000002e-05
+   },
+   "train_s": 6.4,
+   "val_s": 0.4,
+   "tier_b": {
+    "molecules": 152,
+    "drawn": 1200,
+    "windows_without_tier_b": 2,
+    "short": 0,
+    "excluded": 0,
+    "negatives_tier_a": 1181,
+    "negatives_tier_b": 1200,
+    "curriculum_steps": 6,
+    "curriculum_s": 5.1,
+    "sample_s": 0.02,
+    "k": 16,
+    "share_of_k": 0.4934210526315789,
+    "curriculum_step_s": 0.8531537055969238,
+    "fingerprints": {
+     "rows": 1200,
+     "hits": 0,
+     "computed": 1200,
+     "failures": 0,
+     "seconds": 4.81,
+     "hit_rate": 0.0,
+     "cache_size": 1200
+    }
+   }
+  }
+ ],
+ "best": {
+  "epoch": 2,
+  "mrr@25": 0.2959456927935189,
+  "selection": "rest",
+  "selected_from_epoch": 2,
+  "checkpoint": "/vol/checkpoints/final30B_smoke/best.pt"
+ },
+ "stages_s": {
+  "data": 40.2,
+  "model": 5.0,
+  "train": 7.9,
+  "validate": 0.8
+ },
+ "negatives": {
+  "path": "on_the_fly",
+  "tier_b_per_positive": 8,
+  "tier_a_per_positive": 8,
+  "processes": 12,
+  "molecules": 152,
+  "drawn": 1200,
+  "windows_without_tier_b": 2,
+  "short": 0,
+  "excluded": 0,
+  "negatives_tier_a": 1181,
+  "negatives_tier_b": 1200,
+  "curriculum_steps": 6,
+  "curriculum_s": 5.1,
+  "sample_s": 0.02,
+  "fingerprints": {
+   "rows": 1200,
+   "hits": 0,
+   "computed": 1200,
+   "failures": 0,
+   "seconds": 4.8,
+   "hit_rate": 0.0
+  },
+  "share_of_k": 0.4934210526315789,
+  "curriculum_step_s": 0.85
+ },
+ "elapsed_s": 57.2,
+ "regime_counts_after_warmup": {
+  "regime": "all",
+  "backbone_trainable": 95543384,
+  "backbone_total": 95549381,
+  "additions_trainable": 87040
+ }
+}

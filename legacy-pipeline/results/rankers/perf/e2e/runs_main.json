@@ -1,0 +1,110 @@
+{
+ "t1@poolAB_perfmain": {
+  "tier": 1,
+  "methods": [
+   "merge_rerank_combined3_regroup_top300_poolstruct"
+  ],
+  "pool": "build/pool/pool.parquet",
+  "pool_tiers": "AB",
+  "label_suffix": "@poolAB_perfmain",
+  "checkpoint": "build/ranker/checkpoints/final/best.pt",
+  "stages_s": {
+   "ranker_load_and_queries": 1.8,
+   "windows": 89.5,
+   "tier_total": 921.4
+  },
+  "conditions": {
+   "class1": {
+    "visible_library_rows": 2229057,
+    "molecules_with_promoted_hit": 1152,
+    "lists_s": 398.6,
+    "scoring_s": {
+     "merge_rerank_combined3_regroup_top300_poolstruct": 1.5
+    }
+   },
+   "class1_k1": {
+    "visible_library_rows": 2151639,
+    "molecules_with_promoted_hit": 759,
+    "lists_s": 106.7,
+    "scoring_s": {
+     "merge_rerank_combined3_regroup_top300_poolstruct": 0.2
+    }
+   },
+   "class1_k3": {
+    "visible_library_rows": 2153699,
+    "molecules_with_promoted_hit": 970,
+    "lists_s": 107.1,
+    "scoring_s": {
+     "merge_rerank_combined3_regroup_top300_poolstruct": 0.2
+    }
+   },
+   "class1_k10": {
+    "visible_library_rows": 2159138,
+    "molecules_with_promoted_hit": 1087,
+    "lists_s": 107.0,
+    "scoring_s": {
+     "merge_rerank_combined3_regroup_top300_poolstruct": 0.2
+    }
+   },
+   "class2": {
+    "visible_library_rows": 2150196,
+    "molecules_with_promoted_hit": 248,
+    "lists_s": 106.1,
+    "scoring_s": {
+     "merge_rerank_combined3_regroup_top300_poolstruct": 0.2
+    }
+   }
+  },
+  "query_embeddings": {
+   "cache": "build/merge/query_embeddings_t1.npy",
+   "spectra": 6913,
+   "sample_max_abs_difference": 0.0,
+   "reused": true
+  },
+  "pool_counts": {
+   "file": "build/pool/pool.parquet",
+   "keys": 2549554
+  },
+  "ranker_stages_s": {
+   "tier_A_s": 0.9,
+   "tier_B_read_s": 11.8,
+   "tier_B_fingerprints_s": 9.0,
+   "tier_B_embed_s": 58.8,
+   "tier_B_score_s": 1.9,
+   "order_s": 4.1,
+   "prepare_s": 87.0
+  },
+  "ranker_counts": {
+   "tier_B_rows": 7190987,
+   "tier_B_rows_without_fingerprint": 732,
+   "tier_B_rows_embedded": 7190255,
+   "molecules": 2634,
+   "fill_windows": 460
+  },
+  "window_size": {
+   "median": 1736.5,
+   "mean": 3314.2,
+   "p90": 8405.0,
+   "empty": 0
+  },
+  "metric_keys_seeded": 1355157,
+  "finished": "2026-11-04 20:07:27",
+  "rerank_s": {
+   "merge_rerank_combined3_regroup_top300_poolstruct": {
+    "top_s": 0.4,
+    "fragments_s": 115.5,
+    "features_s": 501.9,
+    "model_s": 164.0,
+    "extra_frag2_s": 112.8,
+    "extra_glacier_s": 46.7,
+    "extra_analogue_s": 248.1,
+    "extra_poolstruct_s": 90.0
+   }
+  },
+  "fragments": {
+   "computed": 0,
+   "seconds": 0.0,
+   "cached": 889864
+  }
+ }
+}

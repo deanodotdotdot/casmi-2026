@@ -1,0 +1,90 @@
+{
+ "tier": 2,
+ "stage": "build/isomers/tier2",
+ "stage_record": {
+  "stage": "isomers",
+  "version": {
+   "stage": "1",
+   "index": {
+    "index": "2",
+    "structures": "1",
+    "key_layout": "u64-C7H11N7O7P6S6F6Cl6Br4I4-v1",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.0"
+   }
+  },
+  "config": {
+   "top": 20,
+   "kept": "rank <= top; a row without a rank is dropped",
+   "read": [
+    "molecule_id",
+    "formula_key",
+    "rank",
+    "llr"
+   ],
+   "window": null,
+   "source_filter": null,
+   "generated": null,
+   "ranking": null
+  },
+  "input": {
+   "shortlist": "build/isomers/shortlist_t2.parquet",
+   "held_out": null
+  },
+  "index": {
+   "path": "/home/dean/mass-spec/build/isomers/index",
+   "rows": 90476057,
+   "formulas": 2857800,
+   "git_commit": "5ad786be627ffe873d493dc3a02a4089391bf028-dirty"
+  },
+  "counts": {
+   "rows_in_input": 54193,
+   "rows_without_rank": 2,
+   "rows_beyond_top": 461,
+   "rows_kept": 53730,
+   "molecules": 3142,
+   "molecules_with_formulas": 3109,
+   "molecules_with_candidates": 3096,
+   "formulas": 53730,
+   "formulas_with_isomers": 28326,
+   "candidates": 14197035,
+   "candidates_per_molecule": {
+    "median": 2517.5,
+    "p90": 12049.7,
+    "max": 47848
+   }
+  },
+  "timing_s": {
+   "total": 6.4,
+   "lookup": 1.6
+  },
+  "git_commit": "5ad786be627ffe873d493dc3a02a4089391bf028-dirty",
+  "outputs": [
+   "candidates.parquet",
+   "molecules.parquet",
+   "record.json"
+  ]
+ },
+ "held_out_excluded": false,
+ "match": "candidate key == answers.molecule_key, exact",
+ "sets": {
+  "tier2_all": {
+   "molecules": 3172,
+   "in_stage": 3142,
+   "formula_in_top": 2679,
+   "formula_in_top_share": 0.8446,
+   "answer_among_candidates": 2679,
+   "answer_among_candidates_share": 0.8446,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 2473.0,
+    "p90": 11988.2,
+    "max": 47848
+   },
+   "formulas_given_median": 20.0,
+   "formulas_with_isomers_median": 9.0
+  }
+ },
+ "seconds_reading": 0.6
+}

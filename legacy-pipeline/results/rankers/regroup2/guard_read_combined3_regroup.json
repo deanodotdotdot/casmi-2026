@@ -1,0 +1,251 @@
+{
+ "model": "combined3_regroup",
+ "threshold": 0.95,
+ "keep_ids": "build/rankers/regroup/dev_glacier_clean.txt",
+ "set": "dev set: tier 1 without the final slice",
+ "git_commit": "ae245b8",
+ "molecules": {
+  "tier1": 1619,
+  "regrouped_kept": 220,
+  "regrouped_resampled": 220
+ },
+ "readings": {
+  "class1, refs >= 1": {
+   "n": 485,
+   "A": 0.9174,
+   "B": 0.9174,
+   "B - A": {
+    "n": 485,
+    "difference": 0.0,
+    "ci95": [
+     -0.0031,
+     0.0031
+    ],
+    "share_positive": 0.357
+   }
+  },
+  "class2, would-be A": {
+   "n": 379,
+   "A": 0.8542,
+   "B": 0.8542,
+   "B - A": {
+    "n": 379,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "share_positive": 0.0
+   }
+  },
+  "class2, would-be B": {
+   "n": 230,
+   "A": 0.7884,
+   "B": 0.7884,
+   "B - A": {
+    "n": 230,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "share_positive": 0.0
+   }
+  },
+  "class2, regrouped, counts kept": {
+   "n": 220,
+   "A": 0.527,
+   "B": 0.527,
+   "B - A": {
+    "n": 220,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "share_positive": 0.0
+   }
+  },
+  "class2, regrouped, counts resampled": {
+   "n": 220,
+   "A": 0.4678,
+   "B": 0.4678,
+   "B - A": {
+    "n": 220,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "share_positive": 0.0
+   }
+  }
+ },
+ "all_conditions_all_dev_molecules": {
+  "A": {
+   "n": 1619,
+   "conditions": {
+    "class1": {
+     "mrr": 0.6325
+    },
+    "class1_k1": {
+     "mrr": 0.6263
+    },
+    "class1_k3": {
+     "mrr": 0.6291
+    },
+    "class1_k10": {
+     "mrr": 0.634
+    },
+    "class2": {
+     "mrr": 0.6148
+    }
+   },
+   "mixes": {
+    "even": {
+     "mrr": 0.4157
+    },
+    "50/30/20": {
+     "mrr": 0.5007
+    },
+    "20/40/40": {
+     "mrr": 0.3724
+    },
+    "60/40/0": {
+     "mrr": 0.6254
+    }
+   }
+  },
+  "B - A": {
+   "class1": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     -0.0009,
+     0.0009
+    ],
+    "share_positive": 0.327
+   },
+   "class1_k1": {
+    "n": 1619,
+    "difference": 0.0006,
+    "ci95": [
+     -0.0006,
+     0.0019
+    ],
+    "share_positive": 0.766
+   },
+   "class1_k3": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     -0.0009,
+     0.0009
+    ],
+    "share_positive": 0.327
+   },
+   "class1_k10": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     -0.0009,
+     0.0009
+    ],
+    "share_positive": 0.327
+   },
+   "class2": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "share_positive": 0.0
+   },
+   "even": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     -0.0003,
+     0.0003
+    ],
+    "share_positive": 0.516
+   },
+   "50/30/20": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     -0.0005,
+     0.0005
+    ],
+    "share_positive": 0.327
+   },
+   "20/40/40": {
+    "n": 1619,
+    "difference": -0.0,
+    "ci95": [
+     -0.0002,
+     0.0002
+    ],
+    "share_positive": 0.327
+   },
+   "60/40/0": {
+    "n": 1619,
+    "difference": 0.0,
+    "ci95": [
+     -0.0006,
+     0.0006
+    ],
+    "share_positive": 0.327
+   }
+  }
+ },
+ "forced_leads_tier1": {
+  "rows": 49,
+  "lists_whose_first_guess_changes": 20
+ },
+ "rule": {
+  "class1 over refs >= 1 gains >= +0.005, interval above 0": {
+   "difference": 0.0,
+   "ci95": [
+    -0.0031,
+    0.0031
+   ],
+   "holds": false
+  },
+  "class2, would-be A >= -0.002": {
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "holds": true
+  },
+  "class2, would-be B >= -0.002": {
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "holds": true
+  },
+  "class2, regrouped, counts kept >= -0.002": {
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "holds": true
+  },
+  "class2, regrouped, counts resampled >= -0.002": {
+   "difference": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "holds": true
+  },
+  "adopt": false
+ },
+ "choice_record": "results/rankers/regroup2/guard_choose_combined3_regroup_keep_800.json"
+}

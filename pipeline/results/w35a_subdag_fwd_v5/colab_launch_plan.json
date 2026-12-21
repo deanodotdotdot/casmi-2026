@@ -1,0 +1,141 @@
+{
+  "schema_version": "w35a_subdag_colab_launch_plan/v1",
+  "timestamp_utc": "2026-12-14T03:34:39Z",
+  "session": "w35a-subdag-v5",
+  "gpus": "A100",
+  "dry_run": false,
+  "resume_from_phase0": true,
+  "casmi_files_read": 0,
+  "pinned_inputs": {
+    "stage1_pack": {
+      "molecules.parquet": {
+        "bytes": 8236524,
+        "sha256": "4864ae593800322361b2d6b5b710654b716c728ec93a1167f189d84cd2b0f6ce"
+      },
+      "spectra.npz": {
+        "bytes": 195476878,
+        "sha256": "0affa18ef9cc0207fcaf4a8ea50900d33769cd598befdad04c7027b6c1cb0486"
+      },
+      "metasci_zs.npz": {
+        "bytes": 29010,
+        "sha256": "1758c9f0fa0145846cafbc76b2b01d6f53fe49469453f3e70f7db3dbd4208f80"
+      },
+      "metasci_zs_molecules.parquet": {
+        "bytes": 6634,
+        "sha256": "b582e48b9e385efbb753ee341b42a50c3f3d1d8c5f315448bf9312b6174a296f"
+      }
+    },
+    "dev04_bundle_tar": {
+      "bytes": 72837120,
+      "sha256": "824825dc8a25942417fd7c391e9a23a573f01fcb63003a203430da45b92484f7"
+    },
+    "w30a_phase2_pack": {
+      "full_union_top25_pairs.parquet": {
+        "bytes": 1162257,
+        "sha256": "88fe92e9ee785b2e354461953ec63c85d7ee1a122e2903e6d5c55e7d4d0d4c72"
+      },
+      "up16_scans_dev23.parquet": {
+        "bytes": 4499515,
+        "sha256": "f11d79b3419ba73263220ee942f1b35b90d0f48d289268520835cb0120fb6aed"
+      }
+    },
+    "phase0_ckpt": {
+      "bytes": 199493979,
+      "sha256": "0d090e63e30ad09d083f8752c78db59624111dacef00b44b748fc4f068d4b31f"
+    }
+  },
+  "uploads": [
+    {
+      "local": "/home/dean/mass-spec-w35a-subdag-fwd-v5/build/w35a_subdag_fwd_v5/w35a_subdag_code.tar.gz",
+      "remote": "/content/w35a_subdag/code.tar.gz",
+      "bytes": 83141,
+      "sha256": "6dea31affce45177f46877887b195e51e4609f60dad91871f791acb37a8698dd"
+    },
+    {
+      "local": "/home/dean/mass-spec-w35a-subdag-fwd-v5/build/w35a_subdag_fwd_v5/w35a_subdag_s1_pack.tar.gz",
+      "remote": "/content/w35a_subdag/s1_pack.tar.gz",
+      "bytes": 203417473,
+      "sha256": "39122d59cc4f39d2dfbeed73901c4523ceae4b683c2a01fb00516c31e8e949be"
+    },
+    {
+      "local": "/home/dean/mass-spec/build/w18b_c2a_fiora_ik14_v2/dev04_bundle.tar",
+      "remote": "/content/w35a_subdag/dev04_bundle.tar",
+      "bytes": 72837120,
+      "sha256": "824825dc8a25942417fd7c391e9a23a573f01fcb63003a203430da45b92484f7"
+    },
+    {
+      "local": "/home/dean/mass-spec-w35a-subdag-fwd-v5/build/w35a_subdag_fwd_v5/w35a_subdag_w30a_pack.tar.gz",
+      "remote": "/content/w35a_subdag/w30a_pack.tar.gz",
+      "bytes": 5469785,
+      "sha256": "8f2bc440b77646c41c325cb7bd8897f16d8351a177d7edb6805658012ac9daf8"
+    },
+    {
+      "local": "build/w35a_subdag_fwd_v5/colab_out/phase0/subdag_best.pt",
+      "remote": "/content/w35a_subdag/phase0_init.pt",
+      "bytes": 199493979,
+      "sha256": "0d090e63e30ad09d083f8752c78db59624111dacef00b44b748fc4f068d4b31f"
+    }
+  ],
+  "total_upload_mb": 459.0,
+  "training_hyperparams": {
+    "phase0_epochs": 5,
+    "total_epochs": 16,
+    "epoch_spectra": 196608,
+    "batch_size": 160,
+    "eval_batch_size": 96,
+    "lr": 0.00025,
+    "e180_frac": 0.22,
+    "na_k_weight": 1.8,
+    "gt500_weight": 1.5,
+    "null_ce_policy": "merge204060"
+  },
+  "phase0_kill_gate": {
+    "epoch": 5,
+    "min_val_non_hyb": 0.62,
+    "min_enveda_u16_hybrid_mrr25": 0.41,
+    "require_p3_blind_zero": true,
+    "require_p3_stereo_zero": true,
+    "require_gpu_cpu_parity_r_ge_09999": true,
+    "require_model_health_cli_pass_fail_closed": true
+  },
+  "cu_budget": {
+    "A100": {
+      "stage_timeouts_s": {
+        "train_full": 5400,
+        "score_full": 3300
+      },
+      "grace_per_stage_s": 180,
+      "setup_overhead_s": 300,
+      "upload_overhead_s": 180,
+      "unpack_overhead_s": 150,
+      "download_overhead_s": 240,
+      "worst_case_total_seconds": 9930,
+      "worst_case_total_hours": 2.758,
+      "cu_per_hr": 12.0,
+      "worst_case_cu": 33.1,
+      "observed_959_cu": 26.45,
+      "expected_phase0_cu": 3.5,
+      "expected_full_cu": 12.0,
+      "approved_cap_cu": 38.0
+    },
+    "L4": {
+      "stage_timeouts_s": {
+        "train_full": 10800,
+        "score_full": 5400
+      },
+      "grace_per_stage_s": 180,
+      "setup_overhead_s": 300,
+      "upload_overhead_s": 180,
+      "unpack_overhead_s": 150,
+      "download_overhead_s": 240,
+      "worst_case_total_seconds": 17430,
+      "worst_case_total_hours": 4.842,
+      "cu_per_hr": 2.73,
+      "worst_case_cu": 13.22,
+      "expected_phase0_cu": 2.8,
+      "expected_full_cu": 8.5,
+      "approved_cap_cu": 18.0
+    }
+  },
+  "colab_cu_spent": 0.0
+}

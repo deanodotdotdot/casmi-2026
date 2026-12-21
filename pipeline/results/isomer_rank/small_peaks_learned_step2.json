@@ -1,0 +1,1331 @@
+{
+ "rule": "Written before the step 2 reading (19 November 2026, 21:20 CET), on the user's request although step 1 failed. The models are the three already trained; nothing is trained again, and the fusion weight stays 1, as chosen on the dev molecules. Each molecule of Enveda natural products and TIMS Bench plant standards in folds 0 to 4 gets the mean of its query spectra's logits (every spectrum of the up_to_3_spectra query file, its raw peaks split into kept and small as in step 1) from arm (a), arm (c) and arm (c) with no peak (p). Each shortlisted candidate of the vendor set's library-off run (the rows with GLACIER's term) gets the log-likelihood of its Morgan bits under the predicted probabilities, which up to a constant per molecule is the sum of the logits over its set bits: t_a, t_c, and the fused t_f = t_a + (t_c - t_p). Point 3: the answer's place by each term alone among the shortlisted candidates of its formula, beside the vendor set's own terms. Point 4: each term centred on the mean of the shortlisted candidates of its formula (0 beyond the shortlist), divided by its standard deviation over the development rows, added to the vendor set's score with free weights, every other weight fixed: (a) alone, (c) alone, the fused term alone (one weight each), and (a) and (c) together (two weights). The weights are chosen on the grid 0, +-1/8, +-1/4, +-1/2, +-1, +-2, +-4, +-8 (for two terms, every pair) by the library-off MRR@25 of the molecules of both datasets in four of the folds 0 to 4 (ties to the smaller sum of |w|), and read on the fifth. The reading: the paired difference in MRR@25 against the vendor set on Enveda natural products (168 molecules), board-like (twins hidden: formula-only's library hits first, then the order) and library off, with a 95 % bootstrap interval over molecules (2,000 resamples), and the paired difference of '(a) and (c)' against '(a) alone'. Point 5: the same split by the largest number of small peaks in a query spectrum of the molecule (under 20, 20 to 99, 100 or more) and by thirds of its strongest base peak. The pass mark (the task's): the small peaks earn a term only if '(a) and (c)' gains +0.010 or more board-like on Enveda natural products with its interval above 0, and more than '(a) alone' gains (the paired difference of the two above 0). Whatever the result, no stage option is built and CASMI is not read.",
+ "reproduced": {
+  "enveda_natural_products": {
+   "molecules": 168,
+   "library_off_differ": 0,
+   "board_like_differ": 0,
+   "mrr_library_off": 0.8375,
+   "mrr_board_like": 0.856
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "library_off_differ": 0,
+   "board_like_differ": 0,
+   "mrr_library_off": 0.902,
+   "mrr_board_like": 0.9412
+  }
+ },
+ "scale_sd": {
+  "t_a": 22.299053786536156,
+  "t_c": 19.903312372417147,
+  "t_f": 23.04616156472285
+ },
+ "strata": {
+  "base_peak_of_thirds": {
+   "weak third": {
+    "min": 1063.0,
+    "median": 56600.0,
+    "max": 230763.0
+   },
+   "middle third": {
+    "min": 243168.0,
+    "median": 525559.5,
+    "max": 1257382.0
+   },
+   "strong third": {
+    "min": 1261929.0,
+    "median": 3729872.5,
+    "max": 149330765.0
+   }
+  },
+  "median_largest_small_count": {
+   "all": 133.0,
+   "under 20 small peaks": 1.0,
+   "20 to 99 small peaks": 52.0,
+   "100 or more small peaks": 301.5,
+   "weak third": 17.0,
+   "middle third": 190.5,
+   "strong third": 246.0
+  },
+  "molecules": {
+   "all": 168,
+   "under 20 small peaks": 45,
+   "20 to 99 small peaks": 31,
+   "100 or more small peaks": 92,
+   "weak third": 56,
+   "middle third": 56,
+   "strong third": 56
+  }
+ },
+ "alone": {
+  "score": {
+   "all": {
+    "molecules": 166,
+    "median_place": 1.0,
+    "share_first": 0.7651,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 1.0,
+    "share_first": 0.7333,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 1.0,
+    "share_first": 0.8065,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 1.0,
+    "share_first": 0.7667,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 1.0,
+    "share_first": 0.7679,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 1.0,
+    "share_first": 0.7679,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 1.0,
+    "share_first": 0.7593,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "spectral": {
+   "all": {
+    "molecules": 166,
+    "median_place": 4.0,
+    "share_first": 0.25,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 3.0,
+    "share_first": 0.3556,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 4.0,
+    "share_first": 0.2258,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 4.0,
+    "share_first": 0.2056,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 4.0,
+    "share_first": 0.2768,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 4.0,
+    "share_first": 0.2321,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 4.0,
+    "share_first": 0.2407,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "simulated": {
+   "all": {
+    "molecules": 166,
+    "median_place": 3.0,
+    "share_first": 0.2651,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 5.0,
+    "share_first": 0.2667,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 3.0,
+    "share_first": 0.2258,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 3.0,
+    "share_first": 0.2778,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 5.0,
+    "share_first": 0.2321,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 3.0,
+    "share_first": 0.1786,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 2.0,
+    "share_first": 0.3889,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "fragment": {
+   "all": {
+    "molecules": 166,
+    "median_place": 18.0,
+    "share_first": 0.0338,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 13.5,
+    "share_first": 0.0489,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 24.0,
+    "share_first": 0.0852,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 15.5,
+    "share_first": 0.0085,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 21.25,
+    "share_first": 0.0009,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 14.5,
+    "share_first": 0.0577,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 17.0,
+    "share_first": 0.0431,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "analogue": {
+   "all": {
+    "molecules": 166,
+    "median_place": 1.0,
+    "share_first": 0.5246,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 2.5,
+    "share_first": 0.4,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 1.0,
+    "share_first": 0.5968,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 1.0,
+    "share_first": 0.5621,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 1.25,
+    "share_first": 0.5089,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 1.5,
+    "share_first": 0.5016,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 1.0,
+    "share_first": 0.5648,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "t_a": {
+   "all": {
+    "molecules": 166,
+    "median_place": 34.0,
+    "share_first": 0.006,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 39.0,
+    "share_first": 0.0,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 29.0,
+    "share_first": 0.0,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 34.0,
+    "share_first": 0.0111,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 36.0,
+    "share_first": 0.0,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 29.0,
+    "share_first": 0.0,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 37.5,
+    "share_first": 0.0185,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "t_c": {
+   "all": {
+    "molecules": 166,
+    "median_place": 39.0,
+    "share_first": 0.006,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 43.0,
+    "share_first": 0.0,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 37.0,
+    "share_first": 0.0,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 39.0,
+    "share_first": 0.0111,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 46.5,
+    "share_first": 0.0,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 34.0,
+    "share_first": 0.0,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 39.5,
+    "share_first": 0.0185,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  },
+  "t_f": {
+   "all": {
+    "molecules": 166,
+    "median_place": 34.5,
+    "share_first": 0.012,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0162
+   },
+   "under 20 small peaks": {
+    "molecules": 45,
+    "median_place": 39.0,
+    "share_first": 0.0,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0145
+   },
+   "20 to 99 small peaks": {
+    "molecules": 31,
+    "median_place": 28.0,
+    "share_first": 0.0323,
+    "chance_median_place": 48.0,
+    "chance_share_first": 0.0199
+   },
+   "100 or more small peaks": {
+    "molecules": 90,
+    "median_place": 34.5,
+    "share_first": 0.0111,
+    "chance_median_place": 47.75,
+    "chance_share_first": 0.0158
+   },
+   "weak third": {
+    "molecules": 56,
+    "median_place": 36.0,
+    "share_first": 0.0179,
+    "chance_median_place": 47.5,
+    "chance_share_first": 0.0185
+   },
+   "middle third": {
+    "molecules": 56,
+    "median_place": 31.0,
+    "share_first": 0.0,
+    "chance_median_place": 46.25,
+    "chance_share_first": 0.0155
+   },
+   "strong third": {
+    "molecules": 54,
+    "median_place": 34.5,
+    "share_first": 0.0185,
+    "chance_median_place": 48.5,
+    "chance_share_first": 0.0147
+   }
+  }
+ },
+ "cv": {
+  "(a) alone": {
+   "terms": [
+    "t_a"
+   ],
+   "weights_by_held_out_fold_sd_units": {
+    "0": [
+     -0.125
+    ],
+    "1": [
+     -0.25
+    ],
+    "2": [
+     -0.25
+    ],
+    "3": [
+     -0.25
+    ],
+    "4": [
+     -0.25
+    ]
+   },
+   "enveda_natural_products": {
+    "board_like": {
+     "diff": 0.0029,
+     "lo": -0.0001,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 1
+    },
+    "library_off": {
+     "diff": 0.0083,
+     "lo": -0.0007,
+     "hi": 0.0206,
+     "molecules": 168,
+     "better": 3,
+     "worse": 3
+    },
+    "vendor_board_like": 0.856,
+    "vendor_library_off": 0.8375
+   },
+   "timsbench_plant_standards": {
+    "board_like": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "vendor_board_like": 0.9412,
+    "vendor_library_off": 0.902
+   },
+   "enveda_strata_board_like": {
+    "all": {
+     "diff": 0.0029,
+     "lo": -0.0001,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 1
+    },
+    "under 20 small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 0
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0161,
+     "lo": 0.0,
+     "hi": 0.0484,
+     "molecules": 31,
+     "better": 1,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": -0.0001,
+     "lo": -0.0002,
+     "hi": 0.0,
+     "molecules": 92,
+     "better": 0,
+     "worse": 1
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": -0.0001,
+     "lo": -0.0004,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 1
+    },
+    "strong third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    }
+   },
+   "enveda_strata_library_off": {
+    "all": {
+     "diff": 0.0083,
+     "lo": -0.0007,
+     "hi": 0.0206,
+     "molecules": 168,
+     "better": 3,
+     "worse": 3
+    },
+    "under 20 small peaks": {
+     "diff": -0.0004,
+     "lo": -0.0013,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 1
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0323,
+     "lo": 0.0,
+     "hi": 0.0806,
+     "molecules": 31,
+     "better": 2,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0044,
+     "lo": -0.0027,
+     "hi": 0.0163,
+     "molecules": 92,
+     "better": 1,
+     "worse": 2
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0088,
+     "lo": -0.0005,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 1
+    },
+    "strong third": {
+     "diff": 0.0071,
+     "lo": -0.0045,
+     "hi": 0.0264,
+     "molecules": 56,
+     "better": 1,
+     "worse": 2
+    }
+   }
+  },
+  "(c) alone": {
+   "terms": [
+    "t_c"
+   ],
+   "weights_by_held_out_fold_sd_units": {
+    "0": [
+     -0.125
+    ],
+    "1": [
+     -0.25
+    ],
+    "2": [
+     -0.25
+    ],
+    "3": [
+     -0.25
+    ],
+    "4": [
+     -0.25
+    ]
+   },
+   "enveda_natural_products": {
+    "board_like": {
+     "diff": 0.003,
+     "lo": 0.0,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": 0.0088,
+     "lo": -0.0001,
+     "hi": 0.0208,
+     "molecules": 168,
+     "better": 3,
+     "worse": 1
+    },
+    "vendor_board_like": 0.856,
+    "vendor_library_off": 0.8375
+   },
+   "timsbench_plant_standards": {
+    "board_like": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "vendor_board_like": 0.9412,
+    "vendor_library_off": 0.902
+   },
+   "enveda_strata_board_like": {
+    "all": {
+     "diff": 0.003,
+     "lo": 0.0,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 0
+    },
+    "under 20 small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 0
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0161,
+     "lo": 0.0,
+     "hi": 0.0484,
+     "molecules": 31,
+     "better": 1,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 92,
+     "better": 0,
+     "worse": 0
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    },
+    "strong third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    }
+   },
+   "enveda_strata_library_off": {
+    "all": {
+     "diff": 0.0088,
+     "lo": -0.0001,
+     "hi": 0.0208,
+     "molecules": 168,
+     "better": 3,
+     "worse": 1
+    },
+    "under 20 small peaks": {
+     "diff": -0.0004,
+     "lo": -0.0013,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 1
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0323,
+     "lo": 0.0,
+     "hi": 0.0806,
+     "molecules": 31,
+     "better": 2,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0054,
+     "lo": 0.0,
+     "hi": 0.0163,
+     "molecules": 92,
+     "better": 1,
+     "worse": 0
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "strong third": {
+     "diff": 0.0086,
+     "lo": -0.0011,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 1
+    }
+   }
+  },
+  "fused alone": {
+   "terms": [
+    "t_f"
+   ],
+   "weights_by_held_out_fold_sd_units": {
+    "0": [
+     -0.125
+    ],
+    "1": [
+     -0.25
+    ],
+    "2": [
+     -0.25
+    ],
+    "3": [
+     -0.25
+    ],
+    "4": [
+     -0.25
+    ]
+   },
+   "enveda_natural_products": {
+    "board_like": {
+     "diff": 0.003,
+     "lo": 0.0,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": 0.0088,
+     "lo": -0.0001,
+     "hi": 0.0208,
+     "molecules": 168,
+     "better": 3,
+     "worse": 1
+    },
+    "vendor_board_like": 0.856,
+    "vendor_library_off": 0.8375
+   },
+   "timsbench_plant_standards": {
+    "board_like": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "vendor_board_like": 0.9412,
+    "vendor_library_off": 0.902
+   },
+   "enveda_strata_board_like": {
+    "all": {
+     "diff": 0.003,
+     "lo": 0.0,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 0
+    },
+    "under 20 small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 0
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0161,
+     "lo": 0.0,
+     "hi": 0.0484,
+     "molecules": 31,
+     "better": 1,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 92,
+     "better": 0,
+     "worse": 0
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    },
+    "strong third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    }
+   },
+   "enveda_strata_library_off": {
+    "all": {
+     "diff": 0.0088,
+     "lo": -0.0001,
+     "hi": 0.0208,
+     "molecules": 168,
+     "better": 3,
+     "worse": 1
+    },
+    "under 20 small peaks": {
+     "diff": -0.0004,
+     "lo": -0.0013,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 1
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0323,
+     "lo": 0.0,
+     "hi": 0.0806,
+     "molecules": 31,
+     "better": 2,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0054,
+     "lo": 0.0,
+     "hi": 0.0163,
+     "molecules": 92,
+     "better": 1,
+     "worse": 0
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "strong third": {
+     "diff": 0.0086,
+     "lo": -0.0011,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 1
+    }
+   }
+  },
+  "(a) and (c)": {
+   "terms": [
+    "t_a",
+    "t_c"
+   ],
+   "weights_by_held_out_fold_sd_units": {
+    "0": [
+     0.0,
+     -0.125
+    ],
+    "1": [
+     0.0,
+     -0.25
+    ],
+    "2": [
+     1.0,
+     -1.0
+    ],
+    "3": [
+     0.0,
+     -0.25
+    ],
+    "4": [
+     0.0,
+     -0.25
+    ]
+   },
+   "enveda_natural_products": {
+    "board_like": {
+     "diff": 0.003,
+     "lo": 0.0,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": 0.006,
+     "lo": -0.0059,
+     "hi": 0.0208,
+     "molecules": 168,
+     "better": 4,
+     "worse": 2
+    },
+    "vendor_board_like": 0.856,
+    "vendor_library_off": 0.8375
+   },
+   "timsbench_plant_standards": {
+    "board_like": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 0
+    },
+    "library_off": {
+     "diff": -0.0294,
+     "lo": -0.0882,
+     "hi": 0.0,
+     "molecules": 17,
+     "better": 0,
+     "worse": 1
+    },
+    "vendor_board_like": 0.9412,
+    "vendor_library_off": 0.902
+   },
+   "enveda_strata_board_like": {
+    "all": {
+     "diff": 0.003,
+     "lo": 0.0,
+     "hi": 0.0089,
+     "molecules": 168,
+     "better": 1,
+     "worse": 0
+    },
+    "under 20 small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 0
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0161,
+     "lo": 0.0,
+     "hi": 0.0484,
+     "molecules": 31,
+     "better": 1,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 92,
+     "better": 0,
+     "worse": 0
+    },
+    "weak third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    },
+    "strong third": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "molecules": 56,
+     "better": 0,
+     "worse": 0
+    }
+   },
+   "enveda_strata_library_off": {
+    "all": {
+     "diff": 0.006,
+     "lo": -0.0059,
+     "hi": 0.0208,
+     "molecules": 168,
+     "better": 4,
+     "worse": 2
+    },
+    "under 20 small peaks": {
+     "diff": -0.0004,
+     "lo": -0.0013,
+     "hi": 0.0,
+     "molecules": 45,
+     "better": 0,
+     "worse": 1
+    },
+    "20 to 99 small peaks": {
+     "diff": 0.0323,
+     "lo": 0.0,
+     "hi": 0.0806,
+     "molecules": 31,
+     "better": 2,
+     "worse": 0
+    },
+    "100 or more small peaks": {
+     "diff": 0.0004,
+     "lo": -0.0159,
+     "hi": 0.0167,
+     "molecules": 92,
+     "better": 2,
+     "worse": 1
+    },
+    "weak third": {
+     "diff": 0.0095,
+     "lo": 0.0,
+     "hi": 0.028,
+     "molecules": 56,
+     "better": 2,
+     "worse": 0
+    },
+    "middle third": {
+     "diff": 0.0089,
+     "lo": 0.0,
+     "hi": 0.0268,
+     "molecules": 56,
+     "better": 1,
+     "worse": 0
+    },
+    "strong third": {
+     "diff": -0.0004,
+     "lo": -0.0268,
+     "hi": 0.0264,
+     "molecules": 56,
+     "better": 1,
+     "worse": 2
+    }
+   }
+  }
+ },
+ "(a) and (c) minus (a) alone": {
+  "board_like": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0001,
+   "molecules": 168,
+   "better": 1,
+   "worse": 0
+  },
+  "library_off": {
+   "diff": -0.0022,
+   "lo": -0.0088,
+   "hi": 0.0016,
+   "molecules": 168,
+   "better": 3,
+   "worse": 1
+  },
+  "strata_board_like": {
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0001,
+    "molecules": 168,
+    "better": 1,
+    "worse": 0
+   },
+   "under 20 small peaks": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "molecules": 45,
+    "better": 0,
+    "worse": 0
+   },
+   "20 to 99 small peaks": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "molecules": 31,
+    "better": 0,
+    "worse": 0
+   },
+   "100 or more small peaks": {
+    "diff": 0.0001,
+    "lo": 0.0,
+    "hi": 0.0002,
+    "molecules": 92,
+    "better": 1,
+    "worse": 0
+   },
+   "weak third": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "molecules": 56,
+    "better": 0,
+    "worse": 0
+   },
+   "middle third": {
+    "diff": 0.0001,
+    "lo": 0.0,
+    "hi": 0.0004,
+    "molecules": 56,
+    "better": 1,
+    "worse": 0
+   },
+   "strong third": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "molecules": 56,
+    "better": 0,
+    "worse": 0
+   }
+  },
+  "timsbench_board_like": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "molecules": 17,
+   "better": 0,
+   "worse": 0
+  }
+ },
+ "pass": false,
+ "prepare": {
+  "overlap": {
+   "left_out_evaluation_molecules": {
+    "gnps_timstof_stress": [
+     "JROSDBYIFZWPBP"
+    ],
+    "public_natural_products": [
+     "YEHDMSUNJUONMW"
+    ]
+   },
+   "enveda_natural_products": {
+    "answers": 176,
+    "in_models_molecules_by_plain_key": 0,
+    "enveda180_molecules_of_the_answers_formulas": 1032,
+    "in_models_molecules_by_competition_key": 0,
+    "by_side_of_those_formulas": {
+     "train": 698,
+     "validation": 334
+    }
+   },
+   "timsbench_plant_standards": {
+    "answers": 28,
+    "in_models_molecules_by_plain_key": 0,
+    "enveda180_molecules_of_the_answers_formulas": 86,
+    "in_models_molecules_by_competition_key": 0,
+    "by_side_of_those_formulas": {
+     "train": 57,
+     "validation": 29
+    }
+   }
+  },
+  "enveda_natural_products_raw_rows": {
+   "query_spectra": 423,
+   "matched": 423,
+   "same_kept_and_small_counts": 423
+  },
+  "enveda_natural_products": {
+   "query_spectra": 423,
+   "molecules": 168,
+   "shortlisted_rows": 16001,
+   "structures": 15852,
+   "fingerprint_failed": 0,
+   "median_small_per_spectrum": 20.0,
+   "answers_shortlisted": 166
+  },
+  "timsbench_plant_standards": {
+   "query_spectra": 44,
+   "molecules": 17,
+   "shortlisted_rows": 1609,
+   "structures": 1609,
+   "fingerprint_failed": 0,
+   "median_small_per_spectrum": 0.0,
+   "answers_shortlisted": 17
+  }
+ }
+}

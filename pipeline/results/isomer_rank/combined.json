@@ -1,0 +1,683 @@
+{
+ "experiment": "four changes of 17 November 2026 combined into one set of weights (pipeline/results/isomer_rank/combined.md)",
+ "set": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before",
+ "branch": "exp-combined",
+ "merged": {
+  "exp-structure-prior": "788c746d",
+  "exp-ranker-ensemble": "741aa7af",
+  "exp-analogue-variants": "c3733f61",
+  "exp-annotated-subclass": "13a5f4fb"
+ },
+ "rule": "Written before any external reading of the combination (17 November 2026, 15:45; the fourth change, npflag, added at the manager's request at 15:50, before any reading). The combination is every change together, f, l and an refitted around its base and cross-fitted by fold. For each change, the combination without it (the other changes, f, l and an refitted the same way) is read on the same development molecules. The objective is 0.64 x the real view's board-like MRR@25 change + 0.36 x the pseudo-PubChem-only view's, pooled over the development molecules (Enveda natural products, TIMS Bench plant standards, Public natural products never seen; folds 0 to 4), each against the default set. A change is dropped when the combination without it reads a higher objective than the combination with it by more than 0.0005; when more than one would be, the one whose removal raises the objective most is dropped and the rule is applied again to what remains.",
+ "rule_applied": {
+  "steps": [
+   {
+    "changes": "ensemble+npshare+substructure+npflag",
+    "objective": 0.02683,
+    "objective_without": {
+     "ensemble": 0.02457,
+     "npflag": 0.02402,
+     "npshare": 0.011,
+     "substructure": 0.0224
+    },
+    "dropped": null
+   }
+  ],
+  "chosen": "ensemble+npshare+substructure+npflag"
+ },
+ "chosen": "ensemble+npshare+substructure+npflag",
+ "fit_of_the_chosen": {
+  "all_folds": {
+   "f": 2.6899,
+   "l": -0.1623,
+   "an": 1.8607,
+   "sets": 168,
+   "mean_log_probability": -2.4433
+  },
+  "by_fold": {
+   "0": {
+    "f": 2.1779,
+    "l": 0.039,
+    "an": 2.3669,
+    "sets": 140,
+    "mean_log_probability": -2.4525
+   },
+   "1": {
+    "f": 1.9003,
+    "l": -0.4549,
+    "an": 1.3667,
+    "sets": 128,
+    "mean_log_probability": -2.4737
+   },
+   "2": {
+    "f": 3.5636,
+    "l": -0.2605,
+    "an": 1.7129,
+    "sets": 135,
+    "mean_log_probability": -2.3885
+   },
+   "3": {
+    "f": 2.7417,
+    "l": -0.2989,
+    "an": 1.5206,
+    "sets": 134,
+    "mean_log_probability": -2.5928
+   },
+   "4": {
+    "f": 2.9812,
+    "l": 0.1733,
+    "an": 2.426,
+    "sets": 135,
+    "mean_log_probability": -2.2916
+   }
+  }
+ },
+ "development": {
+  "default": {
+   "real board-like | pooled": {
+    "mrr": 0.6941,
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "up": 0,
+    "down": 0,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5355,
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "up": 0,
+    "down": 0,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5401,
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "up": 0,
+    "down": 0,
+    "n": 1029
+   },
+   "objective": 0.0
+  },
+  "ensemble alone, as shipped": {
+   "real board-like | pooled": {
+    "mrr": 0.6998,
+    "diff": 0.0057,
+    "lo": -0.0004,
+    "hi": 0.0122,
+    "up": 92,
+    "down": 64,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5493,
+    "diff": 0.0138,
+    "lo": 0.0051,
+    "hi": 0.023,
+    "up": 174,
+    "down": 111,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5445,
+    "diff": 0.0043,
+    "lo": 0.0001,
+    "hi": 0.0084,
+    "up": 123,
+    "down": 71,
+    "n": 1029
+   },
+   "objective": 0.0052
+  },
+  "npshare alone, as shipped": {
+   "real board-like | pooled": {
+    "mrr": 0.6914,
+    "diff": -0.0027,
+    "lo": -0.0085,
+    "hi": 0.003,
+    "up": 41,
+    "down": 84,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5307,
+    "diff": -0.0048,
+    "lo": -0.0111,
+    "hi": 0.002,
+    "up": 72,
+    "down": 144,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5883,
+    "diff": 0.0482,
+    "lo": 0.0386,
+    "hi": 0.0582,
+    "up": 237,
+    "down": 44,
+    "n": 1029
+   },
+   "objective": 0.01562
+  },
+  "substructure alone, as shipped": {
+   "real board-like | pooled": {
+    "mrr": 0.7014,
+    "diff": 0.0074,
+    "lo": 0.0039,
+    "hi": 0.0113,
+    "up": 62,
+    "down": 28,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5481,
+    "diff": 0.0126,
+    "lo": 0.0073,
+    "hi": 0.0183,
+    "up": 118,
+    "down": 63,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5456,
+    "diff": 0.0055,
+    "lo": 0.0026,
+    "hi": 0.0086,
+    "up": 95,
+    "down": 28,
+    "n": 1029
+   },
+   "objective": 0.00672
+  },
+  "npflag alone, as shipped": {
+   "real board-like | pooled": {
+    "mrr": 0.7015,
+    "diff": 0.0075,
+    "lo": 0.0043,
+    "hi": 0.0114,
+    "up": 52,
+    "down": 0,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5493,
+    "diff": 0.0138,
+    "lo": 0.0093,
+    "hi": 0.0186,
+    "up": 93,
+    "down": 0,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5419,
+    "diff": 0.0018,
+    "lo": 0.0001,
+    "hi": 0.0038,
+    "up": 57,
+    "down": 37,
+    "n": 1029
+   },
+   "objective": 0.00545
+  },
+  "ensemble+npshare+substructure, refit": {
+   "real board-like | pooled": {
+    "mrr": 0.6993,
+    "diff": 0.0053,
+    "lo": -0.0024,
+    "hi": 0.0132,
+    "up": 97,
+    "down": 88,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5457,
+    "diff": 0.0102,
+    "lo": -0.0004,
+    "hi": 0.0213,
+    "up": 182,
+    "down": 164,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5974,
+    "diff": 0.0573,
+    "lo": 0.0469,
+    "hi": 0.0686,
+    "up": 249,
+    "down": 45,
+    "n": 1029
+   },
+   "objective": 0.02402
+  },
+  "ensemble+npshare+substructure+npflag, refit": {
+   "real board-like | pooled": {
+    "mrr": 0.7043,
+    "diff": 0.0102,
+    "lo": 0.002,
+    "hi": 0.0183,
+    "up": 100,
+    "down": 80,
+    "n": 1029
+   },
+   "real no reference | pooled": {
+    "mrr": 0.5539,
+    "diff": 0.0184,
+    "lo": 0.008,
+    "hi": 0.0293,
+    "up": 195,
+    "down": 149,
+    "n": 1029
+   },
+   "pseudo board-like | pooled": {
+    "mrr": 0.5965,
+    "diff": 0.0564,
+    "lo": 0.0464,
+    "hi": 0.0671,
+    "up": 259,
+    "down": 44,
+    "n": 1029
+   },
+   "objective": 0.02683
+  }
+ },
+ "development_record": "pipeline/results/isomer_rank/combined_dev.json",
+ "guard": {
+  "set": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before",
+  "molecules": 297,
+  "rows": [
+   {
+    "answers": "pubchem_only",
+    "condition": "board-like",
+    "n": 150,
+    "default": 0.8205,
+    "set": 0.8163,
+    "diff": -0.0042,
+    "lo": -0.0323,
+    "hi": 0.0209,
+    "up": 11,
+    "down": 9
+   },
+   {
+    "answers": "annotated",
+    "condition": "board-like",
+    "n": 147,
+    "default": 0.5837,
+    "set": 0.6068,
+    "diff": 0.0232,
+    "lo": 0.004,
+    "hi": 0.045,
+    "up": 23,
+    "down": 8
+   },
+   {
+    "answers": "pubchem_only",
+    "condition": "no reference",
+    "n": 150,
+    "default": 0.6889,
+    "set": 0.6838,
+    "diff": -0.0051,
+    "lo": -0.0416,
+    "hi": 0.0321,
+    "up": 15,
+    "down": 22
+   },
+   {
+    "answers": "annotated",
+    "condition": "no reference",
+    "n": 147,
+    "default": 0.5346,
+    "set": 0.5687,
+    "diff": 0.0341,
+    "lo": 0.0104,
+    "hi": 0.06,
+    "up": 30,
+    "down": 10
+   }
+  ]
+ },
+ "external": {
+  "casmi2022_transfer": [
+   {
+    "row": "key row: never seen, no reference spectrum left, annotated answer",
+    "n": 172,
+    "default": 0.3784,
+    "set": 0.3949,
+    "diff": 0.0165,
+    "lo": -0.0093,
+    "hi": 0.0406,
+    "up": 43,
+    "down": 41,
+    "hit25_default": 0.802,
+    "hit25_set": 0.808
+   },
+   {
+    "row": "PubChem-only answers of the same stratum",
+    "n": 201,
+    "default": 0.2671,
+    "set": 0.3248,
+    "diff": 0.0577,
+    "lo": 0.0336,
+    "hi": 0.0833,
+    "up": 69,
+    "down": 13,
+    "hit25_default": 0.577,
+    "hit25_set": 0.657
+   },
+   {
+    "row": "the whole stratum (never seen, no reference spectrum left)",
+    "n": 373,
+    "default": 0.3184,
+    "set": 0.3571,
+    "diff": 0.0387,
+    "lo": 0.0207,
+    "hi": 0.057,
+    "up": 112,
+    "down": 54,
+    "hit25_default": 0.681,
+    "hit25_set": 0.727
+   },
+   {
+    "row": "whole dataset",
+    "n": 468,
+    "default": 0.4132,
+    "set": 0.4458,
+    "diff": 0.0326,
+    "lo": 0.0186,
+    "hi": 0.0486,
+    "up": 116,
+    "down": 56,
+    "hit25_default": 0.72,
+    "hit25_set": 0.759
+   }
+  ],
+  "casmi2017": [
+   {
+    "row": "whole dataset",
+    "n": 164,
+    "default": 0.7082,
+    "set": 0.713,
+    "diff": 0.0048,
+    "lo": -0.0151,
+    "hi": 0.0266,
+    "up": 16,
+    "down": 17,
+    "hit25_default": 0.933,
+    "hit25_set": 0.939
+   },
+   {
+    "row": "never seen, no reference spectrum left",
+    "n": 20,
+    "default": 0.3993,
+    "set": 0.4589,
+    "diff": 0.0596,
+    "lo": -0.0005,
+    "hi": 0.1389,
+    "up": 7,
+    "down": 3,
+    "hit25_default": 0.9,
+    "hit25_set": 0.9
+   },
+   {
+    "row": "the same, annotated answer",
+    "n": 16,
+    "default": 0.3985,
+    "set": 0.42,
+    "diff": 0.0215,
+    "lo": -0.0155,
+    "hi": 0.0621,
+    "up": 4,
+    "down": 3,
+    "hit25_default": 0.875,
+    "hit25_set": 0.875
+   },
+   {
+    "row": "the same, PubChem-only answer",
+    "n": 4,
+    "default": 0.4028,
+    "set": 0.6146,
+    "diff": 0.2118,
+    "lo": 0.0069,
+    "hi": 0.5035,
+    "up": 3,
+    "down": 0,
+    "hit25_default": 1.0,
+    "hit25_set": 1.0
+   }
+  ]
+ },
+ "forecast": {
+  "repository_rule": {
+   "low": 0.413,
+   "high": 0.418,
+   "rule": "the board has moved by 0.26 to 0.57 of the key row's gain (AGENTS.md; board 0.409)"
+  },
+  "manager_regression": {
+   "change": 0.0436,
+   "board": 0.453,
+   "rule": "the manager's regression over the ten pipelines the board scored (0.44 x key row + 0.63 x PubChem-only row), not the repository's rule"
+  },
+  "sum_of_the_singles": {
+   "key_row": 0.037,
+   "pubchem_only_row": 0.049,
+   "note": "the three changes' own external readings, summed (ledger); npflag alone: key +0.013, PubChem-only -0.004"
+  }
+ },
+ "checks": {
+  "each merged set against its own branch's code": "pipeline/results/isomer_rank/combined_check_sets.json",
+  "the stage against the harness": "pipeline/results/isomer_rank/combined_stage_check.json"
+ },
+ "kaggle": "pipeline/results/isomer_rank/combined_kaggle.json",
+ "round_2": {
+  "what": "the embedding-analogue term as a fifth change (exp-embedding-analogues, fb438096), and two sets that differ in the NP share only",
+  "rule": "Round 2 (written 17:15, before any reading of round 2): the same rule as round 1 (a change is dropped when the combination without it reads a higher objective than the combination with it by more than 0.0005; when more than one would be, the one whose removal raises it most, and again on what remains), applied from every change of a family together: the annotated-side family (ensemble, substructure, npflag, embedding; no NP share) on the real view's board-like change alone, the both-sides family (the four of round 1 and the embedding term) on 0.64 x real + 0.36 x pseudo. f, l, an and e (when the embedding term is in) are refitted around each base and cross-fitted by fold as in round 1.",
+  "rule_applied": {
+   "annotated-side": {
+    "objective": "objective_real",
+    "steps": [
+     {
+      "changes": "ensemble+substructure+npflag+embedding",
+      "objective": 0.0186,
+      "objective_without": {
+       "embedding": 0.0151,
+       "ensemble": 0.0155,
+       "npflag": 0.0108,
+       "substructure": 0.0114
+      },
+      "dropped": null
+     }
+    ],
+    "chosen": "ensemble+substructure+npflag+embedding"
+   },
+   "both-sides": {
+    "objective": "objective",
+    "steps": [
+     {
+      "changes": "ensemble+npshare+substructure+npflag+embedding",
+      "objective": 0.02898,
+      "objective_without": {
+       "embedding": 0.02683,
+       "ensemble": 0.0264,
+       "npflag": 0.0262,
+       "npshare": 0.01392,
+       "substructure": 0.02175
+      },
+      "dropped": null
+     }
+    ],
+    "chosen": "ensemble+npshare+substructure+npflag+embedding"
+   }
+  },
+  "sets": {
+   "annotated_side": "ranker-mean-of-three-glacier-fragments-substructure-npflag-embedding",
+   "both_sides": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-embedding",
+   "recorded_both_sides_round_1": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before"
+  },
+  "fits": {
+   "ensemble+substructure+npflag+embedding, refit": {
+    "f": 2.2367,
+    "l": -0.0713,
+    "an": 2.7701,
+    "e": -2.0968,
+    "sets": 167,
+    "mean_log_probability": -2.4322
+   },
+   "ensemble+npshare+substructure+npflag+embedding, refit": {
+    "f": 2.6353,
+    "l": -0.0043,
+    "an": 2.6689,
+    "e": -1.9302,
+    "sets": 168,
+    "mean_log_probability": -2.4189
+   }
+  },
+  "records": {
+   "development": "combined_dev2.json",
+   "guards": [
+    "combined_guard_annotated_side.json",
+    "combined_guard_both_sides_embedding.json"
+   ],
+   "external": [
+    "combined_external_annotated_side.json",
+    "combined_external_both_sides_embedding.json"
+   ],
+   "paired": [
+    "combined_versus_both_sides_embedding_minus_annotated_side.json",
+    "combined_versus_recorded_minus_annotated_side.json",
+    "combined_versus_both_sides_embedding_minus_recorded.json"
+   ],
+   "stage_check": "combined_stage_check2.json",
+   "kaggle": [
+    "combined_kaggle_annotated_side.json",
+    "combined_kaggle_both_sides_embedding.json"
+   ]
+  },
+  "not_merged": "exp-batch-analogues: merged in round 3"
+ },
+ "round_3": {
+  "what": "the batch-analogue term (exp-batch-analogues, 7290b41a) read in both families in four forms; the branch reading on Public natural products",
+  "rule": "Round 3 (written 18:20, before any reading of round 3): each family is read in four forms (with the embedding and the batch term, with the batch term only, with the embedding term only, with neither), f, l, an, e and ba refitted around each form's base and cross-fitted by fold. The chosen form of a family is the one with the largest value of its own criterion (the annotated side: the real view's board-like change; both sides: 0.64 x real + 0.36 x pseudo); within 0.001 of the largest, the form with fewer components; between the embedding and the batch term at equal count, the batch term. A form already read on the external check (round 1 or 2) is not read again; a new one is read once.",
+  "rule_applied": {
+   "annotated side": {
+    "criterion": "objective_real",
+    "values": {
+     "neither": 0.0151,
+     "embedding only": 0.0186,
+     "batch only": 0.0164,
+     "embedding and batch": 0.0179
+    },
+    "within_0.001_of_the_largest": [
+     "embedding only",
+     "embedding and batch"
+    ],
+    "chosen": "embedding only"
+   },
+   "both sides": {
+    "criterion": "objective",
+    "values": {
+     "neither": 0.02683,
+     "embedding only": 0.02898,
+     "batch only": 0.02795,
+     "embedding and batch": 0.02947
+    },
+    "within_0.001_of_the_largest": [
+     "embedding only",
+     "embedding and batch"
+    ],
+    "chosen": "embedding only"
+   }
+  },
+  "fits": {
+   "default": null,
+   "annotated side: neither": {
+    "f": 2.1137,
+    "l": -0.2268,
+    "an": 1.9384,
+    "sets": 167,
+    "mean_log_probability": -2.4587
+   },
+   "annotated side: embedding only": {
+    "f": 2.2367,
+    "l": -0.0713,
+    "an": 2.7701,
+    "e": -2.0968,
+    "sets": 167,
+    "mean_log_probability": -2.4322
+   },
+   "annotated side: batch only": {
+    "f": 2.1153,
+    "l": -0.2352,
+    "an": 2.089,
+    "ba": -0.7386,
+    "sets": 167,
+    "mean_log_probability": -2.4452
+   },
+   "annotated side: embedding and batch": {
+    "f": 2.2231,
+    "l": -0.0865,
+    "an": 2.7961,
+    "e": -1.9367,
+    "ba": -0.3631,
+    "sets": 167,
+    "mean_log_probability": -2.4228
+   },
+   "both sides: neither": {
+    "f": 2.6899,
+    "l": -0.1623,
+    "an": 1.8607,
+    "sets": 168,
+    "mean_log_probability": -2.4433
+   },
+   "both sides: embedding only": {
+    "f": 2.6353,
+    "l": -0.0043,
+    "an": 2.6689,
+    "e": -1.9302,
+    "sets": 168,
+    "mean_log_probability": -2.4189
+   },
+   "both sides: batch only": {
+    "f": 2.6793,
+    "l": -0.1676,
+    "an": 2.0087,
+    "ba": -0.5854,
+    "sets": 168,
+    "mean_log_probability": -2.4297
+   },
+   "both sides: embedding and batch": {
+    "f": 2.6127,
+    "l": 0.0048,
+    "an": 2.5826,
+    "e": -1.8911,
+    "ba": 0.5668,
+    "sets": 168,
+    "mean_log_probability": -2.4085
+   }
+  },
+  "new_sets": [],
+  "new_external_readings": [],
+  "records": {
+   "development": "combined_dev3.json",
+   "public_natural_products": "combined_public_natural_products.json",
+   "stage_check": "combined_stage_check2.json"
+  }
+ },
+ "pair_put_forward": {
+  "decision": "the manager's, 19:10 on 17 November 2026, beyond the round-2 and round-3 rules (combined.md, the last section)",
+  "sets": [
+   "ranker-mean-of-three-glacier-fragments-substructure-npshare-before",
+   "ranker-mean-of-three-glacier-fragments-substructure-npflag"
+  ],
+  "records": {
+   "external": "combined_external_sibling.json",
+   "paired": "combined_versus_recorded_minus_sibling.json",
+   "guard": "combined_guard_sibling.json",
+   "kaggle": "combined_kaggle_sibling.json",
+   "public_natural_products": "combined_public_natural_products.json",
+   "stage_check": "combined_stage_check2.json"
+  }
+ }
+}

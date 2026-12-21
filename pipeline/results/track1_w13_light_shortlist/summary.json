@@ -1,0 +1,30 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track1_w13_light_shortlist",
+  "date_utc": "2026-12-05T00:50:00Z",
+  "branch": "exp-w13a-light-pubonly-shortlist",
+  "track": "track1",
+  "title": "W13-A2: Light / Unannotated-NP K=200 + Soft Pre-Shortlist npflag/npobt (Full dev04 judge.py dirs)",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Pairing shortlist_size=200 with npflag_shortlist_scale=0.5, npobt_before_shortlist=False, and optional shortlist_annotated_quota=100 (while keeping all post-shortlist ranking priors 100% frozen) rescues unannotated/PubChem-only and light natural products with zero annotated eviction and <=220 min stacked Kaggle 2x T4 runtime.",
+  "outcome": "Official judge.py dirs --tier dev04 (N=3,370, 0 missing is_dev04 rows via 6x L4 boundary shards + 2x L4 base_K100 backfill shards, 0 CASMI reads) returned INCONCLUSIVE on all 4 variants. Best variant global_K200_half_noobt achieved strictly CI-positive gains on dev_0_4 (+0.0028 [+0.0011,+0.0047], twins +0.0023), dev_pubchem_only (+0.0063 [+0.0012,+0.0133], twins +0.0014), and gnps_0_4 (+0.0042 [+0.0017,+0.0069]), with bit-exact +0.0000 (+0/-0) on enveda_0_4 and timsbench, +11.08% (+114/-0) pseudo-unannotated NP recall, and 139.6 min projected Kaggle 2x T4 stacked with reach_v4_shift_p59 (<=220 min). However, 11 tail-rank decoy intrusions on already-saturated annotated public_np_0_4 caused np_0_4 noref -0.0003 [-0.0009,+0.0001] (+1/-12, 0 Top-1 flips 633->633) and np_cho -0.0004 [-0.0013,+0.0002], narrowly missing the np_0_4 >= 0.0000 keep gate. Production files left untouched.",
+  "metrics": {
+    "global_k200_half_noobt_dev_0_4_diff": 0.0028,
+    "global_k200_half_noobt_dev_pubchem_only_diff": 0.0063,
+    "global_k200_half_noobt_gnps_0_4_diff": 0.0042,
+    "global_k200_half_noobt_np_0_4_diff": -0.0003,
+    "global_k200_half_noobt_enveda_0_4_diff": 0.0,
+    "global_k200_half_noobt_timsbench_diff": 0.0,
+    "global_k200_half_noobt_np_cho_diff": -0.0004,
+    "global_k200_half_noobt_twins_dev_0_4_diff": 0.0023,
+    "global_k200_half_noobt_twins_pubchem_only_diff": 0.0014,
+    "pseudo_unannotated_np_base_recall": 0.85714,
+    "pseudo_unannotated_np_k200_half_noobt_recall": 0.96793,
+    "pseudo_unannotated_np_k200_half_noobt_aq100_recall": 0.97182,
+    "projected_stacked_reach_v4_p59_2xT4_min": 139.6
+  },
+  "record_path": "pipeline/results/track1_w13_light_shortlist/README.md",
+  "commit": "0e9cb6a3",
+  "merged": false,
+  "notes": "0 CASMI reads. Production files untouched. Official judge.py dirs JSON records committed for all 4 evaluated variants."
+}

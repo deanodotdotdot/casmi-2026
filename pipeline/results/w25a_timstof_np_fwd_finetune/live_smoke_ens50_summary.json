@@ -1,0 +1,375 @@
+{
+  "schema_version": "w25a_live_smoke_ens50/v1",
+  "timestamp_utc": "2026-12-13T05:10:12Z",
+  "env": {
+    "MASS_SPEC_DISABLE_FAST_CHEM": "1"
+  },
+  "ens_bundle": "/home/dean/mass-spec-w25a-timstof-np-fwd-finetune/build/w25a_timstof_np_fwd_finetune/fiora_w18b_w25a_ens50.pt",
+  "n_jobs": 4,
+  "chosen_mids_a_noref": [
+    "ev-9e90a5499f0f0c88",
+    "ev-094a8dcf313cf975"
+  ],
+  "chosen_mids_kaggle_selftest": [
+    "ev-544e0ab59c72400c",
+    "ev-79a6d17846ae643c"
+  ],
+  "single_ckpt_parity_vs_main": {
+    "all_equal": true,
+    "rows": 200,
+    "max_abs_diff": 0.0,
+    "mismatches": {}
+  },
+  "ens50_vs_single_diff": {
+    "all_equal": false,
+    "rows": 200,
+    "max_abs_diff": 7.20574832277717e+17,
+    "mismatches": {
+      "key": {
+        "n_diff": 30
+      },
+      "smiles": {
+        "n_diff": 30
+      },
+      "formula_key": {
+        "n_diff": 8,
+        "max_abs_diff": 7.20574832277717e+17
+      },
+      "formula_rank": {
+        "n_diff": 8,
+        "max_abs_diff": 12.0
+      },
+      "score": {
+        "n_diff": 200,
+        "max_abs_diff": 0.12098491590584359
+      },
+      "prior": {
+        "n_diff": 30,
+        "max_abs_diff": 3.9620258329199096
+      },
+      "formula": {
+        "n_diff": 8,
+        "max_abs_diff": 1.4685263429511834
+      },
+      "spectral": {
+        "n_diff": 41,
+        "max_abs_diff": 5.110423742673827
+      },
+      "fragment": {
+        "n_diff": 28,
+        "max_abs_diff": 0.9403058715693364
+      },
+      "analogue": {
+        "n_diff": 30,
+        "max_abs_diff": 0.9736138110126749
+      },
+      "library_cosine": {
+        "n_diff": 10,
+        "max_abs_diff": 0.08278881689433026
+      },
+      "library_spectra": {
+        "n_diff": 10,
+        "max_abs_diff": 3.0
+      },
+      "simulated": {
+        "n_diff": 30,
+        "max_abs_diff": 2.8337257584682627
+      }
+    }
+  },
+  "scores_a_noref": {
+    "w27a_single_w18b": {
+      "n": 2,
+      "mrr": 0.75,
+      "hit1": 0.5,
+      "hit3": 1.0,
+      "hit25": 1.0,
+      "per_mol": {
+        "ev-9e90a5499f0f0c88": {
+          "rank": 1,
+          "rr": 1.0,
+          "source": "mass_vnp"
+        },
+        "ev-094a8dcf313cf975": {
+          "rank": 2,
+          "rr": 0.5,
+          "source": "index"
+        }
+      }
+    },
+    "w25a_w27a_ens50": {
+      "n": 2,
+      "mrr": 0.75,
+      "hit1": 0.5,
+      "hit3": 1.0,
+      "hit25": 1.0,
+      "per_mol": {
+        "ev-9e90a5499f0f0c88": {
+          "rank": 1,
+          "rr": 1.0,
+          "source": "mass_vnp"
+        },
+        "ev-094a8dcf313cf975": {
+          "rank": 2,
+          "rr": 0.5,
+          "source": "index"
+        }
+      }
+    }
+  },
+  "fiora_v2_telemetry": {
+    "cand_ens50_frnt": {
+      "active": true,
+      "checkpoint": "/home/dean/mass-spec-w25a-timstof-np-fwd-finetune/build/w25a_timstof_np_fwd_finetune/fiora_w18b_w25a_ens50.pt",
+      "checkpoint_sha256": "0c3039baa49c340ccd2a314e31f0648c73b57deb40208e06c6a03cccd9b08cae",
+      "weight": 0.14,
+      "metric": "hybrid",
+      "max_spectra": 16,
+      "fill_na_k": true,
+      "n_shortlist_rows": 200,
+      "n_scored_rows": 200,
+      "device": "cpu",
+      "n_gpus": 0,
+      "n_members": 2,
+      "ensemble_format": "fiora_timstof_ensemble_v1",
+      "seconds": 23.67,
+      "n_blended": 2,
+      "n_backfilled": 0,
+      "n_skipped": 0
+    },
+    "kaggle_commit_selftest": {
+      "active": true,
+      "checkpoint": "/home/dean/mass-spec-w25a-timstof-np-fwd-finetune/build/w25a_timstof_np_fwd_finetune/fiora_w18b_w25a_ens50.pt",
+      "checkpoint_sha256": "0c3039baa49c340ccd2a314e31f0648c73b57deb40208e06c6a03cccd9b08cae",
+      "weight": 0.14,
+      "metric": "hybrid",
+      "max_spectra": 16,
+      "fill_na_k": true,
+      "n_shortlist_rows": 200,
+      "n_scored_rows": 200,
+      "device": "cpu",
+      "n_gpus": 0,
+      "n_members": 2,
+      "ensemble_format": "fiora_timstof_ensemble_v1",
+      "seconds": 10.96,
+      "n_blended": 2,
+      "n_backfilled": 0,
+      "n_skipped": 0
+    }
+  },
+  "mass_vnp_telemetry": {
+    "cand_ens50_frnt": {
+      "active": true,
+      "mode": "v2_u2_c1_sufmax2_frnt",
+      "v2_enabled": true,
+      "u2_enabled": true,
+      "c1_scorer_enabled": true,
+      "sufmax_enabled": true,
+      "matched_g2_weight": 0.5,
+      "matched_fiora_weight": 0.5,
+      "r1_gap_weight": 0.3,
+      "r1_npar_weight": 0.5,
+      "c1_channel_health": {
+        "n_s2": 50,
+        "g2_cos_finite": 50,
+        "g2_ent_finite": 50,
+        "fiora_entropy_finite": 50,
+        "fiora_cosine_finite": 50,
+        "score_p2_finite": 50,
+        "db_g2_finite_slots": 47,
+        "db_fiora_finite_slots": 47,
+        "db_top_slots": 50,
+        "r1_gap_p2_finite_mols": 2,
+        "r1_gap_p2_max": 4.86382
+      },
+      "n_rxns": 109,
+      "n_u2_rxns": 42,
+      "n_tier2_parents": 0,
+      "allow_rank1": true,
+      "r1_ref": "dmax",
+      "delta_r2": 2.0,
+      "delta_tail": 0.5,
+      "k_max": 25,
+      "k_stage2": 25,
+      "k2": 0,
+      "tau2": 0.0,
+      "k3": 0,
+      "tau3": 0.0,
+      "lib_gate": 0.8,
+      "mass_vnp_dir": "/home/dean/mass-spec/build/w24b_u2_tier01_rxns",
+      "assets_sha256": {
+        "clean_parents.parquet": "e40130a19812756ca817d54bc6f6bbecc5f963168485cab7499d4703294525c2",
+        "lib_consensus.npz": "eb7b3a1ff2734d6cd5f768a0d2986a73f28012f1c518869411d2fa378b6a3d31",
+        "rxn_logodds.json": "fb1650a0b671310011d1539462dcf1cacfd409adc19103b49278d1bd4d766e49",
+        "cascades_2step.json": "21513acdec9805653bba31b9c29be70d238a3805d99ca981a57093a34b260178"
+      },
+      "has_parent_tier": true,
+      "has_cascades_2step": true,
+      "fast_chem_tier1_native": false,
+      "fast_chem_available": false,
+      "stage1_chunk_size": 64,
+      "stage1_chunks": 1,
+      "molecules_total": 2,
+      "molecules_eligible": 2,
+      "molecules_lib_gated": 0,
+      "molecules_inserted": 1,
+      "total_inserted": 8,
+      "inserted_r1": 1,
+      "inserted_r2": 3,
+      "inserted_r3": 0,
+      "inserted_tail": 4,
+      "n_r1_swaps": 1,
+      "rank1_changed_frac": 0.5,
+      "n_mol_errors": 0,
+      "rank1_locked_verified": false,
+      "stage1_candidates_total": 10918,
+      "e1_candidates_total": 0,
+      "e3_candidates_total": 320,
+      "stage2_candidates_scored": 50,
+      "reused_models": {
+        "ens4": true,
+        "w13c1": true,
+        "glacier_pos": true,
+        "glacier_neg": true,
+        "fiora_v2": true,
+        "flare_v1": false,
+        "flare_v2": false,
+        "anacross": true
+      },
+      "stage1_s": 20.66,
+      "stage2_s": 16.93,
+      "elapsed_s": 39.51,
+      "seconds": 39.51
+    },
+    "kaggle_commit_selftest": {
+      "active": true,
+      "mode": "v2_u2_c1_sufmax2_frnt",
+      "v2_enabled": true,
+      "u2_enabled": true,
+      "c1_scorer_enabled": true,
+      "sufmax_enabled": true,
+      "matched_g2_weight": 0.5,
+      "matched_fiora_weight": 0.5,
+      "r1_gap_weight": 0.3,
+      "r1_npar_weight": 0.5,
+      "n_rxns": 109,
+      "n_u2_rxns": 42,
+      "n_tier2_parents": 0,
+      "allow_rank1": true,
+      "r1_ref": "dmax",
+      "delta_r2": 2.0,
+      "delta_tail": 0.5,
+      "k_max": 25,
+      "k_stage2": 25,
+      "k2": 0,
+      "tau2": 0.0,
+      "k3": 0,
+      "tau3": 0.0,
+      "lib_gate": 0.8,
+      "mass_vnp_dir": "/home/dean/mass-spec/build/w24b_u2_tier01_rxns",
+      "assets_sha256": {
+        "clean_parents.parquet": "e40130a19812756ca817d54bc6f6bbecc5f963168485cab7499d4703294525c2",
+        "lib_consensus.npz": "eb7b3a1ff2734d6cd5f768a0d2986a73f28012f1c518869411d2fa378b6a3d31",
+        "rxn_logodds.json": "fb1650a0b671310011d1539462dcf1cacfd409adc19103b49278d1bd4d766e49",
+        "cascades_2step.json": "21513acdec9805653bba31b9c29be70d238a3805d99ca981a57093a34b260178"
+      },
+      "has_parent_tier": true,
+      "has_cascades_2step": true,
+      "fast_chem_tier1_native": false,
+      "fast_chem_available": false,
+      "stage1_chunk_size": 64,
+      "stage1_chunks": 0,
+      "molecules_total": 2,
+      "molecules_eligible": 0,
+      "molecules_lib_gated": 2,
+      "molecules_inserted": 0,
+      "total_inserted": 0,
+      "inserted_r1": 0,
+      "inserted_r2": 0,
+      "inserted_r3": 0,
+      "inserted_tail": 0,
+      "n_r1_swaps": 0,
+      "rank1_changed_frac": 0.0,
+      "n_mol_errors": 0,
+      "rank1_locked_verified": true,
+      "stage1_candidates_total": 0,
+      "e1_candidates_total": 0,
+      "e3_candidates_total": 0,
+      "stage2_candidates_scored": 0,
+      "reused_models": {
+        "ens4": false,
+        "w13c1": false,
+        "glacier_pos": false,
+        "glacier_neg": false,
+        "fiora_v2": false,
+        "flare_v1": false,
+        "flare_v2": false,
+        "anacross": false
+      },
+      "stage1_s": 0.0,
+      "stage2_s": 0.0,
+      "elapsed_s": 28.67,
+      "seconds": 28.67,
+      "commit_selftest": {
+        "triggered": true,
+        "kaggle_run_type": "Batch",
+        "selftest_mol_indices": [
+          0,
+          1
+        ],
+        "u2_enabled": true,
+        "c1_scorer_enabled": true,
+        "sufmax_enabled": true,
+        "matched_g2_weight": 0.5,
+        "matched_fiora_weight": 0.5,
+        "r1_gap_weight": 0.3,
+        "r1_npar_weight": 0.5,
+        "c1_channel_health": {
+          "n_s2": 50,
+          "g2_cos_finite": 50,
+          "g2_ent_finite": 50,
+          "fiora_entropy_finite": 50,
+          "fiora_cosine_finite": 50,
+          "score_p2_finite": 50,
+          "db_g2_finite_slots": 49,
+          "db_fiora_finite_slots": 49,
+          "db_top_slots": 50,
+          "r1_gap_p2_finite_mols": 2,
+          "r1_gap_p2_max": 0.1457
+        },
+        "n_rxns": 109,
+        "n_u2_rxns": 42,
+        "n_tier2_parents": 0,
+        "fast_chem_tier1_native": false,
+        "fast_chem_available": false,
+        "stage1_candidates_total": 6371,
+        "stage2_candidates_scored": 50,
+        "dry_run_inserted": 0,
+        "n_mol_errors": 0,
+        "rank1_locked_verified": true,
+        "reused_models": {
+          "ens4": true,
+          "w13c1": true,
+          "glacier_pos": true,
+          "glacier_neg": true,
+          "fiora_v2": true,
+          "flare_v1": true,
+          "flare_v2": true,
+          "anacross": true
+        },
+        "stage1_s": 12.47,
+        "stage2_s": 13.99,
+        "elapsed_s": 26.49,
+        "output_discarded_unchanged": true
+      }
+    }
+  },
+  "job_seconds": {
+    "parity_main": 0.0,
+    "parity_branch": 0.0,
+    "cand_ens50_frnt": 0.0,
+    "kaggle_commit_selftest": 0.0
+  },
+  "total_wall_seconds": 0.02,
+  "all_checks_passed": true
+}

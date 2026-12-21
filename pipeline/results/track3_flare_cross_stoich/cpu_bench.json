@@ -1,0 +1,179 @@
+{
+  "args": {
+    "pack": "/home/dean/mass-spec-exp-w5-flare-cross-stoich/build/track3_flare_cross_stoich/train_pack",
+    "flare_v2_ckpt": "/home/dean/mass-spec/build/flare/flare_v2_ema.pt",
+    "glacier_v2_ckpt": "/home/dean/mass-spec/build/glacier/s3_arm3_v2.pt",
+    "batch_size": "48",
+    "k_cands": "16",
+    "build_batches": "4",
+    "anchor_batches": "6",
+    "val_rows": "300",
+    "smoke_steps": "3",
+    "threads": "4",
+    "out": "/home/dean/mass-spec-exp-w5-flare-cross-stoich/pipeline/results/track3_flare_cross_stoich/cpu_bench.json"
+  },
+  "pack_load_seconds": 5.9,
+  "pack_counts": {
+    "molecules": 904479,
+    "train_molecules": 903630,
+    "eligible_train_molecules": 892823,
+    "eligible_sim": 795201,
+    "eligible_real": 97622,
+    "eligible_cho": 259046,
+    "spectra": 2858481,
+    "structures": 3128890,
+    "pools": 162059,
+    "val_panel": 829
+  },
+  "epoch_samples": 1101110,
+  "steps_per_epoch_at_batch": {
+    "48": 22939
+  },
+  "batch_build": {
+    "seconds_per_batch": [
+      1.98,
+      1.46,
+      1.25,
+      1.34
+    ],
+    "mean_seconds": 1.51,
+    "pairs_per_batch": [
+      737,
+      749,
+      737,
+      750
+    ],
+    "simulated_items_per_batch": [
+      32,
+      32,
+      38,
+      27
+    ],
+    "frac_peaks_with_subformula": 0.882
+  },
+  "params": {
+    "head": 1747971,
+    "frozen_flare_v2": 99948371,
+    "frozen_glacier_v2_graphormer": 3983240,
+    "frozen_glacier_v2_unused_zero_projections": 65536
+  },
+  "anchor_on_training_batches": {
+    "rows": 288,
+    "top1": 0.6736,
+    "mean_answer_softmax_prob": 0.601,
+    "median_answer_softmax_prob": 0.6432,
+    "cpu_forward_seconds_per_batch": 15.7
+  },
+  "anchor_on_val_panel": {
+    "rows": 300,
+    "seconds": 108.9,
+    "all": {
+      "n": 300,
+      "mrr_anchor": 0.746,
+      "top1_anchor": 0.63,
+      "mrr_final_zero_init": 0.746
+    },
+    "cho": {
+      "n": 152,
+      "mrr_anchor": 0.6196,
+      "top1_anchor": 0.4605,
+      "mrr_final_zero_init": 0.6196
+    },
+    "chno": {
+      "n": 100,
+      "mrr_anchor": 0.9079,
+      "top1_anchor": 0.84,
+      "mrr_final_zero_init": 0.9079
+    },
+    "negative": {
+      "n": 67,
+      "mrr_anchor": 0.7452,
+      "top1_anchor": 0.6269,
+      "mrr_final_zero_init": 0.7452
+    },
+    "real_timstof": {
+      "n": 0,
+      "mrr_anchor": NaN,
+      "top1_anchor": NaN,
+      "mrr_final_zero_init": NaN
+    }
+  },
+  "cpu_smoke_real": {
+    "status": {
+      "finished": true,
+      "step": 3,
+      "total_steps": 3,
+      "steps_per_epoch": 137638,
+      "epoch": 0,
+      "batch_in_epoch": 3,
+      "segments": 1,
+      "train_seconds": 18.7,
+      "elapsed_s": 115.3,
+      "best_metric": 0.720561578798186
+    },
+    "seconds": 115.3,
+    "out": "/home/dean/mass-spec-exp-w5-flare-cross-stoich/build/track3_flare_cross_stoich/cpu_smoke_real",
+    "frozen_rel_l2": {
+      "flare_v2": 0.0,
+      "glacier_v2": 0.0
+    },
+    "head_total_rel_l2_ema": 0.024140123964621615,
+    "first_step_grad_norms": {
+      "adduct_emb": 0.009737923741340637,
+      "instrument_emb": 0.009345767088234425,
+      "energy_in": 0.009892371483147144,
+      "stoich_cont": 0.01878395676612854,
+      "atom_class_in": 0.0021517472341656685,
+      "bond_class_in": 0.0012618491891771555,
+      "bond_type_emb": 0.0038880815263837576,
+      "stoich_cat_neutral_loss": 0.008914550766348839,
+      "stoich_cat_frag_o": 0.0064394972287118435,
+      "stoich_cat_frag_dbe": 0.004450307227671146,
+      "adduct_unknown_row": 0.007882206700742245,
+      "instrument_unknown_row": 0.0025803293101489544,
+      "energy_unknown_column": 0.004023128189146519,
+      "delta_gate": 0.8403506278991699
+    },
+    "health_failures": [
+      "group context_tables moved rel_l2=0.009457227183747492 < 0.01",
+      "table energy_in: rel_l2 0.006485695447142836 < threshold 0.01",
+      "table atom_class_in: final_rms_per_element 0.0015118412959620302 < threshold 0.002182178902359924",
+      "table bond_class_in: final_rms_per_element 0.0015533978979535817 < threshold 0.0020412414523193153",
+      "final gate w = -0.00126532 <= 0: the head is off or reverses its own ranking"
+    ],
+    "gate_w": {
+      "value": -0.00126531976275146,
+      "rule": "w > 0",
+      "passed": false
+    },
+    "table_movement_passed": {
+      "adduct_emb": true,
+      "instrument_emb": true,
+      "energy_in": false,
+      "bond_type_emb": true,
+      "token_type_emb": true,
+      "stoich_cont": true,
+      "stoich_cat_neutral_loss": true,
+      "stoich_cat_frag_o": true,
+      "stoich_cat_frag_dbe": true,
+      "atom_class_in": false,
+      "bond_class_in": false
+    },
+    "unknown_rows_passed": {
+      "adduct_unknown_row": true,
+      "instrument_unknown_row": true,
+      "energy_unknown_column": true
+    },
+    "panel_ablation_change_all": {
+      "change_without_stoich": {
+        "mrr_final": 0.0,
+        "mrr_cross": -0.01099296536796529
+      },
+      "change_without_structure_classes": {
+        "mrr_final": 0.0,
+        "mrr_cross": 0.004166666666666652
+      }
+    },
+    "note": "3 steps cannot move every group by 1%: failures here are expected; the gate is read on the Colab run"
+  }
+}

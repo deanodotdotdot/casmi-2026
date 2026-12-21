@@ -1,0 +1,80 @@
+{
+ "method": "merge_prior",
+ "spectra": "build/rankers/casmi2022/queries.parquet",
+ "library": "build/clean/combined.parquet",
+ "pool": "build/pool/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/Users/dean/dev/mass-spec/.claude/worktrees/data-casmi2022/build/ranker/checkpoints/final/best.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "S4",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0
+ },
+ "pool_counts": {
+  "file": "build/kaggle/code_dataset/pool_counts.parquet",
+  "keys": 2549554
+ },
+ "n_spectra": 1092,
+ "spectra_counts": {
+  "spectra": 1092,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 496,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 139,
+ "guesses_min": 2,
+ "guesses_mean": 24.42,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_B_rows": 1243682,
+  "tier_B_rows_without_fingerprint": 163,
+  "tier_B_rows_embedded": 1243519,
+  "molecules": 496,
+  "fill_windows": 32
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.1,
+  "tier_B_read_s": 7.0,
+  "tier_B_fingerprints_s": 19.3,
+  "tier_B_embed_s": 12.1,
+  "tier_B_score_s": 0.5,
+  "order_s": 0.7,
+  "prepare_s": 39.7
+ },
+ "stages_s": {
+  "load": 0.1,
+  "index": 3.3,
+  "ranker_load": 2.3,
+  "embed_queries": 9.0,
+  "pool_counts": 0.6,
+  "windows": 39.7,
+  "lists": 1.5
+ },
+ "total_s": 56.5
+}

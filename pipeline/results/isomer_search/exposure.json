@@ -1,0 +1,721 @@
+{
+ "what": "Step 0 of the enumerate-and-score experiment: the evaluation molecules MIST msg_aug, the ranker sim67 and GLACIER saw in training (pipeline/docs/enumerate-and-score.md, section 9.3)",
+ "written": "2026-11-15 21:45",
+ "git_commit": "eb8837cb0756fd48ad6c9c0a3cb5d7507e1d5730",
+ "script": {
+  "path": "pipeline/results/isomer_search/scripts/exposure.py",
+  "sha256": "cfb46dd378065878a07955059f2f1c29dddd8faaa12a17f1f7142bebb692fd02"
+ },
+ "command": "/home/dean/mass-spec/.venv/bin/python -I pipeline/results/isomer_search/scripts/exposure.py --evaluation /home/dean/mass-spec/build/evaluation --mist-data data/mist_2026 --fourm data/massspecgym_4m/MassSpecGym_molecules_MCES2_disjoint_with_test_fold_4M.tsv --out build/isomer_search/exposure --record pipeline/results/isomer_search/exposure.json --processes 16",
+ "outcomes_read": "none: identities and training lists only (per_molecule.csv is read for case_id, dataset and trained_on)",
+ "environment": {
+  "python": "3.12.3",
+  "rdkit": "2026.03.3",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "identity": "casmi-mrr-v14:rdkit-2026.03.3",
+  "processes": 16,
+  "start_method": "spawn"
+ },
+ "inputs": {
+  "msg_all.tar.gz": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/data/mist_2026/msg_all.tar.gz",
+   "bytes": 292073888,
+   "sha256": "f8665e6a3be019ddb6adaa5f87bc670634d4bb5965fdd3e583bd81918008463c"
+  },
+  "fourm_tsv": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/data/massspecgym_4m/MassSpecGym_molecules_MCES2_disjoint_with_test_fold_4M.tsv",
+   "bytes": 1248364012,
+   "sha256": "6f9e07acde10a1b37ddc2e605ab1c0f69a613f0f244389bfa774c81c6bf4e740"
+  },
+  "simulated_molecules": {
+   "path": "/home/dean/mass-spec/build/simulated_finetune/simulated_v1_molecules.parquet",
+   "bytes": 27031378,
+   "sha256": "d91308b29df535c51fcc93de00e4dabfb5af4f7d09a9469a98a8eded18163053"
+  },
+  "cleaned_table": {
+   "path": "/home/dean/mass-spec/build/clean/combined.parquet",
+   "bytes": 1396257597,
+   "sha256": "02184f6de4dad6b12b7cc643a0ed7a152ade378b8946a112ea602c9c4deeb252"
+  },
+  "exclude_keys": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/legacy-pipeline/benchmark/frozen/exclude_keys.txt",
+   "bytes": 87090,
+   "sha256": "22b3027348d2a384fd4a537005c16f9fa1e1c5b2db386549fada17583a56c898"
+  },
+  "exclude_alias_keys": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt",
+   "bytes": 10245,
+   "sha256": "f9935c0752055bfedb267f6d59d51469aaa2bade62a879afca1522194a7b7cf0"
+  },
+  "per_molecule_csv": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/pipeline/results/evaluation/pipeline_readings/per_molecule.csv",
+   "bytes": 3008146,
+   "sha256": "dbabfe18eef024a5213a0fb16aa180f6ca0108908f15c4f34ef580f4a26a2838"
+  },
+  "evaluation_index": {
+   "path": "/home/dean/mass-spec/build/evaluation/index.json",
+   "bytes": 13553,
+   "sha256": "db3e751e1a595760a2731402a136d222ccf89c3848bbc7c01bb7940c89f12336"
+  },
+  "combined_population": {
+   "path": "/home/dean/mass-spec/build/evaluation/_global/8d5c71a42914082d/combined_population.parquet",
+   "bytes": 390923,
+   "sha256": "e231b62c4dd13bd155a4e3ac2e58828febe486d7dd6241e155fbaecff4874452"
+  },
+  "sim67_record": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/pipeline/results/simulated_finetune/sim67.json",
+   "bytes": 30651,
+   "sha256": "800d6003abd64a35af16579567306a4101c9ed400001532a649caa96fb6e1282"
+  },
+  "training_table_record": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/pipeline/results/simulated_finetune/training_table.json",
+   "bytes": 1484,
+   "sha256": "1e944c9a04176e1c2fdd73d9935ddc5b664b14c052e9a089e4163edd8786a0b2"
+  },
+  "glacier_structures_record": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/pipeline/results/glacier/structures.json",
+   "bytes": 1259,
+   "sha256": "46bbbf1a195c76f2ca43f6e2a34ca0546edd35bb4f36980561c070240e81a772"
+  },
+  "msg_compact.tar.gz": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/data/mist_2026/msg_compact.tar.gz",
+   "bytes": 15682874,
+   "sha256": "a19e657a802cf5869d97b3486c7ce41021cba9c9a6279818e5d186307e3e7a35"
+  }
+ },
+ "evaluation_build": {
+  "current": "1bf0c7c7a888f90f",
+  "updated_utc": "2026-11-11T18:06:51+00:00",
+  "global_dir": "/home/dean/mass-spec/build/evaluation/_global/8d5c71a42914082d",
+  "datasets": {
+   "enveda_natural_products": {
+    "definition_hash": "3a087f5cd97bb869",
+    "population.parquet": "ab638a0cde2bf2c2da1f9c24f4b447afe074529540ae15e406842f3ca3183ec0",
+    "answers.parquet": "f94dbfd0345a545bfdcf2ca9f1c12d3ffde7ae3f6cf4e008c96dfe03c60d1063",
+    "manifests/identity_exclusion.parquet": "a58c8fe3ef5da87cb3506f3f5b722164aab3c7253b9e639c49481f59a0fb1777"
+   },
+   "timsbench_plant_standards": {
+    "definition_hash": "8b1bbda511116c24",
+    "population.parquet": "7fdabeec69f5a63af9af212116de68a435b2a2b9b3fed68a81016721a832a7be",
+    "answers.parquet": "fbd6c529871c8bffe910c3e5e2351ef0c9e7413ad66237a66e2e137e22c31e64",
+    "manifests/identity_exclusion.parquet": "f71a782ffc318e28e9872d82e817468c42c883487672fc8231cc64037c4a2270"
+   },
+   "public_natural_products": {
+    "definition_hash": "f242d50756e10c63",
+    "population.parquet": "c5bd24b50d278492762d0e84635023002bb9f7674631ba92d85daa6967882fc6",
+    "answers.parquet": "1f877f510dfd385b1b0f4e52a38671059ae445e3f318007c7037f171bc2585be",
+    "manifests/identity_exclusion.parquet": "84fa2c8a1213a5ca1d86abaaca85e5ddcc24fbb2b66fbe8b94196196af4b7563"
+   },
+   "gnps_timstof_stress": {
+    "definition_hash": "39e5eb4ccb6b1cca",
+    "population.parquet": "6c5164af81ec0516fe23da1e3bf2ba871cc029e73a5b18f9ff8209ec3f0af04c",
+    "answers.parquet": "6c90211b5dd53553c8d34dbfd754b8a3b286fba6422e936e3d76467f3db5ef48",
+    "manifests/identity_exclusion.parquet": "60c4d9d86758055bcaff6f700cc5b8772cb13ba5fe250ada2fd8c61587dbc0b3"
+   },
+   "casmi2022_transfer": {
+    "definition_hash": "8a1062adb114550b",
+    "population.parquet": "3479569f98a7d568b850a1181f9810c22b06e8e22ca9743baf42f804cf21e0b2",
+    "answers.parquet": "e1e3e0c6a5a4188604e06b7eb813c38e75940c5545076fa215f99df29ac3fb51",
+    "manifests/identity_exclusion.parquet": "7fddcb5c2da627b6a19b6ad422db53ecca48ee43be35f6152c5bdf95de56ad11"
+   },
+   "casmi2017": {
+    "definition_hash": "952185add632ece4",
+    "population.parquet": "12423aea60ad096709a2a06dea62789620b6b8ed7a2ca08b54a37579194dc8b3",
+    "answers.parquet": "79cc341bd0d7b94bb67094a5b96382f73201f27a7f4b91891a9aa5eeeb8bcf71",
+    "manifests/identity_exclusion.parquet": "becd37dc951e6c2366a9d3470820796adf573fdc9e21bf4df58681727973583a"
+   }
+  }
+ },
+ "payload": "/home/dean/mass-spec-enumerate-and-score/build/isomer_search/exposure/exposure.parquet",
+ "rules": {
+  "population": "every case of each dataset's primary denominator (population.parquet, in_primary_denominator); the keys of a case are every key of its identity group (manifests/identity_exclusion.parquet) and its accepted answers' metric and plain keys; its SMILES are its accepted answer SMILES (answers.parquet)",
+  "mist_real_seen": "a key of the case is the metric key (canonicalize_smiles_to_ik14) or the plain InChIKey first block of a SMILES of MIST msg_aug's real train or val spectra (msg_all labels.tsv rows whose spec is a train or val row of splits/split.tsv), the labels' InChIKey first block of such a row, or a compact train/val structure id; or the fingerprint of an accepted answer SMILES equals the fingerprint of such a SMILES or a compact train/val target fingerprint",
+  "mist_synthetic_seen": "a key of the case is the plain InChIKey first block or the metric key of a SMILES of MassSpecGym's 4M list (the molecules of msg_aug's synthetic spectra), or the fingerprint of an accepted answer SMILES equals the fingerprint of a 4M SMILES. Metric keys of the 4M list are computed for the SMILES whose heavy-atom composition is that of an accepted answer: stereo removal and tautomer canonicalization keep the heavy atoms, so no other SMILES can carry an answer's metric key",
+  "mist_seen": "mist_real_seen or mist_synthetic_seen",
+  "mist_unknown": "not mist_seen, and no accepted answer SMILES parses (no fingerprint can be compared); unknown is not clean",
+  "ranker_trained_on": "the standard page's trained_on: in_cleaned_reference and not in_legacy_tier1 and not in_legacy_tier2 (population.parquet); it reads the answers' metric keys only",
+  "ranker_measured_alias_seen": "a key of the case is the molecule key of a molecule whose measured spectra the ranker trained or was validated on: the cleaned table's molecule keys less the benchmark keys (exclude_keys.txt), the trainer's molecule_split (their number is checked against sim67's record: training and validation molecules)",
+  "ranker_measured_seen": "ranker_trained_on or ranker_measured_alias_seen: every key of the identity group is read, as for MIST (the review of 15 November 2026; the flag was ranker_trained_on alone before)",
+  "ranker_simulated_seen": "a key of the case is the competition key (the metric key, computed under the composition rule above, or the table's own molecule_key) or the plain InChIKey first block of one of the 815,245 structures sim67 trained on as simulated spectra (the plain first blocks counted since the review of 15 November 2026: ranker_simulated_plain_only)",
+  "ranker_seen": "ranker_measured_seen or ranker_simulated_seen; ranker_unknown: not seen and a trained_on population flag is null",
+  "glacier_seen": "in_massspecgym_any_split (population.parquet; GLACIER's checkpoint was trained on MassSpecGym, every split counts); glacier_unknown: that flag is null",
+  "unseen": "unseen_X is not X_seen and not X_unknown; unseen_all_three is unseen by MIST, the ranker and GLACIER together (unseen_mist_and_ranker is given beside it)",
+  "fingerprint": "rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096), chirality off, on Chem.MolFromSmiles; 0/1 bits packed with np.packbits(bitorder='little'); blake2b digest_size=8 read as a little-endian uint64; 0 = no parse"
+ },
+ "lists": {
+  "mist_real": {
+   "tarball": "/home/dean/mass-spec-enumerate-and-score/data/mist_2026/msg_all.tar.gz",
+   "split_counts": {
+    "train": 194119,
+    "val": 19429,
+    "test": 17556
+   },
+   "seen_spectra": 213548,
+   "seen_rows_without_smiles": 0,
+   "seen_smiles": 28432,
+   "unparsed_smiles": 0,
+   "metric_keys_failed": 0,
+   "distinct_metric_keys": 25903,
+   "distinct_plain_first_blocks": 25926,
+   "distinct_label_first_blocks": 25931,
+   "distinct_fingerprints": 24159,
+   "identity_cache": {
+    "cache": "reused",
+    "metric_computed_this_run": 0
+   },
+   "compact_check": {
+    "tarball": "/home/dean/mass-spec-enumerate-and-score/data/mist_2026/msg_compact.tar.gz",
+    "train": {
+     "compact_rows": 194119,
+     "compact_spectra": 194119,
+     "split_rows": 194119,
+     "compact_subset_of_split": true,
+     "compact_equals_split": true,
+     "target_fingerprint_equals_label_smiles_fingerprint": 194119,
+     "target_fingerprint_differs": 0,
+     "structure_ids_outside_label_first_blocks": 0
+    },
+    "val": {
+     "compact_rows": 19429,
+     "compact_spectra": 19429,
+     "split_rows": 19429,
+     "compact_subset_of_split": true,
+     "compact_equals_split": true,
+     "target_fingerprint_equals_label_smiles_fingerprint": 19429,
+     "target_fingerprint_differs": 0,
+     "structure_ids_outside_label_first_blocks": 0
+    }
+   },
+   "keys": 27316,
+   "fingerprints": 24159,
+   "compact_target_fingerprints_outside_smiles_fingerprints": 0
+  },
+  "mist_synthetic_fourm": {
+   "path": "/home/dean/mass-spec-enumerate-and-score/data/massspecgym_4m/MassSpecGym_molecules_MCES2_disjoint_with_test_fold_4M.tsv",
+   "smiles": 3922527,
+   "unparsed": 0,
+   "plain_first_block_failed": 5,
+   "distinct_fingerprints": 3679600,
+   "distinct_plain_first_blocks": 3922522,
+   "metric_keys_rule": "computed for the SMILES whose heavy-atom composition is that of an accepted answer of these cases",
+   "metric_keys_computed": 1942650,
+   "metric_keys_failed": 0,
+   "distinct_metric_keys": 1932789,
+   "metric_key_differs_from_plain_first_block": 147882,
+   "identity_cache": {
+    "cache": "reused",
+    "metric_computed_this_run": 0
+   }
+  },
+  "ranker_simulated": {
+   "table": "/home/dean/mass-spec/build/simulated_finetune/simulated_v1_molecules.parquet",
+   "table_sha256": "d91308b29df535c51fcc93de00e4dabfb5af4f7d09a9469a98a8eded18163053",
+   "table_sha256_recorded": "d91308b29df535c51fcc93de00e4dabfb5af4f7d09a9469a98a8eded18163053",
+   "table_molecules": 815502,
+   "library_molecules": 131,
+   "benchmark_keys_or_aliases": 126,
+   "molecules": 815245,
+   "alias_file": "/home/dean/mass-spec-enumerate-and-score/legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt",
+   "sim67_record": {
+    "table_molecules": 815502,
+    "library_molecules": 131,
+    "benchmark_keys_or_aliases": 126,
+    "listed_exclusions": 0,
+    "without_fingerprint": 0,
+    "molecules": 815245
+   },
+   "matches_sim67_record": true,
+   "glacier_store_structures": 831511,
+   "why_this_list": "sim67's record (pipeline/results/simulated_finetune/sim67.json, data.simulated) distinguishes the lists: the trainer read the 815,502 molecules of the training table (the store's 831,511 less 154 not simulated and 15,855 net charged) and admitted 815,245 of them, leaving out 131 cleaned-table molecules and 126 benchmark keys or aliases. The admission is reproduced here from the same table and exclusion files, and its counts are checked against that record.",
+   "unparsed": 0,
+   "metric_keys_computed": 444893,
+   "metric_key_differs_from_table_key": 8376,
+   "identity_cache": {
+    "cache": "reused",
+    "metric_computed_this_run": 0
+   }
+  },
+  "ranker_measured": {
+   "rule": "the cleaned table's molecule keys less exclude_keys.txt",
+   "cleaned_table_molecules": 274785,
+   "benchmark_keys": 5806,
+   "molecules": 268979,
+   "sim67_training_and_validation_molecules": 268979
+  },
+  "archive_for_comparison": {
+   "mist_real": {
+    "train_spectra": 194119,
+    "val_spectra": 19429,
+    "seen_smiles": 28432,
+    "distinct_metric_keys": 25903
+   },
+   "fourm": {
+    "smiles": 3922527,
+    "distinct_fingerprints": 3679600,
+    "distinct_plain_first_blocks": 3922522
+   },
+   "source": "legacy-pipeline/results/rankers/mist/leakage.json (sets.msg, synthetic_msg)"
+  }
+ },
+ "counts_by_dataset": {
+  "Enveda natural products": {
+   "molecules": 171,
+   "mist_real_seen": 150,
+   "mist_synthetic_seen": 21,
+   "mist_seen": 156,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 0,
+   "ranker_simulated_seen": 0,
+   "ranker_seen": 0,
+   "ranker_unknown": 0,
+   "glacier_seen": 157,
+   "glacier_unknown": 0,
+   "unseen_mist": 15,
+   "unseen_ranker": 171,
+   "unseen_glacier": 14,
+   "unseen_mist_and_ranker": 15,
+   "unseen_all_three": 9,
+   "detail": {
+    "ranker_trained_on": 0,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 150,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 2,
+    "mist_synthetic_seen_only_by_metric_key": 11,
+    "mist_synthetic_seen_only_by_fingerprint": 8,
+    "mist_synthetic_seen_not_real": 6,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 0,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "TIMS Bench plant standards": {
+   "molecules": 17,
+   "mist_real_seen": 16,
+   "mist_synthetic_seen": 3,
+   "mist_seen": 16,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 0,
+   "ranker_simulated_seen": 0,
+   "ranker_seen": 0,
+   "ranker_unknown": 0,
+   "glacier_seen": 16,
+   "glacier_unknown": 0,
+   "unseen_mist": 1,
+   "unseen_ranker": 17,
+   "unseen_glacier": 1,
+   "unseen_mist_and_ranker": 1,
+   "unseen_all_three": 1,
+   "detail": {
+    "ranker_trained_on": 0,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 16,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 0,
+    "mist_synthetic_seen_only_by_metric_key": 1,
+    "mist_synthetic_seen_only_by_fingerprint": 2,
+    "mist_synthetic_seen_not_real": 0,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 0,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "Public natural products": {
+   "molecules": 3332,
+   "mist_real_seen": 2104,
+   "mist_synthetic_seen": 535,
+   "mist_seen": 2501,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 2467,
+   "ranker_simulated_seen": 61,
+   "ranker_seen": 2468,
+   "ranker_unknown": 0,
+   "glacier_seen": 2230,
+   "glacier_unknown": 0,
+   "unseen_mist": 831,
+   "unseen_ranker": 864,
+   "unseen_glacier": 1102,
+   "unseen_mist_and_ranker": 167,
+   "unseen_all_three": 138,
+   "detail": {
+    "ranker_trained_on": 2465,
+    "ranker_measured_seen_only_by_alias": 2,
+    "ranker_simulated_seen_only_by_plain_first_block": 1,
+    "mist_real_seen_by_key": 2092,
+    "mist_real_seen_only_by_fingerprint": 12,
+    "mist_synthetic_seen_by_plain_first_block": 326,
+    "mist_synthetic_seen_only_by_metric_key": 82,
+    "mist_synthetic_seen_only_by_fingerprint": 127,
+    "mist_synthetic_seen_not_real": 397,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 1,
+    "ranker_simulated_plain_first_block_only": 1
+   }
+  },
+  "GNPS timsTOF stress": {
+   "molecules": 8033,
+   "mist_real_seen": 1712,
+   "mist_synthetic_seen": 2532,
+   "mist_seen": 4150,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 5686,
+   "ranker_simulated_seen": 22,
+   "ranker_seen": 5687,
+   "ranker_unknown": 0,
+   "glacier_seen": 2047,
+   "glacier_unknown": 0,
+   "unseen_mist": 3883,
+   "unseen_ranker": 2346,
+   "unseen_glacier": 5986,
+   "unseen_mist_and_ranker": 1402,
+   "unseen_all_three": 1346,
+   "detail": {
+    "ranker_trained_on": 5686,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 1697,
+    "mist_real_seen_only_by_fingerprint": 15,
+    "mist_synthetic_seen_by_plain_first_block": 2372,
+    "mist_synthetic_seen_only_by_metric_key": 40,
+    "mist_synthetic_seen_only_by_fingerprint": 120,
+    "mist_synthetic_seen_not_real": 2438,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 1,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "CASMI 2022 transfer": {
+   "molecules": 468,
+   "mist_real_seen": 62,
+   "mist_synthetic_seen": 77,
+   "mist_seen": 131,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 72,
+   "ranker_simulated_seen": 192,
+   "ranker_seen": 264,
+   "ranker_unknown": 0,
+   "glacier_seen": 63,
+   "glacier_unknown": 0,
+   "unseen_mist": 337,
+   "unseen_ranker": 204,
+   "unseen_glacier": 405,
+   "unseen_mist_and_ranker": 177,
+   "unseen_all_three": 176,
+   "detail": {
+    "ranker_trained_on": 72,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 55,
+    "mist_real_seen_only_by_fingerprint": 7,
+    "mist_synthetic_seen_by_plain_first_block": 64,
+    "mist_synthetic_seen_only_by_metric_key": 4,
+    "mist_synthetic_seen_only_by_fingerprint": 9,
+    "mist_synthetic_seen_not_real": 69,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 192,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "CASMI 2017": {
+   "molecules": 164,
+   "mist_real_seen": 102,
+   "mist_synthetic_seen": 8,
+   "mist_seen": 109,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 115,
+   "ranker_simulated_seen": 16,
+   "ranker_seen": 131,
+   "ranker_unknown": 0,
+   "glacier_seen": 113,
+   "glacier_unknown": 0,
+   "unseen_mist": 55,
+   "unseen_ranker": 33,
+   "unseen_glacier": 51,
+   "unseen_mist_and_ranker": 13,
+   "unseen_all_three": 11,
+   "detail": {
+    "ranker_trained_on": 115,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 102,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 6,
+    "mist_synthetic_seen_only_by_metric_key": 2,
+    "mist_synthetic_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_not_real": 7,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 16,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  }
+ },
+ "counts_by_dataset_folds_0_to_4": {
+  "Enveda natural products": {
+   "molecules": 168,
+   "mist_real_seen": 147,
+   "mist_synthetic_seen": 21,
+   "mist_seen": 153,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 0,
+   "ranker_simulated_seen": 0,
+   "ranker_seen": 0,
+   "ranker_unknown": 0,
+   "glacier_seen": 154,
+   "glacier_unknown": 0,
+   "unseen_mist": 15,
+   "unseen_ranker": 168,
+   "unseen_glacier": 14,
+   "unseen_mist_and_ranker": 15,
+   "unseen_all_three": 9,
+   "detail": {
+    "ranker_trained_on": 0,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 147,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 2,
+    "mist_synthetic_seen_only_by_metric_key": 11,
+    "mist_synthetic_seen_only_by_fingerprint": 8,
+    "mist_synthetic_seen_not_real": 6,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 0,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "TIMS Bench plant standards": {
+   "molecules": 17,
+   "mist_real_seen": 16,
+   "mist_synthetic_seen": 3,
+   "mist_seen": 16,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 0,
+   "ranker_simulated_seen": 0,
+   "ranker_seen": 0,
+   "ranker_unknown": 0,
+   "glacier_seen": 16,
+   "glacier_unknown": 0,
+   "unseen_mist": 1,
+   "unseen_ranker": 17,
+   "unseen_glacier": 1,
+   "unseen_mist_and_ranker": 1,
+   "unseen_all_three": 1,
+   "detail": {
+    "ranker_trained_on": 0,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 16,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 0,
+    "mist_synthetic_seen_only_by_metric_key": 1,
+    "mist_synthetic_seen_only_by_fingerprint": 2,
+    "mist_synthetic_seen_not_real": 0,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 0,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "Public natural products": {
+   "molecules": 3226,
+   "mist_real_seen": 2026,
+   "mist_synthetic_seen": 532,
+   "mist_seen": 2422,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 2384,
+   "ranker_simulated_seen": 61,
+   "ranker_seen": 2385,
+   "ranker_unknown": 0,
+   "glacier_seen": 2143,
+   "glacier_unknown": 0,
+   "unseen_mist": 804,
+   "unseen_ranker": 841,
+   "unseen_glacier": 1083,
+   "unseen_mist_and_ranker": 159,
+   "unseen_all_three": 132,
+   "detail": {
+    "ranker_trained_on": 2382,
+    "ranker_measured_seen_only_by_alias": 2,
+    "ranker_simulated_seen_only_by_plain_first_block": 1,
+    "mist_real_seen_by_key": 2014,
+    "mist_real_seen_only_by_fingerprint": 12,
+    "mist_synthetic_seen_by_plain_first_block": 325,
+    "mist_synthetic_seen_only_by_metric_key": 81,
+    "mist_synthetic_seen_only_by_fingerprint": 126,
+    "mist_synthetic_seen_not_real": 396,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 1,
+    "ranker_simulated_plain_first_block_only": 1
+   }
+  },
+  "GNPS timsTOF stress": {
+   "molecules": 8012,
+   "mist_real_seen": 1701,
+   "mist_synthetic_seen": 2530,
+   "mist_seen": 4137,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 5671,
+   "ranker_simulated_seen": 22,
+   "ranker_seen": 5672,
+   "ranker_unknown": 0,
+   "glacier_seen": 2032,
+   "glacier_unknown": 0,
+   "unseen_mist": 3875,
+   "unseen_ranker": 2340,
+   "unseen_glacier": 5980,
+   "unseen_mist_and_ranker": 1402,
+   "unseen_all_three": 1346,
+   "detail": {
+    "ranker_trained_on": 5671,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 1686,
+    "mist_real_seen_only_by_fingerprint": 15,
+    "mist_synthetic_seen_by_plain_first_block": 2370,
+    "mist_synthetic_seen_only_by_metric_key": 40,
+    "mist_synthetic_seen_only_by_fingerprint": 120,
+    "mist_synthetic_seen_not_real": 2436,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 1,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "CASMI 2022 transfer": {
+   "molecules": 0,
+   "mist_real_seen": 0,
+   "mist_synthetic_seen": 0,
+   "mist_seen": 0,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 0,
+   "ranker_simulated_seen": 0,
+   "ranker_seen": 0,
+   "ranker_unknown": 0,
+   "glacier_seen": 0,
+   "glacier_unknown": 0,
+   "unseen_mist": 0,
+   "unseen_ranker": 0,
+   "unseen_glacier": 0,
+   "unseen_mist_and_ranker": 0,
+   "unseen_all_three": 0,
+   "detail": {
+    "ranker_trained_on": 0,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 0,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 0,
+    "mist_synthetic_seen_only_by_metric_key": 0,
+    "mist_synthetic_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_not_real": 0,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 0,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  },
+  "CASMI 2017": {
+   "molecules": 0,
+   "mist_real_seen": 0,
+   "mist_synthetic_seen": 0,
+   "mist_seen": 0,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 0,
+   "ranker_simulated_seen": 0,
+   "ranker_seen": 0,
+   "ranker_unknown": 0,
+   "glacier_seen": 0,
+   "glacier_unknown": 0,
+   "unseen_mist": 0,
+   "unseen_ranker": 0,
+   "unseen_glacier": 0,
+   "unseen_mist_and_ranker": 0,
+   "unseen_all_three": 0,
+   "detail": {
+    "ranker_trained_on": 0,
+    "ranker_measured_seen_only_by_alias": 0,
+    "ranker_simulated_seen_only_by_plain_first_block": 0,
+    "mist_real_seen_by_key": 0,
+    "mist_real_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_by_plain_first_block": 0,
+    "mist_synthetic_seen_only_by_metric_key": 0,
+    "mist_synthetic_seen_only_by_fingerprint": 0,
+    "mist_synthetic_seen_not_real": 0,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 0,
+    "ranker_simulated_plain_first_block_only": 0
+   }
+  }
+ },
+ "pooled_natural_product_development": {
+  "rule": "the evaluation build's deduplicated combined population (one row per identity group, component_id) whose primary dataset is Enveda natural products, TIMS Bench plant standards or Public natural products, in folds 0 to 4; each molecule is read by its designated primary case",
+  "molecules": 3294,
+  "by_primary_dataset": {
+   "enveda_natural_products": 168,
+   "timsbench_plant_standards": 17,
+   "public_natural_products": 3109
+  },
+  "counts": {
+   "molecules": 3294,
+   "mist_real_seen": 2082,
+   "mist_synthetic_seen": 542,
+   "mist_seen": 2481,
+   "mist_unknown": 0,
+   "ranker_measured_seen": 2384,
+   "ranker_simulated_seen": 61,
+   "ranker_seen": 2385,
+   "ranker_unknown": 0,
+   "glacier_seen": 2203,
+   "glacier_unknown": 0,
+   "unseen_mist": 813,
+   "unseen_ranker": 909,
+   "unseen_glacier": 1091,
+   "unseen_mist_and_ranker": 168,
+   "unseen_all_three": 138,
+   "detail": {
+    "ranker_trained_on": 2382,
+    "ranker_measured_seen_only_by_alias": 2,
+    "ranker_simulated_seen_only_by_plain_first_block": 1,
+    "mist_real_seen_by_key": 2070,
+    "mist_real_seen_only_by_fingerprint": 12,
+    "mist_synthetic_seen_by_plain_first_block": 327,
+    "mist_synthetic_seen_only_by_metric_key": 86,
+    "mist_synthetic_seen_only_by_fingerprint": 129,
+    "mist_synthetic_seen_not_real": 399,
+    "mist_answer_unparsed": 0,
+    "ranker_simulated_seen_not_measured": 1,
+    "ranker_simulated_plain_first_block_only": 1
+   }
+  },
+  "unseen_all_three": 138,
+  "unseen_all_three_by_primary_dataset": {
+   "enveda_natural_products": 9,
+   "timsbench_plant_standards": 1,
+   "public_natural_products": 128
+  },
+  "unseen_all_three_every_case_of_the_group": 138,
+  "member_cases_outside_the_primary_denominators": 0,
+  "threshold": 100,
+  "registered_consequence": "138 of the 3,294 pooled natural-product development molecules are unseen by all three models, at least 100: the criteria of section 10.3 are read on them; the loss H is read and reported on both populations."
+ },
+ "cross_checks": {
+  "answer_keys_outside_identity_manifests": 0,
+  "cases_without_identity_keys": 0,
+  "cases_without_answers": 0,
+  "answer_compositions_differing_from_stored": 0,
+  "trained_on_per_molecule_csv": {
+   "cases_compared": 12185,
+   "agree": 12185
+  },
+  "in_massspecgym_train_or_val_not_mist_real_seen": 0,
+  "mist_real_seen_not_in_massspecgym_train_or_val": 35,
+  "mist_real_seen_not_in_massspecgym_any_split": 34
+ },
+ "seconds": {
+  "evaluation_cases_s": 4.3,
+  "mist_real_s": 8.4,
+  "fourm_s": 7.7,
+  "ranker_simulated_s": 2.3,
+  "counts_s": 6.9,
+  "total": 31.0
+ }
+}

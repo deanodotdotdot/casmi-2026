@@ -1,0 +1,127 @@
+{
+  "schema_version": "w34a_gpu_eval_report/v1",
+  "timestamp_utc": "2026-12-14T00:08:49Z",
+  "scope": "phase0",
+  "checkpoint": "peak_frag_cross_best.pt",
+  "epoch": 3,
+  "global_step": 12288,
+  "device": "cuda",
+  "use_amp_bf16": true,
+  "casmi_files_read": 0,
+  "scores_parquet": "/content/w34a_pfc/out/dev04_scores_phase0.parquet",
+  "by_dataset": {
+    "enveda_natural_products": {
+      "u16_zmean": {
+        "n_mols": 166,
+        "mrr25": 0.17419,
+        "r1": 0.04819
+      },
+      "u16_mean": {
+        "n_mols": 166,
+        "mrr25": 0.17905,
+        "r1": 0.04819
+      },
+      "u16_lse": {
+        "n_mols": 166,
+        "mrr25": 0.16349,
+        "r1": 0.0241
+      },
+      "u16_max": {
+        "n_mols": 166,
+        "mrr25": 0.1651,
+        "r1": 0.03012
+      }
+    },
+    "timsbench_plant_standards": {
+      "u16_zmean": {
+        "n_mols": 17,
+        "mrr25": 0.14765,
+        "r1": 0.05882
+      },
+      "u16_mean": {
+        "n_mols": 17,
+        "mrr25": 0.15702,
+        "r1": 0.05882
+      },
+      "u16_lse": {
+        "n_mols": 17,
+        "mrr25": 0.08858,
+        "r1": 0.0
+      },
+      "u16_max": {
+        "n_mols": 17,
+        "mrr25": 0.08428,
+        "r1": 0.0
+      }
+    }
+  },
+  "enveda_median_spearman_vs_glacier_v2": 0.5578,
+  "enveda_rival_exposure_vs_glacier_v2": {
+    "n_mols_with_both": 118,
+    "n_seen_rivals": 337,
+    "mean_rival_z_shift": 0.12601,
+    "control_col": "glacier_v2_bf",
+    "control_rival_z_shift": 0.22691,
+    "did_vs_control_z": -0.10091
+  },
+  "metasci_zs": {
+    "u16_zmean": {
+      "n_mols": 499,
+      "mrr25": 0.43442,
+      "r1": 0.26253
+    },
+    "u16_mean": {
+      "n_mols": 499,
+      "mrr25": 0.44208,
+      "r1": 0.27054
+    },
+    "u16_lse": {
+      "n_mols": 499,
+      "mrr25": 0.4303,
+      "r1": 0.25852
+    },
+    "raw_rival_exposure_z": {
+      "n_mols_with_both": 158,
+      "n_seen_rivals": 452,
+      "mean_rival_z_shift": 0.20264
+    }
+  },
+  "n_checked": 200,
+  "p3_blind_max_abs": 0.0,
+  "p3_blind_pass": true,
+  "p3_stereo_graph_bit_exact": true,
+  "p3_stereo_matcher_bit_exact": true,
+  "p3_stereo_max_abs_diff": 0.0,
+  "p3_stereo_gpu_diag_max_abs_diff": 0.0,
+  "p3_stereo_pass": true,
+  "p3_pass": true,
+  "gpu_cpu_parity": {
+    "n_rows": 200,
+    "pearson_r": 0.999998,
+    "mean_abs_diff": 0.002968,
+    "max_abs_diff": 0.01857,
+    "use_amp_bf16": true,
+    "passed": true
+  },
+  "parity_pass": true,
+  "model_health_pass": true,
+  "model_health_failures": [],
+  "shuffled_spectrum_control": {
+    "val_shuf_mrr16": 0.23033,
+    "chance_mrr16_ref": 0.2113,
+    "max_allowed": 0.3,
+    "passed": true
+  },
+  "phase0_gate": {
+    "primary_metric": "u16_zmean",
+    "min_enveda_mrr25": 0.25,
+    "max_did_vs_glacier_v2_z": 0.08,
+    "max_val_shuf_mrr16": 0.3,
+    "enveda_u16_zmean_mrr25": 0.17419,
+    "enveda_did_vs_glacier_v2_z": -0.10091,
+    "val_shuf_mrr16": 0.23033,
+    "model_health_pass": true,
+    "passed": false
+  },
+  "elapsed_seconds": 79.98
+}

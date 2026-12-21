@@ -1,0 +1,149 @@
+{
+ "what": "docs/workflows/cloud_bootstrap.md steps 1-5 on a fresh machine; the verification gate passed",
+ "date": "2026-11-05",
+ "commit": "aba390206a9169ef7681078c84d7cdbe951921df",
+ "machine": {
+  "os": "Ubuntu 24.04.5 LTS",
+  "cpus": 32,
+  "memory_gb": 124,
+  "gpu": null,
+  "python": "3.12.3",
+  "packages": {
+   "rdkit": "2026.03.3",
+   "torch": "2.14.1+cu130 (CPU only)",
+   "modal": "1.6.3",
+   "xgboost": "3.4.1"
+  },
+  "kaggle_cli": "2.2.5 (uv tool install kaggle --with six)"
+ },
+ "processes": 24,
+ "inputs": {
+  "from_modal_volume": {
+   "volume": "mass-spec-ranker-data",
+   "seconds": 84,
+   "identical_to_laptop": [
+    "combined.parquet",
+    "pool.parquet",
+    "checkpoints/final/best.pt",
+    "checkpoints/final30/best.pt",
+    "pool_A.parquet"
+   ],
+   "same_content_other_encoding": [
+    "library_keys.parquet"
+   ],
+   "stale": {
+    "fingerprints/pool_A.parquet": {
+     "rows": 871148,
+     "sha256": "77266744db624039456cdc9592a1c75111080ac6728d14e31cd1751586fc01ae",
+     "note": "a subset of the laptop's cache: every key present there with identical indices and counts, exact_mass within 4.6e-13; replaced on the volume by the laptop's"
+    }
+   }
+  },
+  "fingerprint_cache_used": {
+   "path": "build/ranker/fingerprints/pool_A.parquet",
+   "rows": 1140408,
+   "pool_A_rows": 1140414,
+   "pool_A_keys_missing": 6,
+   "sha256": "e3a9c7dc91d90831a6275700671469b27475bbd488996e1363168931c8c8215f"
+  },
+  "competition_files": {
+   "source": "kaggle competitions download -c enveda-CASMI26-molecule-id-mass-spectra",
+   "seconds": 102,
+   "sha256_match_source_md": [
+    "train.parquet",
+    "test.parquet",
+    "sample_submission.csv"
+   ]
+  },
+  "coconut": {
+   "file": "data/coconut/coconut_csv-10-2026.zip (copied from the laptop)",
+   "sha256_match_source_md": [
+    "coconut_csv-10-2026.zip",
+    "coconut_csv-10-2026.csv"
+   ]
+  }
+ },
+ "steps_seconds": {
+  "benchmark/build.py": 35,
+  "ranker/embed.py --checkpoint build/ranker/checkpoints/final/best.pt": 141,
+  "ranker/score.py --tier 1 --condition class2 (pool A, precomputed embeddings)": 584,
+  "ranker/score.py --tier 2 --condition class2 (pool A, precomputed embeddings)": 1445,
+  "benchmark/peak_hash.py": 42,
+  "benchmark/baselines.py --tiers 1 --conditions class2 --methods merge_prior --pool-tiers AB (tier-B fingerprints cached)": 625,
+  "tier-B fingerprinting for tier 1 (6,974,556 structures; first baselines attempt, which then stopped on the missing peak_twins.parquet)": 631
+ },
+ "benchmark_tables_vs_laptop": {
+  "identical": [
+   "tier1_queries",
+   "tier1_meta",
+   "tier2_queries",
+   "tier2_meta"
+  ],
+  "answers": "identical except exact_mass in 6 (tier 1) and 12 (tier 2) rows, at most 1.14e-13"
+ },
+ "gate": {
+  "ranker_final30_mean@poolA_t1_class2": {
+   "committed": 0.5264,
+   "this_run": 0.5265,
+   "expected": 0.526,
+   "tolerance": 0.002
+  },
+  "ranker_final30_mean@poolA_t2_class2": {
+   "committed": 0.5333,
+   "this_run": 0.5336,
+   "expected": 0.533,
+   "tolerance": 0.002
+  },
+  "merge_prior@poolAB_t1_class2": {
+   "committed": 0.597,
+   "this_run": 0.597,
+   "expected": 0.597,
+   "tolerance": 0.005
+  },
+  "passed": true
+ },
+ "other_ranker_scores": {
+  "max t1": [
+   0.5197,
+   0.5199
+  ],
+  "max t2": [
+   0.5113,
+   0.5117
+  ],
+  "max_tokens_unknown t1": [
+   0.5198,
+   0.52
+  ],
+  "max_tokens_unknown t2": [
+   0.5132,
+   0.5132
+  ],
+  "mean_tokens_unknown t1": [
+   0.525,
+   0.5249
+  ],
+  "mean_tokens_unknown t2": [
+   0.5367,
+   0.5369
+  ],
+  "library_first t1": [
+   0.3716,
+   0.3716
+  ],
+  "library_first t2": [
+   0.3652,
+   0.3652
+  ],
+  "spectrum_blind t1": [
+   0.235,
+   0.235
+  ],
+  "spectrum_blind t2": [
+   0.1482,
+   0.148
+  ],
+  "_format": "[committed, this run] MRR, class 2, pool A"
+ },
+ "later_commits": "96dfd9b (14 commits after aba3902) changes predict/merge.py and predict/rerank.py only by optional tracing, so the gate holds for it"
+}

@@ -1,0 +1,228 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[   0.0 s] python 3.13.15 on Linux-6.18.55+-x86_64-with-glibc2.39, 4 cpus, method merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup
+[   0.0 s] numpy 2.1.3
+[   1.1 s] pandas 2.3.3
+[   1.1 s] pyarrow 23.0.1
+[   1.2 s] scipy 1.16.3
+[   2.7 s] numba 0.61.2
+[   2.7 s] rdkit missing
+[   6.5 s] torch 2.11.0+cpu
+[   6.5 s] cpu Intel(R) Xeon(R) CPU @ 2.20GHz, 4 logical cpus, 2 physical cores; torch BLAS mkl, 2 intra-op threads, mkldnn True, cuda False
+[   6.5 s] xgboost 3.4.1 (not imported)
+[   6.5 s] scikit-learn 1.6.1 (not imported)
+[   9.7 s] dataset /kaggle/input/datasets/deanodotdotdot/mass-spec-pipeline (built 2026-10-29T23:06:48+00:00, commit 85ab34b); competition files /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+[   9.8 s] test.parquet is the placeholder; predicting its 40-molecule subset only
+[   9.8 s] code dataset /kaggle/input/mass-spec-code (built 2026-11-06T21:34:41+00:00, commit d4604aa): ['code', 'code_manifest.json', 'merge_params.json', 'pool_counts.parquet']
+[   9.8 s] /usr/bin/python3 -m pip install --no-index --no-deps --quiet --find-links /kaggle/input/datasets/deanodotdotdot/mass-spec-pipeline rdkit
+[  13.2 s] rdkit 2026.03.3
+[  20.1 s] code: ['clean', 'pool', 'predict', 'ranker']
+[  20.1 s] copying 6.32 GB to /tmp/mass-spec-data (1,038.0 GB free there)
+[  24.6 s] copied library.parquet (1,320 MB) in 5 s
+[  34.9 s] copied pool.parquet (2,169 MB) in 10 s
+[  35.1 s] copied pool_A.parquet (29 MB) in 0 s
+[  36.9 s] copied ranker.pt (425 MB) in 2 s
+[  61.0 s] copied pool_A_embeddings.npy (2,336 MB) in 24 s
+[  61.2 s] copied pool_A_embeddings_keys.parquet (18 MB) in 0 s
+[  61.4 s] copied pool_counts.parquet (26 MB) in 0 s
+[  61.7 s] subset /tmp/mass-spec-data/test_subset.parquet: 130 spectra of 40 molecules
+[  61.7 s] /usr/bin/python3 -m predict.run --spectra /tmp/mass-spec-data/test_subset.parquet --library /tmp/mass-spec-data/library.parquet --pool /tmp/mass-spec-data/pool.parquet --method merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup --out /kaggle/working/submission.csv --timing-json /kaggle/working/timing.json --checkpoint /tmp/mass-spec-data/ranker.pt --pool-embeddings /tmp/mass-spec-data/pool_A_embeddings --pool-cache-dir /tmp/mass-spec-data --processes 4 --threads 4 --merge-params /kaggle/input/mass-spec-code/merge_params.json --pool-counts /tmp/mass-spec-data/pool_counts.parquet
+spectra 130 of 40 molecules; unknown adduct 0, empty after cleaning 0 (0.2 s); method merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup: tiers AB, library True, order prior
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (19.6 s)
+ranker /tmp/mass-spec-data/ranker.pt: tier-A pool 1,140,414 rows (8.3 s)
+embedded 130 query spectra (23.6 s)
+pool counts pool_counts.parquet: 2,549,554 keys with a PubMed or patent count or taxa (3.8 s)
+pool windows: 343,667 rows within 5 ppm of 40 masses, tiers B (29 of 89 row groups opened, 30,408,704 rows scanned, 7.6 s)
+fingerprinting 343,667 structures (0 from no cache, 4 processes)
+spectra 130 of 40 molecules; unknown adduct 0, empty after cleaning 0 (0.2 s); method merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup: tiers AB, library True, order prior
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (19.6 s)
+ranker /tmp/mass-spec-data/ranker.pt: tier-A pool 1,140,414 rows (8.3 s)
+embedded 130 query spectra (23.6 s)
+pool counts pool_counts.parquet: 2,549,554 keys with a PubMed or patent count or taxa (3.8 s)
+pool windows: 343,667 rows within 5 ppm of 40 masses, tiers B (29 of 89 row groups opened, 30,408,704 rows scanned, 7.6 s)
+fingerprinting 343,667 structures (0 from no cache, 4 processes)
+merge windows (AB): 40 molecules, 5 ppm window size median 7797.5, empty 0; 0 fill windows at 10 ppm (112.4 s)
+merge windows (AB): 40 molecules, 5 ppm window size median 7797.5, empty 0; 0 fill windows at 10 ppm (112.4 s)
+fragments: 12,000 candidates fragmented in 10.1 s on 4 processes (3.37 ms per candidate per process)
+fragments: 12,000 candidates fragmented in 10.1 s on 4 processes (3.37 ms per candidate per process)
+frag2: 12,000 structures in 11.2 s on 4 processes
+glacier: /kaggle/input/mass-spec-glacier/glacier_msg.ckpt on cpu
+glacier: 2,000/4,159 simulations (164 s)
+glacier: 4,000/4,159 simulations (316 s)
+glacier: 4,159 simulations in 328.1 s (78.9 ms each)
+analogue index: 1,389,374 positive rows (38,683,966 prefilter entries), 517,019 negative rows (10,899,481 prefilter entries) (18 s)
+analogue structures: 274,634 library molecules (1 s)
+poolstruct: NP-likeness model /usr/local/lib/python3.13/dist-packages/rdkit/Contrib/NP_Score/publicnp.model.gz (npscorer /usr/local/lib/python3.13/dist-packages/rdkit/Contrib/NP_Score/npscorer.py); SA scorer /usr/local/lib/python3.13/dist-packages/rdkit/Contrib/SA_Score/sascorer.py
+frag2: 12,000 structures in 11.2 s on 4 processes
+glacier: /kaggle/input/mass-spec-glacier/glacier_msg.ckpt on cpu
+glacier: 2,000/4,159 simulations (164 s)
+glacier: 4,000/4,159 simulations (316 s)
+glacier: 4,159 simulations in 328.1 s (78.9 ms each)
+analogue index: 1,389,374 positive rows (38,683,966 prefilter entries), 517,019 negative rows (10,899,481 prefilter entries) (18 s)
+analogue structures: 274,634 library molecules (1 s)
+poolstruct: NP-likeness model /usr/local/lib/python3.13/dist-packages/rdkit/Contrib/NP_Score/publicnp.model.gz (npscorer /usr/local/lib/python3.13/dist-packages/rdkit/Contrib/NP_Score/npscorer.py); SA scorer /usr/local/lib/python3.13/dist-packages/rdkit/Contrib/SA_Score/sascorer.py
+glacier: 100 simulations in 7.4 s (73.9 ms each)
+glacier2: 100 simulations (100 [M+H]+ / [M+Na]+, 0 other) in 7.4 s (73.9 ms each)
+isdb: 294,645 predictions, 150,117 tier-A keys from /kaggle/input/mass-spec-isdb
+glacier: 100 simulations in 7.4 s (73.9 ms each)
+glacier2: 100 simulations (100 [M+H]+ / [M+Na]+, 0 other) in 7.4 s (73.9 ms each)
+isdb: 294,645 predictions, 150,117 tier-A keys from /kaggle/input/mass-spec-isdb
+adductfit: 12000 structures in 4.6 s
+re-ranked 40 molecules: {'top_s': 0.0, 'fragments_s': 11.9, 'features_s': 474.5, 'model_s': 10.3, 'extra_frag2_s': 14.0, 'extra_glacier_s': 332.6, 'extra_analogue_s': 40.4, 'extra_poolstruct_s': 9.0, 'extra_glacier2_s': 9.5, 'extra_isdb_s': 64.1, 'extra_adductfit_s': 4.9, 'metric_keys_s': 7.1, 'fragmented': 12000, 'fragment_s': 10.1}
+wrote /kaggle/working/submission.csv: 40 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 40 with a promoted hit; 668.2 s
+adductfit: 12000 structures in 4.6 s
+re-ranked 40 molecules: {'top_s': 0.0, 'fragments_s': 11.9, 'features_s': 474.5, 'model_s': 10.3, 'extra_frag2_s': 14.0, 'extra_glacier_s': 332.6, 'extra_analogue_s': 40.4, 'extra_poolstruct_s': 9.0, 'extra_glacier2_s': 9.5, 'extra_isdb_s': 64.1, 'extra_adductfit_s': 4.9, 'metric_keys_s': 7.1, 'fragmented': 12000, 'fragment_s': 10.1}
+wrote /kaggle/working/submission.csv: 40 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 40 with a promoted hit; 668.2 s
+[ 734.1 s] padded 360 molecules with 'C'; placeholder_subset.json names the 40 predicted
+[ 734.1 s] wrote /kaggle/working/submission.csv: 400 molecules (40 predicted), 25-25 guesses each (mean 25.0)
+  molecule_id                                                                           smiles
+0    m_006153  COc1ccc(N2CC(C(=O)Nc3nncn3C3CC3)CC2=O)cc1;COc1ccc(N2CC(C(=O)N3CCCn4ncnc43)CC...
+1    m_0318b5  O=C(Nc1ccc(F)cc1)C(c1ccccc1)N1CCC(n2cccn2)CC1;O=C(Nc1ccc(F)cc1)C(c1ccccc1)N1...
+2    m_050bf1  CCc1noc(COCC(=O)N2CC(C)(C)OC3COCC32)n1;CCOC(=O)C1(CCN(CC1)C2=NOC3(C2)CN(C3)C...
+{
+ "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_rollup",
+ "spectra": "/tmp/mass-spec-data/test_subset.parquet",
+ "library": "/tmp/mass-spec-data/library.parquet",
+ "pool": "/tmp/mass-spec-data/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/tmp/mass-spec-data/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "The rollup (the user's instruction of 6 November 2026: everything with a positive dev board delta in one submission): the champion's variant (kernel v20, public 0.420) with the trees rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json (rankers/rollup/fit.py): its recipe (tier 2 plus the 609 GLACIER-clean would-be A and B dev molecules, the regrouped lists at 0.2 of the class-2 weight, 720 rounds, 8 threads) on its 92 columns plus glacier2's 17, isdb's 7 and adductfit's 23, with monotone constraints on the columns whose direction tier 2 supports, five seeds averaged. No dev reading of its own (it trained on the dev molecules); results/rollup/crossfit.json (the same recipe cross-fitted on gap-crossfit2's folds, against gap-crossfit2) is its estimate.",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3_regroup_top300_poolstruct_t1_rollup.json",
+   "top": 300,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct",
+    "glacier2",
+    "isdb",
+    "adductfit"
+   ],
+   "keep": 350,
+   "scorer_extra": {
+    "glacier_top_positions": 100
+   }
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-isdb",
+     "local": "build/rankers/isdb/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "pool_counts": {
+  "file": "/tmp/mass-spec-data/pool_counts.parquet",
+  "keys": 2549554
+ },
+ "n_spectra": 130,
+ "spectra_counts": {
+  "spectra": 130,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 40,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 40,
+ "guesses_min": 25,
+ "guesses_mean": 25.0,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_B_rows": 343667,
+  "tier_B_rows_without_fingerprint": 12,
+  "tier_B_rows_embedded": 343655,
+  "molecules": 40,
+  "fill_windows": 0
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.1,
+  "tier_B_read_s": 8.2,
+  "tier_B_fingerprints_s": 42.0,
+  "tier_B_embed_s": 60.9,
+  "tier_B_score_s": 0.6,
+  "order_s": 0.4,
+  "prepare_s": 112.4
+ },
+ "stages_s": {
+  "load": 0.2,
+  "index": 19.6,
+  "ranker_load": 8.3,
+  "embed_queries": 23.6,
+  "pool_counts": 3.9,
+  "windows": 112.4,
+  "lists": 500.2,
+  "rerank": {
+   "top_s": 0.0,
+   "fragments_s": 11.9,
+   "features_s": 474.5,
+   "model_s": 10.3,
+   "extra_frag2_s": 14.0,
+   "extra_glacier_s": 332.6,
+   "extra_analogue_s": 40.4,
+   "extra_poolstruct_s": 9.0,
+   "extra_glacier2_s": 9.5,
+   "extra_isdb_s": 64.1,
+   "extra_adductfit_s": 4.9,
+   "metric_keys_s": 7.1,
+   "fragmented": 12000,
+   "fragment_s": 10.1
+  }
+ },
+ "total_s": 668.2
+}
+[ 734.1 s] done
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 29224 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 350316 bytes to __results__.html

@@ -1,0 +1,32 @@
+{
+  "schema_version": "provenance/v1",
+  "experiment": "w9c_jestr_graph",
+  "idea": "Track 3 Idea #42: JESTR-Style Pure-PyTorch 2D Molecular-Graph Contrastive Structure Tower for Crowded CHO Regioisomers",
+  "inspiration": {
+    "repo": "HassounLab/JESTR1",
+    "repo_url": "https://github.com/HassounLab/JESTR1",
+    "commit_sha": "a5619c18a85a49171d60ead079684ae667cc0dd0",
+    "commit_date": "2026-05-08T14:34:16Z",
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/HassounLab/JESTR1/blob/main/LICENSE",
+    "license_blob_sha": "637f40a2a181d2d2e2d69527d25e4f19dfb6b3d7",
+    "implementation_notes": "Clean-room 100% pure-PyTorch 6-layer 2D Graphormer molecular-graph encoder (zero torch_geometric, zero copied code) inspired by JESTR's direct 2D molecular-graph contrastive embedding into spectrum embedding space. Runs completely offline on Kaggle."
+  },
+  "target_spectrum_encoder": {
+    "checkpoint": "ranker_v2_v2_B_best_ema.pt",
+    "embed_dim": 1024,
+    "normalization": "L2 unit vector",
+    "adduct_weights": "formate_equal",
+    "pooling": "weighted-mean",
+    "intensity_transform": "linear",
+    "condition_mode": "additive",
+    "use_instrument_token": false,
+    "strip_stereo": false
+  },
+  "training_data_source": {
+    "pack": "/home/dean/mass-spec/build/track3_train_pack_glacier_v1/train_pack",
+    "pack_schema": "flare_cross_stoich_pack/v2",
+    "strip_stereo": false,
+    "casmi_files_read": 0
+  }
+}

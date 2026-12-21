@@ -1,0 +1,27 @@
+{
+  "scorer_tests": {"command": "/home/dean/mass-spec/.venv/bin/python -m pytest -q tests/test_fragdetail.py", "passed": 4},
+  "full_suite_attempt": {
+    "command": "/home/dean/mass-spec/.venv/bin/python -m pytest -q tests",
+    "collection_errors": ["tests/test_casmi2022.py", "tests/test_readers_convert.py"],
+    "reason": "Missing data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip in this checkout; shared input root also has no MoNA archives."
+  },
+  "available_suite": {
+    "command": "/home/dean/mass-spec/.venv/bin/python -m pytest -q tests --ignore=tests/test_casmi2022.py --ignore=tests/test_readers_convert.py",
+    "initial_passed": 1131, "initial_failed": 2, "skipped": 33, "seconds": 334.04,
+    "retries": [
+      {"test": "tests/test_lab.py::test_current_champion_and_s1_on_synthetic_top300_inputs", "initial_reason": "Working source changed during the synthetic evaluator test while the runner was edited", "retry": "passed with frozen source", "seconds": 3.28},
+      {"test": "tests/test_ranker.py::test_linked_subset_and_visible_library", "initial_reason": "Missing build/benchmark/peak_twins.parquet in the isolated worktree", "retry": "passed after linking this individual input and build/clean/combined.parquet to the shared read-only artifacts", "seconds": 2.80}
+    ],
+    "passed_across_suite_and_retries": 1133
+  },
+  "lab_check": {"passed": 10, "seconds": 3.51},
+  "lab_doctor_code_only": {
+    "passed_checks": 36, "status": "failed",
+    "reason": "Inherited champion:parameters pin mismatch for predict/merge_params.json; the file equals main and was not edited in this branch. Working code also differs from the champion's pinned code revision.",
+    "merge_params_sha256": "f0cf5c20c322112b664b1703d18082f25522e30fe45ca74371bd2f81da39d15d",
+    "comparison": "Experiments use explicit saved model exports and feature tables, with exact baseline refit and rank parity, rather than the working registered method."
+  },
+  "execution_repair": "The first control evaluation aborted on its working-source-change guard. Its model was retained, and the evaluation was retried after the runner was frozen. Baseline refit predictions and final archived baseline ranks match exactly. The incomplete evaluation remains in the private build directory.",
+  "payloads": "Models, feature tables and full evaluator artifacts remain under private build/missing_features; only code and concise evidence are committed.",
+  "submission_or_push": false
+}

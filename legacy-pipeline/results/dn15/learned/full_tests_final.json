@@ -1,0 +1,67 @@
+{
+  "full_suite_runs": 2,
+  "reason_for_second_run": "Manager-requested correction of first-run custom basetemp harness failures; see coordination_full_suite_retry.md.",
+  "final_attempt": {
+    "command": [
+      "/home/dean/mass-spec/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "--continue-on-collection-errors",
+      "-o",
+      "cache_dir=build/dn15_learned/pytest_cache_full_retry"
+    ],
+    "reason": "Manager coordination update2026-11-07T21:40:18 requested complete retry after six failures caused by custom in-repository basetemp. Ordinary pytest tmp_path behavior restored; no source or thread changes.",
+    "start_utc": "2026-11-07T21:51:02.543938+00:00",
+    "end_utc": "2026-11-07T21:54:53.402215+00:00",
+    "elapsed_seconds": 230.85829362273216,
+    "exit_code": 1,
+    "MASS_SPEC_INPUT_ROOT": "/home/dean/mass-spec",
+    "affinity": [
+      6,
+      7,
+      8
+    ],
+    "OMP_NUM_THREADS": "3",
+    "temporary_root": "/tmp",
+    "log_sha256": "41d7232e7f4c9b53b3ce499766f3eb34544d604619f0cf018b174ee89f5293dd"
+  },
+  "final_summary": {
+    "passed": 1073,
+    "skipped": 26,
+    "failed": 1,
+    "collection_errors": 2,
+    "warnings": 11
+  },
+  "full_suite_clean": false,
+  "remaining_failure": {
+    "test": "tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity",
+    "cause": "Inherited OMP_NUM_THREADS=3 matches the test-set value.",
+    "manager_fix_commit": "f6413aa",
+    "worker_changed_shared_tests": false
+  },
+  "remaining_collection_errors": {
+    "tests/test_casmi2022.py": "absent raw MoNA natural-products archive",
+    "tests/test_readers_convert.py": "same absent raw archive"
+  },
+  "learned_targeted_tests_passed": 18,
+  "new_learned_failures": 0,
+  "first_attempt": "full_tests.json",
+  "focused_harness_diagnostic": "test_path_diagnostic.json",
+  "first_attempt_evidence_preserved": true,
+  "harness_location_failures_resolved_in_complete_retry": 6,
+  "thread_settings_unchanged": true,
+  "research_final_or_casmi_metric_read": false,
+  "unit_test_final_record_scope": "Synthetic rank/stand-in fixtures and ID metadata only; no research final-model evaluation.",
+  "evidence_sha256": {
+    "full_tests.json": "cf5d56e1a5377a36c63c8ec38cb1b4b688795813c9fd710ca2905aa0ec52e9e4",
+    "full_tests.log": "7802373467b7d336c29910d3b0b9e14db3600eebdb113736660cc248d5cce3be",
+    "full_tests_run.json": "6adb625b3f4650cbf9726a89ff92bd79dd64dc2c9e5da100d53a629b99c8ad5a",
+    "test_path_diagnostic.json": "51f49c3638152d14de7d3235f8b48f15ec268829f792f02b08ecc981028476db",
+    "test_path_diagnostic.log": "2719b16b7f131f422ed94dd4fe854305137b8d1717d2ebac648c46f0c4fe938e",
+    "full_tests_retry_run.json": "efc66bf6ab4d44567d9ca501a50450082288cd4a908ef0527f3393125fd261d0",
+    "full_tests_retry.log": "41d7232e7f4c9b53b3ce499766f3eb34544d604619f0cf018b174ee89f5293dd",
+    "coordination_full_suite_retry.md": "371c4e1191c9e0993904b94120a5abde55999d213dc474e6f23604b224f3787c"
+  }
+}

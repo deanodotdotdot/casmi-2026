@@ -1,0 +1,21 @@
+--- cell 5 (author)
++++ cell 5 (replay)
+@@ -87,5 +87,11 @@
+ 
+ # Run mode: the commit run sees the visible format example; the scoring rerun sees the hidden test.
+-COMP = next((p for p in (INPUT / 'competitions/enveda-CASMI26-molecule-id-mass-spectra',
++# gap-public replay patch: our private dataset (train.parquet, test.parquet, sample_submission.csv) replaces
++# the competition's files; the embedded pipeline reads the same folder through CASMI_REPLAY_COMP.
++REPLAY_DIRS = sorted({p.parent for p in INPUT.rglob('replay_manifest.json')})
++assert len(REPLAY_DIRS) == 1, REPLAY_DIRS
++os.environ['CASMI_REPLAY_COMP'] = str(REPLAY_DIRS[0])
++print('REPLAY COMP', REPLAY_DIRS[0], (REPLAY_DIRS[0] / 'replay_manifest.json').read_text())
++COMP = next((p for p in (REPLAY_DIRS[0], INPUT / 'competitions/enveda-CASMI26-molecule-id-mass-spectra',
+                          INPUT / 'enveda-CASMI26-molecule-id-mass-spectra',
+                          INPUT / 'enveda-casmi26-molecule-id-mass-spectra')
+--- cell 11 (author)
++++ cell 11 (replay)
+-FROZEN_SHA256 = 'd1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88'
++FROZEN_SHA256 = '89e444523b4378857ffadecce5594f46d097228b8d867e49c569f908d7f6e2e7'
+-FROZEN_B64 = '<498308 base64 chars of the pinned pipeline>'
++FROZEN_B64 = '<498456 base64 chars of the patched pipeline (frozen.diff)>'

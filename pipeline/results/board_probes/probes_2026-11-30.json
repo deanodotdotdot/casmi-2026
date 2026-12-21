@@ -1,0 +1,264 @@
+{
+ "what": "probes of the public board on 30 November 2026: submissions that measure where the answers are in the lists of the Wave D + S4 pipeline (profile wave_d_s4, submission 59127707, public score 0.482). They are not rankings.",
+ "pipeline": {
+  "profile": "wave_d_s4",
+  "scored_submission": 59127707,
+  "public_score": 0.482,
+  "ranker_dataset": "mass-spec-ranker-wave-d-s4",
+  "note": "every probe runs the pipeline unchanged; only the guesses written differ (pipeline/submission.py --probe)"
+ },
+ "board": "the public board scores about 31% of the hidden test, about 125 of its about 400 molecules, and prints three decimals; the count is not published. If the score is a plain mean over molecules, first-only's 0.433 can be 52 of 120 or 55 of 127 and no other count from 105 to 133. The bounds below hold for 120 to 128",
+ "first_guess_probes": {
+  "written_before_the_submission": false,
+  "code": "main 782d71e1 with the probes uncommitted (the code datasets say -dirty); committed afterwards in 0aca323b",
+  "first-only": {
+   "option": "--probe first-only",
+   "submission_ref": 59141373,
+   "submitted_utc": "2026-11-30T05:39:48",
+   "public_score": 0.433,
+   "reads": "the share of molecules whose first guess is right"
+  },
+  "tail-shuffle": {
+   "option": "--probe tail-shuffle --shuffle-seed 0",
+   "submission_ref": 59141374,
+   "submitted_utc": "2026-11-30T05:39:51",
+   "public_score": 0.451,
+   "reads": "(score - first-only's score) / 0.11733 (the mean of 1/k, k = 2..25) estimates the share of molecules with the answer at places 2 to 25"
+  },
+  "commit_run_check": "on the 20 molecules of the commit run, both probes hold the first guess of the 0.482 notebook's commit run in 20 of 20; tail-shuffle holds its 25 guesses in 20 of 20, reordered; first-only holds its first guess and the 24 fillers in 20 of 20",
+  "reading": {
+   "first_guess_right": 0.433,
+   "answer_at_places_2_to_25": {
+    "estimate": 0.153,
+    "how": "(0.451 - 0.433) / 0.11733",
+    "standard_error": 0.032,
+    "range_from_the_boards_rounding": [
+     0.145,
+     0.162
+    ]
+   },
+   "answer_among_the_25": {
+    "estimate": 0.586,
+    "range_95": [
+     0.53,
+     0.65
+    ],
+    "range_95_note": "0.586 +/- 1.96 * 0.032 is 0.52 to 0.65; the lower end is cut at the bound",
+    "lower_bound": 0.529,
+    "lower_bound_how": "the proper order adds 0.482 - 0.433 = 0.049 over the first guess alone, at least 0.048 after the board's rounding (0.4815 - 0.4335), and one molecule at places 2 to 25 adds at most 1/2, so at least 0.096 of the molecules are there; with at least 0.4325 at place 1 that is 0.529"
+   },
+   "answer_not_among_the_25": 0.414,
+   "what_the_order_of_places_2_to_25_is_worth": {
+    "score": 0.049,
+    "how": "0.482 - 0.433",
+    "mean_reciprocal_rank_of_those_answers": 0.32
+   },
+   "score_of_a_perfect_order_of_the_same_25": 0.586
+  },
+  "review": "none before the submission; the window probes' reviewer read this code afterwards"
+ },
+ "window_probes": {
+  "written_before_the_submission": true,
+  "written_utc": "2026-11-30T13:40:04+00:00",
+  "code": "0aca323b (branch probe-rank1-tail)",
+  "what": "the ranked candidates at places 26 to 50 and 51 to 75 (the ranking stage writes 100 places), each window's 25 in a seeded random order. The window of places 76 to 100 was built and checked and was not submitted",
+  "options": [
+   "--probe window-26-50 --shuffle-seed 0",
+   "--probe window-51-75 --shuffle-seed 0",
+   "--probe window-76-100 --shuffle-seed 0"
+  ],
+  "estimate": "share of molecules with the answer in the window = public score / 0.15264 (the mean of 1/k, k = 1..25)",
+  "expected_noise": "the placement alone gives a share its standard error of 0.202 * sqrt(T) / (125 * 0.15264) for T molecules of about 125 with the answer in the window: 0.026 at T = 6 (a share of 0.05); 0.001 of score is 0.0066 of share",
+  "expected": {
+   "basis": "a judgement, not a model: the answer is among the first 25 for about 0.59 of molecules; on CASMI 2022 transfer (never seen, n = 396) 0.88 of answers are among the 100 candidates the stage scores",
+   "window-26-50": {
+    "share": 0.05,
+    "range": [
+     0.01,
+     0.1
+    ],
+    "public_score": 0.008
+   },
+   "window-51-75": {
+    "share": 0.025,
+    "range": [
+     0.0,
+     0.06
+    ],
+    "public_score": 0.004
+   },
+   "window-76-100": {
+    "share": 0.015,
+    "range": [
+     0.0,
+     0.05
+    ],
+    "public_score": 0.002
+   },
+   "places_26_to_100_together": {
+    "share": 0.09,
+    "range": [
+     0.03,
+     0.18
+    ]
+   }
+  },
+  "not_submitted": {
+   "window-76-100": "the user kept the day's last submission for another use (30 November 2026). Its notebook (mass-spec-pipeline-submit-probe-w76, version 1) passed the same commit-run check and stays private on Kaggle; its expected value below was written with the other two"
+  },
+  "commit_run_check": "on the 20 molecules of each window's commit run: 20 rows of 25 distinct guesses, no filler. The windows were compared with the tail-shuffle probe's commit run, which holds the 25 guesses of the 0.482 notebook's commit run in 20 of 20: no window shares a guess with those 25 or with another window; those 25 and the three windows together are exactly 100 distinct structures per molecule; the log gives the stage's keep as 100. No attached dataset is newer than the 0.482 run (the ranker's dataset was last written on 2026-11-29 23:36 UTC)",
+  "outcome": {
+   "written_utc": "2026-11-30T15:30:00+00:00",
+   "bounds_how": "each molecule with the answer in the window adds 1/k to the sum, k uniform on 1 to 25, and the board prints sum / N to three decimals. The likelihood of the printed score for each count T of such molecules was computed for N = 120, 124 and 128 (2,000,000 draws per T, seed 0; pipeline/results/board_probes/window_likelihood.py; the bound for the score 0.000 is exact)",
+   "window-51-75": {
+    "option": "--probe window-51-75 --shuffle-seed 0",
+    "notebook": "mass-spec-pipeline-submit-probe-w51, version 1",
+    "submission_ref": 59160797,
+    "submitted_utc": "2026-11-30T13:56:35",
+    "public_score": 0.004,
+    "expected_public_score": 0.004,
+    "share_estimate": 0.026,
+    "share_estimate_how": "0.004 / 0.15264",
+    "standard_error": 0.019,
+    "molecules_of_about_125": {
+     "plain_estimate": 3.2,
+     "possible": [
+      1,
+      13
+     ],
+     "possible_note": "14 at 125 to 128 scored molecules; the likelihood is at most 0.003 from 10 upwards",
+     "flat_prior_most_likely": 5,
+     "flat_prior_range_90": [
+      2,
+      8
+     ],
+     "likelihood_of_0.004_by_count_at_N_124": {
+      "1": 0.04,
+      "2": 0.047,
+      "3": 0.095,
+      "4": 0.151,
+      "5": 0.179,
+      "6": 0.165,
+      "7": 0.111,
+      "8": 0.05,
+      "9": 0.013,
+      "10": 0.002
+     },
+     "note": "the plain estimate is unbiased; the likelihood peaks higher because 1/k is skewed (its median is 1/13 and its mean 0.153). The flat prior on the count is a choice"
+    },
+    "against_the_expectation": "the expected score exactly; inside the range",
+    "share_range_90": [
+     0.016,
+     0.067
+    ]
+   },
+   "window-26-50": {
+    "option": "--probe window-26-50 --shuffle-seed 0",
+    "notebook": "mass-spec-pipeline-submit-probe-w26, version 2 (version 1 stayed queued and never ran)",
+    "submission_ref": 59161547,
+    "submitted_utc": "2026-11-30T14:16:17",
+    "public_score": 0.0,
+    "expected_public_score": 0.008,
+    "share_estimate": 0.0,
+    "molecules_of_about_125": {
+     "possible": [
+      0,
+      1
+     ],
+     "note": "two molecules add at least 2/25 = 0.08 to the sum, which prints as 0.001; one molecule prints 0.000 only when the shuffle puts it deep in the list: at places 17 to 25 (9 of 25 orders) for 120 to 125 scored molecules, at places 16 to 25 (10 of 25) for 126 to 128"
+    },
+    "share_upper_bound": 0.008,
+    "against_the_expectation": "below the range (0.01 to 0.10)"
+   },
+   "places_26_to_75_together": {
+    "molecules_range_90": [
+     2,
+     9
+    ],
+    "share": [
+     0.02,
+     0.07
+    ],
+    "expected_share": 0.075,
+    "expected_range": [
+     0.01,
+     0.16
+    ],
+    "against_the_expectation": "inside the range, in its lower half"
+   }
+  },
+  "written_before_the_submission_evidence": "the record's own time stamp (13:40 UTC; the submissions are of 13:56 and 14:16 UTC). The record was first committed after both submissions, so git does not show the order"
+ },
+ "where_the_answers_are": {
+  "of": "the molecules the public board scores, in the lists of the Wave D + S4 pipeline (0.482)",
+  "place_1": 0.433,
+  "places_2_to_25": 0.153,
+  "places_26_to_50": [
+   0.0,
+   0.008
+  ],
+  "places_51_to_75": 0.026,
+  "places_26_to_75": [
+   0.02,
+   0.07
+  ],
+  "among_the_first_75": 0.62,
+  "not_among_the_first_75": 0.38,
+  "not_among_the_first_75_how": "1 - 0.433 - 0.153 - 0.026 = 0.387, less up to 0.008 for places 26 to 50",
+  "not_among_the_first_75_range_95": [
+   0.31,
+   0.46
+  ],
+  "standard_error_of_the_total": 0.037,
+  "standard_error_how": "0.032 from places 2 to 25 and 0.019 from places 51 to 75, in quadrature",
+  "places_76_to_100": "not measured",
+  "score_of_a_perfect_order_of_the_first_75": 0.62
+ },
+ "what_follows": {
+  "not_among_the_first_75_is": "an upper bound on the share of the test whose structure is in no database the index was built from: it also holds answers at places 76 to 100, below place 100, cut before the ranking stage, or lost to a wrong formula. The probes do not separate them",
+  "against_11_november": {
+   "answer_among_the_25_then": 0.544,
+   "standard_error_then_at_125_scored": 0.087,
+   "change": 0.043,
+   "change_range_95": [
+    -0.14,
+    0.22
+   ],
+   "mean_reciprocal_rank_of_an_answer_among_the_25": {
+    "then": 0.49,
+    "now": 0.82
+   },
+   "reads": "the rise from 0.264 to 0.482 most likely came from the order (about 0.19 of the 0.218 at the central estimates); the noise of the reading of 11 November does not rule out that reach gave most of it",
+   "split_of_the_0.218_rise": {
+    "how": "the score is reach times the mean worth of an answer among the 25; the symmetric split of the product",
+    "at_the_central_estimates": {
+     "from_the_order": 0.19,
+     "from_reach": 0.03
+    },
+    "if_the_true_value_on_11_november_was_at_the_low_end_of_its_95_range": {
+     "reach_then": 0.37,
+     "from_the_order": 0.05,
+     "from_reach": 0.16
+    }
+   }
+  },
+  "consistency_check_on_an_assumption": {
+   "reading": "Enveda natural products, the 168 molecules the ranker never saw, no reference spectrum left, the S4 stack: MRR@25 0.7916 (pipeline/results/forensic_0cu/README.md)",
+   "arithmetic": "0.482 / 0.79 = 0.61",
+   "reads": "if the part of the test within reach scores like that set, 0.61 of the test is within reach; the probes read 0.62 among the first 75 places. An inference, not a measurement",
+   "caveat": "the 0.7916 was computed on a fixed shortlist of 100 candidates and leaves out a few answers that the full stack rescues; the full stack would read slightly higher and the 0.61 slightly lower"
+  },
+  "local_figures_cited": {
+   "enveda_natural_products_answer_among_the_candidates": "168 of the 168 molecules the ranker never saw; 168 of all 173 in folds 0 to 4",
+   "casmi_2022_transfer_never_seen_396": {
+    "answer_among_the_candidates": 0.9975,
+    "answer_among_the_100_scored": [
+     0.874,
+     0.881
+    ],
+    "first_guess_right": "139 of 396",
+    "mrr_at_25_no_reference": 0.4728
+   }
+  }
+ }
+}

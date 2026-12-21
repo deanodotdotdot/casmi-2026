@@ -1,0 +1,207 @@
+{
+ "tier": 1,
+ "cut": "share",
+ "rule": "share",
+ "top": 100,
+ "min_share": 1.4e-05,
+ "stage": "build/formula_to_isomer/tier1/formula_to_isomer",
+ "stage_record": {
+  "stage": "formula_to_isomer",
+  "contract": "candidates/v1",
+  "version": {
+   "stage": "3",
+   "index": {
+    "index": "2",
+    "structures": "1",
+    "key_layout": "u64-C7H11N7O7P6S6F6Cl6Br4I4-v1",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.0"
+   }
+  },
+  "config": {
+   "top": 100,
+   "order": "llr descending, then formula_key ascending; a formula without a score (llr NaN) is not ranked",
+   "cut": "the same walk, which also stops at the first formula whose posterior per known structure is below `min_share`; the first formula with an entry is always handed on; at most `top`",
+   "rule": "share",
+   "min_share": 1.4e-05,
+   "posterior": {
+    "a": 4.8,
+    "prior": "every known structure equally likely: a formula's share is its number of entries",
+    "confidence": "the posterior on the formulas handed on",
+    "provenance": "pipeline/results/formula_to_isomer/posterior_cut.json (scripts/posterior_cut.py fit, 11 November 2026): A is the maximum of the mean log posterior of the answer's formula over the 11,423 molecules of folds 0 to 4 of the evaluation datasets, each dataset group weighted equally (4.80; 6.4 on the timsTOF natural products and the public natural products alone, 3.1 on the GNPS uploads alone); MIN_SHARE is the threshold at which the cut by share hands on as many candidates in all as the fixed cut of 20 on those molecules (1.38e-5)"
+   },
+   "statuses": {
+    "full": "top formulas handed on",
+    "short": "fewer than top formulas handed on: every scored formula with a known structure",
+    "below_share": "fewer than top formulas handed on: the cut by share stopped at a formula below min_share",
+    "none_known": "no formula with a score has a known structure",
+    "no_usable_spectrum": "no usable spectrum, so no formula has a score",
+    "no_formula": "the enumerator wrote no formula for the molecule"
+   },
+   "window": null,
+   "source_filter": null,
+   "generated": null,
+   "ranking": null
+  },
+  "input": {
+   "scores": "/home/dean/mass-spec/build/formula_to_isomer/tier1/formula_rank",
+   "scores_git_commit": "5da4d0aca258e34a9eabda38340b477e22d9d2bc",
+   "scores_version": {
+    "stage": "1",
+    "score": "4"
+   },
+   "scores_restricted": true,
+   "scores_restrict_to": "/home/dean/mass-spec-formula-to-isomer/build/formula_to_isomer/index/formula_keys.npy",
+   "spectra": "build/benchmark/tier1_queries.parquet",
+   "spectra_sha256": "d310e78a0af2732887d0448f6c71618d96c8536678e228ad5f8ea939ac9e9ba0"
+  },
+  "index": {
+   "path": "/home/dean/mass-spec/build/formula_to_isomer/index",
+   "rows": 90476057,
+   "formulas": 2857800,
+   "git_commit": "5ad786be627ffe873d493dc3a02a4089391bf028-dirty",
+   "formula_keys_sha256": "8cb0b9bb58067631443bd9e02272fdb96bc48b36402e848c997fbdfc34be943e"
+  },
+  "counts": {
+   "molecules": 2146,
+   "molecules_by_status": {
+    "full": 140,
+    "short": 424,
+    "below_share": 1571,
+    "none_known": 0,
+    "no_usable_spectrum": 11,
+    "no_formula": 0
+   },
+   "formulas_scored": 108557,
+   "formulas_unscored": 611,
+   "formulas_passed_over": 0,
+   "formulas_taken": 61022,
+   "formulas_beyond": 46924,
+   "candidates": 8672822,
+   "confidence": {
+    "median": 0.9989948237855496,
+    "p90": 1.0,
+    "max": 1.0
+   },
+   "confidence_mean": 0.9839943136710204,
+   "formulas_taken_per_molecule": {
+    "median": 18.0,
+    "p90": 75.0,
+    "max": 100.0
+   },
+   "candidates_per_molecule": {
+    "median": 2037.0,
+    "p90": 10831.5,
+    "max": 32932.0
+   }
+  },
+  "timing_s": {
+   "total": 9.3,
+   "lookup": 0.3
+  },
+  "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+  "outputs": [
+   "candidates.parquet",
+   "formulas.parquet",
+   "molecules.parquet",
+   "record.json"
+  ]
+ },
+ "held_out_excluded": true,
+ "match": "candidate key == answers.molecule_key, exact",
+ "sets": {
+  "tier1_test_like": {
+   "molecules": 188,
+   "by_status": {
+    "full": 12,
+    "short": 10,
+    "below_share": 166,
+    "none_known": 0,
+    "no_usable_spectrum": 0,
+    "no_formula": 0
+   },
+   "formula_in_top": 186,
+   "formula_in_top_share": 0.9894,
+   "answer_among_candidates": 186,
+   "answer_among_candidates_share": 0.9894,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 3233.5,
+    "p90": 11065.6,
+    "max": 25258
+   },
+   "formulas_taken_median": 10.5
+  },
+  "tier1_gnps_in_a_database": {
+   "molecules": 948,
+   "by_status": {
+    "full": 90,
+    "short": 72,
+    "below_share": 786,
+    "none_known": 0,
+    "no_usable_spectrum": 0,
+    "no_formula": 0
+   },
+   "formula_in_top": 902,
+   "formula_in_top_share": 0.9515,
+   "answer_among_candidates": 902,
+   "answer_among_candidates_share": 0.9515,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 4457.5,
+    "p90": 12538.800000000003,
+    "max": 32932
+   },
+   "formulas_taken_median": 16.0
+  },
+  "tier1_gnps_in_no_database": {
+   "molecules": 1010,
+   "by_status": {
+    "full": 38,
+    "short": 342,
+    "below_share": 619,
+    "none_known": 0,
+    "no_usable_spectrum": 11,
+    "no_formula": 0
+   },
+   "formula_in_top": 864,
+   "formula_in_top_share": 0.8554,
+   "answer_among_candidates": 864,
+   "answer_among_candidates_share": 0.8554,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 835.5,
+    "p90": 6113.900000000004,
+    "max": 32850
+   },
+   "formulas_taken_median": 20.0
+  },
+  "tier1_all": {
+   "molecules": 2146,
+   "by_status": {
+    "full": 140,
+    "short": 424,
+    "below_share": 1571,
+    "none_known": 0,
+    "no_usable_spectrum": 11,
+    "no_formula": 0
+   },
+   "formula_in_top": 1952,
+   "formula_in_top_share": 0.9096,
+   "answer_among_candidates": 1952,
+   "answer_among_candidates_share": 0.9096,
+   "formula_in_top_answer_not_found": [],
+   "answer_found_under_another_formula": [],
+   "candidates_per_molecule": {
+    "median": 2037.0,
+    "p90": 10831.5,
+    "max": 32932
+   },
+   "formulas_taken_median": 18.0
+  }
+ },
+ "seconds_reading": 1.4
+}

@@ -1,0 +1,398 @@
+{
+ "checkpoint": "build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt",
+ "kind": "glacier_inference_release",
+ "epoch": 35,
+ "hyper_parameters": {
+  "embed_adduct": true,
+  "embed_collision": true,
+  "embed_instrument": true,
+  "embed_elem_group": true,
+  "weight_decay": 0.0,
+  "lr": 0.0004,
+  "num_bins": 150000,
+  "upper_limit": 1500,
+  "max_broken_bonds": 6,
+  "hidden_size": 256
+ },
+ "atom_encoder": {
+  "shape": [
+   256,
+   179
+  ],
+  "node_feature_columns_std_range": [
+   0.0185,
+   0.1877
+  ],
+  "init": "normal(0, 0.02) (Graphormer's init of every Linear)",
+  "untrained_rule": "a column is 'trained' when its weights' std is more than 5 sampling SDs from 0.02, or it correlates with the bias above 0.2 (an always-on input)",
+  "bias_std": 0.0062
+ },
+ "adduct_onehot_columns": {
+  "[M+H]+": {
+   "std": 0.0292,
+   "mean": -0.0,
+   "z_vs_init": 10.4,
+   "corr_with_bias": 0.09,
+   "trained": true
+  },
+  "[M+Na]+": {
+   "std": 0.0956,
+   "mean": -0.0012,
+   "z_vs_init": 85.5,
+   "corr_with_bias": 0.089,
+   "trained": true
+  },
+  "[M+K]+": {
+   "std": 0.0195,
+   "mean": -0.0015,
+   "z_vs_init": -0.6,
+   "corr_with_bias": -0.017,
+   "trained": false
+  },
+  "[M-H2O+H]+/[M+H-H2O]+": {
+   "std": 0.0189,
+   "mean": 0.0003,
+   "z_vs_init": -1.3,
+   "corr_with_bias": -0.056,
+   "trained": false
+  },
+  "[M+H3N+H]+/[M+NH4]+": {
+   "std": 0.0199,
+   "mean": -0.0018,
+   "z_vs_init": -0.1,
+   "corr_with_bias": 0.047,
+   "trained": false
+  },
+  "[M]+": {
+   "std": 0.0209,
+   "mean": -0.0003,
+   "z_vs_init": 1.0,
+   "corr_with_bias": -0.109,
+   "trained": false
+  },
+  "[M-H4O2+H]+/[M+H-2H2O]+": {
+   "std": 0.0195,
+   "mean": -0.0013,
+   "z_vs_init": -0.6,
+   "corr_with_bias": -0.027,
+   "trained": false
+  },
+  "[M+H-H3N]+/[M-H3N+H]+/[M-NH3+H]+/[M+H-NH3]+": {
+   "std": 0.0199,
+   "mean": -0.0001,
+   "z_vs_init": -0.1,
+   "corr_with_bias": 0.096,
+   "trained": false
+  },
+  "[M+H-CH2O2]+": {
+   "std": 0.0193,
+   "mean": -0.0012,
+   "z_vs_init": -0.8,
+   "corr_with_bias": -0.026,
+   "trained": false
+  },
+  "[M+CHO2]-": {
+   "std": 0.0206,
+   "mean": 0.0006,
+   "z_vs_init": 0.7,
+   "corr_with_bias": 0.037,
+   "trained": false
+  },
+  "[M-H]-": {
+   "std": 0.0192,
+   "mean": 0.0007,
+   "z_vs_init": -0.9,
+   "corr_with_bias": -0.08,
+   "trained": false
+  },
+  "[M+Cl]-": {
+   "std": 0.0203,
+   "mean": -0.0005,
+   "z_vs_init": 0.3,
+   "corr_with_bias": 0.058,
+   "trained": false
+  },
+  "[M-H2O-H]-/[M-H-H2O]-": {
+   "std": 0.0188,
+   "mean": -0.0011,
+   "z_vs_init": -1.4,
+   "corr_with_bias": -0.033,
+   "trained": false
+  },
+  "[M-H-CO2]-": {
+   "std": 0.0212,
+   "mean": 0.0013,
+   "z_vs_init": 1.4,
+   "corr_with_bias": 0.065,
+   "trained": false
+  }
+ },
+ "adduct_multihot_columns": {
+  "positive mode": {
+   "std": 0.0198,
+   "mean": 0.0002,
+   "z_vs_init": -0.2,
+   "corr_with_bias": 0.264,
+   "trained": true,
+   "set_for": [
+    "[M+H-CH2O2]+",
+    "[M+H-H3N]+",
+    "[M+H3N+H]+",
+    "[M+H]+",
+    "[M+K]+",
+    "[M+Na]+",
+    "[M-H2O+H]+",
+    "[M-H4O2+H]+",
+    "[M]+"
+   ]
+  },
+  "negative mode": {
+   "std": 0.0199,
+   "mean": -0.0031,
+   "z_vs_init": -0.1,
+   "corr_with_bias": -0.063,
+   "trained": false,
+   "set_for": [
+    "[M+CHO2]-",
+    "[M+Cl]-",
+    "[M-H-CO2]-",
+    "[M-H2O-H]-",
+    "[M-H]-"
+   ]
+  },
+  "+Na or +K": {
+   "std": 0.0972,
+   "mean": 0.0005,
+   "z_vs_init": 87.3,
+   "corr_with_bias": 0.075,
+   "trained": true,
+   "set_for": [
+    "[M+K]+",
+    "[M+Na]+"
+   ]
+  },
+  "+H": {
+   "std": 0.0286,
+   "mean": 0.0002,
+   "z_vs_init": 9.7,
+   "corr_with_bias": 0.157,
+   "trained": true,
+   "set_for": [
+    "[M+H-CH2O2]+",
+    "[M+H-H3N]+",
+    "[M+H3N+H]+",
+    "[M+H]+",
+    "[M-H2O+H]+",
+    "[M-H4O2+H]+"
+   ]
+  },
+  "-H": {
+   "std": 0.0199,
+   "mean": 0.0015,
+   "z_vs_init": -0.1,
+   "corr_with_bias": -0.122,
+   "trained": false,
+   "set_for": [
+    "[M-H-CO2]-",
+    "[M-H2O-H]-",
+    "[M-H]-"
+   ]
+  },
+  "+Cl": {
+   "std": 0.0215,
+   "mean": 0.0001,
+   "z_vs_init": 1.7,
+   "corr_with_bias": 0.084,
+   "trained": false,
+   "set_for": [
+    "[M+Cl]-"
+   ]
+  },
+  "-H2O": {
+   "std": 0.0196,
+   "mean": -0.0003,
+   "z_vs_init": -0.4,
+   "corr_with_bias": -0.039,
+   "trained": false,
+   "set_for": [
+    "[M-H2O+H]+",
+    "[M-H2O-H]-",
+    "[M-H4O2+H]+"
+   ]
+  },
+  "-CO2": {
+   "std": 0.0205,
+   "mean": -0.0007,
+   "z_vs_init": 0.5,
+   "corr_with_bias": -0.039,
+   "trained": false,
+   "set_for": [
+    "[M-H-CO2]-"
+   ]
+  }
+ },
+ "instrument_columns": {
+  "Orbitrap": {
+   "std": 0.0655,
+   "mean": -0.0003,
+   "z_vs_init": 51.5,
+   "corr_with_bias": -0.066,
+   "trained": true
+  },
+  "QTOF": {
+   "std": 0.0934,
+   "mean": -0.0011,
+   "z_vs_init": 83.0,
+   "corr_with_bias": 0.154,
+   "trained": true
+  },
+  "IT-FT": {
+   "std": 0.0184,
+   "mean": -0.0002,
+   "z_vs_init": -1.8,
+   "corr_with_bias": -0.015,
+   "trained": false
+  },
+  "Unknown": {
+   "std": 0.0181,
+   "mean": -0.0019,
+   "z_vs_init": -2.2,
+   "corr_with_bias": 0.07,
+   "trained": false
+  }
+ },
+ "collision_energy_encoding": {
+  "form": "sin/cos of the raw value divided by 10000^(2i/64), i < 32 (no unit conversion inside the model); NaN -> a zero 'merged' vector",
+  "denominators_first_last": [
+   1.0,
+   7498.94189453125
+  ],
+  "columns_std_range": [
+   0.0192,
+   0.0785
+  ],
+  "merged_vector_all_zero": true
+ },
+ "training_labels": {
+  "file": "build/rankers/glacier/downloads/msg_all_extracted/data/msg_all/labels.tsv",
+  "spectra": 231104,
+  "adducts": {
+   "[M+H]+": 195237,
+   "[M+Na]+": 35867
+  },
+  "instruments": {
+   "Orbitrap": 177281,
+   "QTOF": 53823
+  },
+  "energies_per_spectrum": {
+   "1": 231104
+  },
+  "energy": {
+   "Orbitrap": {
+    "quantiles_5_25_50_75_95": [
+     7.0,
+     20.0,
+     34.0,
+     60.0,
+     131.0
+    ],
+    "share_at_standard_NCE_settings": 0.431,
+    "corr_with_precursor_mz_standard": -0.053,
+    "corr_with_precursor_mz_other": 0.439,
+    "top_values": {
+     "60.0": 15907,
+     "20.0": 14413,
+     "30.0": 10131,
+     "15.0": 8226,
+     "45.0": 7854,
+     "16.0": 3856,
+     "35.0": 3817,
+     "8.0": 2919,
+     "7.0": 2773,
+     "75.0": 2644,
+     "17.0": 2442,
+     "90.0": 2362
+    }
+   },
+   "QTOF": {
+    "quantiles_5_25_50_75_95": [
+     6.0,
+     10.0,
+     29.0,
+     40.0,
+     90.0
+    ],
+    "share_at_standard_NCE_settings": 0.628,
+    "corr_with_precursor_mz_standard": 0.032,
+    "corr_with_precursor_mz_other": -0.029,
+    "top_values": {
+     "10.0": 7305,
+     "40.0": 6571,
+     "20.0": 6279,
+     "30.0": 4641,
+     "6.0": 4568,
+     "50.0": 3177,
+     "35.0": 1006,
+     "25.0": 972,
+     "32.0": 857,
+     "60.0": 778,
+     "70.0": 637,
+     "80.0": 584
+    }
+   }
+  },
+  "reading": "one value per spectrum; QTOF values are eV; Orbitrap values mix NCE-like settings (the standard ones, uncorrelated with m/z) with m/z-correlated values consistent with ms-pred's eV conversion nce * m/z / 500 (its imputation of MassSpecGym's missing energies, run_scripts/iceberg/msg_all/04_impute_missing_collision_energies.py)"
+ },
+ "test_adducts": {
+  "[M+H]+": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+H]+",
+   "embedding_trained": true
+  },
+  "[M+NH4]+": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+NH4]+",
+   "embedding_trained": false
+  },
+  "[M-H2O+H]+": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M-H2O+H]+",
+   "embedding_trained": false
+  },
+  "[M-2H2O+H]+": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+H-2H2O]+",
+   "embedding_trained": false
+  },
+  "[M+Na]+": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+Na]+",
+   "embedding_trained": true
+  },
+  "[M+K]+": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+K]+",
+   "embedding_trained": false
+  },
+  "[M-H]-": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M-H]-",
+   "embedding_trained": false
+  },
+  "[M-H2O-H]-": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M-H2O-H]-",
+   "embedding_trained": false
+  },
+  "[M+CH2O2-H]-": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+CHO2]-",
+   "embedding_trained": false
+  },
+  "[M+Cl]-": {
+   "in_vocabulary": true,
+   "vocabulary_name": "[M+Cl]-",
+   "embedding_trained": false
+  }
+ }
+}

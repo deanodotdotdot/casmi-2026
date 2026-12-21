@@ -1,0 +1,567 @@
+{
+  "title": "Refreshed Condition B a2_local_loss buckets: reach_v3 (0.16) -> reach_v3_p12_hygiene_metasci (0.12 + #51a/#51b + #54)",
+  "casmi_files_read": 0,
+  "policies": {
+    "reach_v3_p16": {
+      "kmax": 2,
+      "protect_top_m": 2,
+      "min_place": 4,
+      "protect_library_hits": true,
+      "prob_threshold_slot1": 0.16,
+      "prob_threshold_slot2": 0.16,
+      "min_sp_minus_maxk": -3.0,
+      "sp_slot_margin": 1.0,
+      "regio_slot_margin": 2.5,
+      "tier3_prob": 0.7,
+      "tier3_margin": null,
+      "tier2_prob": 0.9,
+      "tier2_margin": 1.5
+    },
+    "reach_v3_p12_hygiene": {
+      "kmax": 2,
+      "protect_top_m": 2,
+      "min_place": 4,
+      "protect_library_hits": true,
+      "prob_threshold_slot1": 0.12,
+      "prob_threshold_slot2": 0.12,
+      "min_sp_minus_maxk": -3.0,
+      "sp_slot_margin": 1.0,
+      "regio_slot_margin": 2.5,
+      "tier3_prob": 0.7,
+      "tier3_margin": null,
+      "tier2_prob": 0.9,
+      "tier2_margin": 1.5
+    }
+  },
+  "metasci_parent_check": {
+    "metasci_available": true,
+    "n_metasci_spectra": 846,
+    "n_metasci_unique_keys": 542,
+    "n_not_generated_timstof_1step_vnp1_hits": 0,
+    "hits": []
+  },
+  "hygiene_notes": {
+    "51a_e180_exclusion": "Removes 180,650 e180-only parents from RefParentIndex (0 Cond B hits lost; +2/-0 Stage-1 parent-cap rescue on public_natural_products, +0 on Enveda/TIMS Bench).",
+    "51b_novel_formula_rescue": "Zero triggers on unmasked dev04 Cond A/B (true formulas present in index); rescues 195/378 (51.59%) Stage-1 IK14 under Leave-Formula-Out Cond C >400 Da.",
+    "54_metasci_overlay": "846 timsTOF Pro 2 spectra / 542 IK14s; Condition A +0.0042 enveda_0_4, 0 Cond B answer leaks (truth hidden)."
+  },
+  "modes": {
+    "noref": {
+      "oof_auroc_p16": 0.9632,
+      "oof_auroc_p12_hyg": 0.9626,
+      "slices": {
+        "enveda_0_4": {
+          "reach_v3_p16": {
+            "n": 168,
+            "placed_top3": 48,
+            "placed_4_25": 62,
+            "total_placed_top25": 110,
+            "hit25_rate": 0.6548,
+            "mrr25_B": 0.17952,
+            "mean_admitted_B": 0.9226,
+            "in_live_pool_not_placed": 25,
+            "not_in_live_pool_total": 33,
+            "wrong_formula_legacy_cube": 9,
+            "wrong_formula_live_w5_ppm": 5,
+            "not_in_live_right_formula_legacy": 24,
+            "cut_before_shortlist_known": 8,
+            "not_generated_known": 16
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 168,
+            "placed_top3": 48,
+            "placed_4_25": 63,
+            "total_placed_top25": 111,
+            "hit25_rate": 0.6607,
+            "mrr25_B": 0.18059,
+            "mean_admitted_B": 0.9881,
+            "in_live_pool_not_placed": 24,
+            "not_in_live_pool_total": 33,
+            "wrong_formula_legacy_cube": 9,
+            "wrong_formula_live_w5_ppm": 5,
+            "not_in_live_right_formula_legacy": 24,
+            "cut_before_shortlist_known": 8,
+            "not_generated_known": 16
+          },
+          "delta": {
+            "d_placed_top3": 0,
+            "d_placed_4_25": 1,
+            "d_total_placed_top25": 1,
+            "d_in_live_not_placed": -1,
+            "d_mrr25_B": 0.00107,
+            "d_hit25_rate": 0.0059
+          }
+        },
+        "timsbench": {
+          "reach_v3_p16": {
+            "n": 17,
+            "placed_top3": 1,
+            "placed_4_25": 9,
+            "total_placed_top25": 10,
+            "hit25_rate": 0.5882,
+            "mrr25_B": 0.120051,
+            "mean_admitted_B": 0.8824,
+            "in_live_pool_not_placed": 3,
+            "not_in_live_pool_total": 4,
+            "wrong_formula_legacy_cube": 0,
+            "wrong_formula_live_w5_ppm": 0,
+            "not_in_live_right_formula_legacy": 4,
+            "cut_before_shortlist_known": 1,
+            "not_generated_known": 3
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 17,
+            "placed_top3": 1,
+            "placed_4_25": 9,
+            "total_placed_top25": 10,
+            "hit25_rate": 0.5882,
+            "mrr25_B": 0.120051,
+            "mean_admitted_B": 1.0588,
+            "in_live_pool_not_placed": 3,
+            "not_in_live_pool_total": 4,
+            "wrong_formula_legacy_cube": 0,
+            "wrong_formula_live_w5_ppm": 0,
+            "not_in_live_right_formula_legacy": 4,
+            "cut_before_shortlist_known": 1,
+            "not_generated_known": 3
+          },
+          "delta": {
+            "d_placed_top3": 0,
+            "d_placed_4_25": 0,
+            "d_total_placed_top25": 0,
+            "d_in_live_not_placed": 0,
+            "d_mrr25_B": 0.0,
+            "d_hit25_rate": 0.0
+          }
+        },
+        "public_natural_products": {
+          "reach_v3_p16": {
+            "n": 843,
+            "placed_top3": 123,
+            "placed_4_25": 237,
+            "total_placed_top25": 360,
+            "hit25_rate": 0.427,
+            "mrr25_B": 0.113128,
+            "mean_admitted_B": 0.6868,
+            "in_live_pool_not_placed": 171,
+            "not_in_live_pool_total": 312,
+            "wrong_formula_legacy_cube": 90,
+            "wrong_formula_live_w5_ppm": 50,
+            "not_in_live_right_formula_legacy": 222,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 222
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 843,
+            "placed_top3": 124,
+            "placed_4_25": 245,
+            "total_placed_top25": 369,
+            "hit25_rate": 0.4377,
+            "mrr25_B": 0.11483,
+            "mean_admitted_B": 0.7699,
+            "in_live_pool_not_placed": 162,
+            "not_in_live_pool_total": 312,
+            "wrong_formula_legacy_cube": 90,
+            "wrong_formula_live_w5_ppm": 50,
+            "not_in_live_right_formula_legacy": 222,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 222
+          },
+          "delta": {
+            "d_placed_top3": 1,
+            "d_placed_4_25": 8,
+            "d_total_placed_top25": 9,
+            "d_in_live_not_placed": -9,
+            "d_mrr25_B": 0.001702,
+            "d_hit25_rate": 0.0107
+          }
+        },
+        "np_0_4": {
+          "reach_v3_p16": {
+            "n": 1028,
+            "placed_top3": 172,
+            "placed_4_25": 308,
+            "total_placed_top25": 480,
+            "hit25_rate": 0.4669,
+            "mrr25_B": 0.124092,
+            "mean_admitted_B": 0.7286,
+            "in_live_pool_not_placed": 199,
+            "not_in_live_pool_total": 349,
+            "wrong_formula_legacy_cube": 99,
+            "wrong_formula_live_w5_ppm": 55,
+            "not_in_live_right_formula_legacy": 250,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 1028,
+            "placed_top3": 173,
+            "placed_4_25": 317,
+            "total_placed_top25": 490,
+            "hit25_rate": 0.4767,
+            "mrr25_B": 0.125663,
+            "mean_admitted_B": 0.8103,
+            "in_live_pool_not_placed": 189,
+            "not_in_live_pool_total": 349,
+            "wrong_formula_legacy_cube": 99,
+            "wrong_formula_live_w5_ppm": 55,
+            "not_in_live_right_formula_legacy": 250,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "delta": {
+            "d_placed_top3": 1,
+            "d_placed_4_25": 9,
+            "d_total_placed_top25": 10,
+            "d_in_live_not_placed": -10,
+            "d_mrr25_B": 0.001571,
+            "d_hit25_rate": 0.0098
+          }
+        },
+        "gnps_timstof_stress": {
+          "reach_v3_p16": {
+            "n": 2330,
+            "placed_top3": 88,
+            "placed_4_25": 287,
+            "total_placed_top25": 375,
+            "hit25_rate": 0.1609,
+            "mrr25_B": 0.039684,
+            "mean_admitted_B": 0.3609,
+            "in_live_pool_not_placed": 427,
+            "not_in_live_pool_total": 1528,
+            "wrong_formula_legacy_cube": 687,
+            "wrong_formula_live_w5_ppm": 518,
+            "not_in_live_right_formula_legacy": 841,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 0
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 2330,
+            "placed_top3": 89,
+            "placed_4_25": 330,
+            "total_placed_top25": 419,
+            "hit25_rate": 0.1798,
+            "mrr25_B": 0.043478,
+            "mean_admitted_B": 0.4618,
+            "in_live_pool_not_placed": 383,
+            "not_in_live_pool_total": 1528,
+            "wrong_formula_legacy_cube": 687,
+            "wrong_formula_live_w5_ppm": 518,
+            "not_in_live_right_formula_legacy": 841,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 0
+          },
+          "delta": {
+            "d_placed_top3": 1,
+            "d_placed_4_25": 43,
+            "d_total_placed_top25": 44,
+            "d_in_live_not_placed": -44,
+            "d_mrr25_B": 0.003794,
+            "d_hit25_rate": 0.0189
+          }
+        },
+        "dev_0_4": {
+          "reach_v3_p16": {
+            "n": 3358,
+            "placed_top3": 260,
+            "placed_4_25": 595,
+            "total_placed_top25": 855,
+            "hit25_rate": 0.2546,
+            "mrr25_B": 0.065524,
+            "mean_admitted_B": 0.4735,
+            "in_live_pool_not_placed": 626,
+            "not_in_live_pool_total": 1877,
+            "wrong_formula_legacy_cube": 786,
+            "wrong_formula_live_w5_ppm": 573,
+            "not_in_live_right_formula_legacy": 1091,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 3358,
+            "placed_top3": 262,
+            "placed_4_25": 647,
+            "total_placed_top25": 909,
+            "hit25_rate": 0.2707,
+            "mrr25_B": 0.068638,
+            "mean_admitted_B": 0.5685,
+            "in_live_pool_not_placed": 572,
+            "not_in_live_pool_total": 1877,
+            "wrong_formula_legacy_cube": 786,
+            "wrong_formula_live_w5_ppm": 573,
+            "not_in_live_right_formula_legacy": 1091,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "delta": {
+            "d_placed_top3": 2,
+            "d_placed_4_25": 52,
+            "d_total_placed_top25": 54,
+            "d_in_live_not_placed": -54,
+            "d_mrr25_B": 0.003114,
+            "d_hit25_rate": 0.0161
+          }
+        }
+      }
+    },
+    "twins": {
+      "oof_auroc_p16": 0.9632,
+      "oof_auroc_p12_hyg": 0.9626,
+      "slices": {
+        "enveda_0_4": {
+          "reach_v3_p16": {
+            "n": 168,
+            "placed_top3": 48,
+            "placed_4_25": 62,
+            "total_placed_top25": 110,
+            "hit25_rate": 0.6548,
+            "mrr25_B": 0.17952,
+            "mean_admitted_B": 0.9226,
+            "in_live_pool_not_placed": 25,
+            "not_in_live_pool_total": 33,
+            "wrong_formula_legacy_cube": 9,
+            "wrong_formula_live_w5_ppm": 5,
+            "not_in_live_right_formula_legacy": 24,
+            "cut_before_shortlist_known": 8,
+            "not_generated_known": 16
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 168,
+            "placed_top3": 48,
+            "placed_4_25": 63,
+            "total_placed_top25": 111,
+            "hit25_rate": 0.6607,
+            "mrr25_B": 0.18059,
+            "mean_admitted_B": 0.9881,
+            "in_live_pool_not_placed": 24,
+            "not_in_live_pool_total": 33,
+            "wrong_formula_legacy_cube": 9,
+            "wrong_formula_live_w5_ppm": 5,
+            "not_in_live_right_formula_legacy": 24,
+            "cut_before_shortlist_known": 8,
+            "not_generated_known": 16
+          },
+          "delta": {
+            "d_placed_top3": 0,
+            "d_placed_4_25": 1,
+            "d_total_placed_top25": 1,
+            "d_in_live_not_placed": -1,
+            "d_mrr25_B": 0.00107,
+            "d_hit25_rate": 0.0059
+          }
+        },
+        "timsbench": {
+          "reach_v3_p16": {
+            "n": 17,
+            "placed_top3": 1,
+            "placed_4_25": 9,
+            "total_placed_top25": 10,
+            "hit25_rate": 0.5882,
+            "mrr25_B": 0.120051,
+            "mean_admitted_B": 0.8824,
+            "in_live_pool_not_placed": 3,
+            "not_in_live_pool_total": 4,
+            "wrong_formula_legacy_cube": 0,
+            "wrong_formula_live_w5_ppm": 0,
+            "not_in_live_right_formula_legacy": 4,
+            "cut_before_shortlist_known": 1,
+            "not_generated_known": 3
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 17,
+            "placed_top3": 1,
+            "placed_4_25": 9,
+            "total_placed_top25": 10,
+            "hit25_rate": 0.5882,
+            "mrr25_B": 0.120051,
+            "mean_admitted_B": 1.0588,
+            "in_live_pool_not_placed": 3,
+            "not_in_live_pool_total": 4,
+            "wrong_formula_legacy_cube": 0,
+            "wrong_formula_live_w5_ppm": 0,
+            "not_in_live_right_formula_legacy": 4,
+            "cut_before_shortlist_known": 1,
+            "not_generated_known": 3
+          },
+          "delta": {
+            "d_placed_top3": 0,
+            "d_placed_4_25": 0,
+            "d_total_placed_top25": 0,
+            "d_in_live_not_placed": 0,
+            "d_mrr25_B": 0.0,
+            "d_hit25_rate": 0.0
+          }
+        },
+        "public_natural_products": {
+          "reach_v3_p16": {
+            "n": 843,
+            "placed_top3": 123,
+            "placed_4_25": 237,
+            "total_placed_top25": 360,
+            "hit25_rate": 0.427,
+            "mrr25_B": 0.113128,
+            "mean_admitted_B": 0.6868,
+            "in_live_pool_not_placed": 171,
+            "not_in_live_pool_total": 312,
+            "wrong_formula_legacy_cube": 90,
+            "wrong_formula_live_w5_ppm": 50,
+            "not_in_live_right_formula_legacy": 222,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 222
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 843,
+            "placed_top3": 124,
+            "placed_4_25": 245,
+            "total_placed_top25": 369,
+            "hit25_rate": 0.4377,
+            "mrr25_B": 0.11483,
+            "mean_admitted_B": 0.7699,
+            "in_live_pool_not_placed": 162,
+            "not_in_live_pool_total": 312,
+            "wrong_formula_legacy_cube": 90,
+            "wrong_formula_live_w5_ppm": 50,
+            "not_in_live_right_formula_legacy": 222,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 222
+          },
+          "delta": {
+            "d_placed_top3": 1,
+            "d_placed_4_25": 8,
+            "d_total_placed_top25": 9,
+            "d_in_live_not_placed": -9,
+            "d_mrr25_B": 0.001702,
+            "d_hit25_rate": 0.0107
+          }
+        },
+        "np_0_4": {
+          "reach_v3_p16": {
+            "n": 1028,
+            "placed_top3": 172,
+            "placed_4_25": 308,
+            "total_placed_top25": 480,
+            "hit25_rate": 0.4669,
+            "mrr25_B": 0.124092,
+            "mean_admitted_B": 0.7286,
+            "in_live_pool_not_placed": 199,
+            "not_in_live_pool_total": 349,
+            "wrong_formula_legacy_cube": 99,
+            "wrong_formula_live_w5_ppm": 55,
+            "not_in_live_right_formula_legacy": 250,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 1028,
+            "placed_top3": 173,
+            "placed_4_25": 317,
+            "total_placed_top25": 490,
+            "hit25_rate": 0.4767,
+            "mrr25_B": 0.125663,
+            "mean_admitted_B": 0.8103,
+            "in_live_pool_not_placed": 189,
+            "not_in_live_pool_total": 349,
+            "wrong_formula_legacy_cube": 99,
+            "wrong_formula_live_w5_ppm": 55,
+            "not_in_live_right_formula_legacy": 250,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "delta": {
+            "d_placed_top3": 1,
+            "d_placed_4_25": 9,
+            "d_total_placed_top25": 10,
+            "d_in_live_not_placed": -10,
+            "d_mrr25_B": 0.001571,
+            "d_hit25_rate": 0.0098
+          }
+        },
+        "gnps_timstof_stress": {
+          "reach_v3_p16": {
+            "n": 2330,
+            "placed_top3": 88,
+            "placed_4_25": 287,
+            "total_placed_top25": 375,
+            "hit25_rate": 0.1609,
+            "mrr25_B": 0.039684,
+            "mean_admitted_B": 0.3609,
+            "in_live_pool_not_placed": 427,
+            "not_in_live_pool_total": 1528,
+            "wrong_formula_legacy_cube": 687,
+            "wrong_formula_live_w5_ppm": 518,
+            "not_in_live_right_formula_legacy": 841,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 0
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 2330,
+            "placed_top3": 89,
+            "placed_4_25": 330,
+            "total_placed_top25": 419,
+            "hit25_rate": 0.1798,
+            "mrr25_B": 0.043478,
+            "mean_admitted_B": 0.4618,
+            "in_live_pool_not_placed": 383,
+            "not_in_live_pool_total": 1528,
+            "wrong_formula_legacy_cube": 687,
+            "wrong_formula_live_w5_ppm": 518,
+            "not_in_live_right_formula_legacy": 841,
+            "cut_before_shortlist_known": 0,
+            "not_generated_known": 0
+          },
+          "delta": {
+            "d_placed_top3": 1,
+            "d_placed_4_25": 43,
+            "d_total_placed_top25": 44,
+            "d_in_live_not_placed": -44,
+            "d_mrr25_B": 0.003794,
+            "d_hit25_rate": 0.0189
+          }
+        },
+        "dev_0_4": {
+          "reach_v3_p16": {
+            "n": 3358,
+            "placed_top3": 260,
+            "placed_4_25": 595,
+            "total_placed_top25": 855,
+            "hit25_rate": 0.2546,
+            "mrr25_B": 0.065524,
+            "mean_admitted_B": 0.4735,
+            "in_live_pool_not_placed": 626,
+            "not_in_live_pool_total": 1877,
+            "wrong_formula_legacy_cube": 786,
+            "wrong_formula_live_w5_ppm": 573,
+            "not_in_live_right_formula_legacy": 1091,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "reach_v3_p12_hygiene_metasci": {
+            "n": 3358,
+            "placed_top3": 262,
+            "placed_4_25": 647,
+            "total_placed_top25": 909,
+            "hit25_rate": 0.2707,
+            "mrr25_B": 0.068638,
+            "mean_admitted_B": 0.5685,
+            "in_live_pool_not_placed": 572,
+            "not_in_live_pool_total": 1877,
+            "wrong_formula_legacy_cube": 786,
+            "wrong_formula_live_w5_ppm": 573,
+            "not_in_live_right_formula_legacy": 1091,
+            "cut_before_shortlist_known": 9,
+            "not_generated_known": 241
+          },
+          "delta": {
+            "d_placed_top3": 2,
+            "d_placed_4_25": 52,
+            "d_total_placed_top25": 54,
+            "d_in_live_not_placed": -54,
+            "d_mrr25_B": 0.003114,
+            "d_hit25_rate": 0.0161
+          }
+        }
+      }
+    }
+  },
+  "elapsed_sec": 162.01
+}

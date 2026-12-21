@@ -1,0 +1,64 @@
+{
+  "schema": "track3_cho_flare_record/v1",
+  "created_utc": "2026-12-01T21:07:37Z",
+  "checkpoint": "cho_flare_best_ema.pt",
+  "checkpoint_sha256": "24af82805c9e20f261bd9dfdff4715f296a3cff8e8eb285d4966e7996596ae00",
+  "base_checkpoint": "flare_v2_ema.pt",
+  "base_checkpoint_sha256": "4036190d1cfbd2f0622d607a66292a83a5542cfeb6246148ff772fca7780ce0b",
+  "best_epoch": 6,
+  "best_step": 900,
+  "val_baseline": {
+    "val_cho_mrr": 0.59884,
+    "val_chno_tims_mrr": 0.86829,
+    "val_tims_mrr": 0.86531,
+    "val_composite": 0.69315,
+    "n_val_cho": 400,
+    "n_val_chno_tims": 200
+  },
+  "val_best": {
+    "val_cho_mrr": 0.6335,
+    "val_chno_tims_mrr": 0.87524,
+    "val_tims_mrr": 0.87216,
+    "val_composite": 0.71811,
+    "n_val_cho": 400,
+    "n_val_chno_tims": 200
+  },
+  "health": {
+    "passed": true,
+    "checks": {
+      "best_epoch_ge_1": true,
+      "module_movement_ge_1pct": true,
+      "alpha_clamp_headroom_ge_5pct": true,
+      "gamma_clamp_headroom_ge_5pct": true,
+      "scale_clamp_headroom_ge_5pct": true,
+      "conditioning_and_unknown_norms_nonzero": true,
+      "strip_stereo_false": true,
+      "all_params_finite": true
+    },
+    "module_rel_l2": {
+      "mol_graphormer": 0.010026,
+      "mol_heads": 0.036019,
+      "scorer": 0.030047,
+      "spec_backbone": 0.009373,
+      "spec_cond": 0.013504,
+      "spec_heads": 0.042449,
+      "all_trainable_params": 0.010308
+    },
+    "scalars": {
+      "alpha": 0.32638847827911377,
+      "gamma": 0.15063230693340302,
+      "max_gamma": 0.3,
+      "scale": 87.36265563964844,
+      "min_scale": 1.0,
+      "max_scale": 149.99999999999997,
+      "scale_ceiling_frac": 0.582418
+    },
+    "conditioning_norms": {
+      "adduct_table_norm": 14.022255,
+      "adduct_unknown_row_norm": 0.047766,
+      "energy_table_norm": 8.78377,
+      "energy_unknown_row_norm": 0.572221
+    }
+  },
+  "elapsed_seconds": 1570.1
+}

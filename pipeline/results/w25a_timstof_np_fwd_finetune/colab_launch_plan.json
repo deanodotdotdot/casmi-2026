@@ -1,0 +1,112 @@
+{
+  "cu_checks": {
+    "A100": {
+      "approx_cu_per_hr": {
+        "A100": 12.0
+      },
+      "candidate_gpus": [
+        "A100"
+      ],
+      "effective_timeout_seconds": 4200,
+      "job_timeout_seconds": 3600,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 1.167,
+      "timeout_seconds": 4200,
+      "within_budget": true,
+      "worst_case_cu": 14.0,
+      "worst_case_cu_by_gpu": {
+        "A100": 14.0
+      }
+    },
+    "L4": {
+      "approx_cu_per_hr": {
+        "L4": 2.73
+      },
+      "candidate_gpus": [
+        "L4"
+      ],
+      "effective_timeout_seconds": 6000,
+      "job_timeout_seconds": 5400,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 1.667,
+      "timeout_seconds": 6000,
+      "within_budget": true,
+      "worst_case_cu": 4.55,
+      "worst_case_cu_by_gpu": {
+        "L4": 4.55
+      }
+    },
+    "T4": {
+      "approx_cu_per_hr": {
+        "T4": 1.2
+      },
+      "candidate_gpus": [
+        "T4"
+      ],
+      "effective_timeout_seconds": 11400,
+      "job_timeout_seconds": 10800,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 3.167,
+      "timeout_seconds": 11400,
+      "within_budget": true,
+      "worst_case_cu": 3.8,
+      "worst_case_cu_by_gpu": {
+        "T4": 3.8
+      }
+    }
+  },
+  "dry_run": true,
+  "gpus": [
+    "A100",
+    "L4",
+    "T4"
+  ],
+  "has_metasci_zs": true,
+  "init_ckpt": "/home/dean/mass-spec/build/w18b_c2a_fiora_ik14_v2/fiora_timstof_best.pt",
+  "init_ckpt_sha256": "0ac0774d671446f7d07963d0367e0cfb33896ba48224038abafc3d9088ec1112",
+  "max_cu_budget": 18.0,
+  "pack_dir": "build/w25a_timstof_np_fwd_finetune/pack",
+  "pack_manifest_counts": {
+    "e180_spectra": 815533,
+    "mean_peaks_per_spectrum": 24.36,
+    "missing_ce_spectra": 154422,
+    "non_e180_spectra": 706814,
+    "single_ce_spectra": 1002498,
+    "stepped_ce_spectra": 365427,
+    "timstof_non_e180_spectra_total": 14258,
+    "timstof_non_e180_train_spectra": 12668,
+    "timstof_non_e180_val_spectra": 1590,
+    "total_peaks": 37083981,
+    "total_spectra": 1522347,
+    "train_molecules": 255404,
+    "train_non_e180_molecules": 86627,
+    "train_spectra": 1440537,
+    "train_timstof_np_molecules": 4951,
+    "unique_molecules": 269231,
+    "unlocked_new_molecules_total": 8843,
+    "unlocked_new_non_e180_train_spectra": 107974,
+    "unlocked_new_non_e180_val_spectra": 13280,
+    "unlocked_new_train_molecules": 7872,
+    "unlocked_new_val_molecules": 971,
+    "unlocked_pub_np_train_molecules": 2663,
+    "unlocked_pub_np_train_spectra": 69624,
+    "unlocked_pub_np_val_molecules": 302,
+    "unlocked_pub_np_val_spectra": 8012,
+    "val_molecules": 13827,
+    "val_spectra": 81810,
+    "val_timstof_np_molecules": 621
+  },
+  "remote_command": "{ cd /content/w25a_fiora_np && python3 -u pipeline/fiora_timstof/train_fiora_timstof_np.py --pack /content/w25a_fiora_np/pack --init-ckpt /content/w25a_fiora_np/init/fiora_timstof_best.pt --expected-init-sha256 0ac0774d671446f7d07963d0367e0cfb33896ba48224038abafc3d9088ec1112 --out /content/w25a_fiora_np/ckpt --epochs 8 --epoch-samples 256000 --batch-size 256 --lr 0.00015 --min-lr 5e-06 --cond-lr-mult 2.0 --e180-frac 0.125 --timstof-np-repeat 5 --ema-decay 0.995 --seed 20261213 --n-proc 8 && (python3 -u pipeline/model_health.py /content/w25a_fiora_np/ckpt/fiora_timstof_np_best.record.json || echo 'WARN: model_health.py returned non-zero; continuing to eval_gpu.py (merge still strictly gated)') && python3 -u pipeline/fiora_timstof/eval_gpu.py score --ckpt /content/w25a_fiora_np/ckpt/fiora_timstof_np_best.pt --bundle /content/w25a_fiora_np/dev04_bundle --out /content/w25a_fiora_np/eval/best --mode full --device cuda --batch-size 128 --n-proc 8; }",
+  "schema_version": "w25a_colab_launch_plan/v1",
+  "session": "w25a-fiora-timstof-np",
+  "uploads_mb": {
+    "code_tar": 0.06,
+    "dev04_bundle_tar": 72.84,
+    "init_ckpt": 128.25,
+    "molecules.parquet": 8.59,
+    "spectra.npz": 203.09
+  }
+}

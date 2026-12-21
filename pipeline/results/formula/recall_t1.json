@@ -1,0 +1,151 @@
+{
+ "tier": 1,
+ "stage": "build/formula/tier1",
+ "stage_record": {
+  "stage": "formula",
+  "version": {
+   "stage": "3",
+   "decompose": "2",
+   "rules": "1",
+   "key_layout": "u64-C7H11N7O7P6S6F6Cl6Br4I4-v1",
+   "compiled": true
+  },
+  "config": {
+   "ppm": 10.0,
+   "elements": "CHNOPSFClBrI",
+   "limits": {
+    "C": null,
+    "H": null,
+    "N": null,
+    "O": null,
+    "P": null,
+    "S": null,
+    "F": null,
+    "Cl": null,
+    "Br": null,
+    "I": null
+   },
+   "rules": [
+    "element set",
+    "carbon >= 1",
+    "even-electron parity",
+    "RDBE >= 0"
+   ],
+   "window": "union over the spectra of [neutral - w, neutral + w), w = ppm of the neutral mass plus half of the recorded precursor's last decimal (scaled by |z|/n_M, at most precision_cap_da)",
+   "precision_term": true,
+   "precision_cap_da": 0.05,
+   "max_decimals": 6,
+   "precision_decimals": null,
+   "precision_inference": "per molecule: the most decimals any of its spectra shows",
+   "adducts": "the labels as given (clean.adducts.norm_adduct), no calibration",
+   "cap": null,
+   "prior": null,
+   "chunk_rows": 1000000
+  },
+  "input": {
+   "spectra": "build/benchmark/tier1_queries.parquet",
+   "exclude": "benchmark/frozen/final_slice_t1.txt",
+   "molecules": null
+  },
+  "counts": {
+   "spectra_in_file": 6913,
+   "spectra": 5238,
+   "unknown_adduct": 0,
+   "bad_precursor": 0,
+   "out_of_range": 0,
+   "molecules_excluded": 488,
+   "molecules": 2146,
+   "formulas": 15844421,
+   "parts": 17,
+   "molecules_without_spectra": 0,
+   "formulas_per_molecule": {
+    "median": 150.5,
+    "p90": 1231.0,
+    "max": 4687080
+   }
+  },
+  "timing_s": {
+   "total": 4.2,
+   "parts_wall": 4.0,
+   "enumeration_cpu": 20.2,
+   "processes": 32
+  },
+  "git_commit": "14ef9c905a6501653f765533481531133c205eec-dirty",
+  "outputs": [
+   "formulas/part-*.parquet",
+   "molecules.parquet",
+   "record.json"
+  ]
+ },
+ "final_slice_excluded": true,
+ "all": {
+  "molecules": 2146,
+  "found": 2031,
+  "recall": 0.9464,
+  "misses": 115,
+  "by_cause": {
+   "window": 114,
+   "element set": 1
+  }
+ },
+ "by_slice": {
+  "gnps": {
+   "molecules": 1958,
+   "found": 1843,
+   "recall": 0.9413,
+   "misses": 115,
+   "by_cause": {
+    "window": 114,
+    "element set": 1
+   }
+  },
+  "np": {
+   "molecules": 171,
+   "found": 171,
+   "recall": 1.0,
+   "misses": 0,
+   "by_cause": {}
+  },
+  "tb": {
+   "molecules": 17,
+   "found": 17,
+   "recall": 1.0,
+   "misses": 0,
+   "by_cause": {}
+  }
+ },
+ "formulas_per_molecule_by_band": {
+  "[157, 300)": {
+   "molecules": 307,
+   "median": 22.0,
+   "max": 417,
+   "total": 12039
+  },
+  "[300, 500)": {
+   "molecules": 1262,
+   "median": 137.0,
+   "max": 11317,
+   "total": 407787
+  },
+  "[500, 700)": {
+   "molecules": 547,
+   "median": 512.0,
+   "max": 55684,
+   "total": 839612
+  },
+  "[700, 900)": {
+   "molecules": 25,
+   "median": 41858.0,
+   "max": 484435,
+   "total": 2406638
+  },
+  "[900, 1160)": {
+   "molecules": 5,
+   "median": 2511811.0,
+   "max": 4687080,
+   "total": 12178345
+  }
+ },
+ "formulas_total": 15844421,
+ "seconds_reading": 1.6
+}

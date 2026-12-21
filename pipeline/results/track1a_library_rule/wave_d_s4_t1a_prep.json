@@ -1,0 +1,162 @@
+{
+  "schema_version": "kaggle_submit_prep/v1",
+  "date_utc": "2026-12-01T21:52:00Z",
+  "variant": "wave-d-s4-t1a",
+  "profile": "wave_d_s4_t1a",
+  "git_commit": "7a1c6e91d9ce581d61f0a9759ba4cad6398ab3cd",
+  "submitted_to_competition": true,
+  "submission_ref": 59224763,
+  "submitted_at_utc": "2026-12-01T22:05:07Z",
+  "public_score": 0.486,
+  "status": "completed_promoted_champion",
+  "kaggle": {
+    "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+    "code_dataset": {
+      "slug": "deanodotdotdot/mass-spec-pipeline-code-wave-d-s4-t1a",
+      "version": 1,
+      "status": "ready",
+      "code_zip_bytes": 915881,
+      "code_zip_sha256": "b81ef8cb538dd893c879f1b72912a6d3cceb09f07c32e5fd311c31484b29e0e4",
+      "files_count": 171,
+      "git_commit_clean": true,
+      "pipeline_results_files": 0,
+      "legacy_pipeline_imports": 0
+    },
+    "ranker_dataset_reused": {
+      "slug": "deanodotdotdot/mass-spec-ranker-wave-d-s4",
+      "version": 1,
+      "status": "ready",
+      "modified": false
+    },
+    "notebook": {
+      "slug": "deanodotdotdot/mass-spec-pipeline-submit-wave-d-s4-t1a",
+      "version": 1,
+      "status": "KernelWorkerStatus.COMPLETE",
+      "accelerator": "2x Tesla T4 (CUDA)",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "commit_smoke_n": 20,
+      "dataset_sources": [
+        "deanodotdotdot/mass-spec-isomer-index",
+        "deanodotdotdot/mass-spec-reference-spectra",
+        "deanodotdotdot/mass-spec-pipeline-code-wave-d-s4-t1a",
+        "deanodotdotdot/mass-spec-ranker-wave-d-s4",
+        "deanodotdotdot/mass-spec-analogue-structures",
+        "deanodotdotdot/mass-spec-coconut-obtainable"
+      ]
+    },
+    "ready_submit_command": "kaggle competitions submit -c enveda-CASMI26-molecule-id-mass-spectra -k deanodotdotdot/mass-spec-pipeline-submit-wave-d-s4-t1a -v 1 -f submission.csv -m \"wave-d-s4-t1a (7a1c6e91): Wave D + S4 + Track 1A safer hard-promotion library rule (cutoff=0.75, min_matched=4, polarity_blend=0.75)\""
+  },
+  "smoke_run": {
+    "wall_clock_total_s": 369,
+    "commit_smoke_pipeline_s": 213.6,
+    "pipeline_stage_s": {
+      "spectra": 0.06,
+      "formula": 1.1,
+      "formula_rank": 4.2,
+      "formula_to_isomer": 4.2,
+      "isomer_rank": 197.3,
+      "total": 206.9
+    },
+    "isomer_rank_detail_s": {
+      "spectral_ens4": 55.6,
+      "natural_product_likeness_share": 0.0,
+      "glacier_routed_v2": 85.3,
+      "iceberg_backfill": 3.44,
+      "fragment": 2.4,
+      "analogue": 26.9,
+      "flare_multi": 16.62,
+      "spectral_combiner_v2": 0.0,
+      "library": 5.9
+    },
+    "molecules_ranked": 20,
+    "molecules_total_smoke": 20,
+    "molecules_fallback": 0,
+    "molecules_padded_placeholder": 380,
+    "submission_csv": {
+      "bytes": 28307,
+      "sha256": "6cf102e11d76dc679f35379ae9b8e25484730584fc52bcdb329a4df448aeb005",
+      "rows_total": 400,
+      "rows_ranked_non_placeholder": 20,
+      "rows_placeholder_cco": 380,
+      "submission_check_parse_true": "PASS"
+    },
+    "record_isomer_rank_sha256": "723c69c4cd7c3991dc6717c9e91e8a3371a3a6b56f14bc13b8b44106c806aded"
+  },
+  "verified_kaggle_config": {
+    "weights_set": "ranker-mean-of-four-ens4-ab-ema-glacier-fragments-water-substructure-npshare-before-obtainable",
+    "ranker_combine": "zscore_mean",
+    "loss_weight_floor": 0.0,
+    "fragment_rules_v2": true,
+    "library_mode": "fragment_max",
+    "library_metric": "entropy",
+    "library_cross_adduct": true,
+    "cutoff": 0.75,
+    "library_min_matched": 4,
+    "library_polarity_blend": 0.75,
+    "candidates_polarity_blended": 321,
+    "candidates_with_reference": 1786,
+    "candidates_promoted": 20,
+    "molecules_with_a_promoted_candidate": 20,
+    "e180_library_policy": "high_gate",
+    "e180_high_gate_cutoff": 0.90,
+    "e180_high_gate_min_matched": 4,
+    "e180_keys_loaded": 180650,
+    "e180_candidates_matched": 1743
+  },
+  "verified_kaggle_models": {
+    "contrastive_rankers": [
+      "ranker_v2_v2_A_best_ema.pt (1d9474e8c5ad...)",
+      "ranker_v2_v2_B_best_ema.pt (6aa0d7ef2b46...)",
+      "sim67.pt (247494853cca...)",
+      "final30B.pt (947dda5f617c...)"
+    ],
+    "glacier_pos": {
+      "file": "s3_arm3_v2.pt",
+      "sha256": "64efd4b9ecbf91ce9788a7eda15990ff6895a2f3c265811ffe53e1afccb7456a",
+      "instrument": "timsTOF",
+      "mode": "mh",
+      "energy_match": true,
+      "null_energy": "merge204060"
+    },
+    "glacier_neg": {
+      "file": "s3_neg_v2.pt",
+      "sha256": "4cad8b0dcf53cce3619d5237f6a599182a83906241314d9dc3b8303feb2822e9",
+      "instrument": "timsTOF",
+      "mode": "adduct_energy",
+      "null_energy": "35ev"
+    },
+    "flare_v1": {
+      "file": "flare_v1_last.pt",
+      "sha256": "d159c14f94a6a483e00f78213c08bb797010719120eba02ea766f5e0062433cc",
+      "adduct_weights": "legacy",
+      "rows_scored": 2000,
+      "rows_unsimulable": 0
+    },
+    "flare_v2": {
+      "file": "flare_v2_ema.pt",
+      "sha256": "4036190d1cfbd2f0622d607a66292a83a5542cfeb6246148ff772fca7780ce0b",
+      "adduct_weights": "formate_equal",
+      "rows_scored": 2000,
+      "rows_unsimulable": 0
+    },
+    "iceberg": {
+      "file": "iceberg_timstof_inten_best.pt",
+      "sha256": "b002c197d0471e0fd915185a8b8ceaf714c1df8724a25144c3ba294e85c7a6a5",
+      "mode": "backfill",
+      "molecules_scored": 1,
+      "by_adduct": {"[M+Na]+": 1},
+      "simulated_jobs": 300,
+      "raised": 0,
+      "seconds": 3.44
+    },
+    "spectral_combiner_v2": {
+      "file": "combiner_v2.json",
+      "sha256": "bb9fd99b01b4e23e6d23082b0004d71ffe4ed99188324e3f759cf79fd4bb5aa9",
+      "family": "linear_vp",
+      "channels": ["ranker", "glacier", "flare_v1", "flare_v2"],
+      "molecules_combined": 20,
+      "molecules_fallback_base": 0
+    }
+  }
+}

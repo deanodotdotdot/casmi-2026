@@ -1,0 +1,31 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "shared_isdb_v5",
+  "date_utc": "2026-12-04T00:03:00Z",
+  "branch": "exp-w10e-isdb-builder",
+  "track": "track2",
+  "title": "W10-E: Shared ISDB v5.0.0 Parquet Builder + Multi-Experiment IK14 Coverage Audit + Idea #65 Kill-Test",
+  "verdict": "INFRA",
+  "hypothesis": "ISDB v5.0.0 (Zenodo 14887271, CC-BY-4.0, CFM-ID 4.4.7 10/20/40 eV) achieves >=35% IK14 coverage on Stage-2 novel hits and lowers W8-E Audit 4 sim-vs-real domain AUC below 0.90.",
+  "outcome": "Built IK14-sorted ISDB v5.0.0 Parquet store in worktree build/isdb_v5/ (5,888,574 separate 10/20/40 eV spectra, 1,008,802 unique IK14s, 1.25 GB zstd Parquet, MD5-verified Zenodo 14887271 CC-BY-4.0, raw MGFs deleted). Coverage audit: Stage-2 np_annotated Cond B hits = 86.77% (enveda_0_4 = 97.20%, passes #55 >=35% gate, with critical warning that 0% of non-pool Stage-2 decoys are in ISDB), unmeasured COCONUT 2.0 (#59) = 37.21% (53.99% CHO), 50k G2 pack = 43.82%, Pickaxe hits = 83.33% (all pairs 0.36%). Idea #65 kill-test = KILL: on exact 81-spectrum Audit 4 set (69/81 ISDB-covered), every consensus(GLACIER v2, ISDB v5.0.0) variant fails both gates (best AUC 0.9567 vs 0.9555 baseline / <0.90 gate; best cos 0.6368 vs 0.6373 baseline).",
+  "metrics": {
+    "isdb_total_spectra": 5888574,
+    "isdb_unique_ik14": 1008802,
+    "isdb_spectra_parquet_bytes": 1247726493,
+    "dev04_np_answers_cov": 0.8421,
+    "stage2_np_annotated_hits_cov": 0.8677,
+    "stage2_enveda_hits_cov": 0.972,
+    "pickaxe_hits_cov": 0.8333,
+    "unmeasured_coconut_cov": 0.3721,
+    "unmeasured_coconut_cho_cov": 0.5399,
+    "pack50k_cov": 0.4382,
+    "idea65_baseline_auc": 0.9555,
+    "idea65_baseline_cos": 0.6373,
+    "idea65_best_consensus_auc": 0.9567,
+    "idea65_best_consensus_cos": 0.6368
+  },
+  "record_path": "pipeline/results/shared_isdb_v5/README.md",
+  "commit": "ddb88f7eb56d2bfb006021349a8ae4b306ca892f",
+  "merged": false,
+  "notes": "0.0 GPU CUs spent, 0 CASMI files read, zero production files modified. Built Parquet store is in worktree /home/dean/mass-spec-exp-w10e-isdb-builder/build/isdb_v5/ awaiting integrator review & read-only install to main/build/isdb_v5/."
+}

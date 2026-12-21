@@ -1,0 +1,165 @@
+{
+  "schema": "w16_haystack_recog_colab_launch/v1",
+  "session": "w16-haystack-recog",
+  "gpus": [
+    "A100",
+    "L4"
+  ],
+  "cu_cap": 25.0,
+  "max_rounds": 30,
+  "retry_pause_seconds": 60,
+  "min_cu_balance_guard": 150.0,
+  "max_active_sessions": 6,
+  "stages": "w13c1,spectral,anacross",
+  "n_uploads": 19,
+  "upload_bytes": 3005736023,
+  "uploads_rehashed": false,
+  "contains_answers": false,
+  "review_gate": null,
+  "dry_run": true,
+  "pack": {
+    "n_queries": 100,
+    "pool_rows": 99781,
+    "blind_rows": 1020,
+    "manifest_rows": 101101,
+    "need_w13c1": 100951,
+    "need_spectral": 100951,
+    "parity_rows": {
+      "": 100801,
+      "known_w13c1": 150,
+      "reach_spectral": 150
+    }
+  },
+  "config_path": "/home/dean/mass-spec-w16-haystack-recog/build/w16_haystack_recog/colab_w16-haystack-recog/colab_meta/colab/sessions_w16-haystack-recog.json",
+  "attempts": [
+    {
+      "schema_version": "colab_job/v1",
+      "session": "w16-haystack-recog",
+      "gpus": [
+        "A100"
+      ],
+      "timeout_seconds": 5552,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 18.5077,
+      "budget_check": {
+        "candidate_gpus": [
+          "A100"
+        ],
+        "timeout_seconds": 5552,
+        "timeout_hours": 1.542,
+        "max_cu_budget": 18.5077,
+        "approx_cu_per_hr": {
+          "A100": 12.0
+        },
+        "worst_case_cu_by_gpu": {
+          "A100": 18.507
+        },
+        "worst_case_cu": 18.507,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.0,
+        "segment_worst_cu": 18.507,
+        "startup_buffer_cu": 6.4833,
+        "projected_cumulative_cu": 24.9903,
+        "hard_cap_cu": 25.0
+      },
+      "tarball_bytes": 1329975,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_haystack_recog",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/haystack/out\nrm -f /content/haystack/.stop_sync\n( n=0; while [ ! -e /content/haystack/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/haystack/out_partial.tgz.tmp -C /content/haystack --exclude='\"'\"'*.tmp'\"'\"' out && mv /content/haystack/out_partial.tgz.tmp /content/haystack/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/haystack/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/haystack/out.tgz -C /content/haystack --exclude='\"'\"'*.tmp'\"'\"' out; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.c3_placer.gpu_score --pack /content/haystack/pack --inputs /content/haystack/inputs --out /content/haystack/out --stages w13c1,spectral,anacross --budget-seconds 4952; } 2>&1 | tee -a /content/haystack/out/haystack_live.log\n'",
+      "dry_run": true,
+      "status": "ok"
+    },
+    {
+      "schema_version": "colab_job/v1",
+      "session": "w16-haystack-recog",
+      "gpus": [
+        "L4"
+      ],
+      "timeout_seconds": 14400,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 10.921,
+      "budget_check": {
+        "candidate_gpus": [
+          "L4"
+        ],
+        "timeout_seconds": 14400,
+        "timeout_hours": 4.0,
+        "max_cu_budget": 10.921,
+        "approx_cu_per_hr": {
+          "L4": 2.73
+        },
+        "worst_case_cu_by_gpu": {
+          "L4": 10.92
+        },
+        "worst_case_cu": 10.92,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.0,
+        "segment_worst_cu": 10.92,
+        "startup_buffer_cu": 1.475,
+        "projected_cumulative_cu": 12.395,
+        "hard_cap_cu": 25.0
+      },
+      "tarball_bytes": 1329975,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_haystack_recog",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/haystack/out\nrm -f /content/haystack/.stop_sync\n( n=0; while [ ! -e /content/haystack/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/haystack/out_partial.tgz.tmp -C /content/haystack --exclude='\"'\"'*.tmp'\"'\"' out && mv /content/haystack/out_partial.tgz.tmp /content/haystack/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/haystack/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/haystack/out.tgz -C /content/haystack --exclude='\"'\"'*.tmp'\"'\"' out; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.c3_placer.gpu_score --pack /content/haystack/pack --inputs /content/haystack/inputs --out /content/haystack/out --stages w13c1,spectral,anacross --budget-seconds 13800; } 2>&1 | tee -a /content/haystack/out/haystack_live.log\n'",
+      "dry_run": true,
+      "status": "ok"
+    }
+  ],
+  "ladder": [
+    {
+      "gpu": "A100",
+      "spectral_s": 2927.6,
+      "w13c1_s": 524.9,
+      "anacross_s": 40.1,
+      "job_s": 3552.7,
+      "overhead_s": 1945.0,
+      "total_s": 5497.7,
+      "cu_per_hr": 12.0,
+      "projected_cu": 18.326,
+      "rate_source": "w16-c3-placer-p2 (ledger 1,659 s, poll 978 s)",
+      "session_s": 7497,
+      "timeout_s": 5552,
+      "budget_s": 4952,
+      "needed_s": 4618.5,
+      "budget_margin": 1.394,
+      "overhead_cu": 6.4833,
+      "poll_budget_cu": 18.5077,
+      "try": true,
+      "reason": "fits"
+    },
+    {
+      "gpu": "L4",
+      "spectral_s": 3735.2,
+      "w13c1_s": 615.8,
+      "anacross_s": 106.3,
+      "job_s": 4517.3,
+      "overhead_s": 1945.0,
+      "total_s": 6462.3,
+      "cu_per_hr": 2.73,
+      "projected_cu": 4.901,
+      "rate_source": "w16-c3-placer-p4 (2,938 s, 993 s)",
+      "session_s": 32953,
+      "timeout_s": 14400,
+      "budget_s": 13800,
+      "needed_s": 5872.5,
+      "budget_margin": 3.055,
+      "overhead_cu": 1.475,
+      "poll_budget_cu": 10.921,
+      "try": true,
+      "reason": "fits"
+    }
+  ],
+  "status": "dry_run_ok"
+}

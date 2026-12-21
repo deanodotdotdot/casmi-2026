@@ -1,0 +1,551 @@
+{
+ "what": "the evidence weights of the fragment sets on the evaluation datasets, each set's fitted together (pipeline/isomer_rank/fit.py --fit fragments)",
+ "rule": "each evidence weight multiplies its term in a softmax over the answer's comparison set, the candidates of the answer's formula and class (annotated or PubChem-only) among the molecule's first SCOPE by the ranker; the ranker's score is the offset; the weights of a set are fitted together, every set weighing the same; the molecules are the natural-product development datasets' that the ranker never saw, whose answer is in the scope with at least one other candidate of its set",
+ "offset": "the ranker's score on the shipped ranker set",
+ "ranker": {
+  "a": 2.0887,
+  "lambda": 0.0143,
+  "b": 24.8251,
+  "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac"
+ },
+ "terms": {
+  "f": "fragment_term frag",
+  "l": "fragment_term loss",
+  "an": "analogue_term ana"
+ },
+ "scope": 100,
+ "eps": {
+  "frag": 0.2,
+  "ana": 0.05
+ },
+ "analogue_power": 3,
+ "l2": 0.0001,
+ "fit_datasets": [
+  "enveda_natural_products",
+  "timsbench_plant_standards",
+  "public_natural_products"
+ ],
+ "read_and_not_fitted_on": [
+  "gnps_timstof_stress"
+ ],
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "ranked": "/home/dean/mass-spec-ranking-evidence/build/isomer_rank/dev/evaluation/refit/shipped",
+ "fragments": "/home/dean/mass-spec-ranking-stage-decoupled/build/centring/tables/equal/fragments",
+ "analogues": "/home/dean/mass-spec-ranking-stage-decoupled/build/centring/tables/equal/analogues",
+ "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+ "centring": "equal",
+ "centring_rule": "each shortlisted candidate weighs the same (a plain mean over the shortlisted candidates of the formula)",
+ "datasets_read": [
+  "enveda_natural_products",
+  "timsbench_plant_standards",
+  "public_natural_products",
+  "gnps_timstof_stress"
+ ],
+ "sets": {
+  "ranker-fragments": {
+   "weights": [
+    "f",
+    "l"
+   ],
+   "variant": "joint_frag",
+   "all": {
+    "f": 2.7476,
+    "l": 0.5488,
+    "sets": 955,
+    "candidates": 38931,
+    "by_dataset": {
+     "enveda_natural_products": 160,
+     "public_natural_products": 778,
+     "timsbench_plant_standards": 17
+    },
+    "mean_log_probability_of_the_answer_within_its_set": -2.1293,
+    "within_set": {
+     "sets": 955,
+     "mrr": 0.5467,
+     "first": 0.3822
+    },
+    "within_set_ranker_alone": {
+     "sets": 955,
+     "mrr": 0.5346,
+     "first": 0.378
+    },
+    "converged": true,
+    "iterations": 5
+   },
+   "folds_fit": {
+    "0": {
+     "f": 2.9454,
+     "l": 0.4641,
+     "sets": 763,
+     "candidates": 30948,
+     "by_dataset": {
+      "enveda_natural_products": 128,
+      "public_natural_products": 621,
+      "timsbench_plant_standards": 14
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -2.135,
+     "within_set": {
+      "sets": 763,
+      "mrr": 0.5525,
+      "first": 0.3879
+     },
+     "within_set_ranker_alone": {
+      "sets": 763,
+      "mrr": 0.5376,
+      "first": 0.3788
+     },
+     "converged": true,
+     "iterations": 5
+    },
+    "1": {
+     "f": 2.599,
+     "l": 0.4306,
+     "sets": 756,
+     "candidates": 30649,
+     "by_dataset": {
+      "enveda_natural_products": 127,
+      "public_natural_products": 615,
+      "timsbench_plant_standards": 14
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -2.1384,
+     "within_set": {
+      "sets": 756,
+      "mrr": 0.545,
+      "first": 0.3836
+     },
+     "within_set_ranker_alone": {
+      "sets": 756,
+      "mrr": 0.5324,
+      "first": 0.377
+     },
+     "converged": true,
+     "iterations": 5
+    },
+    "2": {
+     "f": 2.9878,
+     "l": 0.5352,
+     "sets": 752,
+     "candidates": 31155,
+     "by_dataset": {
+      "enveda_natural_products": 128,
+      "public_natural_products": 611,
+      "timsbench_plant_standards": 13
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -2.111,
+     "within_set": {
+      "sets": 752,
+      "mrr": 0.5443,
+      "first": 0.3803
+     },
+     "within_set_ranker_alone": {
+      "sets": 752,
+      "mrr": 0.5331,
+      "first": 0.3763
+     },
+     "converged": true,
+     "iterations": 5
+    },
+    "3": {
+     "f": 2.4834,
+     "l": 0.6934,
+     "sets": 765,
+     "candidates": 30745,
+     "by_dataset": {
+      "enveda_natural_products": 128,
+      "public_natural_products": 624,
+      "timsbench_plant_standards": 13
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -2.1357,
+     "within_set": {
+      "sets": 765,
+      "mrr": 0.55,
+      "first": 0.3895
+     },
+     "within_set_ranker_alone": {
+      "sets": 765,
+      "mrr": 0.5399,
+      "first": 0.3869
+     },
+     "converged": true,
+     "iterations": 5
+    },
+    "4": {
+     "f": 2.7524,
+     "l": 0.6179,
+     "sets": 784,
+     "candidates": 32227,
+     "by_dataset": {
+      "enveda_natural_products": 129,
+      "public_natural_products": 641,
+      "timsbench_plant_standards": 14
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -2.1246,
+     "within_set": {
+      "sets": 784,
+      "mrr": 0.5485,
+      "first": 0.3839
+     },
+     "within_set_ranker_alone": {
+      "sets": 784,
+      "mrr": 0.5298,
+      "first": 0.3712
+     },
+     "converged": true,
+     "iterations": 5
+    }
+   },
+   "spread_between_folds": {
+    "f": {
+     "min": 2.4834,
+     "max": 2.9878
+    },
+    "l": {
+     "min": 0.4306,
+     "max": 0.6934
+    }
+   },
+   "by_population": {
+    "enveda_and_tims_bench": {
+     "sets": 177,
+     "fitted_on": true,
+     "own_weights": {
+      "f": 2.312,
+      "l": 0.9619
+     },
+     "within_set": {
+      "ranker_alone": {
+       "sets": 177,
+       "mrr": 0.6579,
+       "first": 0.5028
+      },
+      "shipped_weights": {
+       "sets": 177,
+       "mrr": 0.6567,
+       "first": 0.4859
+      },
+      "own_weights": {
+       "sets": 177,
+       "mrr": 0.6643,
+       "first": 0.5028
+      }
+     }
+    },
+    "public_natural_products": {
+     "sets": 778,
+     "fitted_on": true,
+     "own_weights": {
+      "f": 2.8288,
+      "l": 0.4646
+     },
+     "within_set": {
+      "ranker_alone": {
+       "sets": 778,
+       "mrr": 0.5065,
+       "first": 0.3496
+      },
+      "shipped_weights": {
+       "sets": 778,
+       "mrr": 0.5216,
+       "first": 0.3586
+      },
+      "own_weights": {
+       "sets": 778,
+       "mrr": 0.5224,
+       "first": 0.3599
+      }
+     }
+    },
+    "gnps_timstof_stress": {
+     "sets": 1743,
+     "fitted_on": false,
+     "own_weights": {
+      "f": 3.9034,
+      "l": 1.4333
+     },
+     "within_set": {
+      "ranker_alone": {
+       "sets": 1743,
+       "mrr": 0.6012,
+       "first": 0.471
+      },
+      "shipped_weights": {
+       "sets": 1743,
+       "mrr": 0.6314,
+       "first": 0.5072
+      },
+      "own_weights": {
+       "sets": 1743,
+       "mrr": 0.634,
+       "first": 0.5083
+      }
+     }
+    }
+   },
+   "weights_out": "/home/dean/mass-spec-ranking-stage-decoupled/build/centring/fits/equal/joint_frag/<dataset>.parquet"
+  },
+  "ranker-fragments-analogues": {
+   "weights": [
+    "f",
+    "l",
+    "an"
+   ],
+   "variant": "joint_ana",
+   "all": {
+    "f": 2.3578,
+    "l": 0.2871,
+    "an": 3.1566,
+    "sets": 955,
+    "candidates": 38931,
+    "by_dataset": {
+     "enveda_natural_products": 160,
+     "public_natural_products": 778,
+     "timsbench_plant_standards": 17
+    },
+    "mean_log_probability_of_the_answer_within_its_set": -1.9047,
+    "within_set": {
+     "sets": 955,
+     "mrr": 0.6121,
+     "first": 0.4586
+    },
+    "within_set_ranker_alone": {
+     "sets": 955,
+     "mrr": 0.5346,
+     "first": 0.378
+    },
+    "converged": true,
+    "iterations": 8
+   },
+   "folds_fit": {
+    "0": {
+     "f": 2.4502,
+     "l": 0.2279,
+     "an": 3.2001,
+     "sets": 763,
+     "candidates": 30948,
+     "by_dataset": {
+      "enveda_natural_products": 128,
+      "public_natural_products": 621,
+      "timsbench_plant_standards": 14
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -1.9084,
+     "within_set": {
+      "sets": 763,
+      "mrr": 0.6123,
+      "first": 0.4535
+     },
+     "within_set_ranker_alone": {
+      "sets": 763,
+      "mrr": 0.5376,
+      "first": 0.3788
+     },
+     "converged": true,
+     "iterations": 8
+    },
+    "1": {
+     "f": 2.1393,
+     "l": 0.1155,
+     "an": 3.162,
+     "sets": 756,
+     "candidates": 30649,
+     "by_dataset": {
+      "enveda_natural_products": 127,
+      "public_natural_products": 615,
+      "timsbench_plant_standards": 14
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -1.9238,
+     "within_set": {
+      "sets": 756,
+      "mrr": 0.607,
+      "first": 0.455
+     },
+     "within_set_ranker_alone": {
+      "sets": 756,
+      "mrr": 0.5324,
+      "first": 0.377
+     },
+     "converged": true,
+     "iterations": 8
+    },
+    "2": {
+     "f": 2.8364,
+     "l": 0.2613,
+     "an": 3.2197,
+     "sets": 752,
+     "candidates": 31155,
+     "by_dataset": {
+      "enveda_natural_products": 128,
+      "public_natural_products": 611,
+      "timsbench_plant_standards": 13
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -1.8727,
+     "within_set": {
+      "sets": 752,
+      "mrr": 0.6135,
+      "first": 0.4601
+     },
+     "within_set_ranker_alone": {
+      "sets": 752,
+      "mrr": 0.5331,
+      "first": 0.3763
+     },
+     "converged": true,
+     "iterations": 8
+    },
+    "3": {
+     "f": 2.0631,
+     "l": 0.4304,
+     "an": 3.0968,
+     "sets": 765,
+     "candidates": 30745,
+     "by_dataset": {
+      "enveda_natural_products": 128,
+      "public_natural_products": 624,
+      "timsbench_plant_standards": 13
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -1.9124,
+     "within_set": {
+      "sets": 765,
+      "mrr": 0.6194,
+      "first": 0.4732
+     },
+     "within_set_ranker_alone": {
+      "sets": 765,
+      "mrr": 0.5399,
+      "first": 0.3869
+     },
+     "converged": true,
+     "iterations": 8
+    },
+    "4": {
+     "f": 2.3702,
+     "l": 0.3882,
+     "an": 3.1155,
+     "sets": 784,
+     "candidates": 32227,
+     "by_dataset": {
+      "enveda_natural_products": 129,
+      "public_natural_products": 641,
+      "timsbench_plant_standards": 14
+     },
+     "mean_log_probability_of_the_answer_within_its_set": -1.9035,
+     "within_set": {
+      "sets": 784,
+      "mrr": 0.6091,
+      "first": 0.4541
+     },
+     "within_set_ranker_alone": {
+      "sets": 784,
+      "mrr": 0.5298,
+      "first": 0.3712
+     },
+     "converged": true,
+     "iterations": 8
+    }
+   },
+   "spread_between_folds": {
+    "f": {
+     "min": 2.0631,
+     "max": 2.8364
+    },
+    "l": {
+     "min": 0.1155,
+     "max": 0.4304
+    },
+    "an": {
+     "min": 3.0968,
+     "max": 3.2197
+    }
+   },
+   "by_population": {
+    "enveda_and_tims_bench": {
+     "sets": 177,
+     "fitted_on": true,
+     "own_weights": {
+      "f": 1.7545,
+      "l": 0.6156,
+      "an": 3.5408
+     },
+     "within_set": {
+      "ranker_alone": {
+       "sets": 177,
+       "mrr": 0.6579,
+       "first": 0.5028
+      },
+      "shipped_weights": {
+       "sets": 177,
+       "mrr": 0.7252,
+       "first": 0.5819
+      },
+      "own_weights": {
+       "sets": 177,
+       "mrr": 0.7252,
+       "first": 0.5819
+      }
+     }
+    },
+    "public_natural_products": {
+     "sets": 778,
+     "fitted_on": true,
+     "own_weights": {
+      "f": 2.4478,
+      "l": 0.2158,
+      "an": 3.0859
+     },
+     "within_set": {
+      "ranker_alone": {
+       "sets": 778,
+       "mrr": 0.5065,
+       "first": 0.3496
+      },
+      "shipped_weights": {
+       "sets": 778,
+       "mrr": 0.5864,
+       "first": 0.4306
+      },
+      "own_weights": {
+       "sets": 778,
+       "mrr": 0.5858,
+       "first": 0.4293
+      }
+     }
+    },
+    "gnps_timstof_stress": {
+     "sets": 1743,
+     "fitted_on": false,
+     "own_weights": {
+      "f": 3.0221,
+      "l": 1.3904,
+      "an": 5.9851
+     },
+     "within_set": {
+      "ranker_alone": {
+       "sets": 1743,
+       "mrr": 0.6012,
+       "first": 0.471
+      },
+      "shipped_weights": {
+       "sets": 1743,
+       "mrr": 0.707,
+       "first": 0.5772
+      },
+      "own_weights": {
+       "sets": 1743,
+       "mrr": 0.7418,
+       "first": 0.6145
+      }
+     }
+    }
+   },
+   "weights_out": "/home/dean/mass-spec-ranking-stage-decoupled/build/centring/fits/equal/joint_ana/<dataset>.parquet"
+  }
+ },
+ "git_commit": "8d703e932826e1348483197e9a3030a8b0b2c09f-dirty",
+ "date": "2026-11-14",
+ "seconds": 43.6
+}

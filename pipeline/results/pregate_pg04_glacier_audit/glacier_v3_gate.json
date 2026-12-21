@@ -1,0 +1,70 @@
+{
+  "schema_version": "glacier_v3_gate/v1",
+  "experiment": "PG-04",
+  "branch": "exp-pg04-glacier-enum-vs-pool",
+  "date_utc": "2026-12-04T18:44:08Z",
+  "recommendation": "PART2_FRAGMENT_SUBGRAPH_ATTENTION_ALONE",
+  "need_enumerator_or_proposer_upgrade": false,
+  "need_part2_subgraph_attention_upgrade": true,
+  "decision_thresholds": {
+    "enumerator_recoverable_subtotal_min": 0.1,
+    "intensity_stage_ceiling_min": 0.35,
+    "diff_subgraph_hidden_cos_median_min": 0.8
+  },
+  "per_polarity": {
+    "pos": {
+      "adduct": "[M+H]+",
+      "primary_population": "evaluation",
+      "specific_intensity_buckets_5mDa": {
+        "not_proposed": 0.3179,
+        "under_floor": 0.2612,
+        "predicted_also_by_isomer": 0.2937,
+        "predicted_only_by_own": 0.1272
+      },
+      "not_proposed_absolute_decomposition": {
+        "subformula_impossible_noise": 0.1927,
+        "proposer_recall_gap_k1_3": 0.0309,
+        "grammar_cap_bond_cut_or_depth": 0.0001,
+        "missing_rearrangement_or_multibond": 0.0942,
+        "enumerator_recoverable_subtotal": 0.031
+      },
+      "intensity_stage_ceiling_with_fixed_proposer": 0.5549,
+      "root_token_collision_hook": {
+        "n_pairs": 200,
+        "diff_subgraph_token_in_cos_median": 0.9993,
+        "diff_subgraph_post_decoder_cos_median": 0.9342,
+        "diff_subgraph_hidden_cos_median": 0.9886,
+        "diff_subgraph_share_hidden_cos_ge_0.90": 0.9124,
+        "diff_subgraph_active_hidden_cos_median": 0.9598,
+        "layer0_root_token_attn_mass": 0.0162
+      }
+    },
+    "neg": {
+      "adduct": "[M-H]-",
+      "primary_population": "evaluation",
+      "specific_intensity_buckets_5mDa": {
+        "not_proposed": 0.1151,
+        "under_floor": 0.2431,
+        "predicted_also_by_isomer": 0.1058,
+        "predicted_only_by_own": 0.536
+      },
+      "not_proposed_absolute_decomposition": {
+        "subformula_impossible_noise": 0.0923,
+        "proposer_recall_gap_k1_3": 0.002,
+        "grammar_cap_bond_cut_or_depth": 0.0,
+        "missing_rearrangement_or_multibond": 0.0208,
+        "enumerator_recoverable_subtotal": 0.002
+      },
+      "intensity_stage_ceiling_with_fixed_proposer": 0.3489,
+      "root_token_collision_hook": {
+        "n_pairs": 199,
+        "diff_subgraph_token_in_cos_median": 0.9989,
+        "diff_subgraph_post_decoder_cos_median": 0.8998,
+        "diff_subgraph_hidden_cos_median": 0.9832,
+        "diff_subgraph_share_hidden_cos_ge_0.90": 0.8825,
+        "diff_subgraph_active_hidden_cos_median": 0.9373,
+        "layer0_root_token_attn_mass": 0.0162
+      }
+    }
+  }
+}

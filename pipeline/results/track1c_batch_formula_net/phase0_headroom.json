@@ -1,0 +1,1479 @@
+{
+ "what": "Phase 0 of Idea #24: headroom of within-batch formula networking before the shortlist (folds 0-4 of the four development datasets; external_check excluded; no CASMI file read)",
+ "profile": "wave_d_s4_t1a_v2_t1c_reach_v2",
+ "formula_options": {
+  "ppm": 15.0,
+  "timstof_ppm_offset": 1.45,
+  "formula_rank_mode": "window5_prior_ppm",
+  "cut": "share",
+  "min_share": 1.4e-05,
+  "top": 100,
+  "top_high_mw": 250,
+  "high_mw_threshold": 500.0
+ },
+ "link": {
+  "modified_cosine_min": 0.45,
+  "matched_peaks_min": 4,
+  "neutral_mass_window_da": 350.0,
+  "same_polarity": true,
+  "spectra_view": "up_to_3_spectra"
+ },
+ "deltas": {
+  "1step": 41,
+  "2step_not_in_1step": 63,
+  "source": "virtual_np_grounded.UNIQUE_DELTAS (1-step) and deep_reach_gen.TWO_STEP_DELTAS (2-step)"
+ },
+ "anchor_rules": {
+  "post90/post95/post99": "the formula -> isomer stage's own posterior of the molecule's first formula (A = 4.8, known-structure counts) >= 0.90/0.95/0.99; the anchor's predicted formula is that first formula",
+  "post90_or_lib_<mode>": "post90, or a Track 1A library hit in the dev04 cube with the answer's references hidden (noref) or the query's twins hidden (twins); a library anchor's predicted formula is the formula of its library-promoted candidate"
+ },
+ "batches": "Track 1C rule over folds 0-4 only: Enveda one batch, TIMS Bench one batch, Public NP one per source_studies, GNPS random <=400 (seed 0)",
+ "batch_sizes": {
+  "enveda_natural_products": [
+   168
+  ],
+  "timsbench_plant_standards": [
+   17
+  ],
+  "public_natural_products": [
+   307,
+   258,
+   69,
+   33,
+   29,
+   27,
+   25,
+   25,
+   19,
+   8,
+   8,
+   7,
+   7,
+   6,
+   6,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "gnps_timstof_stress": [
+   400,
+   400,
+   400,
+   400,
+   400,
+   341
+  ]
+ },
+ "slices": {
+  "np_0_4": {
+   "n": 1029,
+   "true_category": {
+    "handed_on": 1023,
+    "walked_not_handed_on": 4,
+    "absent_outside_window": 2
+   },
+   "true_rank_bucket_all": {
+    "1": 777,
+    "3_8": 104,
+    "2": 82,
+    "9_20": 28,
+    "gt20": 36,
+    "absent": 2
+   },
+   "a_not_handed_on": 6,
+   "a_not_handed_on_by_mass": {
+    "le400": 4,
+    "gt400": 2
+   },
+   "b_rank_bucket_of_not_handed_on": {
+    "gt20": 4,
+    "absent": 2
+   },
+   "a_not_handed_on_by_category": {
+    "walked_not_handed_on": 4,
+    "absent_outside_window": 2
+   },
+   "c_oracle_ceiling": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 1
+     }
+    }
+   },
+   "c_oracle_ceiling_actionable": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    }
+   },
+   "rank1_ceiling_context": {
+    "post90": {
+     "true_in_walk_not_rank1": 250,
+     "exact_1_or_2_step": 15,
+     "exact_0_1_or_2_step": 15,
+     "anchor_votes_include_true": 15
+    },
+    "post95": {
+     "true_in_walk_not_rank1": 250,
+     "exact_1_or_2_step": 10,
+     "exact_0_1_or_2_step": 10,
+     "anchor_votes_include_true": 10
+    },
+    "post99": {
+     "true_in_walk_not_rank1": 250,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "anchor_votes_include_true": 1
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_not_rank1": 250,
+     "exact_1_or_2_step": 40,
+     "exact_0_1_or_2_step": 42,
+     "anchor_votes_include_true": 42
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_not_rank1": 250,
+     "exact_1_or_2_step": 53,
+     "exact_0_1_or_2_step": 55,
+     "anchor_votes_include_true": 55
+    }
+   },
+   "top2_ceiling_context": {
+    "post90": {
+     "true_in_walk_beyond_rank2": 168,
+     "exact_1_or_2_step": 11,
+     "exact_0_1_or_2_step": 11
+    },
+    "post95": {
+     "true_in_walk_beyond_rank2": 168,
+     "exact_1_or_2_step": 8,
+     "exact_0_1_or_2_step": 8
+    },
+    "post99": {
+     "true_in_walk_beyond_rank2": 168,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_beyond_rank2": 168,
+     "exact_1_or_2_step": 25,
+     "exact_0_1_or_2_step": 26
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_beyond_rank2": 168,
+     "exact_1_or_2_step": 34,
+     "exact_0_1_or_2_step": 35
+    }
+   },
+   "d_at_risk": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "d_at_risk_true_at_rank1": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "anchor_links": {
+    "post90": {
+     "molecules_with_an_anchor_link": 478,
+     "links": 2050,
+     "molecules_whose_votes_include_true": 220,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post95": {
+     "molecules_with_an_anchor_link": 424,
+     "links": 1450,
+     "molecules_whose_votes_include_true": 172,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post99": {
+     "molecules_with_an_anchor_link": 308,
+     "links": 718,
+     "molecules_whose_votes_include_true": 91,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_noref": {
+     "molecules_with_an_anchor_link": 564,
+     "links": 2693,
+     "molecules_whose_votes_include_true": 289,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_twins": {
+     "molecules_with_an_anchor_link": 621,
+     "links": 3468,
+     "molecules_whose_votes_include_true": 333,
+     "molecules_whose_votes_are_other_only": 0
+    }
+   },
+   "molecules_with_a_qualifying_neighbour": 663
+  },
+  "enveda_0_4": {
+   "n": 168,
+   "true_category": {
+    "handed_on": 168
+   },
+   "true_rank_bucket_all": {
+    "1": 142,
+    "3_8": 11,
+    "2": 11,
+    "9_20": 2,
+    "gt20": 2
+   },
+   "a_not_handed_on": 0,
+   "a_not_handed_on_by_mass": {
+    "le400": 0,
+    "gt400": 0
+   },
+   "b_rank_bucket_of_not_handed_on": {},
+   "a_not_handed_on_by_category": {},
+   "c_oracle_ceiling": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    }
+   },
+   "c_oracle_ceiling_actionable": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    }
+   },
+   "rank1_ceiling_context": {
+    "post90": {
+     "true_in_walk_not_rank1": 26,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "anchor_votes_include_true": 1
+    },
+    "post95": {
+     "true_in_walk_not_rank1": 26,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "anchor_votes_include_true": 1
+    },
+    "post99": {
+     "true_in_walk_not_rank1": 26,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "anchor_votes_include_true": 0
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_not_rank1": 26,
+     "exact_1_or_2_step": 4,
+     "exact_0_1_or_2_step": 4,
+     "anchor_votes_include_true": 4
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_not_rank1": 26,
+     "exact_1_or_2_step": 8,
+     "exact_0_1_or_2_step": 8,
+     "anchor_votes_include_true": 8
+    }
+   },
+   "top2_ceiling_context": {
+    "post90": {
+     "true_in_walk_beyond_rank2": 15,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "true_in_walk_beyond_rank2": 15,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "true_in_walk_beyond_rank2": 15,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_beyond_rank2": 15,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_beyond_rank2": 15,
+     "exact_1_or_2_step": 4,
+     "exact_0_1_or_2_step": 4
+    }
+   },
+   "d_at_risk": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "d_at_risk_true_at_rank1": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "anchor_links": {
+    "post90": {
+     "molecules_with_an_anchor_link": 95,
+     "links": 387,
+     "molecules_whose_votes_include_true": 49,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post95": {
+     "molecules_with_an_anchor_link": 86,
+     "links": 281,
+     "molecules_whose_votes_include_true": 41,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post99": {
+     "molecules_with_an_anchor_link": 70,
+     "links": 143,
+     "molecules_whose_votes_include_true": 22,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_noref": {
+     "molecules_with_an_anchor_link": 108,
+     "links": 469,
+     "molecules_whose_votes_include_true": 62,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_twins": {
+     "molecules_with_an_anchor_link": 118,
+     "links": 656,
+     "molecules_whose_votes_include_true": 71,
+     "molecules_whose_votes_are_other_only": 0
+    }
+   },
+   "molecules_with_a_qualifying_neighbour": 127
+  },
+  "timsbench": {
+   "n": 17,
+   "true_category": {
+    "handed_on": 17
+   },
+   "true_rank_bucket_all": {
+    "1": 16,
+    "3_8": 1
+   },
+   "a_not_handed_on": 0,
+   "a_not_handed_on_by_mass": {
+    "le400": 0,
+    "gt400": 0
+   },
+   "b_rank_bucket_of_not_handed_on": {},
+   "a_not_handed_on_by_category": {},
+   "c_oracle_ceiling": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    }
+   },
+   "c_oracle_ceiling_actionable": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    }
+   },
+   "rank1_ceiling_context": {
+    "post90": {
+     "true_in_walk_not_rank1": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "anchor_votes_include_true": 0
+    },
+    "post95": {
+     "true_in_walk_not_rank1": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "anchor_votes_include_true": 0
+    },
+    "post99": {
+     "true_in_walk_not_rank1": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "anchor_votes_include_true": 0
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_not_rank1": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "anchor_votes_include_true": 0
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_not_rank1": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "anchor_votes_include_true": 0
+    }
+   },
+   "top2_ceiling_context": {
+    "post90": {
+     "true_in_walk_beyond_rank2": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "true_in_walk_beyond_rank2": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "true_in_walk_beyond_rank2": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_beyond_rank2": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_beyond_rank2": 1,
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    }
+   },
+   "d_at_risk": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "d_at_risk_true_at_rank1": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "anchor_links": {
+    "post90": {
+     "molecules_with_an_anchor_link": 8,
+     "links": 9,
+     "molecules_whose_votes_include_true": 1,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post95": {
+     "molecules_with_an_anchor_link": 6,
+     "links": 7,
+     "molecules_whose_votes_include_true": 0,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post99": {
+     "molecules_with_an_anchor_link": 3,
+     "links": 3,
+     "molecules_whose_votes_include_true": 0,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_noref": {
+     "molecules_with_an_anchor_link": 8,
+     "links": 9,
+     "molecules_whose_votes_include_true": 1,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_twins": {
+     "molecules_with_an_anchor_link": 8,
+     "links": 9,
+     "molecules_whose_votes_include_true": 1,
+     "molecules_whose_votes_are_other_only": 0
+    }
+   },
+   "molecules_with_a_qualifying_neighbour": 10
+  },
+  "public_np_0_4": {
+   "n": 844,
+   "true_category": {
+    "handed_on": 838,
+    "walked_not_handed_on": 4,
+    "absent_outside_window": 2
+   },
+   "true_rank_bucket_all": {
+    "1": 619,
+    "2": 71,
+    "3_8": 92,
+    "gt20": 34,
+    "9_20": 26,
+    "absent": 2
+   },
+   "a_not_handed_on": 6,
+   "a_not_handed_on_by_mass": {
+    "le400": 4,
+    "gt400": 2
+   },
+   "b_rank_bucket_of_not_handed_on": {
+    "gt20": 4,
+    "absent": 2
+   },
+   "a_not_handed_on_by_category": {
+    "walked_not_handed_on": 4,
+    "absent_outside_window": 2
+   },
+   "c_oracle_ceiling": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 1
+     }
+    }
+   },
+   "c_oracle_ceiling_actionable": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    }
+   },
+   "rank1_ceiling_context": {
+    "post90": {
+     "true_in_walk_not_rank1": 223,
+     "exact_1_or_2_step": 14,
+     "exact_0_1_or_2_step": 14,
+     "anchor_votes_include_true": 14
+    },
+    "post95": {
+     "true_in_walk_not_rank1": 223,
+     "exact_1_or_2_step": 9,
+     "exact_0_1_or_2_step": 9,
+     "anchor_votes_include_true": 9
+    },
+    "post99": {
+     "true_in_walk_not_rank1": 223,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "anchor_votes_include_true": 1
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_not_rank1": 223,
+     "exact_1_or_2_step": 36,
+     "exact_0_1_or_2_step": 38,
+     "anchor_votes_include_true": 38
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_not_rank1": 223,
+     "exact_1_or_2_step": 45,
+     "exact_0_1_or_2_step": 47,
+     "anchor_votes_include_true": 47
+    }
+   },
+   "top2_ceiling_context": {
+    "post90": {
+     "true_in_walk_beyond_rank2": 152,
+     "exact_1_or_2_step": 11,
+     "exact_0_1_or_2_step": 11
+    },
+    "post95": {
+     "true_in_walk_beyond_rank2": 152,
+     "exact_1_or_2_step": 8,
+     "exact_0_1_or_2_step": 8
+    },
+    "post99": {
+     "true_in_walk_beyond_rank2": 152,
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_beyond_rank2": 152,
+     "exact_1_or_2_step": 24,
+     "exact_0_1_or_2_step": 25
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_beyond_rank2": 152,
+     "exact_1_or_2_step": 30,
+     "exact_0_1_or_2_step": 31
+    }
+   },
+   "d_at_risk": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "d_at_risk_true_at_rank1": {
+    "post90": 0,
+    "post95": 0,
+    "post99": 0,
+    "post90_or_lib_noref": 0,
+    "post90_or_lib_twins": 0
+   },
+   "anchor_links": {
+    "post90": {
+     "molecules_with_an_anchor_link": 375,
+     "links": 1654,
+     "molecules_whose_votes_include_true": 170,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post95": {
+     "molecules_with_an_anchor_link": 332,
+     "links": 1162,
+     "molecules_whose_votes_include_true": 131,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post99": {
+     "molecules_with_an_anchor_link": 235,
+     "links": 572,
+     "molecules_whose_votes_include_true": 69,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_noref": {
+     "molecules_with_an_anchor_link": 448,
+     "links": 2215,
+     "molecules_whose_votes_include_true": 226,
+     "molecules_whose_votes_are_other_only": 0
+    },
+    "post90_or_lib_twins": {
+     "molecules_with_an_anchor_link": 495,
+     "links": 2803,
+     "molecules_whose_votes_include_true": 261,
+     "molecules_whose_votes_are_other_only": 0
+    }
+   },
+   "molecules_with_a_qualifying_neighbour": 526
+  },
+  "gnps_0_4": {
+   "n": 2341,
+   "true_category": {
+    "handed_on": 2232,
+    "absent_outside_window": 61,
+    "walked_not_handed_on": 36,
+    "absent_in_window_not_scored": 11,
+    "no_answer_formula": 1
+   },
+   "true_rank_bucket_all": {
+    "2": 274,
+    "1": 1095,
+    "3_8": 514,
+    "9_20": 218,
+    "absent": 73,
+    "gt20": 167
+   },
+   "a_not_handed_on": 109,
+   "a_not_handed_on_by_mass": {
+    "le400": 35,
+    "gt400": 74
+   },
+   "b_rank_bucket_of_not_handed_on": {
+    "absent": 73,
+    "gt20": 32,
+    "3_8": 1,
+    "9_20": 3
+   },
+   "a_not_handed_on_by_category": {
+    "absent_outside_window": 61,
+    "walked_not_handed_on": 36,
+    "absent_in_window_not_scored": 11,
+    "no_answer_formula": 1
+   },
+   "c_oracle_ceiling": {
+    "post90": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 1
+     }
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 1,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 3,
+     "exact_0_1_or_2_step": 4,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 3
+     }
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 3,
+     "exact_0_1_or_2_step": 4,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 3
+     }
+    }
+   },
+   "c_oracle_ceiling_actionable": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    }
+   },
+   "rank1_ceiling_context": {
+    "post90": {
+     "true_in_walk_not_rank1": 1173,
+     "exact_1_or_2_step": 100,
+     "exact_0_1_or_2_step": 102,
+     "anchor_votes_include_true": 102
+    },
+    "post95": {
+     "true_in_walk_not_rank1": 1173,
+     "exact_1_or_2_step": 46,
+     "exact_0_1_or_2_step": 49,
+     "anchor_votes_include_true": 49
+    },
+    "post99": {
+     "true_in_walk_not_rank1": 1173,
+     "exact_1_or_2_step": 10,
+     "exact_0_1_or_2_step": 10,
+     "anchor_votes_include_true": 10
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_not_rank1": 1173,
+     "exact_1_or_2_step": 205,
+     "exact_0_1_or_2_step": 218,
+     "anchor_votes_include_true": 218
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_not_rank1": 1173,
+     "exact_1_or_2_step": 222,
+     "exact_0_1_or_2_step": 235,
+     "anchor_votes_include_true": 235
+    }
+   },
+   "top2_ceiling_context": {
+    "post90": {
+     "true_in_walk_beyond_rank2": 899,
+     "exact_1_or_2_step": 58,
+     "exact_0_1_or_2_step": 59
+    },
+    "post95": {
+     "true_in_walk_beyond_rank2": 899,
+     "exact_1_or_2_step": 26,
+     "exact_0_1_or_2_step": 28
+    },
+    "post99": {
+     "true_in_walk_beyond_rank2": 899,
+     "exact_1_or_2_step": 5,
+     "exact_0_1_or_2_step": 5
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_beyond_rank2": 899,
+     "exact_1_or_2_step": 131,
+     "exact_0_1_or_2_step": 142
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_beyond_rank2": 899,
+     "exact_1_or_2_step": 144,
+     "exact_0_1_or_2_step": 155
+    }
+   },
+   "d_at_risk": {
+    "post90": 12,
+    "post95": 6,
+    "post99": 3,
+    "post90_or_lib_noref": 19,
+    "post90_or_lib_twins": 31
+   },
+   "d_at_risk_true_at_rank1": {
+    "post90": 2,
+    "post95": 2,
+    "post99": 0,
+    "post90_or_lib_noref": 7,
+    "post90_or_lib_twins": 8
+   },
+   "anchor_links": {
+    "post90": {
+     "molecules_with_an_anchor_link": 925,
+     "links": 4383,
+     "molecules_whose_votes_include_true": 334,
+     "molecules_whose_votes_are_other_only": 13
+    },
+    "post95": {
+     "molecules_with_an_anchor_link": 821,
+     "links": 2744,
+     "molecules_whose_votes_include_true": 224,
+     "molecules_whose_votes_are_other_only": 7
+    },
+    "post99": {
+     "molecules_with_an_anchor_link": 487,
+     "links": 915,
+     "molecules_whose_votes_include_true": 85,
+     "molecules_whose_votes_are_other_only": 3
+    },
+    "post90_or_lib_noref": {
+     "molecules_with_an_anchor_link": 1065,
+     "links": 9174,
+     "molecules_whose_votes_include_true": 528,
+     "molecules_whose_votes_are_other_only": 20
+    },
+    "post90_or_lib_twins": {
+     "molecules_with_an_anchor_link": 1209,
+     "links": 10575,
+     "molecules_whose_votes_include_true": 559,
+     "molecules_whose_votes_are_other_only": 32
+    }
+   },
+   "molecules_with_a_qualifying_neighbour": 1353
+  },
+  "dev_0_4": {
+   "n": 3370,
+   "true_category": {
+    "handed_on": 3255,
+    "walked_not_handed_on": 40,
+    "absent_outside_window": 63,
+    "absent_in_window_not_scored": 11,
+    "no_answer_formula": 1
+   },
+   "true_rank_bucket_all": {
+    "1": 1872,
+    "3_8": 618,
+    "2": 356,
+    "9_20": 246,
+    "gt20": 203,
+    "absent": 75
+   },
+   "a_not_handed_on": 115,
+   "a_not_handed_on_by_mass": {
+    "le400": 39,
+    "gt400": 76
+   },
+   "b_rank_bucket_of_not_handed_on": {
+    "gt20": 36,
+    "absent": 75,
+    "3_8": 1,
+    "9_20": 3
+   },
+   "a_not_handed_on_by_category": {
+    "walked_not_handed_on": 40,
+    "absent_outside_window": 63,
+    "absent_in_window_not_scored": 11,
+    "no_answer_formula": 1
+   },
+   "c_oracle_ceiling": {
+    "post90": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 1
+     }
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 1,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 0
+     }
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 3,
+     "exact_0_1_or_2_step": 4,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 3
+     }
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 4,
+     "exact_0_1_or_2_step": 5,
+     "by_mass_exact_1_or_2_step": {
+      "le400": 0,
+      "gt400": 4
+     }
+    }
+   },
+   "c_oracle_ceiling_actionable": {
+    "post90": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post95": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post99": {
+     "exact_1_or_2_step": 0,
+     "exact_0_1_or_2_step": 0
+    },
+    "post90_or_lib_noref": {
+     "exact_1_or_2_step": 1,
+     "exact_0_1_or_2_step": 1
+    },
+    "post90_or_lib_twins": {
+     "exact_1_or_2_step": 2,
+     "exact_0_1_or_2_step": 2
+    }
+   },
+   "rank1_ceiling_context": {
+    "post90": {
+     "true_in_walk_not_rank1": 1423,
+     "exact_1_or_2_step": 115,
+     "exact_0_1_or_2_step": 117,
+     "anchor_votes_include_true": 117
+    },
+    "post95": {
+     "true_in_walk_not_rank1": 1423,
+     "exact_1_or_2_step": 56,
+     "exact_0_1_or_2_step": 59,
+     "anchor_votes_include_true": 59
+    },
+    "post99": {
+     "true_in_walk_not_rank1": 1423,
+     "exact_1_or_2_step": 11,
+     "exact_0_1_or_2_step": 11,
+     "anchor_votes_include_true": 11
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_not_rank1": 1423,
+     "exact_1_or_2_step": 245,
+     "exact_0_1_or_2_step": 260,
+     "anchor_votes_include_true": 260
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_not_rank1": 1423,
+     "exact_1_or_2_step": 275,
+     "exact_0_1_or_2_step": 290,
+     "anchor_votes_include_true": 290
+    }
+   },
+   "top2_ceiling_context": {
+    "post90": {
+     "true_in_walk_beyond_rank2": 1067,
+     "exact_1_or_2_step": 69,
+     "exact_0_1_or_2_step": 70
+    },
+    "post95": {
+     "true_in_walk_beyond_rank2": 1067,
+     "exact_1_or_2_step": 34,
+     "exact_0_1_or_2_step": 36
+    },
+    "post99": {
+     "true_in_walk_beyond_rank2": 1067,
+     "exact_1_or_2_step": 6,
+     "exact_0_1_or_2_step": 6
+    },
+    "post90_or_lib_noref": {
+     "true_in_walk_beyond_rank2": 1067,
+     "exact_1_or_2_step": 156,
+     "exact_0_1_or_2_step": 168
+    },
+    "post90_or_lib_twins": {
+     "true_in_walk_beyond_rank2": 1067,
+     "exact_1_or_2_step": 178,
+     "exact_0_1_or_2_step": 190
+    }
+   },
+   "d_at_risk": {
+    "post90": 12,
+    "post95": 6,
+    "post99": 3,
+    "post90_or_lib_noref": 19,
+    "post90_or_lib_twins": 31
+   },
+   "d_at_risk_true_at_rank1": {
+    "post90": 2,
+    "post95": 2,
+    "post99": 0,
+    "post90_or_lib_noref": 7,
+    "post90_or_lib_twins": 8
+   },
+   "anchor_links": {
+    "post90": {
+     "molecules_with_an_anchor_link": 1403,
+     "links": 6433,
+     "molecules_whose_votes_include_true": 554,
+     "molecules_whose_votes_are_other_only": 13
+    },
+    "post95": {
+     "molecules_with_an_anchor_link": 1245,
+     "links": 4194,
+     "molecules_whose_votes_include_true": 396,
+     "molecules_whose_votes_are_other_only": 7
+    },
+    "post99": {
+     "molecules_with_an_anchor_link": 795,
+     "links": 1633,
+     "molecules_whose_votes_include_true": 176,
+     "molecules_whose_votes_are_other_only": 3
+    },
+    "post90_or_lib_noref": {
+     "molecules_with_an_anchor_link": 1629,
+     "links": 11867,
+     "molecules_whose_votes_include_true": 817,
+     "molecules_whose_votes_are_other_only": 20
+    },
+    "post90_or_lib_twins": {
+     "molecules_with_an_anchor_link": 1830,
+     "links": 14043,
+     "molecules_whose_votes_include_true": 892,
+     "molecules_whose_votes_are_other_only": 32
+    }
+   },
+   "molecules_with_a_qualifying_neighbour": 2016
+  }
+ },
+ "early_stop_rule": {
+  "rule": "stop if the oracle ceiling (c) on np_0_4 is under 15 molecules",
+  "ceiling_np_0_4_most_generous_anchor_rule": 1,
+  "stop": true
+ },
+ "seconds": 11.2,
+ "context_final_place": {
+  "baseline": "dev04 cube, frozen wave_d_s4_t1a (its candidate lists come from the evaluation runs' formula stage at ppm 10, with the S4 formula llr written over them; the chain above uses the profile's ppm 15)",
+  "np_0_4": {
+   "a_not_handed_on": {
+    "noref": {
+     "1": 1,
+     "absent_or_gt25": 5
+    },
+    "twins": {
+     "1": 1,
+     "absent_or_gt25": 5
+    }
+   },
+   "true_in_walk_not_rank1": {
+    "noref": {
+     "1": 141,
+     "2_25": 83,
+     "absent_or_gt25": 26
+    },
+    "twins": {
+     "1": 158,
+     "2_25": 66,
+     "absent_or_gt25": 26
+    }
+   },
+   "rank1_ceiling_post90": {
+    "noref": {
+     "1": 8,
+     "2_25": 4,
+     "absent_or_gt25": 3
+    },
+    "twins": {
+     "1": 10,
+     "2_25": 2,
+     "absent_or_gt25": 3
+    }
+   },
+   "rank1_ceiling_post95": {
+    "noref": {
+     "1": 7,
+     "2_25": 1,
+     "absent_or_gt25": 2
+    },
+    "twins": {
+     "1": 7,
+     "2_25": 1,
+     "absent_or_gt25": 2
+    }
+   },
+   "rank1_ceiling_post99": {
+    "noref": {
+     "absent_or_gt25": 1
+    },
+    "twins": {
+     "absent_or_gt25": 1
+    }
+   },
+   "rank1_ceiling_post90_or_lib_noref": {
+    "noref": {
+     "1": 17,
+     "2_25": 19,
+     "absent_or_gt25": 4
+    },
+    "twins": {
+     "1": 20,
+     "2_25": 16,
+     "absent_or_gt25": 4
+    }
+   },
+   "rank1_ceiling_post90_or_lib_twins": {
+    "noref": {
+     "1": 26,
+     "2_25": 23,
+     "absent_or_gt25": 4
+    },
+    "twins": {
+     "1": 30,
+     "2_25": 19,
+     "absent_or_gt25": 4
+    }
+   }
+  },
+  "enveda_0_4_rank1_ceiling_post90": {
+   "noref": {
+    "1": 1
+   },
+   "twins": {
+    "1": 1
+   }
+  },
+  "enveda_0_4_rank1_ceiling_post95": {
+   "noref": {
+    "1": 1
+   },
+   "twins": {
+    "1": 1
+   }
+  },
+  "enveda_0_4_rank1_ceiling_post99": {
+   "noref": {},
+   "twins": {}
+  },
+  "enveda_0_4_rank1_ceiling_post90_or_lib_noref": {
+   "noref": {
+    "1": 3,
+    "2_25": 1
+   },
+   "twins": {
+    "1": 4
+   }
+  },
+  "enveda_0_4_rank1_ceiling_post90_or_lib_twins": {
+   "noref": {
+    "1": 5,
+    "2_25": 3
+   },
+   "twins": {
+    "1": 7,
+    "2_25": 1
+   }
+  },
+  "np_0_4_not_handed_on_molecules": [
+   {
+    "dataset": "public_natural_products",
+    "molecule_id": "ev-d7ff831571f8447e",
+    "batch": "pubnp::mona:Alkaloids_QE;mona:TOF_alkaloids",
+    "consensus_mass": 687.3300816132,
+    "true_category": "walked_not_handed_on",
+    "true_rank": 135.0,
+    "n_taken": 133,
+    "n_known": 136,
+    "n_qualifying_neighbours": 1,
+    "post90__exact_12": false,
+    "post90_or_lib_noref__exact_12": false,
+    "post90_or_lib_twins__exact_12": true,
+    "place_noref_wave_d_s4_t1a": 1.0
+   },
+   {
+    "dataset": "public_natural_products",
+    "molecule_id": "ev-9ab1f4216e3ea7d0",
+    "batch": "pubnp::mona:Alkaloids_QE;mona:TOF_alkaloids;mona:Vaniya-Fiehn_Natural_Products_Library",
+    "consensus_mass": 299.113030892,
+    "true_category": "walked_not_handed_on",
+    "true_rank": 30.0,
+    "n_taken": 26,
+    "n_known": 38,
+    "n_qualifying_neighbours": 0,
+    "post90__exact_12": false,
+    "post90_or_lib_noref__exact_12": false,
+    "post90_or_lib_twins__exact_12": false,
+    "place_noref_wave_d_s4_t1a": null
+   },
+   {
+    "dataset": "public_natural_products",
+    "molecule_id": "ev-2a6ecac08928e67a",
+    "batch": "pubnp::mona:HCD_natural_product_library;mona:Vaniya-Fiehn_Natural_Products_Library",
+    "consensus_mass": 265.1122951641,
+    "true_category": "absent_outside_window",
+    "true_rank": null,
+    "n_taken": 12,
+    "n_known": 21,
+    "n_qualifying_neighbours": 8,
+    "post90__exact_12": false,
+    "post90_or_lib_noref__exact_12": false,
+    "post90_or_lib_twins__exact_12": false,
+    "place_noref_wave_d_s4_t1a": null
+   },
+   {
+    "dataset": "public_natural_products",
+    "molecule_id": "ev-c06437b2153af881",
+    "batch": "pubnp::mona:TOF_alkaloids",
+    "consensus_mass": 203.0537367305,
+    "true_category": "absent_outside_window",
+    "true_rank": null,
+    "n_taken": 3,
+    "n_known": 14,
+    "n_qualifying_neighbours": 0,
+    "post90__exact_12": false,
+    "post90_or_lib_noref__exact_12": false,
+    "post90_or_lib_twins__exact_12": false,
+    "place_noref_wave_d_s4_t1a": null
+   },
+   {
+    "dataset": "public_natural_products",
+    "molecule_id": "ev-3405739f07d2560b",
+    "batch": "pubnp::mona:Vaniya-Fiehn_Natural_Products_Library",
+    "consensus_mass": 389.139576,
+    "true_category": "walked_not_handed_on",
+    "true_rank": 82.0,
+    "n_taken": 30,
+    "n_known": 99,
+    "n_qualifying_neighbours": 0,
+    "post90__exact_12": false,
+    "post90_or_lib_noref__exact_12": false,
+    "post90_or_lib_twins__exact_12": false,
+    "place_noref_wave_d_s4_t1a": null
+   },
+   {
+    "dataset": "public_natural_products",
+    "molecule_id": "ev-5111bc1ecf62bf90",
+    "batch": "pubnp::mona:Vaniya-Fiehn_Natural_Products_Library",
+    "consensus_mass": 522.133676,
+    "true_category": "walked_not_handed_on",
+    "true_rank": 338.0,
+    "n_taken": 250,
+    "n_known": 363,
+    "n_qualifying_neighbours": 0,
+    "post90__exact_12": false,
+    "post90_or_lib_noref__exact_12": false,
+    "post90_or_lib_twins__exact_12": false,
+    "place_noref_wave_d_s4_t1a": null
+   }
+  ]
+ }
+}

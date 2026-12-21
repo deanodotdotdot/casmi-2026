@@ -1,0 +1,38 @@
+{
+  "cu_checks": {
+    "A100": {
+      "approx_cu_per_hr": {
+        "A100": 12.0
+      },
+      "candidate_gpus": [
+        "A100"
+      ],
+      "effective_timeout_seconds": 5100,
+      "job_timeout_seconds": 4500,
+      "max_cu_budget": 18.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 1.417,
+      "timeout_seconds": 5100,
+      "within_budget": true,
+      "worst_case_cu": 17.0,
+      "worst_case_cu_by_gpu": {
+        "A100": 17.0
+      }
+    }
+  },
+  "dry_run": true,
+  "gpus": [
+    "A100"
+  ],
+  "max_cu_budget": 18.0,
+  "remote_command": "{ cd /content/w26a_f1_strip_stereo && python3 -u pipeline/glacier_w26a/strip_stereo_delta.py --score-remote --bundle-dir /content/w26a_f1_strip_stereo/bundle --pos-ckpt /content/w26a_f1_strip_stereo/init/s3_arm3_v2.pt --neg-ckpt /content/w26a_f1_strip_stereo/init/s3_neg_v2.pt --out /content/w26a_f1_strip_stereo/eval --device cuda; }",
+  "schema_version": "w26a_followup1_colab_plan/v1",
+  "session": "w26a-f1-strip-stereo-a100",
+  "stall_timeout_seconds": 1500,
+  "uploads_mb": {
+    "bundle_tar": 30.92,
+    "code_tar": 0.17,
+    "neg_ckpt": 70.38,
+    "pos_ckpt": 70.36
+  }
+}

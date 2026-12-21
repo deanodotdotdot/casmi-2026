@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_aglycone_glyco",
+  "date_utc": "2026-12-02T04:43:00Z",
+  "branch": "exp-w1-aglycone-glyco",
+  "track": "Track 3",
+  "title": "Aglycone-cut GLACIER v2 forward simulation on highest-CE spectra & widened glycoside analogue window",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "RDKit deglycosylation paired with aglycone-cut GLACIER v2 forward simulation on highest-CE query spectra (Part A) and an opt-in widened glycoside analogue window >200 Da with aglycone-key matching (Part B) improves CHO glycoside ranking on dev04 vs wave_d_s4_t1a at 0 CU.",
+  "outcome": "NOT KEPT (INCONCLUSIVE on official judge.py cube --tier dev04 vs wave_d_s4_t1a across Part A, Part B, and A+B). Physics is real: A_exc35 prefers truth over wrong Top-1 on 23/30 (76.7%) diff-aglycone glycoside failures and gains +0.0045 [+0.0007, +0.0091] on nolib np_cho_heavy_gt348 (+0.0058 [+0.0006, +0.0127] on MW>=450 Da), while Part B achieves +5/-1 noref (+4/-0 twins) zero-harm precision. However, wave_d_s4_t1a already scores 0.7988 nolib MRR on NP04 glycosides (146/212 Place 1, 32/212 same-aglycone failures, only 30/1,029 diff-aglycone failures), capping overall OOF lift at noref np_0_4 +0.0006 [-0.0018, +0.0030] / np_cho +0.0018 [-0.0011, +0.0048] (A+B) and Part A +0.0007 / +0.0010, below the +0.010 np_cho Track 3 gate.",
+  "metrics": {
+    "delta_np_0_4_noref_ab": 0.0006,
+    "delta_np_cho_noref_ab": 0.0018,
+    "delta_np_chno_noref_ab": -0.0024,
+    "delta_enveda_0_4_noref_ab": 0.0035,
+    "delta_timsbench_noref_ab": 0.0,
+    "delta_dev_pubchem_only_noref_ab": 0.0016,
+    "delta_np_0_4_twins_ab": 0.0001,
+    "delta_np_0_4_nolib_ab": 0.0017,
+    "delta_np_cho_nolib_ab": 0.0034,
+    "delta_np_cho_heavy_gt348_nolib_part_a": 0.0045,
+    "delta_np04_glyco_ans_nolib_part_a": 0.0078,
+    "delta_np04_glyco_ans_noref_part_b": 0.0036,
+    "delta_np04_mw_ge450_nolib_part_a": 0.0058
+  },
+  "record_path": "pipeline/results/track3_aglycone_glyco/judge_cube_dev04_part_ab.json",
+  "commit": "b2e3d86b",
+  "merged": false,
+  "graveyard_id": null,
+  "profile": null,
+  "submission_id": null
+}

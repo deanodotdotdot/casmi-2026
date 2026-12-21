@@ -1,0 +1,457 @@
+{
+ "keep_ids": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-scope/build/rankers/regroup/dev_glacier_clean.txt",
+ "git_commit": "6519714-dirty",
+ "set": "dev set: tier 1 without the final slice (benchmark/frozen/final_slice_t1.txt)",
+ "final_slice_md5": "17a8b76f9649527754297aaee448260f",
+ "pairs": {
+  "combined3_regroup@top100 - combined3_plain_dev@top100": {
+   "a": {
+    "label": "combined3_regroup",
+    "top": 100,
+    "scorers": [
+     "frag2",
+     "glacier",
+     "analogue"
+    ]
+   },
+   "b": {
+    "label": "combined3_plain_dev",
+    "top": 100,
+    "scorers": [
+     "frag2",
+     "glacier",
+     "analogue"
+    ]
+   },
+   "realistic": {
+    "set": "dev set: tier 1 without the final slice (benchmark/frozen/final_slice_t1.txt)",
+    "n": {
+     "class1, refs >= 1": 485,
+     "class2, would-be A": 379,
+     "class2, would-be B": 230,
+     "class2, regrouped would-be B": 220
+    },
+    "mrr": {
+     "class1, refs >= 1": {
+      "combined3_regroup@top100": {
+       "mrr": 0.9186,
+       "ci95": [
+        0.897,
+        0.9364
+       ]
+      },
+      "combined3_plain_dev@top100": {
+       "mrr": 0.926,
+       "ci95": [
+        0.9046,
+        0.9433
+       ]
+      }
+     },
+     "class2, would-be A": {
+      "combined3_regroup@top100": {
+       "mrr": 0.829,
+       "ci95": [
+        0.795,
+        0.8594
+       ]
+      },
+      "combined3_plain_dev@top100": {
+       "mrr": 0.8529,
+       "ci95": [
+        0.8185,
+        0.8811
+       ]
+      }
+     },
+     "class2, would-be B": {
+      "combined3_regroup@top100": {
+       "mrr": 0.7595,
+       "ci95": [
+        0.7116,
+        0.8056
+       ]
+      },
+      "combined3_plain_dev@top100": {
+       "mrr": 0.8152,
+       "ci95": [
+        0.7675,
+        0.8529
+       ]
+      }
+     },
+     "class2, regrouped would-be B": {
+      "combined3_regroup@top100": {
+       "mrr": 0.5359,
+       "ci95": [
+        0.4791,
+        0.5876
+       ]
+      },
+      "combined3_plain_dev@top100": {
+       "mrr": 0.3744,
+       "ci95": [
+        0.3254,
+        0.4262
+       ]
+      }
+     }
+    },
+    "paired": {
+     "combined3_regroup@top100 - combined3_plain_dev@top100": {
+      "class1, refs >= 1": {
+       "n": 485,
+       "difference": -0.0074,
+       "ci95": [
+        -0.0169,
+        0.0017
+       ],
+       "share_positive": 0.062,
+       "width": 0.0186
+      },
+      "class2, would-be A": {
+       "n": 379,
+       "difference": -0.0238,
+       "ci95": [
+        -0.0397,
+        -0.0086
+       ],
+       "share_positive": 0.001,
+       "width": 0.0311
+      },
+      "class2, would-be B": {
+       "n": 230,
+       "difference": -0.0557,
+       "ci95": [
+        -0.0795,
+        -0.033
+       ],
+       "share_positive": 0.0,
+       "width": 0.0465
+      },
+      "class2, regrouped would-be B": {
+       "n": 220,
+       "difference": 0.1615,
+       "ci95": [
+        0.1292,
+        0.1966
+       ],
+       "share_positive": 1.0,
+       "width": 0.0674
+      }
+     }
+    },
+    "expected_board": {
+     "combined3_regroup@top100 - combined3_plain_dev@top100": {
+      "0": {
+       "delta": -0.0081,
+       "ci95": [
+        -0.0132,
+        -0.0036
+       ]
+      },
+      "0.1": {
+       "delta": 0.0081,
+       "ci95": [
+        0.0015,
+        0.0139
+       ]
+      },
+      "0.2": {
+       "delta": 0.0242,
+       "ci95": [
+        0.0152,
+        0.0329
+       ]
+      },
+      "0.3": {
+       "delta": 0.0404,
+       "ci95": [
+        0.0282,
+        0.0522
+       ]
+      }
+     }
+    },
+    "shares": {
+     "p1": 0.19,
+     "p2A": 0.28,
+     "p2B": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+     ],
+     "source": "results/kaggle/README.md, The readings of 29 October 2026"
+    }
+   },
+   "rule": {
+    "regrouped class2 >= +0.03, interval above 0": {
+     "difference": 0.1615,
+     "ci95": [
+      0.1292,
+      0.1966
+     ],
+     "holds": true
+    },
+    "would-be A class2 >= -0.01": {
+     "difference": -0.0238,
+     "holds": false
+    },
+    "class 1 (refs >= 1) >= -0.01": {
+     "difference": -0.0074,
+     "holds": true
+    },
+    "adopted": false
+   },
+   "rule_amended": {
+    "board at p2B 0.2 > 0, interval above 0": {
+     "delta": 0.025,
+     "ci95": [
+      0.0167,
+      0.0331
+     ],
+     "table": "mean of kept and resampled",
+     "holds": true
+    },
+    "would-be A class2 >= -0.03": {
+     "difference": -0.0238,
+     "holds": true
+    },
+    "class 1 (refs >= 1) >= -0.03": {
+     "difference": -0.0074,
+     "holds": true
+    },
+    "adopted": true
+   },
+   "boards": {
+    "kept": {
+     "0": {
+      "delta": -0.0081,
+      "ci95": [
+       -0.0132,
+       -0.0036
+      ]
+     },
+     "0.1": {
+      "delta": 0.0081,
+      "ci95": [
+       0.0015,
+       0.0139
+      ]
+     },
+     "0.2": {
+      "delta": 0.0242,
+      "ci95": [
+       0.0152,
+       0.0329
+      ]
+     },
+     "0.3": {
+      "delta": 0.0404,
+      "ci95": [
+       0.0282,
+       0.0522
+      ]
+     }
+    },
+    "resampled": {
+     "0": {
+      "delta": -0.0081,
+      "ci95": [
+       -0.0132,
+       -0.0036
+      ]
+     },
+     "0.1": {
+      "delta": 0.0089,
+      "ci95": [
+       0.0026,
+       0.0145
+      ]
+     },
+     "0.2": {
+      "delta": 0.0258,
+      "ci95": [
+       0.0173,
+       0.0344
+      ]
+     },
+     "0.3": {
+      "delta": 0.0428,
+      "ci95": [
+       0.0314,
+       0.0542
+      ]
+     }
+    },
+    "mean of kept and resampled": {
+     "0": {
+      "delta": -0.0081,
+      "ci95": [
+       -0.0132,
+       -0.0036
+      ]
+     },
+     "0.1": {
+      "delta": 0.0085,
+      "ci95": [
+       0.0023,
+       0.0143
+      ]
+     },
+     "0.2": {
+      "delta": 0.025,
+      "ci95": [
+       0.0167,
+       0.0331
+      ]
+     },
+     "0.3": {
+      "delta": 0.0416,
+      "ci95": [
+       0.0307,
+       0.0524
+      ]
+     }
+    }
+   },
+   "secondary": {
+    "tier1 conditions": {
+     "combined3_regroup@top100": {
+      "class1": {
+       "mrr": 0.6347
+      },
+      "class1_k1": {
+       "mrr": 0.6256
+      },
+      "class1_k3": {
+       "mrr": 0.6288
+      },
+      "class1_k10": {
+       "mrr": 0.6339
+      },
+      "class2": {
+       "mrr": 0.6074
+      }
+     },
+     "combined3_plain_dev@top100": {
+      "class1": {
+       "mrr": 0.6551
+      },
+      "class1_k1": {
+       "mrr": 0.6471
+      },
+      "class1_k3": {
+       "mrr": 0.6502
+      },
+      "class1_k10": {
+       "mrr": 0.6548
+      },
+      "class2": {
+       "mrr": 0.6374
+      }
+     }
+    },
+    "tier1 paired, all dev molecules": {
+     "class1": {
+      "n": 1619,
+      "difference": -0.0204,
+      "ci95": [
+       -0.0277,
+       -0.0132
+      ],
+      "share_positive": 0.0
+     },
+     "class1_k1": {
+      "n": 1619,
+      "difference": -0.0215,
+      "ci95": [
+       -0.0293,
+       -0.0146
+      ],
+      "share_positive": 0.0
+     },
+     "class1_k3": {
+      "n": 1619,
+      "difference": -0.0214,
+      "ci95": [
+       -0.029,
+       -0.0144
+      ],
+      "share_positive": 0.0
+     },
+     "class1_k10": {
+      "n": 1619,
+      "difference": -0.0209,
+      "ci95": [
+       -0.0282,
+       -0.0135
+      ],
+      "share_positive": 0.0
+     },
+     "class2": {
+      "n": 1619,
+      "difference": -0.03,
+      "ci95": [
+       -0.0384,
+       -0.0225
+      ],
+      "share_positive": 0.0
+     },
+     "even": {
+      "n": 1619,
+      "difference": -0.0168,
+      "ci95": [
+       -0.0214,
+       -0.0123
+      ],
+      "share_positive": 0.0
+     },
+     "50/30/20": {
+      "n": 1619,
+      "difference": -0.0192,
+      "ci95": [
+       -0.0248,
+       -0.0138
+      ],
+      "share_positive": 0.0
+     },
+     "20/40/40": {
+      "n": 1619,
+      "difference": -0.0161,
+      "ci95": [
+       -0.0204,
+       -0.012
+      ],
+      "share_positive": 0.0
+     },
+     "60/40/0": {
+      "n": 1619,
+      "difference": -0.0242,
+      "ci95": [
+       -0.0312,
+       -0.0176
+      ],
+      "share_positive": 0.0
+     }
+    },
+    "regrouped, counts resampled (not in the rule)": {
+     "n": 220,
+     "combined3_regroup@top100": 0.4939,
+     "combined3_plain_dev@top100": 0.3244,
+     "paired": {
+      "n": 220,
+      "difference": 0.1695,
+      "ci95": [
+       0.1362,
+       0.2022
+      ],
+      "share_positive": 1.0,
+      "width": 0.066
+     }
+    }
+   }
+  }
+ }
+}

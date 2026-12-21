@@ -1,0 +1,2937 @@
+{
+ "what": "the pipeline's tier 0 and tier 1 over the evaluation datasets (pipeline/results/evaluation/scripts/pipeline_readings.py), collated",
+ "date": "2026-11-12",
+ "runs": "build/evaluation_runs_sim67",
+ "pipeline": {
+  "formula_stages_reused_from": "build/evaluation_runs/enveda_natural_products/up_to_3_spectra",
+  "isomer_stage": {
+   "version": "4",
+   "rule": "share",
+   "top": 100,
+   "min_share": 1.4e-05,
+   "posterior_a": 4.8,
+   "git_commit": "c7fececd1433b298b87e4723e61fe4f666358853-dirty"
+  },
+  "weights": {
+   "tier0": {
+    "a": 3.891,
+    "lambda": 0.0999
+   },
+   "tier1": {
+    "a": 2.0887,
+    "lambda": 0.0143,
+    "b": 24.8251
+   }
+  }
+ },
+ "library_only_molecules": {
+  "enveda_natural_products": 0,
+  "timsbench_plant_standards": 0,
+  "casmi2017": 0,
+  "casmi2022_transfer": 1,
+  "public_natural_products": 22,
+  "gnps_timstof_stress": 1795
+ },
+ "configurations": {
+  "t0": "tier 0 (class prior, literature counts, formula score)",
+  "t1": "tier 1 (tier 0 plus the archived contrastive ranker's cosine), shipped weights",
+  "nolib": "library rule off",
+  "noref": "every reference spectrum of the molecule hidden",
+  "twins": "the query's own library twins hidden"
+ },
+ "board": {
+  "tier0": 0.188,
+  "tier1": 0.264,
+  "hit@25": 0.544,
+  "source": "pipeline/deploy/README.md (submissions 58216323, 58227709); pipeline/results/isomer_rank/shuffle_probe.md"
+ },
+ "board_current": {
+  "tier1": {
+   "public_score": 0.348,
+   "date_utc": "2026-11-12 10:22",
+   "ref": 58269500,
+   "notebook_version": 8,
+   "predicted": 0.342,
+   "range": [
+    0.327,
+    0.356
+   ],
+   "prediction": "pipeline/results/simulated_finetune/board_prediction_sim67.json",
+   "ranker": "sim67 (pipeline/results/simulated_finetune/); final30 scored 0.264 on the same pipeline (notebook version 6), sim50 0.347 (version 7)"
+  }
+ },
+ "datasets": {
+  "enveda_natural_products": {
+   "up_to_3_spectra": {
+    "molecules": 171,
+    "with_a_spectrum": 171,
+    "answer_among_candidates": 0.9883,
+    "answer_formula_first": 0.7836,
+    "candidates_median": 3012.0,
+    "t0_nolib": {
+     "mrr@25": 0.7531,
+     "hit@1": 0.6491,
+     "hit@5": 0.8889,
+     "hit@25": 0.9591,
+     "hit@100": 0.9766
+    },
+    "t1_nolib": {
+     "mrr@25": 0.65,
+     "hit@1": 0.5088,
+     "hit@5": 0.8538,
+     "hit@25": 0.9474,
+     "hit@100": 0.9883
+    },
+    "t0_noref": {
+     "mrr@25": 0.6345,
+     "hit@1": 0.4678,
+     "hit@5": 0.8596,
+     "hit@25": 0.9532,
+     "hit@100": 0.9766
+    },
+    "t1_noref": {
+     "mrr@25": 0.5626,
+     "hit@1": 0.386,
+     "hit@5": 0.8187,
+     "hit@25": 0.9474,
+     "hit@100": 0.9883
+    },
+    "t0_twins": {
+     "mrr@25": 0.8317,
+     "hit@1": 0.7602,
+     "hit@5": 0.9181,
+     "hit@25": 0.9766,
+     "hit@100": 0.9825
+    },
+    "t1_twins": {
+     "mrr@25": 0.8036,
+     "hit@1": 0.7251,
+     "hit@5": 0.9006,
+     "hit@25": 0.9649,
+     "hit@100": 0.9883
+    }
+   },
+   "up_to_1_spectrum": {
+    "molecules": 171,
+    "with_a_spectrum": 171,
+    "answer_among_candidates": 0.9883,
+    "answer_formula_first": 0.7193,
+    "candidates_median": 2632.0,
+    "t0_nolib": {
+     "mrr@25": 0.7401,
+     "hit@1": 0.6316,
+     "hit@5": 0.8772,
+     "hit@25": 0.9591,
+     "hit@100": 0.9766
+    },
+    "t1_nolib": {
+     "mrr@25": 0.5243,
+     "hit@1": 0.3801,
+     "hit@5": 0.7251,
+     "hit@25": 0.8947,
+     "hit@100": 0.9591
+    },
+    "t0_noref": {
+     "mrr@25": 0.6438,
+     "hit@1": 0.4912,
+     "hit@5": 0.848,
+     "hit@25": 0.9532,
+     "hit@100": 0.9766
+    },
+    "t1_noref": {
+     "mrr@25": 0.4536,
+     "hit@1": 0.2749,
+     "hit@5": 0.7076,
+     "hit@25": 0.8947,
+     "hit@100": 0.9591
+    },
+    "t0_twins": {
+     "mrr@25": 0.8923,
+     "hit@1": 0.8596,
+     "hit@5": 0.9357,
+     "hit@25": 0.9825,
+     "hit@100": 0.9883
+    },
+    "t1_twins": {
+     "mrr@25": 0.8169,
+     "hit@1": 0.7778,
+     "hit@5": 0.8713,
+     "hit@25": 0.9298,
+     "hit@100": 0.9591
+    }
+   },
+   "up_to_8_spectra": {
+    "molecules": 171,
+    "with_a_spectrum": 171,
+    "answer_among_candidates": 0.9883,
+    "answer_formula_first": 0.7953,
+    "candidates_median": 3012.0,
+    "t0_nolib": {
+     "mrr@25": 0.7541,
+     "hit@1": 0.6491,
+     "hit@5": 0.8889,
+     "hit@25": 0.9591,
+     "hit@100": 0.9766
+    },
+    "t1_nolib": {
+     "mrr@25": 0.6689,
+     "hit@1": 0.538,
+     "hit@5": 0.8596,
+     "hit@25": 0.9474,
+     "hit@100": 0.9825
+    },
+    "t0_noref": {
+     "mrr@25": 0.6443,
+     "hit@1": 0.4795,
+     "hit@5": 0.8655,
+     "hit@25": 0.9532,
+     "hit@100": 0.9766
+    },
+    "t1_noref": {
+     "mrr@25": 0.5873,
+     "hit@1": 0.4152,
+     "hit@5": 0.8246,
+     "hit@25": 0.9474,
+     "hit@100": 0.9825
+    },
+    "t0_twins": {
+     "mrr@25": 0.8393,
+     "hit@1": 0.7719,
+     "hit@5": 0.924,
+     "hit@25": 0.9766,
+     "hit@100": 0.9825
+    },
+    "t1_twins": {
+     "mrr@25": 0.8185,
+     "hit@1": 0.7427,
+     "hit@5": 0.9123,
+     "hit@25": 0.9649,
+     "hit@100": 0.9825
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "up_to_3_spectra": {
+    "molecules": 17,
+    "with_a_spectrum": 17,
+    "answer_among_candidates": 1.0,
+    "answer_formula_first": 0.8824,
+    "candidates_median": 4562.0,
+    "t0_nolib": {
+     "mrr@25": 0.7598,
+     "hit@1": 0.5882,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "t1_nolib": {
+     "mrr@25": 0.6804,
+     "hit@1": 0.4706,
+     "hit@5": 0.8824,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "t0_noref": {
+     "mrr@25": 0.6397,
+     "hit@1": 0.4118,
+     "hit@5": 0.9412,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "t1_noref": {
+     "mrr@25": 0.6091,
+     "hit@1": 0.4118,
+     "hit@5": 0.8235,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "t0_twins": {
+     "mrr@25": 0.9118,
+     "hit@1": 0.8235,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    },
+    "t1_twins": {
+     "mrr@25": 0.8824,
+     "hit@1": 0.7647,
+     "hit@5": 1.0,
+     "hit@25": 1.0,
+     "hit@100": 1.0
+    }
+   }
+  },
+  "casmi2017": {
+   "up_to_3_spectra": {
+    "molecules": 164,
+    "with_a_spectrum": 164,
+    "answer_among_candidates": 0.9939,
+    "answer_formula_first": 0.6829,
+    "candidates_median": 3636.0,
+    "t0_nolib": {
+     "mrr@25": 0.2526,
+     "hit@1": 0.128,
+     "hit@5": 0.372,
+     "hit@25": 0.7439,
+     "hit@100": 0.9207
+    },
+    "t1_nolib": {
+     "mrr@25": 0.3987,
+     "hit@1": 0.2378,
+     "hit@5": 0.5732,
+     "hit@25": 0.872,
+     "hit@100": 0.9634
+    },
+    "t0_noref": {
+     "mrr@25": 0.2316,
+     "hit@1": 0.1159,
+     "hit@5": 0.3476,
+     "hit@25": 0.7195,
+     "hit@100": 0.9207
+    },
+    "t1_noref": {
+     "mrr@25": 0.3375,
+     "hit@1": 0.1768,
+     "hit@5": 0.5305,
+     "hit@25": 0.8598,
+     "hit@100": 0.9634
+    },
+    "t0_twins": {
+     "mrr@25": 0.6174,
+     "hit@1": 0.5244,
+     "hit@5": 0.7378,
+     "hit@25": 0.8537,
+     "hit@100": 0.9573
+    },
+    "t1_twins": {
+     "mrr@25": 0.6567,
+     "hit@1": 0.5488,
+     "hit@5": 0.7927,
+     "hit@25": 0.9268,
+     "hit@100": 0.9695
+    }
+   },
+   "up_to_1_spectrum": {
+    "molecules": 164,
+    "with_a_spectrum": 164,
+    "answer_among_candidates": 0.9878,
+    "answer_formula_first": 0.6341,
+    "candidates_median": 3734.0,
+    "t0_nolib": {
+     "mrr@25": 0.241,
+     "hit@1": 0.122,
+     "hit@5": 0.3537,
+     "hit@25": 0.7256,
+     "hit@100": 0.9146
+    },
+    "t1_nolib": {
+     "mrr@25": 0.3611,
+     "hit@1": 0.2012,
+     "hit@5": 0.5671,
+     "hit@25": 0.8354,
+     "hit@100": 0.9512
+    },
+    "t0_noref": {
+     "mrr@25": 0.2151,
+     "hit@1": 0.1037,
+     "hit@5": 0.3293,
+     "hit@25": 0.7012,
+     "hit@100": 0.9146
+    },
+    "t1_noref": {
+     "mrr@25": 0.3058,
+     "hit@1": 0.1463,
+     "hit@5": 0.5122,
+     "hit@25": 0.8232,
+     "hit@100": 0.9512
+    },
+    "t0_twins": {
+     "mrr@25": 0.6122,
+     "hit@1": 0.5183,
+     "hit@5": 0.7317,
+     "hit@25": 0.8598,
+     "hit@100": 0.9512
+    },
+    "t1_twins": {
+     "mrr@25": 0.6218,
+     "hit@1": 0.5122,
+     "hit@5": 0.7683,
+     "hit@25": 0.9085,
+     "hit@100": 0.9634
+    }
+   },
+   "up_to_8_spectra": {
+    "molecules": 164,
+    "with_a_spectrum": 164,
+    "answer_among_candidates": 0.9939,
+    "answer_formula_first": 0.6829,
+    "candidates_median": 3636.0,
+    "t0_nolib": {
+     "mrr@25": 0.2526,
+     "hit@1": 0.128,
+     "hit@5": 0.372,
+     "hit@25": 0.7439,
+     "hit@100": 0.9207
+    },
+    "t1_nolib": {
+     "mrr@25": 0.3987,
+     "hit@1": 0.2378,
+     "hit@5": 0.5732,
+     "hit@25": 0.872,
+     "hit@100": 0.9634
+    },
+    "t0_noref": {
+     "mrr@25": 0.2316,
+     "hit@1": 0.1159,
+     "hit@5": 0.3476,
+     "hit@25": 0.7195,
+     "hit@100": 0.9207
+    },
+    "t1_noref": {
+     "mrr@25": 0.3375,
+     "hit@1": 0.1768,
+     "hit@5": 0.5305,
+     "hit@25": 0.8598,
+     "hit@100": 0.9634
+    },
+    "t0_twins": {
+     "mrr@25": 0.6174,
+     "hit@1": 0.5244,
+     "hit@5": 0.7378,
+     "hit@25": 0.8537,
+     "hit@100": 0.9573
+    },
+    "t1_twins": {
+     "mrr@25": 0.6567,
+     "hit@1": 0.5488,
+     "hit@5": 0.7927,
+     "hit@25": 0.9268,
+     "hit@100": 0.9695
+    }
+   }
+  },
+  "casmi2022_transfer": {
+   "up_to_3_spectra": {
+    "molecules": 468,
+    "with_a_spectrum": 467,
+    "answer_among_candidates": 0.9829,
+    "answer_formula_first": 0.6068,
+    "candidates_median": 2811.0,
+    "t0_nolib": {
+     "mrr@25": 0.1915,
+     "hit@1": 0.1368,
+     "hit@5": 0.2543,
+     "hit@25": 0.4338,
+     "hit@100": 0.6709
+    },
+    "t1_nolib": {
+     "mrr@25": 0.3293,
+     "hit@1": 0.2158,
+     "hit@5": 0.453,
+     "hit@25": 0.6688,
+     "hit@100": 0.8226
+    },
+    "t0_noref": {
+     "mrr@25": 0.1874,
+     "hit@1": 0.1325,
+     "hit@5": 0.2479,
+     "hit@25": 0.4316,
+     "hit@100": 0.6709
+    },
+    "t1_noref": {
+     "mrr@25": 0.3157,
+     "hit@1": 0.1966,
+     "hit@5": 0.4466,
+     "hit@25": 0.6688,
+     "hit@100": 0.8226
+    },
+    "t0_twins": {
+     "mrr@25": 0.2334,
+     "hit@1": 0.1816,
+     "hit@5": 0.2906,
+     "hit@25": 0.4402,
+     "hit@100": 0.6709
+    },
+    "t1_twins": {
+     "mrr@25": 0.3428,
+     "hit@1": 0.235,
+     "hit@5": 0.4594,
+     "hit@25": 0.6688,
+     "hit@100": 0.8226
+    }
+   },
+   "up_to_1_spectrum": {
+    "molecules": 468,
+    "with_a_spectrum": 467,
+    "answer_among_candidates": 0.9786,
+    "answer_formula_first": 0.5769,
+    "candidates_median": 2789.0,
+    "t0_nolib": {
+     "mrr@25": 0.1858,
+     "hit@1": 0.1282,
+     "hit@5": 0.25,
+     "hit@25": 0.4359,
+     "hit@100": 0.6517
+    },
+    "t1_nolib": {
+     "mrr@25": 0.3132,
+     "hit@1": 0.2073,
+     "hit@5": 0.4295,
+     "hit@25": 0.6432,
+     "hit@100": 0.8034
+    },
+    "t0_noref": {
+     "mrr@25": 0.1796,
+     "hit@1": 0.1197,
+     "hit@5": 0.2457,
+     "hit@25": 0.4338,
+     "hit@100": 0.6517
+    },
+    "t1_noref": {
+     "mrr@25": 0.3023,
+     "hit@1": 0.1923,
+     "hit@5": 0.4231,
+     "hit@25": 0.6389,
+     "hit@100": 0.8013
+    },
+    "t0_twins": {
+     "mrr@25": 0.2249,
+     "hit@1": 0.1709,
+     "hit@5": 0.2842,
+     "hit@25": 0.4402,
+     "hit@100": 0.6517
+    },
+    "t1_twins": {
+     "mrr@25": 0.3292,
+     "hit@1": 0.2286,
+     "hit@5": 0.4359,
+     "hit@25": 0.641,
+     "hit@100": 0.8013
+    }
+   },
+   "up_to_8_spectra": {
+    "molecules": 468,
+    "with_a_spectrum": 467,
+    "answer_among_candidates": 0.9915,
+    "answer_formula_first": 0.609,
+    "candidates_median": 2811.0,
+    "t0_nolib": {
+     "mrr@25": 0.1914,
+     "hit@1": 0.1346,
+     "hit@5": 0.2543,
+     "hit@25": 0.4423,
+     "hit@100": 0.6774
+    },
+    "t1_nolib": {
+     "mrr@25": 0.3321,
+     "hit@1": 0.2179,
+     "hit@5": 0.4615,
+     "hit@25": 0.6859,
+     "hit@100": 0.8269
+    },
+    "t0_noref": {
+     "mrr@25": 0.1873,
+     "hit@1": 0.1303,
+     "hit@5": 0.2479,
+     "hit@25": 0.4402,
+     "hit@100": 0.6774
+    },
+    "t1_noref": {
+     "mrr@25": 0.3203,
+     "hit@1": 0.203,
+     "hit@5": 0.4551,
+     "hit@25": 0.6859,
+     "hit@100": 0.8269
+    },
+    "t0_twins": {
+     "mrr@25": 0.2324,
+     "hit@1": 0.1795,
+     "hit@5": 0.2885,
+     "hit@25": 0.4466,
+     "hit@100": 0.6774
+    },
+    "t1_twins": {
+     "mrr@25": 0.3486,
+     "hit@1": 0.2436,
+     "hit@5": 0.4637,
+     "hit@25": 0.6859,
+     "hit@100": 0.8269
+    }
+   }
+  },
+  "public_natural_products": {
+   "up_to_3_spectra": {
+    "molecules": 3332,
+    "with_a_spectrum": 3332,
+    "answer_among_candidates": 0.982,
+    "answer_formula_first": 0.5972,
+    "candidates_median": 2730.5,
+    "t0_nolib": {
+     "mrr@25": 0.3561,
+     "hit@1": 0.2203,
+     "hit@5": 0.5153,
+     "hit@25": 0.8061,
+     "hit@100": 0.9406
+    },
+    "t1_nolib": {
+     "mrr@25": 0.6154,
+     "hit@1": 0.4808,
+     "hit@5": 0.7875,
+     "hit@25": 0.9304,
+     "hit@100": 0.9685
+    },
+    "t0_noref": {
+     "mrr@25": 0.3196,
+     "hit@1": 0.1729,
+     "hit@5": 0.497,
+     "hit@25": 0.8034,
+     "hit@100": 0.9406
+    },
+    "t1_noref": {
+     "mrr@25": 0.5563,
+     "hit@1": 0.3992,
+     "hit@5": 0.7647,
+     "hit@25": 0.9283,
+     "hit@100": 0.9685
+    },
+    "t0_twins": {
+     "mrr@25": 0.5171,
+     "hit@1": 0.4046,
+     "hit@5": 0.6474,
+     "hit@25": 0.852,
+     "hit@100": 0.9496
+    },
+    "t1_twins": {
+     "mrr@25": 0.6826,
+     "hit@1": 0.5615,
+     "hit@5": 0.8382,
+     "hit@25": 0.9397,
+     "hit@100": 0.9697
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "up_to_3_spectra": {
+    "molecules": 8033,
+    "with_a_spectrum": 8033,
+    "answer_among_candidates": 0.9115,
+    "answer_formula_first": 0.3212,
+    "candidates_median": 4998.0,
+    "t0_nolib": {
+     "mrr@25": 0.3282,
+     "hit@1": 0.2537,
+     "hit@5": 0.4196,
+     "hit@25": 0.5152,
+     "hit@100": 0.5974
+    },
+    "t1_nolib": {
+     "mrr@25": 0.6641,
+     "hit@1": 0.5924,
+     "hit@5": 0.7531,
+     "hit@25": 0.8418,
+     "hit@100": 0.8809
+    },
+    "t0_noref": {
+     "mrr@25": 0.3185,
+     "hit@1": 0.2389,
+     "hit@5": 0.4168,
+     "hit@25": 0.5152,
+     "hit@100": 0.5973
+    },
+    "t1_noref": {
+     "mrr@25": 0.6435,
+     "hit@1": 0.5593,
+     "hit@5": 0.75,
+     "hit@25": 0.8413,
+     "hit@100": 0.8809
+    },
+    "t0_twins": {
+     "mrr@25": 0.5881,
+     "hit@1": 0.5638,
+     "hit@5": 0.6165,
+     "hit@25": 0.6468,
+     "hit@100": 0.6883
+    },
+    "t1_twins": {
+     "mrr@25": 0.7127,
+     "hit@1": 0.6648,
+     "hit@5": 0.7704,
+     "hit@25": 0.8449,
+     "hit@100": 0.8822
+    }
+   }
+  }
+ },
+ "board_like": {
+  "enveda_natural_products": {
+   "molecules": 171,
+   "unreachable_share": 0.0,
+   "tier0": {
+    "n": 171,
+    "mean": 0.8317,
+    "interval": [
+     0.7817,
+     0.8773
+    ]
+   },
+   "tier1": {
+    "n": 171,
+    "mean": 0.8036,
+    "interval": [
+     0.7537,
+     0.8499
+    ]
+   },
+   "hit@25": {
+    "n": 171,
+    "mean": 0.9649,
+    "interval": [
+     0.9357,
+     0.9883
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 171,
+    "mean": -0.0282,
+    "interval": [
+     -0.066,
+     0.009
+    ]
+   },
+   "mrr_given_hit": 0.8328,
+   "scale_to_the_board": 0.3938,
+   "largest_relative_miss_at_that_scale": 0.7423
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "unreachable_share": 0.0,
+   "tier0": {
+    "n": 17,
+    "mean": 0.9118,
+    "interval": [
+     0.8235,
+     1.0
+    ]
+   },
+   "tier1": {
+    "n": 17,
+    "mean": 0.8824,
+    "interval": [
+     0.7941,
+     0.9706
+    ]
+   },
+   "hit@25": {
+    "n": 17,
+    "mean": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 17,
+    "mean": -0.0294,
+    "interval": [
+     -0.0882,
+     0.0
+    ]
+   },
+   "mrr_given_hit": 0.8824,
+   "scale_to_the_board": 0.3634,
+   "largest_relative_miss_at_that_scale": 0.7623
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "unreachable_share": 0.0,
+   "tier0": {
+    "n": 164,
+    "mean": 0.6174,
+    "interval": [
+     0.5537,
+     0.6816
+    ]
+   },
+   "tier1": {
+    "n": 164,
+    "mean": 0.6567,
+    "interval": [
+     0.591,
+     0.7176
+    ]
+   },
+   "hit@25": {
+    "n": 164,
+    "mean": 0.9268,
+    "interval": [
+     0.8841,
+     0.9634
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 164,
+    "mean": 0.0393,
+    "interval": [
+     -0.0052,
+     0.0847
+    ]
+   },
+   "mrr_given_hit": 0.7086,
+   "scale_to_the_board": 0.4748,
+   "largest_relative_miss_at_that_scale": 0.5594
+  },
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "unreachable_share": 0.0021,
+   "tier0": {
+    "n": 468,
+    "mean": 0.2334,
+    "interval": [
+     0.2023,
+     0.2691
+    ]
+   },
+   "tier1": {
+    "n": 468,
+    "mean": 0.3428,
+    "interval": [
+     0.3071,
+     0.379
+    ]
+   },
+   "hit@25": {
+    "n": 468,
+    "mean": 0.6688,
+    "interval": [
+     0.6239,
+     0.7094
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 468,
+    "mean": 0.1094,
+    "interval": [
+     0.0834,
+     0.1365
+    ]
+   },
+   "mrr_given_hit": 0.5125,
+   "scale_to_the_board": 0.8045,
+   "largest_relative_miss_at_that_scale": 0.0446
+  },
+  "public_natural_products": {
+   "molecules": 3332,
+   "unreachable_share": 0.0066,
+   "tier0": {
+    "n": 3332,
+    "mean": 0.5171,
+    "interval": [
+     0.5026,
+     0.5316
+    ]
+   },
+   "tier1": {
+    "n": 3332,
+    "mean": 0.6811,
+    "interval": [
+     0.6685,
+     0.6944
+    ]
+   },
+   "hit@25": {
+    "n": 3332,
+    "mean": 0.9346,
+    "interval": [
+     0.9262,
+     0.943
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 3332,
+    "mean": 0.164,
+    "interval": [
+     0.1515,
+     0.1763
+    ]
+   },
+   "mrr_given_hit": 0.7287,
+   "scale_to_the_board": 0.4895,
+   "largest_relative_miss_at_that_scale": 0.3462
+  },
+  "gnps_timstof_stress": {
+   "molecules": 8033,
+   "unreachable_share": 0.2235,
+   "tier0": {
+    "n": 8033,
+    "mean": 0.5876,
+    "interval": [
+     0.5768,
+     0.5983
+    ]
+   },
+   "tier1": {
+    "n": 8033,
+    "mean": 0.6494,
+    "interval": [
+     0.6393,
+     0.6596
+    ]
+   },
+   "hit@25": {
+    "n": 8033,
+    "mean": 0.7109,
+    "interval": [
+     0.7011,
+     0.7209
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 8033,
+    "mean": 0.0618,
+    "interval": [
+     0.0567,
+     0.0668
+    ]
+   },
+   "mrr_given_hit": 0.9134,
+   "scale_to_the_board": 0.5255,
+   "largest_relative_miss_at_that_scale": 0.6425
+  },
+  "casmi2022_transfer / the ranker never saw": {
+   "molecules": 396,
+   "unreachable_share": 0.0025,
+   "tier0": {
+    "n": 396,
+    "mean": 0.1365,
+    "interval": [
+     0.1084,
+     0.167
+    ]
+   },
+   "tier1": {
+    "n": 396,
+    "mean": 0.2637,
+    "interval": [
+     0.2287,
+     0.2971
+    ]
+   },
+   "hit@25": {
+    "n": 396,
+    "mean": 0.6263,
+    "interval": [
+     0.5783,
+     0.6742
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 396,
+    "mean": 0.1272,
+    "interval": [
+     0.0987,
+     0.1573
+    ]
+   },
+   "mrr_given_hit": 0.421,
+   "scale_to_the_board": 0.9076,
+   "largest_relative_miss_at_that_scale": 0.3411
+  },
+  "casmi2022_transfer / absent from train, reference and MassSpecGym": {
+   "molecules": 373,
+   "unreachable_share": 0.0027,
+   "tier0": {
+    "n": 373,
+    "mean": 0.099,
+    "interval": [
+     0.0748,
+     0.1227
+    ]
+   },
+   "tier1": {
+    "n": 373,
+    "mean": 0.2297,
+    "interval": [
+     0.1977,
+     0.2613
+    ]
+   },
+   "hit@25": {
+    "n": 373,
+    "mean": 0.6113,
+    "interval": [
+     0.563,
+     0.6595
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 373,
+    "mean": 0.1307,
+    "interval": [
+     0.1001,
+     0.1604
+    ]
+   },
+   "mrr_given_hit": 0.3757,
+   "scale_to_the_board": 0.944,
+   "largest_relative_miss_at_that_scale": 0.5031
+  },
+  "gnps_timstof_stress / the ranker never saw": {
+   "molecules": 2347,
+   "unreachable_share": 0.4376,
+   "tier0": {
+    "n": 2347,
+    "mean": 0.4299,
+    "interval": [
+     0.4114,
+     0.4508
+    ]
+   },
+   "tier1": {
+    "n": 2347,
+    "mean": 0.4436,
+    "interval": [
+     0.4239,
+     0.4626
+    ]
+   },
+   "hit@25": {
+    "n": 2347,
+    "mean": 0.5045,
+    "interval": [
+     0.484,
+     0.5258
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 2347,
+    "mean": 0.0136,
+    "interval": [
+     0.0056,
+     0.0217
+    ]
+   },
+   "mrr_given_hit": 0.8793,
+   "scale_to_the_board": 0.7426,
+   "largest_relative_miss_at_that_scale": 0.6982
+  },
+  "public_natural_products / the ranker never saw": {
+   "molecules": 867,
+   "unreachable_share": 0.0,
+   "tier0": {
+    "n": 867,
+    "mean": 0.5906,
+    "interval": [
+     0.5628,
+     0.6183
+    ]
+   },
+   "tier1": {
+    "n": 867,
+    "mean": 0.6189,
+    "interval": [
+     0.5928,
+     0.6467
+    ]
+   },
+   "hit@25": {
+    "n": 867,
+    "mean": 0.8916,
+    "interval": [
+     0.872,
+     0.9112
+    ]
+   },
+   "tier1_minus_tier0": {
+    "n": 867,
+    "mean": 0.0283,
+    "interval": [
+     0.0066,
+     0.0498
+    ]
+   },
+   "mrr_given_hit": 0.6942,
+   "scale_to_the_board": 0.4974,
+   "largest_relative_miss_at_that_scale": 0.5627
+  }
+ },
+ "views": {
+  "enveda_natural_products": {
+   "mean_spectra": {
+    "up_to_3_spectra": 2.53,
+    "up_to_1_spectrum": 1.0,
+    "up_to_8_spectra": 4.29
+   },
+   "three_minus_one, molecules with several spectra": {
+    "t0_nolib": {
+     "n": 148,
+     "mean": 0.0151,
+     "interval": [
+      -0.0193,
+      0.0525
+     ]
+    },
+    "t1_nolib": {
+     "n": 148,
+     "mean": 0.1452,
+     "interval": [
+      0.0827,
+      0.21
+     ]
+    },
+    "t0_noref": {
+     "n": 148,
+     "mean": -0.0108,
+     "interval": [
+      -0.0535,
+      0.0316
+     ]
+    },
+    "t1_noref": {
+     "n": 148,
+     "mean": 0.126,
+     "interval": [
+      0.0682,
+      0.1851
+     ]
+    },
+    "t0_twins": {
+     "n": 148,
+     "mean": -0.07,
+     "interval": [
+      -0.1169,
+      -0.023
+     ]
+    },
+    "t1_twins": {
+     "n": 148,
+     "mean": -0.0154,
+     "interval": [
+      -0.0775,
+      0.0483
+     ]
+    }
+   },
+   "eight_minus_three": {
+    "t0_nolib": {
+     "n": 171,
+     "mean": 0.001,
+     "interval": [
+      0.0,
+      0.0029
+     ]
+    },
+    "t1_nolib": {
+     "n": 171,
+     "mean": 0.0189,
+     "interval": [
+      -0.0036,
+      0.0432
+     ]
+    },
+    "t0_noref": {
+     "n": 171,
+     "mean": 0.0098,
+     "interval": [
+      -0.0019,
+      0.0234
+     ]
+    },
+    "t1_noref": {
+     "n": 171,
+     "mean": 0.0247,
+     "interval": [
+      0.0051,
+      0.0448
+     ]
+    },
+    "t0_twins": {
+     "n": 171,
+     "mean": 0.0076,
+     "interval": [
+      -0.0039,
+      0.0205
+     ]
+    },
+    "t1_twins": {
+     "n": 171,
+     "mean": 0.015,
+     "interval": [
+      -0.0014,
+      0.0358
+     ]
+    }
+   },
+   "answer_first_under_t0_twins": {
+    "up_to_3_spectra": 0.7602,
+    "up_to_1_spectrum": 0.8596,
+    "up_to_8_spectra": 0.7719
+   }
+  },
+  "casmi2017": {
+   "mean_spectra": {
+    "up_to_3_spectra": 1.44,
+    "up_to_1_spectrum": 1.0,
+    "up_to_8_spectra": 1.44
+   },
+   "three_minus_one, molecules with several spectra": {
+    "t0_nolib": {
+     "n": 72,
+     "mean": 0.0263,
+     "interval": [
+      -0.0024,
+      0.0577
+     ]
+    },
+    "t1_nolib": {
+     "n": 72,
+     "mean": 0.0856,
+     "interval": [
+      0.0161,
+      0.1592
+     ]
+    },
+    "t0_noref": {
+     "n": 72,
+     "mean": 0.0376,
+     "interval": [
+      0.0048,
+      0.0717
+     ]
+    },
+    "t1_noref": {
+     "n": 72,
+     "mean": 0.0723,
+     "interval": [
+      0.0093,
+      0.1346
+     ]
+    },
+    "t0_twins": {
+     "n": 72,
+     "mean": 0.0119,
+     "interval": [
+      -0.0772,
+      0.101
+     ]
+    },
+    "t1_twins": {
+     "n": 72,
+     "mean": 0.0795,
+     "interval": [
+      -0.0067,
+      0.161
+     ]
+    }
+   },
+   "eight_minus_three": {
+    "t0_nolib": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "t1_nolib": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "t0_noref": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "t1_noref": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "t0_twins": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "t1_twins": {
+     "n": 164,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "answer_first_under_t0_twins": {
+    "up_to_3_spectra": 0.5244,
+    "up_to_1_spectrum": 0.5183,
+    "up_to_8_spectra": 0.5244
+   }
+  },
+  "casmi2022_transfer": {
+   "mean_spectra": {
+    "up_to_3_spectra": 2.96,
+    "up_to_1_spectrum": 1.0,
+    "up_to_8_spectra": 7.12
+   },
+   "three_minus_one, molecules with several spectra": {
+    "t0_nolib": {
+     "n": 462,
+     "mean": 0.0058,
+     "interval": [
+      -0.0026,
+      0.0155
+     ]
+    },
+    "t1_nolib": {
+     "n": 462,
+     "mean": 0.0163,
+     "interval": [
+      0.0024,
+      0.0309
+     ]
+    },
+    "t0_noref": {
+     "n": 462,
+     "mean": 0.0079,
+     "interval": [
+      -0.0016,
+      0.017
+     ]
+    },
+    "t1_noref": {
+     "n": 462,
+     "mean": 0.0135,
+     "interval": [
+      -0.0007,
+      0.0272
+     ]
+    },
+    "t0_twins": {
+     "n": 462,
+     "mean": 0.0086,
+     "interval": [
+      -0.0032,
+      0.0211
+     ]
+    },
+    "t1_twins": {
+     "n": 462,
+     "mean": 0.0137,
+     "interval": [
+      -0.0008,
+      0.0265
+     ]
+    }
+   },
+   "eight_minus_three": {
+    "t0_nolib": {
+     "n": 468,
+     "mean": -0.0001,
+     "interval": [
+      -0.0062,
+      0.0065
+     ]
+    },
+    "t1_nolib": {
+     "n": 468,
+     "mean": 0.0028,
+     "interval": [
+      -0.0071,
+      0.0129
+     ]
+    },
+    "t0_noref": {
+     "n": 468,
+     "mean": -0.0001,
+     "interval": [
+      -0.0061,
+      0.0064
+     ]
+    },
+    "t1_noref": {
+     "n": 468,
+     "mean": 0.0046,
+     "interval": [
+      -0.0054,
+      0.0146
+     ]
+    },
+    "t0_twins": {
+     "n": 468,
+     "mean": -0.001,
+     "interval": [
+      -0.0088,
+      0.0075
+     ]
+    },
+    "t1_twins": {
+     "n": 468,
+     "mean": 0.0059,
+     "interval": [
+      -0.003,
+      0.0148
+     ]
+    }
+   },
+   "answer_first_under_t0_twins": {
+    "up_to_3_spectra": 0.1816,
+    "up_to_1_spectrum": 0.1709,
+    "up_to_8_spectra": 0.1795
+   }
+  }
+ },
+ "exposure": {
+  "trained_on_by_dataset": {
+   "enveda_natural_products": {
+    "molecules": 171,
+    "trained_on": 0
+   },
+   "timsbench_plant_standards": {
+    "molecules": 17,
+    "trained_on": 0
+   },
+   "casmi2017": {
+    "molecules": 164,
+    "trained_on": 115
+   },
+   "casmi2022_transfer": {
+    "molecules": 468,
+    "trained_on": 72
+   },
+   "public_natural_products": {
+    "molecules": 3332,
+    "trained_on": 2465
+   },
+   "gnps_timstof_stress": {
+    "molecules": 8033,
+    "trained_on": 5686
+   }
+  },
+  "population": "reachable molecules whose answer is among the candidates; library off",
+  "pooled_by_pubmed_records": {
+   "0": {
+    "never_seen": {
+     "molecules": 618,
+     "tier0": 0.0633,
+     "tier1": 0.3665,
+     "gain": {
+      "n": 618,
+      "mean": 0.3032,
+      "interval": [
+       0.2731,
+       0.3321
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 1704,
+     "tier0": 0.1247,
+     "tier1": 0.687,
+     "gain": {
+      "n": 1704,
+      "mean": 0.5623,
+      "interval": [
+       0.5442,
+       0.5805
+      ]
+     }
+    }
+   },
+   "1-9": {
+    "never_seen": {
+     "molecules": 682,
+     "tier0": 0.2678,
+     "tier1": 0.4882,
+     "gain": {
+      "n": 682,
+      "mean": 0.2204,
+      "interval": [
+       0.1867,
+       0.2525
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 2615,
+     "tier0": 0.3054,
+     "tier1": 0.7667,
+     "gain": {
+      "n": 2615,
+      "mean": 0.4613,
+      "interval": [
+       0.4459,
+       0.4773
+      ]
+     }
+    }
+   },
+   "10-99": {
+    "never_seen": {
+     "molecules": 558,
+     "tier0": 0.5288,
+     "tier1": 0.6545,
+     "gain": {
+      "n": 558,
+      "mean": 0.1257,
+      "interval": [
+       0.0897,
+       0.1624
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 1835,
+     "tier0": 0.5706,
+     "tier1": 0.872,
+     "gain": {
+      "n": 1835,
+      "mean": 0.3014,
+      "interval": [
+       0.2811,
+       0.3218
+      ]
+     }
+    }
+   },
+   "100+": {
+    "never_seen": {
+     "molecules": 883,
+     "tier0": 0.8175,
+     "tier1": 0.6912,
+     "gain": {
+      "n": 883,
+      "mean": -0.1264,
+      "interval": [
+       -0.1553,
+       -0.0974
+      ]
+     }
+    },
+    "trained_on": {
+     "molecules": 1012,
+     "tier0": 0.7859,
+     "tier1": 0.8695,
+     "gain": {
+      "n": 1012,
+      "mean": 0.0835,
+      "interval": [
+       0.0598,
+       0.1079
+      ]
+     }
+    }
+   }
+  },
+  "by_dataset_and_pubmed_records": {
+   "enveda_natural_products": {
+    "0": {
+     "never_seen": {
+      "molecules": 6,
+      "gain": 0.3875
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 17,
+      "gain": 0.2953
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 30,
+      "gain": -0.0615
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 116,
+      "gain": -0.1995
+     }
+    }
+   },
+   "timsbench_plant_standards": {
+    "0": {},
+    "1-9": {},
+    "10-99": {
+     "never_seen": {
+      "molecules": 8,
+      "gain": -0.0313
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 9,
+      "gain": -0.1222
+     }
+    }
+   },
+   "casmi2017": {
+    "0": {
+     "never_seen": {
+      "molecules": 11,
+      "gain": 0.207
+     },
+     "trained_on": {
+      "molecules": 20,
+      "gain": 0.4359
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 29,
+      "gain": -0.0008
+     },
+     "trained_on": {
+      "molecules": 58,
+      "gain": 0.1495
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 8,
+      "gain": 0.2528
+     },
+     "trained_on": {
+      "molecules": 31,
+      "gain": 0.105
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 1,
+      "gain": -0.3333
+     },
+     "trained_on": {
+      "molecules": 5,
+      "gain": -0.1236
+     }
+    }
+   },
+   "casmi2022_transfer": {
+    "0": {
+     "never_seen": {
+      "molecules": 261,
+      "gain": 0.1568
+     },
+     "trained_on": {
+      "molecules": 7,
+      "gain": 0.2615
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 96,
+      "gain": 0.127
+     },
+     "trained_on": {
+      "molecules": 21,
+      "gain": 0.1472
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 14,
+      "gain": 0.0494
+     },
+     "trained_on": {
+      "molecules": 17,
+      "gain": 0.2606
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 19,
+      "gain": -0.0119
+     },
+     "trained_on": {
+      "molecules": 24,
+      "gain": 0.0651
+     }
+    }
+   },
+   "public_natural_products": {
+    "0": {
+     "never_seen": {
+      "molecules": 102,
+      "gain": 0.4142
+     },
+     "trained_on": {
+      "molecules": 546,
+      "gain": 0.5713
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 317,
+      "gain": 0.1796
+     },
+     "trained_on": {
+      "molecules": 1087,
+      "gain": 0.4187
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 173,
+      "gain": 0.0376
+     },
+     "trained_on": {
+      "molecules": 458,
+      "gain": 0.161
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 259,
+      "gain": -0.2395
+     },
+     "trained_on": {
+      "molecules": 308,
+      "gain": -0.0828
+     }
+    }
+   },
+   "gnps_timstof_stress": {
+    "0": {
+     "never_seen": {
+      "molecules": 238,
+      "gain": 0.4184
+     },
+     "trained_on": {
+      "molecules": 1131,
+      "gain": 0.5621
+     }
+    },
+    "1-9": {
+     "never_seen": {
+      "molecules": 223,
+      "gain": 0.3416
+     },
+     "trained_on": {
+      "molecules": 1449,
+      "gain": 0.5103
+     }
+    },
+    "10-99": {
+     "never_seen": {
+      "molecules": 325,
+      "gain": 0.1939
+     },
+     "trained_on": {
+      "molecules": 1329,
+      "gain": 0.3549
+     }
+    },
+    "100+": {
+     "never_seen": {
+      "molecules": 479,
+      "gain": -0.0516
+     },
+     "trained_on": {
+      "molecules": 675,
+      "gain": 0.1616
+     }
+    }
+   }
+  },
+  "all_molecules_by_dataset": {
+   "enveda_natural_products": {
+    "never_seen": {
+     "molecules": 171,
+     "tier0_nolib": 0.7531,
+     "tier1_nolib": 0.65,
+     "gain_nolib": {
+      "n": 171,
+      "mean": -0.1032,
+      "interval": [
+       -0.1738,
+       -0.034
+      ]
+     },
+     "tier0_twins": 0.8317,
+     "tier1_twins": 0.8036
+    }
+   },
+   "timsbench_plant_standards": {
+    "never_seen": {
+     "molecules": 17,
+     "tier0_nolib": 0.7598,
+     "tier1_nolib": 0.6804,
+     "gain_nolib": {
+      "n": 17,
+      "mean": -0.0794,
+      "interval": [
+       -0.2775,
+       0.1275
+      ]
+     },
+     "tier0_twins": 0.9118,
+     "tier1_twins": 0.8824
+    }
+   },
+   "casmi2017": {
+    "never_seen": {
+     "molecules": 49,
+     "tier0_nolib": 0.1907,
+     "tier1_nolib": 0.2712,
+     "gain_nolib": {
+      "n": 49,
+      "mean": 0.0805,
+      "interval": [
+       -0.0221,
+       0.1879
+      ]
+     },
+     "tier0_twins": 0.4286,
+     "tier1_twins": 0.4895
+    },
+    "trained_on": {
+     "molecules": 115,
+     "tier0_nolib": 0.2789,
+     "tier1_nolib": 0.453,
+     "gain_nolib": {
+      "n": 115,
+      "mean": 0.1741,
+      "interval": [
+       0.0875,
+       0.26
+      ]
+     },
+     "tier0_twins": 0.6979,
+     "tier1_twins": 0.728
+    }
+   },
+   "casmi2022_transfer": {
+    "never_seen": {
+     "molecules": 396,
+     "tier0_nolib": 0.1294,
+     "tier1_nolib": 0.2647,
+     "gain_nolib": {
+      "n": 396,
+      "mean": 0.1353,
+      "interval": [
+       0.1039,
+       0.1664
+      ]
+     },
+     "tier0_twins": 0.1365,
+     "tier1_twins": 0.2637
+    },
+    "trained_on": {
+     "molecules": 72,
+     "tier0_nolib": 0.5331,
+     "tier1_nolib": 0.6847,
+     "gain_nolib": {
+      "n": 72,
+      "mean": 0.1516,
+      "interval": [
+       0.0599,
+       0.2518
+      ]
+     },
+     "tier0_twins": 0.7661,
+     "tier1_twins": 0.7779
+    }
+   },
+   "public_natural_products": {
+    "never_seen": {
+     "molecules": 867,
+     "tier0_nolib": 0.4262,
+     "tier1_nolib": 0.4766,
+     "gain_nolib": {
+      "n": 867,
+      "mean": 0.0504,
+      "interval": [
+       0.017,
+       0.0825
+      ]
+     },
+     "tier0_twins": 0.5906,
+     "tier1_twins": 0.6189
+    },
+    "trained_on": {
+     "molecules": 2465,
+     "tier0_nolib": 0.3314,
+     "tier1_nolib": 0.6642,
+     "gain_nolib": {
+      "n": 2465,
+      "mean": 0.3328,
+      "interval": [
+       0.3145,
+       0.3517
+      ]
+     },
+     "tier0_twins": 0.4912,
+     "tier1_twins": 0.705
+    }
+   },
+   "gnps_timstof_stress": {
+    "never_seen": {
+     "molecules": 2347,
+     "tier0_nolib": 0.2851,
+     "tier1_nolib": 0.4407,
+     "gain_nolib": {
+      "n": 2347,
+      "mean": 0.1556,
+      "interval": [
+       0.14,
+       0.1708
+      ]
+     },
+     "tier0_twins": 0.4313,
+     "tier1_twins": 0.5023
+    },
+    "trained_on": {
+     "molecules": 5686,
+     "tier0_nolib": 0.346,
+     "tier1_nolib": 0.7564,
+     "gain_nolib": {
+      "n": 5686,
+      "mean": 0.4104,
+      "interval": [
+       0.3996,
+       0.4206
+      ]
+     },
+     "tier0_twins": 0.6529,
+     "tier1_twins": 0.7995
+    }
+   }
+  }
+ },
+ "casmi2022": {
+  "shares": {
+   "no_pubmed_record": 0.5791,
+   "pubchem_only": 0.4658,
+   "no_reference_left": 0.7991,
+   "never_seen_by_the_ranker": 0.8462,
+   "answer_among_candidates": 0.9829,
+   "answer_formula_first": 0.6068
+  },
+  "by_class": {
+   "annotated": {
+    "molecules": 250,
+    "found": 0.976,
+    "tier0": 0.334,
+    "tier1": 0.4455,
+    "hit@25": 0.804,
+    "hit@100": 0.904
+   },
+   "pubchem_only": {
+    "molecules": 218,
+    "found": 0.9908,
+    "tier0": 0.118,
+    "tier1": 0.225,
+    "hit@25": 0.5138,
+    "hit@100": 0.7294
+   }
+  },
+  "by_pubmed_records": {
+   "0": {
+    "molecules": 271,
+    "tier0": 0.0523,
+    "tier1": 0.1947,
+    "hit@25": 0.5498
+   },
+   "1-9": {
+    "molecules": 120,
+    "tier0": 0.2981,
+    "tier1": 0.3981,
+    "hit@25": 0.7833
+   },
+   "10-99": {
+    "molecules": 32,
+    "tier0": 0.6334,
+    "tier1": 0.6812,
+    "hit@25": 0.8438
+   },
+   "100+": {
+    "molecules": 45,
+    "tier0": 0.8667,
+    "tier1": 0.8467,
+    "hit@25": 0.9556
+   }
+  },
+  "by_subgroup": {
+   "Analyticon": {
+    "molecules": 391,
+    "found": 0.9872,
+    "answer_formula_first": 0.6496,
+    "tier0": 0.1277,
+    "tier1": 0.2537
+   },
+   "Emolcules": {
+    "molecules": 77,
+    "found": 0.961,
+    "answer_formula_first": 0.3896,
+    "tier0": 0.77,
+    "tier1": 0.7952
+   }
+  },
+  "found_but_outside_the_25": {
+   "molecules": 147,
+   "within_100": 72,
+   "pubchem_only_share": 0.7075,
+   "answer_formula_rank_median": 1.0
+  },
+  "the_archived_pipeline_on_its_392_new_molecules": {
+   "source": "legacy-pipeline/results/benchmark/casmi2022/README.md; boards from legacy-pipeline/results/kaggle/submissions.csv",
+   "cosine_padded": {
+    "casmi": 0.04,
+    "board": 0.169
+   },
+   "S4 merge_prior": {
+    "casmi": 0.198,
+    "board": 0.253
+   },
+   "combined3": {
+    "casmi": 0.297,
+    "board": 0.359
+   },
+   "S1 (combined3_regroup_top300)": {
+    "casmi": 0.331,
+    "board": 0.387
+   }
+  }
+ },
+ "gnps_chemistry_groups": {
+  "confirmed_multiplex_product": {
+   "molecules": 1566,
+   "reachable": 0.2637,
+   "found": 0.8838,
+   "tier0": 0.041,
+   "tier1": 0.089,
+   "hit@25": 0.198
+  },
+  "multiplex_related_structure": {
+   "molecules": 633,
+   "reachable": 0.248,
+   "found": 0.7646,
+   "tier0": 0.0746,
+   "tier1": 0.1115,
+   "hit@25": 0.1833
+  },
+  "other_or_unresolved_provenance": {
+   "molecules": 5834,
+   "reachable": 0.9715,
+   "found": 0.9349,
+   "tier0": 0.7901,
+   "tier1": 0.8582,
+   "hit@25": 0.9059
+  }
+ },
+ "since_submitted": {
+  "enveda_natural_products": {
+   "molecules": 171,
+   "answer_among_candidates": [
+    0.9825,
+    0.9883
+   ],
+   "candidates_median": [
+    3504.0,
+    3012.0
+   ],
+   "candidates_mean": [
+    5429.6,
+    4600.1
+   ],
+   "tier0": {
+    "submitted": 0.8259,
+    "now": 0.8317,
+    "difference": {
+     "n": 171,
+     "mean": 0.0058,
+     "interval": [
+      0.0,
+      0.0175
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.7887,
+    "now": 0.8036,
+    "difference": {
+     "n": 171,
+     "mean": 0.0148,
+     "interval": [
+      -0.015,
+      0.0449
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.9474,
+    "now": 0.9649,
+    "difference": {
+     "n": 171,
+     "mean": 0.0175,
+     "interval": [
+      -0.0058,
+      0.0468
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.7512,
+    "now": 0.7531,
+    "difference": {
+     "n": 171,
+     "mean": 0.0019,
+     "interval": [
+      0.0,
+      0.0058
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.5628,
+    "now": 0.65,
+    "difference": {
+     "n": 171,
+     "mean": 0.0871,
+     "interval": [
+      0.034,
+      0.1393
+     ]
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "molecules": 17,
+   "answer_among_candidates": [
+    1.0,
+    1.0
+   ],
+   "candidates_median": [
+    4894.0,
+    4562.0
+   ],
+   "candidates_mean": [
+    8073.4,
+    6671.9
+   ],
+   "tier0": {
+    "submitted": 0.9118,
+    "now": 0.9118,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.8235,
+    "now": 0.8824,
+    "difference": {
+     "n": 17,
+     "mean": 0.0588,
+     "interval": [
+      0.0098,
+      0.1275
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 1.0,
+    "now": 1.0,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.7598,
+    "now": 0.7598,
+    "difference": {
+     "n": 17,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.5642,
+    "now": 0.6804,
+    "difference": {
+     "n": 17,
+     "mean": 0.1161,
+     "interval": [
+      -0.1015,
+      0.3294
+     ]
+    }
+   }
+  },
+  "casmi2017": {
+   "molecules": 164,
+   "answer_among_candidates": [
+    0.9756,
+    0.9939
+   ],
+   "candidates_median": [
+    3944.0,
+    3636.0
+   ],
+   "candidates_mean": [
+    5167.1,
+    4540.0
+   ],
+   "tier0": {
+    "submitted": 0.5986,
+    "now": 0.6174,
+    "difference": {
+     "n": 164,
+     "mean": 0.0188,
+     "interval": [
+      0.0005,
+      0.0427
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.6237,
+    "now": 0.6567,
+    "difference": {
+     "n": 164,
+     "mean": 0.033,
+     "interval": [
+      0.0003,
+      0.0668
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8354,
+    "now": 0.9268,
+    "difference": {
+     "n": 164,
+     "mean": 0.0915,
+     "interval": [
+      0.0366,
+      0.1463
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.245,
+    "now": 0.2526,
+    "difference": {
+     "n": 164,
+     "mean": 0.0076,
+     "interval": [
+      0.0002,
+      0.0212
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.4182,
+    "now": 0.3987,
+    "difference": {
+     "n": 164,
+     "mean": -0.0195,
+     "interval": [
+      -0.0744,
+      0.0356
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer": {
+   "molecules": 468,
+   "answer_among_candidates": [
+    0.9594,
+    0.9829
+   ],
+   "candidates_median": [
+    2535.0,
+    2811.0
+   ],
+   "candidates_mean": [
+    4259.1,
+    3670.5
+   ],
+   "tier0": {
+    "submitted": 0.2152,
+    "now": 0.2334,
+    "difference": {
+     "n": 468,
+     "mean": 0.0181,
+     "interval": [
+      0.0054,
+      0.0323
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.3016,
+    "now": 0.3428,
+    "difference": {
+     "n": 468,
+     "mean": 0.0412,
+     "interval": [
+      0.0155,
+      0.0675
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.6154,
+    "now": 0.6688,
+    "difference": {
+     "n": 468,
+     "mean": 0.0534,
+     "interval": [
+      0.0171,
+      0.0897
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.1787,
+    "now": 0.1915,
+    "difference": {
+     "n": 468,
+     "mean": 0.0127,
+     "interval": [
+      0.0025,
+      0.0245
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.2784,
+    "now": 0.3293,
+    "difference": {
+     "n": 468,
+     "mean": 0.0509,
+     "interval": [
+      0.0219,
+      0.0799
+     ]
+    }
+   }
+  },
+  "public_natural_products": {
+   "molecules": 3332,
+   "answer_among_candidates": [
+    0.9298,
+    0.982
+   ],
+   "candidates_median": [
+    2488.0,
+    2730.5
+   ],
+   "candidates_mean": [
+    4156.2,
+    4048.8
+   ],
+   "tier0": {
+    "submitted": 0.497,
+    "now": 0.5171,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0201,
+     "interval": [
+      0.0155,
+      0.0247
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.6403,
+    "now": 0.6811,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0408,
+     "interval": [
+      0.0313,
+      0.0512
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8773,
+    "now": 0.9346,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0573,
+     "interval": [
+      0.0477,
+      0.0672
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.3431,
+    "now": 0.3561,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0129,
+     "interval": [
+      0.0099,
+      0.0161
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.5667,
+    "now": 0.6154,
+    "difference": {
+     "n": 3332,
+     "mean": 0.0487,
+     "interval": [
+      0.0358,
+      0.0612
+     ]
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "molecules": 8033,
+   "answer_among_candidates": [
+    0.7886,
+    0.9115
+   ],
+   "candidates_median": [
+    3605.0,
+    4998.0
+   ],
+   "candidates_mean": [
+    6011.4,
+    6062.2
+   ],
+   "tier0": {
+    "submitted": 0.4921,
+    "now": 0.5876,
+    "difference": {
+     "n": 8033,
+     "mean": 0.0955,
+     "interval": [
+      0.089,
+      0.1021
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.5347,
+    "now": 0.6494,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1147,
+     "interval": [
+      0.1071,
+      0.1218
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.5948,
+    "now": 0.7109,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1161,
+     "interval": [
+      0.1083,
+      0.124
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.2965,
+    "now": 0.3282,
+    "difference": {
+     "n": 8033,
+     "mean": 0.0317,
+     "interval": [
+      0.0284,
+      0.0352
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.5471,
+    "now": 0.6641,
+    "difference": {
+     "n": 8033,
+     "mean": 0.1171,
+     "interval": [
+      0.1084,
+      0.1254
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer / the ranker never saw": {
+   "molecules": 396,
+   "answer_among_candidates": [
+    0.9848,
+    0.9874
+   ],
+   "candidates_median": [
+    2646.0,
+    2755.0
+   ],
+   "candidates_mean": [
+    4386.3,
+    3733.2
+   ],
+   "tier0": {
+    "submitted": 0.1357,
+    "now": 0.1365,
+    "difference": {
+     "n": 396,
+     "mean": 0.0008,
+     "interval": [
+      -0.0056,
+      0.0085
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.2386,
+    "now": 0.2637,
+    "difference": {
+     "n": 396,
+     "mean": 0.0251,
+     "interval": [
+      0.0006,
+      0.0502
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.5909,
+    "now": 0.6263,
+    "difference": {
+     "n": 396,
+     "mean": 0.0354,
+     "interval": [
+      -0.0025,
+      0.0708
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.1286,
+    "now": 0.1294,
+    "difference": {
+     "n": 396,
+     "mean": 0.0008,
+     "interval": [
+      -0.0058,
+      0.0081
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.2331,
+    "now": 0.2647,
+    "difference": {
+     "n": 396,
+     "mean": 0.0315,
+     "interval": [
+      0.0032,
+      0.0591
+     ]
+    }
+   }
+  },
+  "public_natural_products / the ranker never saw": {
+   "molecules": 867,
+   "answer_among_candidates": [
+    0.9377,
+    0.9815
+   ],
+   "candidates_median": [
+    3067.0,
+    3063.0
+   ],
+   "candidates_mean": [
+    4673.3,
+    4547.3
+   ],
+   "tier0": {
+    "submitted": 0.5744,
+    "now": 0.5906,
+    "difference": {
+     "n": 867,
+     "mean": 0.0162,
+     "interval": [
+      0.0072,
+      0.0255
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.5779,
+    "now": 0.6189,
+    "difference": {
+     "n": 867,
+     "mean": 0.041,
+     "interval": [
+      0.0241,
+      0.0583
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8466,
+    "now": 0.8916,
+    "difference": {
+     "n": 867,
+     "mean": 0.045,
+     "interval": [
+      0.0265,
+      0.0646
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.4172,
+    "now": 0.4262,
+    "difference": {
+     "n": 867,
+     "mean": 0.009,
+     "interval": [
+      0.0047,
+      0.0146
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.4161,
+    "now": 0.4766,
+    "difference": {
+     "n": 867,
+     "mean": 0.0605,
+     "interval": [
+      0.0363,
+      0.0846
+     ]
+    }
+   }
+  },
+  "gnps_timstof_stress / the ranker never saw": {
+   "molecules": 2347,
+   "answer_among_candidates": [
+    0.8453,
+    0.9071
+   ],
+   "candidates_median": [
+    1609.0,
+    2462.0
+   ],
+   "candidates_mean": [
+    4574.7,
+    4473.0
+   ],
+   "tier0": {
+    "submitted": 0.3939,
+    "now": 0.4299,
+    "difference": {
+     "n": 2347,
+     "mean": 0.036,
+     "interval": [
+      0.0277,
+      0.0453
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.3953,
+    "now": 0.4436,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0483,
+     "interval": [
+      0.0387,
+      0.0577
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.4525,
+    "now": 0.5045,
+    "difference": {
+     "n": 2347,
+     "mean": 0.052,
+     "interval": [
+      0.0413,
+      0.0618
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.2665,
+    "now": 0.2851,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0187,
+     "interval": [
+      0.0135,
+      0.0239
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.3732,
+    "now": 0.4407,
+    "difference": {
+     "n": 2347,
+     "mean": 0.0675,
+     "interval": [
+      0.0541,
+      0.0804
+     ]
+    }
+   }
+  },
+  "casmi2022_transfer / never seen, no reference left": {
+   "molecules": 373,
+   "answer_among_candidates": [
+    0.9893,
+    0.9893
+   ],
+   "candidates_median": [
+    2651.5,
+    2812.5
+   ],
+   "candidates_mean": [
+    4449.8,
+    3784.6
+   ],
+   "tier0": {
+    "submitted": 0.101,
+    "now": 0.0991,
+    "difference": {
+     "n": 373,
+     "mean": -0.0018,
+     "interval": [
+      -0.0068,
+      0.0036
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.2097,
+    "now": 0.2324,
+    "difference": {
+     "n": 373,
+     "mean": 0.0226,
+     "interval": [
+      -0.0042,
+      0.0489
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.5791,
+    "now": 0.6139,
+    "difference": {
+     "n": 373,
+     "mean": 0.0349,
+     "interval": [
+      -0.0054,
+      0.0777
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.103,
+    "now": 0.1012,
+    "difference": {
+     "n": 373,
+     "mean": -0.0018,
+     "interval": [
+      -0.0069,
+      0.0038
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.2158,
+    "now": 0.2391,
+    "difference": {
+     "n": 373,
+     "mean": 0.0233,
+     "interval": [
+      -0.0043,
+      0.0521
+     ]
+    }
+   }
+  },
+  "public_natural_products / never seen, no reference left": {
+   "molecules": 35,
+   "answer_among_candidates": [
+    0.9429,
+    0.9714
+   ],
+   "candidates_median": [
+    1083.0,
+    2033.0
+   ],
+   "candidates_mean": [
+    2313.8,
+    2440.4
+   ],
+   "tier0": {
+    "submitted": 0.3812,
+    "now": 0.3812,
+    "difference": {
+     "n": 35,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.4217,
+    "now": 0.4553,
+    "difference": {
+     "n": 35,
+     "mean": 0.0336,
+     "interval": [
+      -0.0631,
+      0.1317
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.8571,
+    "now": 0.8857,
+    "difference": {
+     "n": 35,
+     "mean": 0.0286,
+     "interval": [
+      -0.0571,
+      0.1143
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.3884,
+    "now": 0.3884,
+    "difference": {
+     "n": 35,
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.4288,
+    "now": 0.489,
+    "difference": {
+     "n": 35,
+     "mean": 0.0602,
+     "interval": [
+      -0.0474,
+      0.1726
+     ]
+    }
+   }
+  },
+  "gnps_timstof_stress / never seen, no reference left": {
+   "molecules": 138,
+   "answer_among_candidates": [
+    0.8478,
+    0.8768
+   ],
+   "candidates_median": [
+    1825.5,
+    2087.5
+   ],
+   "candidates_mean": [
+    4188.4,
+    3689.7
+   ],
+   "tier0": {
+    "submitted": 0.1452,
+    "now": 0.1557,
+    "difference": {
+     "n": 138,
+     "mean": 0.0105,
+     "interval": [
+      -0.0,
+      0.0268
+     ]
+    }
+   },
+   "tier1": {
+    "submitted": 0.2815,
+    "now": 0.3087,
+    "difference": {
+     "n": 138,
+     "mean": 0.0271,
+     "interval": [
+      -0.0192,
+      0.0819
+     ]
+    }
+   },
+   "hit@25": {
+    "submitted": 0.587,
+    "now": 0.6449,
+    "difference": {
+     "n": 138,
+     "mean": 0.058,
+     "interval": [
+      0.0,
+      0.1159
+     ]
+    }
+   },
+   "tier0_library_off": {
+    "submitted": 0.1644,
+    "now": 0.1749,
+    "difference": {
+     "n": 138,
+     "mean": 0.0105,
+     "interval": [
+      -0.0,
+      0.0282
+     ]
+    }
+   },
+   "tier1_library_off": {
+    "submitted": 0.3236,
+    "now": 0.3583,
+    "difference": {
+     "n": 138,
+     "mean": 0.0348,
+     "interval": [
+      -0.0196,
+      0.0879
+     ]
+    }
+   }
+  }
+ }
+}

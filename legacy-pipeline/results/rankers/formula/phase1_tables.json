@@ -1,0 +1,571 @@
+{
+ "note": "phase 1's positions tables (results/rankers/formula/README.md), built by rankers/formula/phase1_tables.sh t2 t2r t1 t1rs casmi at commit 6a5493b; the records are build/rankers/formula/measure/tables.json and measure/casmi/tables.json",
+ "jobs": {
+  "p1_t2": {
+   "command": ".venv/bin/python -I benchmark/rerank_features.py --tiers 2 --conditions class2 --molecules build/rankers/regroup/dev_glacier_clean.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8",
+   "started": "2026-11-04 11:34:00",
+   "seconds": 414,
+   "rc": "0",
+   "watchdog": "0",
+   "peak_tree_gb": 16.56,
+   "peak_python_gb": 17.97,
+   "memory_log": "build/rankers/formula/memory_p1_t2.log"
+  },
+  "p1_t2r": {
+   "command": ".venv/bin/python -I benchmark/rerank_features.py --tiers 2 --retier-all resample --molecules build/rankers/regroup/dev_glacier_clean.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8",
+   "started": "2026-11-04 11:40:54",
+   "seconds": 131,
+   "rc": "0",
+   "watchdog": "0",
+   "peak_tree_gb": 21.79,
+   "peak_python_gb": 21.89,
+   "memory_log": "build/rankers/formula/memory_p1_t2r.log"
+  },
+  "p1_t1": {
+   "command": ".venv/bin/python -I benchmark/rerank_features.py --tiers 1 --conditions class2 --molecules build/rankers/scope/measure/dev_AB.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8",
+   "started": "2026-11-04 11:43:05",
+   "seconds": 218,
+   "rc": "0",
+   "watchdog": "0",
+   "peak_tree_gb": 24.71,
+   "peak_python_gb": 24.81,
+   "memory_log": "build/rankers/formula/memory_p1_t1.log"
+  },
+  "p1_t1rs": {
+   "command": ".venv/bin/python -I benchmark/rerank_features.py --tiers 1 --t1-resample --molecules build/rankers/scope/measure/dev_AB.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8",
+   "started": "2026-11-04 11:46:43",
+   "seconds": 56,
+   "rc": "0",
+   "watchdog": "0",
+   "peak_tree_gb": 25.61,
+   "peak_python_gb": 25.71,
+   "memory_log": "build/rankers/formula/memory_p1_t1rs.log"
+  },
+  "p1_casmi": {
+   "command": ".venv/bin/python -I rankers/casmidiag/tables.py positions --formula-weight 0 --formula-score llr --out-dir build/rankers/formula/measure/casmi --processes 8 --threads 4",
+   "started": "2026-11-04 11:47:39",
+   "seconds": 91,
+   "rc": "0",
+   "watchdog": "0",
+   "peak_tree_gb": 18.56,
+   "peak_python_gb": 18.66,
+   "memory_log": "build/rankers/formula/memory_p1_casmi.log"
+  }
+ },
+ "tables": {
+  "build/rankers/formula/measure/casmi/diag_molecules.parquet": {
+   "rows": 391,
+   "md5": "d9b19fd8dbfce45e9323347ff91a8eeb"
+  },
+  "build/rankers/formula/measure/casmi/rerank_casmi_topall.parquet": {
+   "rows": 1238646,
+   "md5": "b5de870a06fcb9978700673dfc2ff80c"
+  },
+  "build/rankers/formula/measure/rerank_t1_retier_resample_topall_formula.parquet": {
+   "rows": 883539,
+   "md5": "1968d4e2a18e9b33e2a9df8bdab50d44"
+  },
+  "build/rankers/formula/measure/rerank_t1_retier_topall_formula.parquet": {
+   "rows": 883539,
+   "md5": "f4926647aa167e0f522590cc51416ed6"
+  },
+  "build/rankers/formula/measure/rerank_t1_topall_formula.parquet": {
+   "rows": 5009557,
+   "md5": "7390b0cc1a67b1c0094156e4c3ea0423"
+  },
+  "build/rankers/formula/measure/rerank_t2_retier_resample_topall_formula.parquet": {
+   "rows": 2640767,
+   "md5": "cb24ead25fad7ee2c22dab3a9b1e9406"
+  },
+  "build/rankers/formula/measure/rerank_t2_topall_formula.parquet": {
+   "rows": 2684348,
+   "md5": "e89d545887449a5034c6fbf44f674056"
+  }
+ },
+ "formula_cost": {
+  "t2_topall_formula": {
+   "formula_s": 56.1,
+   "formula_rows": 2626341,
+   "formula_formulas": 29641,
+   "molecules": 699,
+   "us_per_row": 21.36,
+   "windows_s": 101.9,
+   "tier_B_rows": 2230489
+  },
+  "t2_retier_resample_topall_formula": {
+   "formula_s": 51.8,
+   "formula_rows": 2583817,
+   "formula_formulas": 28818,
+   "molecules": 682,
+   "us_per_row": 20.05,
+   "windows_s": 93.0,
+   "tier_B_rows": 2193451
+  },
+  "t1_topall_formula": {
+   "formula_s": 56.1,
+   "formula_rows": 4938285,
+   "formula_formulas": 51391,
+   "molecules": 1136,
+   "us_per_row": 11.36,
+   "windows_s": 115.7,
+   "tier_B_rows": 4408058
+  },
+  "t1_retier_topall_formula": {
+   "formula_s": 10.3,
+   "formula_rows": 875293,
+   "formula_formulas": 10811,
+   "molecules": 232,
+   "us_per_row": 11.77,
+   "windows_s": 33.6,
+   "tier_B_rows": 827022
+  },
+  "t1_retier_resample_topall_formula": {
+   "formula_s": 10.2,
+   "formula_rows": 875293,
+   "formula_formulas": 10811,
+   "molecules": 232,
+   "us_per_row": 11.65,
+   "windows_s": 33.0,
+   "tier_B_rows": 827022
+  },
+  "casmi": {
+   "formula_s": 36.1,
+   "formula_rows": 1192521,
+   "formula_formulas": 18242,
+   "molecules": 391,
+   "us_per_row": 30.27,
+   "windows_s": 68.1,
+   "tier_B_rows": 1005624
+  }
+ },
+ "build_records": {
+  "measure/tables.json": {
+   "t2_topall_formula": {
+    "tier": 2,
+    "stages_s": {
+     "ranker_load_and_queries": 1.9,
+     "windows": 101.9,
+     "hits_and_orders": 3.9,
+     "labels": 294.3,
+     "tier_total": 403.5
+    },
+    "formula_order": {
+     "weight": 0.0,
+     "score": "llr",
+     "by": "rows"
+    },
+    "scope": {
+     "top": 0,
+     "keep": 1000000000,
+     "fill_below": 550,
+     "positions_only": true,
+     "torch_threads": 12
+    },
+    "query_embeddings": {
+     "cache": "build/merge/query_embeddings_t2.npy",
+     "spectra": 19614,
+     "sample_max_abs_difference": 0.0,
+     "reused": true
+    },
+    "molecules_file_ids": 2318,
+    "ranker_stages_s": {
+     "tier_A_s": 0.5,
+     "tier_B_read_s": 8.9,
+     "tier_B_fingerprints_s": 14.1,
+     "tier_B_embed_s": 19.3,
+     "tier_B_score_s": 0.6,
+     "formula_s": 56.1,
+     "order_s": 58.1,
+     "prepare_s": 101.9
+    },
+    "ranker_counts": {
+     "tier_B_rows": 2230489,
+     "tier_B_rows_without_fingerprint": 361,
+     "tier_B_rows_embedded": 2230128,
+     "formula_rows": 2626341,
+     "formula_formulas": 29641,
+     "molecules": 699,
+     "fill_windows": 137
+    },
+    "conditions_s": {
+     "class2": {
+      "library_mask": 0.29,
+      "index": 0.14,
+      "library_hits": 3.18,
+      "orders": 0.3,
+      "total": 3.93,
+      "molecules": 699
+     }
+    },
+    "rows": 2684348,
+    "molecules": 699,
+    "fingerprints_computed": 0,
+    "finished": "2026-11-04 11:40:51"
+   },
+   "t2_retier_resample_topall_formula": {
+    "tier": 2,
+    "stages_s": {
+     "ranker_load_and_queries": 1.8,
+     "windows": 93.0,
+     "hits_and_orders": 3.8,
+     "labels": 19.4,
+     "tier_total": 119.7
+    },
+    "formula_order": {
+     "weight": 0.0,
+     "score": "llr",
+     "by": "rows"
+    },
+    "scope": {
+     "top": 0,
+     "keep": 1000000000,
+     "fill_below": 550,
+     "positions_only": true,
+     "torch_threads": 8
+    },
+    "retier_all": "resample",
+    "query_embeddings": {
+     "cache": "build/merge/query_embeddings_t2.npy",
+     "spectra": 19614,
+     "sample_max_abs_difference": 0.0,
+     "reused": true
+    },
+    "molecules_file_ids": 2318,
+    "retier": {
+     "molecules": 682,
+     "keys": 691,
+     "accepted_rows": 708,
+     "accepted_rows_by_pool_tier": {
+      "A": 691,
+      "B": 17
+     },
+     "molecules_with_accepted_rows": 683,
+     "molecules_of_the_tier": 699,
+     "keys_by_molecule": {
+      "1": 675,
+      "2": 5,
+      "3": 2
+     }
+    },
+    "ranker_stages_s": {
+     "tier_B_read_s": 8.7,
+     "tier_B_fingerprints_s": 11.7,
+     "tier_B_embed_s": 17.6,
+     "tier_B_score_s": 0.5,
+     "tier_A_s": 0.1,
+     "formula_s": 51.8,
+     "order_s": 53.6,
+     "prepare_s": 93.0
+    },
+    "ranker_counts": {
+     "tier_B_rows": 2193451,
+     "tier_B_rows_without_fingerprint": 353,
+     "tier_B_rows_embedded": 2193098,
+     "formula_rows": 2583817,
+     "formula_formulas": 28818,
+     "molecules": 682,
+     "fill_windows": 132
+    },
+    "conditions_s": {
+     "class2": {
+      "library_mask": 0.27,
+      "index": 0.13,
+      "library_hits": 3.03,
+      "orders": 0.3,
+      "total": 3.77,
+      "molecules": 682
+     }
+    },
+    "rows": 2640767,
+    "molecules": 682,
+    "fingerprints_computed": 0,
+    "finished": "2026-11-04 11:43:01"
+   },
+   "t1_topall_formula": {
+    "tier": 1,
+    "stages_s": {
+     "ranker_load_and_queries": 1.8,
+     "windows": 115.7,
+     "hits_and_orders": 5.6,
+     "labels": 38.1,
+     "tier_total": 162.8
+    },
+    "formula_order": {
+     "weight": 0.0,
+     "score": "llr",
+     "by": "rows"
+    },
+    "scope": {
+     "top": 0,
+     "keep": 1000000000,
+     "fill_below": 550,
+     "positions_only": true,
+     "torch_threads": 12
+    },
+    "query_embeddings": {
+     "cache": "build/merge/query_embeddings_t1.npy",
+     "spectra": 6913,
+     "sample_max_abs_difference": 0.0,
+     "reused": true
+    },
+    "molecules_file_ids": 1136,
+    "ranker_stages_s": {
+     "tier_A_s": 0.5,
+     "tier_B_read_s": 10.5,
+     "tier_B_fingerprints_s": 8.7,
+     "tier_B_embed_s": 35.2,
+     "tier_B_score_s": 1.1,
+     "formula_s": 56.1,
+     "order_s": 59.4,
+     "prepare_s": 115.7
+    },
+    "ranker_counts": {
+     "tier_B_rows": 4408058,
+     "tier_B_rows_without_fingerprint": 484,
+     "tier_B_rows_embedded": 4407574,
+     "formula_rows": 4938285,
+     "formula_formulas": 51391,
+     "molecules": 1136,
+     "fill_windows": 129
+    },
+    "conditions_s": {
+     "class2": {
+      "library_mask": 0.24,
+      "index": 0.13,
+      "library_hits": 4.67,
+      "orders": 0.57,
+      "total": 5.64,
+      "molecules": 1136
+     }
+    },
+    "rows": 5009557,
+    "molecules": 1136,
+    "fingerprints_computed": 0,
+    "finished": "2026-11-04 11:45:56"
+   },
+   "t1_retier_topall_formula": {
+    "tier": 1,
+    "stages_s": {
+     "ranker_load_and_queries": 1.8,
+     "windows": 33.6,
+     "hits_and_orders": 1.3,
+     "labels": 6.3,
+     "tier_total": 43.7
+    },
+    "formula_order": {
+     "weight": 0.0,
+     "score": "llr",
+     "by": "rows"
+    },
+    "scope": {
+     "top": 0,
+     "keep": 1000000000,
+     "fill_below": 550,
+     "positions_only": true,
+     "torch_threads": 12
+    },
+    "query_embeddings": {
+     "cache": "build/merge/query_embeddings_t1.npy",
+     "spectra": 6913,
+     "sample_max_abs_difference": 0.0,
+     "reused": true
+    },
+    "molecules_file_ids": 1136,
+    "retier": {
+     "molecules": 232,
+     "keys": 235
+    },
+    "ranker_stages_s": {
+     "tier_A_s": 0.0,
+     "tier_B_read_s": 6.2,
+     "tier_B_fingerprints_s": 8.2,
+     "tier_B_embed_s": 7.7,
+     "tier_B_score_s": 0.3,
+     "formula_s": 10.3,
+     "order_s": 10.9,
+     "prepare_s": 33.6
+    },
+    "ranker_counts": {
+     "tier_B_rows": 827022,
+     "tier_B_rows_without_fingerprint": 76,
+     "tier_B_rows_embedded": 826946,
+     "formula_rows": 875293,
+     "formula_formulas": 10811,
+     "molecules": 232,
+     "fill_windows": 32
+    },
+    "conditions_s": {
+     "class2": {
+      "library_mask": 0.17,
+      "index": 0.14,
+      "library_hits": 0.8,
+      "orders": 0.11,
+      "total": 1.26,
+      "molecules": 232
+     }
+    },
+    "rows": 883539,
+    "molecules": 232,
+    "fingerprints_computed": 0,
+    "finished": "2026-11-04 11:46:40"
+   },
+   "t1_retier_resample_topall_formula": {
+    "tier": 1,
+    "stages_s": {
+     "ranker_load_and_queries": 1.8,
+     "windows": 33.0,
+     "hits_and_orders": 1.4,
+     "labels": 6.2,
+     "tier_total": 43.2
+    },
+    "formula_order": {
+     "weight": 0.0,
+     "score": "llr",
+     "by": "rows"
+    },
+    "scope": {
+     "top": 0,
+     "keep": 1000000000,
+     "fill_below": 550,
+     "positions_only": true,
+     "torch_threads": 12
+    },
+    "t1_resample": true,
+    "query_embeddings": {
+     "cache": "build/merge/query_embeddings_t1.npy",
+     "spectra": 6913,
+     "sample_max_abs_difference": 0.0,
+     "reused": true
+    },
+    "molecules_file_ids": 1136,
+    "retier": {
+     "molecules": 232,
+     "keys": 232,
+     "accepted_keys": 235
+    },
+    "ranker_stages_s": {
+     "tier_B_read_s": 6.1,
+     "tier_B_fingerprints_s": 8.5,
+     "tier_B_embed_s": 7.0,
+     "tier_B_score_s": 0.2,
+     "tier_A_s": 0.0,
+     "formula_s": 10.2,
+     "order_s": 10.8,
+     "prepare_s": 33.0
+    },
+    "ranker_counts": {
+     "tier_B_rows": 827022,
+     "tier_B_rows_without_fingerprint": 76,
+     "tier_B_rows_embedded": 826946,
+     "formula_rows": 875293,
+     "formula_formulas": 10811,
+     "molecules": 232,
+     "fill_windows": 32
+    },
+    "conditions_s": {
+     "class2": {
+      "library_mask": 0.24,
+      "index": 0.14,
+      "library_hits": 0.91,
+      "orders": 0.1,
+      "total": 1.42,
+      "molecules": 232
+     }
+    },
+    "rows": 883539,
+    "molecules": 232,
+    "fingerprints_computed": 0,
+    "finished": "2026-11-04 11:47:34"
+   }
+  },
+  "measure/casmi/tables.json": {
+   "positions_formula_0_llr": {
+    "stages_s": {
+     "library": 3.1,
+     "ranker_and_queries": 9.1,
+     "windows": 68.1,
+     "hits": 0.9,
+     "orders": 2.8,
+     "labels": 5.6
+    },
+    "formula_order": {
+     "weight": 0.0,
+     "score": "llr",
+     "by": "rows"
+    },
+    "queries": {
+     "file": "build/rankers/casmi2022/queries.parquet",
+     "molecules_in_file": 496,
+     "new_molecules": 392,
+     "new_with_usable_spectra": 391,
+     "spectra": 1092,
+     "unknown_adduct": 0,
+     "empty_after_cleaning": 0
+    },
+    "ranker": {
+     "checkpoint": "build/ranker/checkpoints/final/best.pt",
+     "checkpoint_md5": "3086d501f20f9f5f372754d33d6936f7",
+     "pool_embeddings": "build/ranker/pool_A_embeddings"
+    },
+    "pool_counts": {
+     "file": "build/kaggle/code_dataset/pool_counts.parquet",
+     "md5": "3abfecd8cef07144d5969dab5ad82101",
+     "keys": 2549554
+    },
+    "ranker_stages_s": {
+     "tier_A_s": 0.1,
+     "tier_B_read_s": 6.8,
+     "tier_B_fingerprints_s": 15.3,
+     "tier_B_embed_s": 8.2,
+     "tier_B_score_s": 0.3,
+     "formula_s": 36.1,
+     "order_s": 37.0,
+     "prepare_s": 67.7
+    },
+    "ranker_counts": {
+     "tier_B_rows": 1005624,
+     "tier_B_rows_without_fingerprint": 162,
+     "tier_B_rows_embedded": 1005462,
+     "formula_rows": 1192521,
+     "formula_formulas": 18242,
+     "molecules": 391,
+     "fill_windows": 99
+    },
+    "scope": {
+     "keep": 1000000000,
+     "fill_below": 550,
+     "processes": 8,
+     "torch_threads": 4
+    },
+    "key_sources": {
+     "shared": 63183,
+     "alias_key_cache": 358566,
+     "key_cache": 612782,
+     "computed": 0,
+     "unkeyed_but_parsed": 0
+    },
+    "rows": 1238646,
+    "molecules": 391,
+    "answer_in_list": 383,
+    "answer_within": {
+     "25": 224,
+     "100": 289,
+     "300": 332,
+     "500": 344
+    },
+    "list_length": {
+     "mean": 3167.9,
+     "median": 2409.0,
+     "max": 22329
+    },
+    "outputs": {
+     "build/rankers/formula/measure/casmi/rerank_casmi_topall.parquet": "b5de870a06fcb9978700673dfc2ff80c",
+     "build/rankers/formula/measure/casmi/diag_molecules.parquet": "d9b19fd8dbfce45e9323347ff91a8eeb"
+    },
+    "max_rss_gb": 18.65,
+    "git_commit": "6a5493b-dirty",
+    "finished": "2026-11-04 11:49:09"
+   }
+  }
+ }
+}

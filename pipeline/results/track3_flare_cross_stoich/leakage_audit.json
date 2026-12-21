@@ -1,0 +1,245 @@
+{
+  "schema": "flare_cross_stoich_pack/v2",
+  "built_utc": "2026-12-02T17:35:21Z",
+  "elapsed_seconds": 696.4,
+  "casmi_files_read": 0,
+  "casmi_keys_banned_via": "identity_registry.parquet dataset membership (no CASMI spectrum or answer file opened)",
+  "strip_stereo": false,
+  "seed": 20261202,
+  "args": {
+    "out": "/home/dean/mass-spec-exp-w5-flare-cross-stoich/build/track3_flare_cross_stoich/train_pack",
+    "dev04_out": "/home/dean/mass-spec-exp-w5-flare-cross-stoich/build/track3_flare_cross_stoich/dev04_eval_pack",
+    "audit_out": "/home/dean/mass-spec-exp-w5-flare-cross-stoich/pipeline/results/track3_flare_cross_stoich/leakage_audit.json",
+    "sim_source": "glacier_v1",
+    "sim_factory_dir": null,
+    "max_spectra_per_mol": 6,
+    "max_e180_mols": 12000,
+    "max_isomers_per_formula": 24,
+    "n_val_cho": 400,
+    "n_val_neg": 250,
+    "n_val_tims": 200,
+    "n_val_chno": 200,
+    "processes": 5,
+    "seed": 20261202
+  },
+  "evaluation_scope": "Read this model only on the dev04 cube's molecules (whose answers, by metric_key and plain_ik14, are banned from its training) and on the external checks. Never read it on a whole development dataset: it was trained on development answers outside the cube (Public natural products and GNPS timsTOF stress, folds 0-4), as the shipped models were (AGENTS.md).",
+  "banned": {
+    "exclude_keys": 5806,
+    "exclude_alias_keys": 683,
+    "protected_final_slice_t1": 579,
+    "identity_registry_banned": 1460,
+    "unseen_dev_answers": 3418,
+    "total_unique": 7452,
+    "total_unique14": 7452,
+    "dev_answers_banned_by_metric_key_and_plain_ik14": 3418,
+    "dev_answer_rows": 12329,
+    "dev_unseen_metric_keys": 3165,
+    "dev_unseen_plain_ik14": 3177,
+    "cube_molecules": 3390,
+    "cube_answer_metric_keys": 3153,
+    "cube_answer_plain_ik14": 3165,
+    "cube_is_answer_keys": 2934,
+    "cube_plain_ik14_not_covered_by_metric_keys": 252,
+    "unseen_plain_ik14_not_covered_by_metric_keys": 253,
+    "dev_banned_keys": 3418,
+    "dev_banned_blocks14": 3418,
+    "dev_answer_blocks14_all": 12655,
+    "dev_answer_blocks14_outside_cube_not_banned": 9237,
+    "holdout_verification": {
+      "checked_required": 7216,
+      "missing_full": 0,
+      "missing_14": 0,
+      "exclude_keys": 5806,
+      "exclude_alias_keys": 683,
+      "protected_final_slice_t1": 579,
+      "identity_registry_banned": 1460,
+      "unseen_dev_answers": 0,
+      "total_unique": 7216,
+      "total_unique14": 7216
+    }
+  },
+  "final_slice_t1_lines": 491,
+  "leakage_hits": {
+    "banned_keys_in_molecules_full_key14_ik14": 0,
+    "banned_keys_in_spectra": 0,
+    "banned_keys_in_structures": 0,
+    "banned_keys_in_val_panel": 0,
+    "banned_dev_answer_blocks_in_molecules": 0,
+    "banned_dev_answer_blocks_in_structures": 0,
+    "train_val_overlap_prefix14_or_inchikey14": 0,
+    "val_structures_in_train_pools": 0,
+    "dev_answers_in_validation_panel": 0
+  },
+  "dev_answers_outside_cube_trained_on": {
+    "description": "development answers outside the dev04 cube (any fold) that are in the training pack",
+    "key_blocks": 8370,
+    "key_blocks_by_dataset": {
+      "gnps_timstof_stress": 5742,
+      "public_natural_products": 2651
+    },
+    "molecules": 8357,
+    "molecules_real": 8325,
+    "molecules_simulated": 32,
+    "spectra": 37033,
+    "pool_structures": 5990,
+    "in_validation_panel": 0,
+    "list_file": "dev_answers_trained_on.tsv"
+  },
+  "validation_panel_dev_decoys_removed": 115,
+  "formula_checks": {
+    "molecules_checked": 904479,
+    "pool_members_checked": 5638586,
+    "molecules_with_a_pool": 903737,
+    "molecules_without_a_pool": 742,
+    "other_class_molecules_with_a_pool": 330296
+  },
+  "leakage_checked": {
+    "molecules": {
+      "checked": 904479,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    },
+    "spectra": {
+      "checked": 2858481,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    },
+    "structures": {
+      "checked": 3128890,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    },
+    "val_panel": {
+      "checked": 829,
+      "hit_full": 0,
+      "hit_key14": 0,
+      "hit_ik14": 0
+    }
+  },
+  "real": {
+    "combined_rows": 2235970,
+    "combined_rows_banned": 203386,
+    "real_unsimulable_molecules": 350,
+    "real_charged_molecules_dropped": 434,
+    "real_formula_without_key": 94,
+    "real_smiles_formula_differs_from_data_formula": 0,
+    "train_molecules_dropped_alias_of_validation_key": 0,
+    "e180_only_molecules_total": 180650,
+    "e180_only_molecules_kept": 12000
+  },
+  "simulated": {
+    "source": "glacier_v1",
+    "source_files": [
+      "/home/dean/mass-spec/build/glacier/simulations/MH_20eV",
+      "/home/dean/mass-spec/build/glacier/simulations/MH_35eV",
+      "/home/dean/mass-spec/build/glacier/simulations/MH_60eV"
+    ],
+    "structures_in": 831511,
+    "banned": 337,
+    "overlap_real_or_val_block": 248,
+    "dup14": 0,
+    "unsimulable": 154,
+    "charged": 15846,
+    "spectra_dropped_empty": 0,
+    "molecules": 805342,
+    "spectra": 2416026
+  },
+  "pools": {
+    "formulas": 162716,
+    "pools": 162059,
+    "decoys_unsimulable": 1,
+    "decoys_charged": 0,
+    "decoys_smiles_formula_not_pool_formula": 0,
+    "structures": 3128890,
+    "max_isomers_per_formula": 24
+  },
+  "counts": {
+    "train_real_molecules": 98288,
+    "train_sim_molecules": 805342,
+    "train_cho_molecules": 259711,
+    "train_real_cho_molecules": 13082,
+    "train_sim_cho_molecules": 246629,
+    "train_other_class_molecules": 330541,
+    "val_molecules": 849,
+    "val_panel": 829,
+    "val_panel_cho": 393,
+    "val_panel_chno": 285,
+    "val_panel_other": 151,
+    "val_panel_negative": 210,
+    "val_panel_real_timstof": 0,
+    "real_spectra": 442455,
+    "sim_spectra": 2416026,
+    "real_cho_spectra": 49927,
+    "sim_cho_spectra": 739887,
+    "real_timstof_spectra": 12809,
+    "negative_spectra": 127249,
+    "total_peaks": 238158287,
+    "structures": 3128890,
+    "pools": 162059
+  },
+  "pack_bytes": 1638528363,
+  "files": {
+    "banned_keys.txt": {
+      "bytes": 111780,
+      "sha256": "e820904b77971eca44c7ffbc080cdc1dd50c8946bd74b61a3b6f0b6c1b8b3a6a"
+    },
+    "dev_answers_trained_on.tsv": {
+      "bytes": 354283,
+      "sha256": "a90d990410c72100a6a5f5fe6bf90001a17ebfa66b106a31d7ed4e9b2a77cb77"
+    },
+    "isomer_pools.parquet": {
+      "bytes": 21086418,
+      "sha256": "9f41c3d35ddcf5fd3694d3d415ea86de365f545cc028018e91a7bf0fc7daf00c"
+    },
+    "molecules.parquet": {
+      "bytes": 52664330,
+      "sha256": "f02de6b0db022c473cebb4586e190e338b593c7287f5c9ca77c8d2976a997118"
+    },
+    "peaks_int.npy": {
+      "bytes": 476316702,
+      "sha256": "443c3115355a474c62549dbf05c1c1283269c6ebc33edc0569427bef0898c1b4"
+    },
+    "peaks_mz.npy": {
+      "bytes": 952633276,
+      "sha256": "69d3c016db1969e023306f829428c9719573dc5115d32aed13269ee60927ca2d"
+    },
+    "spectra_meta.parquet": {
+      "bytes": 36121140,
+      "sha256": "655548356fb812657da8ebe44b2282fdc2be4202de8114b7f393839e08a4bafc"
+    },
+    "structures.parquet": {
+      "bytes": 99119774,
+      "sha256": "09d735e22d38135df132d69cdfac995faf6ff6f8acbd1d9d4edc6a416fa7d64f"
+    },
+    "val_panel.parquet": {
+      "bytes": 120660,
+      "sha256": "2ac11780176117cad681ec1315e6447782188624b850c08e4ea67d454cbc99cf"
+    }
+  },
+  "dev04_eval_pack": {
+    "datasets": [
+      "enveda_natural_products",
+      "timsbench_plant_standards",
+      "public_natural_products",
+      "gnps_timstof_stress"
+    ],
+    "n_shortlist_rows": 337406,
+    "n_eval_molecules": 3390,
+    "n_unique_smiles": 266783,
+    "n_spectra": 7045,
+    "files": {
+      "shortlist.parquet": {
+        "bytes": 10017886,
+        "sha256": "5de114c15f2083cabd1b6716e12cec0ff64fd6e061e758a84cb50f221b6a70ea"
+      },
+      "spectra.parquet": {
+        "bytes": 7767994,
+        "sha256": "f616a02b148506355c6806bf7423874906b7e1b3d3cb1fd57a952a48b868c0b0"
+      }
+    },
+    "base_candidates_sha256": "b1161f79cf5247de52b759d41a8deacc969e5a9a8aa9d5528b5776a3f5b871d9"
+  }
+}

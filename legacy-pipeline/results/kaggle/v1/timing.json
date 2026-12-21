@@ -1,0 +1,71 @@
+{
+  "spectra": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+  "out": "/kaggle/working/submission.csv",
+  "n_spectra": 1213,
+  "n_molecules": 400,
+  "workers": 4,
+  "stages": [
+    {
+      "stage": "load",
+      "seconds": 2.05,
+      "peak_rss_gb": 0.66,
+      "peak_child_rss_gb": 0.0,
+      "n_spectra": 1213,
+      "n_molecules": 400
+    },
+    {
+      "stage": "library_index",
+      "seconds": 103.4,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 0.0,
+      "n_references": 238453
+    },
+    {
+      "stage": "library_search",
+      "seconds": 37.48,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 2.88,
+      "n_pairs": 430484
+    },
+    {
+      "stage": "library_aggregate",
+      "seconds": 2.45,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 2.88,
+      "n_candidates": 28231
+    },
+    {
+      "stage": "pool",
+      "seconds": 2.92,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 2.88,
+      "n_pool_rows": 57334
+    },
+    {
+      "stage": "mlp",
+      "seconds": 11.88,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 2.88,
+      "n_candidates": 31128,
+      "mlp_device": "cpu"
+    },
+    {
+      "stage": "merge",
+      "seconds": 1.34,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 2.88,
+      "n_fallback": 0
+    },
+    {
+      "stage": "write",
+      "seconds": 0.08,
+      "peak_rss_gb": 2.88,
+      "peak_child_rss_gb": 2.88,
+      "n_rows": 400,
+      "min_guesses": 2,
+      "mean_guesses": 24.355
+    }
+  ],
+  "total_seconds": 162.4,
+  "projected_seconds_1500_spectra_linear": 200.8
+}

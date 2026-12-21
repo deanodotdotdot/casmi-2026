@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-07T21:43:14.849358+00:00",
+  "summary": "All-arm evidence verification passed, including 17 input pins, five crossfit sources, 12,876 condition rows, 231 added-positive rows and 300 reconstructed traces. Targeted tests: 13 passed. lab check: 10 passed. The full suite ran once: 1 failed, 1068 passed, 26 skipped, 11 warnings, 2 errors in 187.47s (0:03:07). It was not a clean full-suite pass; all observed failures match the previously documented fixture/missing-archive issues.",
+  "command": "MASS_SPEC_INPUT_ROOT=/home/dean/mass-spec /home/dean/mass-spec/.venv/bin/python -m pytest -q tests --continue-on-collection-errors",
+  "full_suite_exit_code": 1,
+  "full_suite_runs": 1,
+  "full_suite_summary": "1 failed, 1068 passed, 26 skipped, 11 warnings, 2 errors in 187.47s (0:03:07)",
+  "passed": 1068,
+  "skipped": 26,
+  "warnings": 11,
+  "failed": 1,
+  "collection_errors": 2,
+  "failures": [
+    "FAILED tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity"
+  ],
+  "errors": [
+    "ERROR tests/test_casmi2022.py - FileNotFoundError: [Errno 2] No such file or ...",
+    "ERROR tests/test_readers_convert.py - FileNotFoundError: [Errno 2] No such fi..."
+  ],
+  "new_unexplained_failures": [],
+  "affinity": [
+    9,
+    10,
+    11
+  ],
+  "OMP_NUM_THREADS": "3",
+  "limitations": [
+    "- The two collection errors are absent raw MoNA archives in tests/test_casmi2022.py and tests/test_readers_convert.py. POLICY explicitly permits --continue-on-collection-errors for this absence; they are reported separately from the test failure.",
+    "- tests/test_lab_paths.py::test_prepare_is_reusable_and_thread_environment_changes_identity assumes changing OMP_NUM_THREADS to 3 changes the environment, but this launcher already inherits 3. The manager independently reproduced and fixed this pre-existing test fixture in f6413aa. This worker kept shared tests and experiment thread settings unchanged; the manager must include that fixture fix in the integrated suite.",
+    "- Startup lab doctor --code-only passed 36 checks but exited 1 for the pre-existing champion parameter hash mismatch, with a serving-revision warning. No hashes were reblessed; the experiment uses the pinned historical control."
+  ],
+  "logs": {
+    "full_tests.log": "c3480acae062e094984b62904a3bcb26614edaba4e2fc428dc021dd496843abf",
+    "targeted_recovery_tests.log": "38e5e5cba1f10a50adf66066ca89126468a1f3b82f70879862753847ab42c522",
+    "verification.json": "62d6788b663995c0701c59f1c94576dc3444b32d9029fceb98adfdf02dc9418e",
+    "startup.json": "4ae2b9c2a087f4ee2cc98f610478aa0c4a3f0d629dfae6c199ae9ae7a89633be"
+  },
+  "manager_shared_fixture_fix": "f6413aa",
+  "labtools_changed": false,
+  "ownership": "Only assigned package/test/result/experiment paths changed; no shared implementation change."
+}

@@ -1,0 +1,778 @@
+{
+  "bf16_amp_enabled": true,
+  "casmi_files_read": 0,
+  "elapsed_seconds": 2346.18,
+  "ensemble_bundle": {
+    "built_utc": "2026-12-14T12:08:52Z",
+    "bundle_path": "/content/w31a_ringexo_s2/eval_s2b/ringexo_v4_s15_s2_ens50.pt",
+    "bundle_sha256": "545527f807f1939ce35386886ee86bd6105bff840c481a1147b1d805f96c03e1",
+    "bundle_size_bytes": 244913417,
+    "combine": "raw_mean",
+    "default_metric": "entropy",
+    "format": "ringexo_v4_ensemble_v1",
+    "max_frags": 416,
+    "max_rings": 16,
+    "members": [
+      {
+        "epoch": 24,
+        "global_step": 43010,
+        "max_frags": 416,
+        "max_rings": 16,
+        "n_params": 30536874,
+        "name": "ringexo_v4_s15_ema",
+        "source_path": "/content/w31a_ringexo_s2/init/ringexo_v4_s15_best.pt",
+        "source_sha256": "97de5bbe1acc7343d11ff70d2fc781f341530f94130e4b28fdadfff7d53c7a75",
+        "source_size_bytes": 244905329,
+        "source_state_key": "ema_state_dict",
+        "weight": 0.5
+      },
+      {
+        "epoch": 1,
+        "global_step": 1500,
+        "max_frags": 416,
+        "max_rings": 16,
+        "n_params": 30536874,
+        "name": "ringexo_v4_s2b_ema",
+        "source_path": "/content/w31a_ringexo_s2/ckpt_s2b/ringexo_v4_s2b_fulldata_best.pt",
+        "source_sha256": "59f035d549ad31d25b8e7b44ee7a85b75beceb3c2d310278c7a693b8a82baf85",
+        "source_size_bytes": 244922311,
+        "source_state_key": "ema_state_dict",
+        "weight": 0.5
+      }
+    ],
+    "schema_version": "ringexo_v4_ensemble/v1",
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "weights_only_roundtrip_exact": true
+  },
+  "ensemble_bundle_timsbench_max_abs_diff_vs_avg": 0.00388449,
+  "evaluated_datasets_strictly_unseen": [
+    "gnps_timstof_stress",
+    "public_natural_products",
+    "timsbench_plant_standards"
+  ],
+  "gpu_cpu_parity_ens50": {
+    "bf16_max_abs_hybrid_diff": 0.001349,
+    "bf16_max_abs_nl_hybrid_diff": 0.001349,
+    "bf16_mean_abs_hybrid_diff": 0.000221,
+    "bf16_p99_abs_hybrid_diff": 0.000984,
+    "bf16_spearman_rho_hybrid": 0.99995,
+    "bf16_supported_on_gpu": true,
+    "fp32_max_abs_hybrid_diff": 0.000487,
+    "fp32_max_abs_nl_hybrid_diff": 0.000485,
+    "is_ensemble": true,
+    "n_rows": 200,
+    "passed": true,
+    "status": "PASS"
+  },
+  "model_health": {
+    "passed": true,
+    "record_path": "/content/w31a_ringexo_s2/ckpt_s2b/ringexo_v4_s2b_fulldata_best.record.json",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "PASS /content/w31a_ringexo_s2/ckpt_s2b/ringexo_v4_s2b_fulldata_best.record.json"
+  },
+  "n_unseen_mols_by_dataset": {
+    "gnps_timstof_stress": 2288,
+    "public_natural_products": 745,
+    "timsbench_plant_standards": 17
+  },
+  "p3_ens50": {
+    "is_ensemble": true,
+    "p3_blind_max_abs": 0.0,
+    "p3_blind_pass": true,
+    "p3_device": "cpu_fp32",
+    "p3_pass": true,
+    "p3_stereo_max_abs_diff": 0.0,
+    "p3_stereo_n_checked": 67,
+    "p3_stereo_pass": true
+  },
+  "s0_2_rival_did_ens50_vs_s15": {
+    "pack_stage2_all": {
+      "ci_hi": -0.002644,
+      "ci_lo": -0.01009,
+      "mean_did_z": -0.006364,
+      "n_mols": 1926,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.064671,
+      "raw_ref_shift_z": 0.071035
+    },
+    "pack_stage2_native_enveda_metasci": {
+      "ci_hi": 0.011275,
+      "ci_lo": -0.044384,
+      "mean_did_z": -0.015521,
+      "n_mols": 106,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.131112,
+      "raw_ref_shift_z": 0.146634
+    },
+    "pack_stage2_non_e180": {
+      "ci_hi": -0.002503,
+      "ci_lo": -0.009968,
+      "mean_did_z": -0.006203,
+      "n_mols": 1895,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.067352,
+      "raw_ref_shift_z": 0.073555
+    },
+    "pack_stage2_unlocked_new": {
+      "ci_hi": 0.00697,
+      "ci_lo": -0.010216,
+      "mean_did_z": -0.001706,
+      "n_mols": 765,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.059295,
+      "raw_ref_shift_z": 0.061
+    }
+  },
+  "s0_2_rival_did_s2b_vs_s15": {
+    "pack_stage2_all": {
+      "ci_hi": -0.005741,
+      "ci_lo": -0.020407,
+      "mean_did_z": -0.013083,
+      "n_mols": 1924,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.058147,
+      "raw_ref_shift_z": 0.07123
+    },
+    "pack_stage2_native_enveda_metasci": {
+      "ci_hi": 0.016088,
+      "ci_lo": -0.094215,
+      "mean_did_z": -0.036874,
+      "n_mols": 105,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.112368,
+      "raw_ref_shift_z": 0.149242
+    },
+    "pack_stage2_non_e180": {
+      "ci_hi": -0.005404,
+      "ci_lo": -0.020507,
+      "mean_did_z": -0.012807,
+      "n_mols": 1893,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.060948,
+      "raw_ref_shift_z": 0.073756
+    },
+    "pack_stage2_unlocked_new": {
+      "ci_hi": 0.012481,
+      "ci_lo": -0.021526,
+      "mean_did_z": -0.004703,
+      "n_mols": 764,
+      "pass_le_0_10": true,
+      "raw_cand_shift_z": 0.056543,
+      "raw_ref_shift_z": 0.061246
+    }
+  },
+  "s15_checkpoint": "/content/w31a_ringexo_s2/init/ringexo_v4_s15_best.pt",
+  "s2b_checkpoint": "/content/w31a_ringexo_s2/ckpt_s2b/ringexo_v4_s2b_fulldata_best.pt",
+  "schema_version": "w31a_eval_s2b/v1",
+  "scores_parquet": "/content/w31a_ringexo_s2/eval_s2b/s2b_unseen_dev04_scores.parquet",
+  "spread_ratio_s2b_vs_s15": {
+    "timsbench_17": {
+      "mean_std_new": 0.095378,
+      "mean_std_ref": 0.094876,
+      "n_mols": 17,
+      "pass_le_1_25": true,
+      "ratio_new_over_ref": 1.005301,
+      "two_sided_ratio": 1.005301
+    },
+    "unseen_dev04_all": {
+      "mean_std_new": 0.105666,
+      "mean_std_ref": 0.104685,
+      "n_mols": 3024,
+      "pass_le_1_25": true,
+      "ratio_new_over_ref": 1.009369,
+      "two_sided_ratio": 1.009369
+    }
+  },
+  "spread_ratio_s2b_vs_s15_entropy": {
+    "timsbench_17": {
+      "mean_std_new": 0.089964,
+      "mean_std_ref": 0.089355,
+      "n_mols": 17,
+      "pass_le_1_25": true,
+      "ratio_new_over_ref": 1.00682,
+      "two_sided_ratio": 1.00682
+    },
+    "unseen_dev04_all": {
+      "mean_std_new": 0.097944,
+      "mean_std_ref": 0.097125,
+      "n_mols": 3024,
+      "pass_le_1_25": true,
+      "ratio_new_over_ref": 1.008426,
+      "two_sided_ratio": 1.008426
+    }
+  },
+  "step_b_gates": {
+    "bundle_timsbench_parity_pass": false,
+    "ens50_valid": false,
+    "model_health_pass": true,
+    "p3_ens50_pass": true,
+    "parity_ens50_pass": true,
+    "s0_2_ens50_pass": true,
+    "s0_2_s2b_pass": true,
+    "spread_ratio_pass": true,
+    "weights_only_roundtrip_exact": true
+  },
+  "unseen_answer_overlap_with_pack_stage2": 0,
+  "vs_s15_by_variant": {
+    "ens50_s15_s2b": {
+      "dev04_all": {
+        "cosine": {
+          "base": 0.44821,
+          "cand": 0.45835,
+          "ci_hi": 0.0145,
+          "ci_lo": 0.00571,
+          "ci_positive": true,
+          "delta": 0.01014,
+          "losses": 290,
+          "n": 3038,
+          "wins": 420
+        },
+        "entropy": {
+          "base": 0.46494,
+          "cand": 0.47308,
+          "ci_hi": 0.01262,
+          "ci_lo": 0.00372,
+          "ci_positive": true,
+          "delta": 0.00814,
+          "losses": 281,
+          "n": 3038,
+          "wins": 401
+        },
+        "hybrid": {
+          "base": 0.46009,
+          "cand": 0.46911,
+          "ci_hi": 0.01353,
+          "ci_lo": 0.0044,
+          "ci_positive": true,
+          "delta": 0.00902,
+          "losses": 288,
+          "n": 3038,
+          "wins": 404
+        },
+        "nl_hybrid": {
+          "base": 0.46027,
+          "cand": 0.46981,
+          "ci_hi": 0.01395,
+          "ci_lo": 0.00497,
+          "ci_positive": true,
+          "delta": 0.00953,
+          "losses": 291,
+          "n": 3038,
+          "wins": 411
+        }
+      },
+      "gnps_timstof": {
+        "cosine": {
+          "base": 0.45277,
+          "cand": 0.4562,
+          "ci_hi": 0.00797,
+          "ci_lo": -0.0011,
+          "ci_positive": false,
+          "delta": 0.00343,
+          "losses": 195,
+          "n": 2277,
+          "wins": 243
+        },
+        "entropy": {
+          "base": 0.46797,
+          "cand": 0.47042,
+          "ci_hi": 0.00724,
+          "ci_lo": -0.00241,
+          "ci_positive": false,
+          "delta": 0.00245,
+          "losses": 188,
+          "n": 2277,
+          "wins": 243
+        },
+        "hybrid": {
+          "base": 0.46246,
+          "cand": 0.46654,
+          "ci_hi": 0.00912,
+          "ci_lo": -0.00093,
+          "ci_positive": false,
+          "delta": 0.00407,
+          "losses": 195,
+          "n": 2277,
+          "wins": 240
+        },
+        "nl_hybrid": {
+          "base": 0.46253,
+          "cand": 0.46722,
+          "ci_hi": 0.00968,
+          "ci_lo": -0.00027,
+          "ci_positive": false,
+          "delta": 0.00469,
+          "losses": 197,
+          "n": 2277,
+          "wins": 241
+        }
+      },
+      "public_np": {
+        "cosine": {
+          "base": 0.4351,
+          "cand": 0.46523,
+          "ci_hi": 0.04124,
+          "ci_lo": 0.01928,
+          "ci_positive": true,
+          "delta": 0.03013,
+          "losses": 90,
+          "n": 744,
+          "wins": 172
+        },
+        "entropy": {
+          "base": 0.45776,
+          "cand": 0.48287,
+          "ci_hi": 0.03606,
+          "ci_lo": 0.01419,
+          "ci_positive": true,
+          "delta": 0.0251,
+          "losses": 86,
+          "n": 744,
+          "wins": 156
+        },
+        "hybrid": {
+          "base": 0.4539,
+          "cand": 0.47818,
+          "ci_hi": 0.03515,
+          "ci_lo": 0.01355,
+          "ci_positive": true,
+          "delta": 0.02428,
+          "losses": 87,
+          "n": 744,
+          "wins": 162
+        },
+        "nl_hybrid": {
+          "base": 0.45445,
+          "cand": 0.47893,
+          "ci_hi": 0.03539,
+          "ci_lo": 0.01368,
+          "ci_positive": true,
+          "delta": 0.02448,
+          "losses": 88,
+          "n": 744,
+          "wins": 168
+        }
+      },
+      "timsbench_17": {
+        "cosine": {
+          "base": 0.41168,
+          "cand": 0.44449,
+          "ci_hi": 0.1239,
+          "ci_lo": -0.03376,
+          "ci_positive": false,
+          "delta": 0.03281,
+          "losses": 5,
+          "n": 17,
+          "wins": 5
+        },
+        "entropy": {
+          "base": 0.37395,
+          "cand": 0.40161,
+          "ci_hi": 0.12254,
+          "ci_lo": -0.04676,
+          "ci_positive": false,
+          "delta": 0.02766,
+          "losses": 7,
+          "n": 17,
+          "wins": 2
+        },
+        "hybrid": {
+          "base": 0.41289,
+          "cand": 0.41753,
+          "ci_hi": 0.09223,
+          "ci_lo": -0.08189,
+          "ci_positive": false,
+          "delta": 0.00464,
+          "losses": 6,
+          "n": 17,
+          "wins": 2
+        },
+        "nl_hybrid": {
+          "base": 0.41289,
+          "cand": 0.41753,
+          "ci_hi": 0.09223,
+          "ci_lo": -0.08189,
+          "ci_positive": false,
+          "delta": 0.00464,
+          "losses": 6,
+          "n": 17,
+          "wins": 2
+        }
+      },
+      "timsbench_has_na_k": {
+        "cosine": {
+          "base": 0.43111,
+          "cand": 0.48929,
+          "ci_hi": 0.21373,
+          "ci_lo": -0.05571,
+          "ci_positive": false,
+          "delta": 0.05817,
+          "losses": 2,
+          "n": 10,
+          "wins": 4
+        },
+        "entropy": {
+          "base": 0.42262,
+          "cand": 0.49857,
+          "ci_hi": 0.225,
+          "ci_lo": -0.02905,
+          "ci_positive": false,
+          "delta": 0.07595,
+          "losses": 2,
+          "n": 10,
+          "wins": 2
+        },
+        "hybrid": {
+          "base": 0.44167,
+          "cand": 0.50179,
+          "ci_hi": 0.175,
+          "ci_lo": -0.0256,
+          "ci_positive": false,
+          "delta": 0.06012,
+          "losses": 3,
+          "n": 10,
+          "wins": 2
+        },
+        "nl_hybrid": {
+          "base": 0.44167,
+          "cand": 0.50179,
+          "ci_hi": 0.175,
+          "ci_lo": -0.0256,
+          "ci_positive": false,
+          "delta": 0.06012,
+          "losses": 3,
+          "n": 10,
+          "wins": 2
+        }
+      },
+      "timsbench_non_nak": {
+        "cosine": {
+          "base": 0.38393,
+          "cand": 0.3805,
+          "ci_hi": 0.00224,
+          "ci_lo": -0.00873,
+          "ci_positive": false,
+          "delta": -0.00343,
+          "losses": 3,
+          "n": 7,
+          "wins": 1
+        },
+        "entropy": {
+          "base": 0.30442,
+          "cand": 0.2631,
+          "ci_hi": -0.00306,
+          "ci_lo": -0.11185,
+          "ci_positive": false,
+          "delta": -0.04133,
+          "losses": 5,
+          "n": 7,
+          "wins": 0
+        },
+        "hybrid": {
+          "base": 0.37178,
+          "cand": 0.29717,
+          "ci_hi": -0.00159,
+          "ci_lo": -0.21747,
+          "ci_positive": false,
+          "delta": -0.07462,
+          "losses": 3,
+          "n": 7,
+          "wins": 0
+        },
+        "nl_hybrid": {
+          "base": 0.37178,
+          "cand": 0.29717,
+          "ci_hi": -0.00159,
+          "ci_lo": -0.21747,
+          "ci_positive": false,
+          "delta": -0.07462,
+          "losses": 3,
+          "n": 7,
+          "wins": 0
+        }
+      }
+    },
+    "s2b_solo": {
+      "dev04_all": {
+        "cosine": {
+          "base": 0.44821,
+          "cand": 0.45555,
+          "ci_hi": 0.01382,
+          "ci_lo": 0.00083,
+          "ci_positive": true,
+          "delta": 0.00734,
+          "losses": 483,
+          "n": 3038,
+          "wins": 533
+        },
+        "entropy": {
+          "base": 0.46494,
+          "cand": 0.4713,
+          "ci_hi": 0.01325,
+          "ci_lo": -0.00058,
+          "ci_positive": false,
+          "delta": 0.00635,
+          "losses": 485,
+          "n": 3038,
+          "wins": 507
+        },
+        "hybrid": {
+          "base": 0.46009,
+          "cand": 0.46641,
+          "ci_hi": 0.01309,
+          "ci_lo": -0.00057,
+          "ci_positive": false,
+          "delta": 0.00632,
+          "losses": 483,
+          "n": 3038,
+          "wins": 512
+        },
+        "nl_hybrid": {
+          "base": 0.46027,
+          "cand": 0.46653,
+          "ci_hi": 0.01298,
+          "ci_lo": -0.00059,
+          "ci_positive": false,
+          "delta": 0.00626,
+          "losses": 494,
+          "n": 3038,
+          "wins": 507
+        }
+      },
+      "gnps_timstof": {
+        "cosine": {
+          "base": 0.45277,
+          "cand": 0.45245,
+          "ci_hi": 0.00652,
+          "ci_lo": -0.00703,
+          "ci_positive": false,
+          "delta": -0.00031,
+          "losses": 322,
+          "n": 2277,
+          "wins": 323
+        },
+        "entropy": {
+          "base": 0.46797,
+          "cand": 0.46645,
+          "ci_hi": 0.00585,
+          "ci_lo": -0.00888,
+          "ci_positive": false,
+          "delta": -0.00152,
+          "losses": 331,
+          "n": 2277,
+          "wins": 319
+        },
+        "hybrid": {
+          "base": 0.46246,
+          "cand": 0.45928,
+          "ci_hi": 0.00412,
+          "ci_lo": -0.01044,
+          "ci_positive": false,
+          "delta": -0.00318,
+          "losses": 330,
+          "n": 2277,
+          "wins": 313
+        },
+        "nl_hybrid": {
+          "base": 0.46253,
+          "cand": 0.45962,
+          "ci_hi": 0.00433,
+          "ci_lo": -0.01012,
+          "ci_positive": false,
+          "delta": -0.00291,
+          "losses": 335,
+          "n": 2277,
+          "wins": 311
+        }
+      },
+      "public_np": {
+        "cosine": {
+          "base": 0.4351,
+          "cand": 0.46597,
+          "ci_hi": 0.04694,
+          "ci_lo": 0.01502,
+          "ci_positive": true,
+          "delta": 0.03087,
+          "losses": 154,
+          "n": 744,
+          "wins": 205
+        },
+        "entropy": {
+          "base": 0.45776,
+          "cand": 0.48781,
+          "ci_hi": 0.04779,
+          "ci_lo": 0.01272,
+          "ci_positive": true,
+          "delta": 0.03004,
+          "losses": 148,
+          "n": 744,
+          "wins": 185
+        },
+        "hybrid": {
+          "base": 0.4539,
+          "cand": 0.4897,
+          "ci_hi": 0.05296,
+          "ci_lo": 0.01865,
+          "ci_positive": true,
+          "delta": 0.03579,
+          "losses": 144,
+          "n": 744,
+          "wins": 196
+        },
+        "nl_hybrid": {
+          "base": 0.45445,
+          "cand": 0.48916,
+          "ci_hi": 0.05198,
+          "ci_lo": 0.01721,
+          "ci_positive": true,
+          "delta": 0.03471,
+          "losses": 150,
+          "n": 744,
+          "wins": 193
+        }
+      },
+      "timsbench_17": {
+        "cosine": {
+          "base": 0.41168,
+          "cand": 0.41344,
+          "ci_hi": 0.1138,
+          "ci_lo": -0.10504,
+          "ci_positive": false,
+          "delta": 0.00175,
+          "losses": 7,
+          "n": 17,
+          "wins": 5
+        },
+        "entropy": {
+          "base": 0.37395,
+          "cand": 0.39809,
+          "ci_hi": 0.12196,
+          "ci_lo": -0.05523,
+          "ci_positive": false,
+          "delta": 0.02414,
+          "losses": 6,
+          "n": 17,
+          "wins": 3
+        },
+        "hybrid": {
+          "base": 0.41289,
+          "cand": 0.40158,
+          "ci_hi": 0.08477,
+          "ci_lo": -0.12009,
+          "ci_positive": false,
+          "delta": -0.01131,
+          "losses": 9,
+          "n": 17,
+          "wins": 3
+        },
+        "nl_hybrid": {
+          "base": 0.41289,
+          "cand": 0.40158,
+          "ci_hi": 0.08477,
+          "ci_lo": -0.12009,
+          "ci_positive": false,
+          "delta": -0.01131,
+          "losses": 9,
+          "n": 17,
+          "wins": 3
+        }
+      },
+      "timsbench_has_na_k": {
+        "cosine": {
+          "base": 0.43111,
+          "cand": 0.4994,
+          "ci_hi": 0.23258,
+          "ci_lo": -0.06726,
+          "ci_positive": false,
+          "delta": 0.06829,
+          "losses": 2,
+          "n": 10,
+          "wins": 4
+        },
+        "entropy": {
+          "base": 0.42262,
+          "cand": 0.49924,
+          "ci_hi": 0.229,
+          "ci_lo": -0.03333,
+          "ci_positive": false,
+          "delta": 0.07662,
+          "losses": 2,
+          "n": 10,
+          "wins": 3
+        },
+        "hybrid": {
+          "base": 0.44167,
+          "cand": 0.49959,
+          "ci_hi": 0.17857,
+          "ci_lo": -0.03613,
+          "ci_positive": false,
+          "delta": 0.05792,
+          "losses": 3,
+          "n": 10,
+          "wins": 3
+        },
+        "nl_hybrid": {
+          "base": 0.44167,
+          "cand": 0.49959,
+          "ci_hi": 0.17857,
+          "ci_lo": -0.03613,
+          "ci_positive": false,
+          "delta": 0.05792,
+          "losses": 3,
+          "n": 10,
+          "wins": 3
+        }
+      },
+      "timsbench_non_nak": {
+        "cosine": {
+          "base": 0.38393,
+          "cand": 0.29063,
+          "ci_hi": -0.00922,
+          "ci_lo": -0.23327,
+          "ci_positive": false,
+          "delta": -0.0933,
+          "losses": 5,
+          "n": 7,
+          "wins": 1
+        },
+        "entropy": {
+          "base": 0.30442,
+          "cand": 0.2536,
+          "ci_hi": -0.00397,
+          "ci_lo": -0.13512,
+          "ci_positive": false,
+          "delta": -0.05082,
+          "losses": 4,
+          "n": 7,
+          "wins": 0
+        },
+        "hybrid": {
+          "base": 0.37178,
+          "cand": 0.26156,
+          "ci_hi": -0.00852,
+          "ci_lo": -0.29819,
+          "ci_positive": false,
+          "delta": -0.11022,
+          "losses": 6,
+          "n": 7,
+          "wins": 0
+        },
+        "nl_hybrid": {
+          "base": 0.37178,
+          "cand": 0.26156,
+          "ci_hi": -0.00852,
+          "ci_lo": -0.29819,
+          "ci_positive": false,
+          "delta": -0.11022,
+          "losses": 6,
+          "n": 7,
+          "wins": 0
+        }
+      }
+    }
+  }
+}

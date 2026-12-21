@@ -1,0 +1,30 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track1_w9f_spectral_prior_bar",
+  "date_utc": "2026-12-03",
+  "branch": "exp-w9f-spectral-prior-bar",
+  "track": "track1",
+  "title": "W9-F Track 1 Kill-Test: Spectral-Plausibility Prior Bar & Soft Cap (Idea #53)",
+  "verdict": "DROP",
+  "hypothesis": "Post-shortlist spectral-plausibility decay on annotated/vendor prior (#53a), near-tie bar on npobt (+1.10, #53b), or standalone delta_max prior-spread cap (#53c) improves dev_pubchem_only or rare-NP counterfactuals on wave_d_s4_t1a_v2_t1c without harming real natural products.",
+  "outcome": "DROP across #53a, #53b, and #53c (0 GPU CUs, 0 CASMI reads, 0 production files modified). Exact +0.0000 baseline parity verified when disabled. Strict 5-fold OOF optimizing dev_0_4 noref selects baseline on 5/5 folds for #53a, #53b, #53c, and combined (+0.0000). Strict 5-fold OOF optimizing dev_pubchem_only noref selects baseline 5/5 for #53b and #53c, and for #53a gives dev_pubchem_only +0.0002 [-0.0003, +0.0007], np_0_4 -0.0005 [-0.0011, -0.0001], enveda_0_4 +0.0000, np_0_4 twins -0.0004, dev_0_4 -0.0002 [-0.0006, +0.0002], np_non_obt -0.0004, pseudo_pubchem_only +0.0012 [+0.0004, +0.0024], pseudo_non_obt -0.0002 (beating shuffled-gap control -0.0792/-0.0606, but failing Keep Gate). Fixed-grid #53b harms np_0_4 (-0.0008..-0.0311) and enveda (-0.0011..-0.0434) while failing its shuffled-gap control on dev_pubchem_only (+0.0011..+0.0012 vs +0.0014..+0.0015). Fixed-grid #53c severely harms np_0_4 (-0.0111..-0.0836) and enveda (-0.0109..-0.1316).",
+  "metrics": {
+    "53a_oof_dev04_noref_vs_t1a_v2_t1c": 0.0,
+    "53a_oof_pubchem_dev_pubchem_only_noref_vs_t1a_v2_t1c": 0.0002,
+    "53a_oof_pubchem_np04_noref_vs_t1a_v2_t1c": -0.0005,
+    "53a_oof_pubchem_dev04_noref_vs_t1a_v2_t1c": -0.0002,
+    "53a_oof_pubchem_pseudo_pubchem_only_noref": 0.0012,
+    "53a_oof_pubchem_ctrl_dev04_noref": -0.0792,
+    "53a_exp_tau6_sc4_dev_pubchem_only_noref": 0.0014,
+    "53b_exp_m3_np04_noref": -0.0008,
+    "53b_step_m05_np_non_obt_noref": 0.0099,
+    "53c_tanh_dmax85_dev_pubchem_only_noref": 0.0088,
+    "53c_tanh_dmax85_np04_noref": -0.0147,
+    "53c_tanh_dmax85_pseudo_pubchem_only_noref": 0.0391
+  },
+  "record_path": "pipeline/results/track1_w9f_spectral_prior_bar/README.md",
+  "commit": "a4ba2df9",
+  "merged": false,
+  "graveyard_id": "w9f-spectral-prior-bar-03dec",
+  "notes": "Zero production files modified; exact disabled parity (0.0) verified; logged judge.py cube dev04 run recorded in judge_cube_dev04_53a_oof_pubchem_vs_t1a.json."
+}

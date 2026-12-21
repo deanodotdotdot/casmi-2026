@@ -1,0 +1,193 @@
+{
+  "a100_profile": {
+    "batch_size": 192,
+    "coordinator_approved_ceiling_cu": 56.0,
+    "expected_cu": "14.0-20.0 CU",
+    "expected_full_minutes": "90-120 min (Ep 6..24 + BF16 eval)",
+    "expected_phase0_minutes": "8-12 min (Ep 6 + eval <2 min)",
+    "lr": 0.0006,
+    "max_epoch_samples": 256000,
+    "timeout_derived_worst_case_colab_client_12cu_hr": {
+      "cu_per_hr": 12.0,
+      "grace_per_stage_s": 180,
+      "setup_overhead_s": 300,
+      "stage_timeouts_s": {
+        "phase0_eval": 900,
+        "phase0_train": 1200,
+        "score_full": 3900,
+        "train_full": 7200
+      },
+      "worst_case_cu": 47.4,
+      "worst_case_total_hours": 3.95,
+      "worst_case_total_seconds": 14220
+    },
+    "timeout_derived_worst_case_observed_9_59cu_hr": 37.88
+  },
+  "casmi_files_read": 0,
+  "checks_on_gpu_before_stop": [
+    "Peak GPU VRAM logged on first 5 training batches",
+    "Checkpoint-first download right after Phase-0 & full training BEFORE eval",
+    "Strict Phase-0 gate: enveda_u16_hybrid >= 0.40 AND p0_health_rc == 0 AND p3_pass == True (185-mol cohort, <2 min)",
+    "BF16/TF32 GPU scoring with FP32 heads & FP32 cosine/entropy/neutral-loss matching; atomic incremental parquet + JSON writes",
+    "try/except isolated P3 (blind/stereo == 0.0 on all 4 metrics), MetaSci 104, S_sel P1, and 200-row FP32+BF16 GPU-vs-CPU parity",
+    "try/finally salvage of all checkpoints & records before colab stop"
+  ],
+  "code_tar": {
+    "bytes": 64321,
+    "path": "/home/dean/mass-spec-w31a-ringexo-fwd-v4/build/w31a_ringexo_fwd_v4/ringexo_fwd_code.tar.gz",
+    "sha256": "324231fc069da0a1e95160b9be5b78f01e335bf4ecf65742349fec7bdde9b56f"
+  },
+  "cond_emb_lr_mult": 4.0,
+  "cond_mlp_lr_mult": 2.0,
+  "dev04_bundle_dir": "/home/dean/mass-spec-w28a-massformer-bidir-np/build/w28a_massformer_bidir_np/dev04_bundle",
+  "dev04_bundle_verification": {
+    "all_sha256_verified": true,
+    "bundle_dir": "/home/dean/mass-spec-w28a-massformer-bidir-np/build/w28a_massformer_bidir_np/dev04_bundle",
+    "bundle_info": {
+      "casmi_files_read": 0,
+      "has_fiora_w18b_ref": true,
+      "n_candidate_rows": 334208,
+      "n_molecules": 3370,
+      "n_unique_smiles": 264360
+    },
+    "casmi_files_read": 0,
+    "files": {
+      "candidates.parquet": {
+        "bytes": 20342284,
+        "sha256": "97d524f69d7254f7c20083148c887709bb111777e9c960069f0a7c325c06b970",
+        "sha256_verified": true
+      },
+      "molecules.parquet": {
+        "bytes": 120791,
+        "sha256": "57e82a225ebbcd25817f3bd68223c1c20887c9d09baece4e79fe737615d8bac0",
+        "sha256_verified": true
+      },
+      "queries_up_to_16_spectra.parquet": {
+        "bytes": 40102730,
+        "sha256": "21a451ed4fb6fe31a333f0d24fb7df1e0be38adc578a481f1515a49695286b70",
+        "sha256_verified": true
+      },
+      "queries_up_to_3_spectra.parquet": {
+        "bytes": 15321911,
+        "sha256": "42aab77c8d82f2290894b011254e2d232dc2c572ef0d213e08b27baad0301cec",
+        "sha256_verified": true
+      },
+      "s_sel_p1_donors.parquet": {
+        "bytes": 78413,
+        "sha256": "6d97836b27c48f514cb98e737203df5ec2982a0275f12152fbbba9b0dd049c2f",
+        "sha256_verified": true
+      },
+      "s_sel_rows.parquet": {
+        "bytes": 1890945,
+        "sha256": "eec2c1f3737c9c357c30b761c87895faf5676e73bdf55b68d1068a8e1110624a",
+        "sha256_verified": true
+      }
+    }
+  },
+  "dual_space_loss": {
+    "fwd_weight": 0.7,
+    "nl_weight": 0.3
+  },
+  "e180_frac": 0.22,
+  "gpus": [
+    "A100",
+    "L4"
+  ],
+  "l4_profile": {
+    "batch_size": 144,
+    "coordinator_approved_ceiling_cu": 20.0,
+    "expected_cu": "6.0-8.5 CU",
+    "expected_full_minutes": "135-175 min (Ep 6..16 + BF16 eval)",
+    "expected_phase0_minutes": "15-20 min (Ep 6 + eval <3 min)",
+    "lr": 0.0005,
+    "max_epoch_samples": 224000,
+    "max_train_full_epochs_per_session": 10,
+    "timeout_derived_worst_case_colab_client_2_73cu_hr": {
+      "cu_per_hr": 2.73,
+      "grace_per_stage_s": 180,
+      "setup_overhead_s": 300,
+      "stage_timeouts_s": {
+        "phase0_eval": 1500,
+        "phase0_train": 1800,
+        "score_full": 6900,
+        "train_full": 8400
+      },
+      "worst_case_cu": 14.88,
+      "worst_case_total_hours": 5.45,
+      "worst_case_total_seconds": 19620
+    }
+  },
+  "max_cu_budget_a100_approved": 56.0,
+  "max_cu_budget_l4_approved": 20.0,
+  "null_ce_policy": "merge204060",
+  "pack_verification": {
+    "anti_leakage_zero_overlap_verified": true,
+    "casmi_files_read": 0,
+    "counts": {
+      "e180_spectra": 815528,
+      "mean_peaks_per_spectrum": 25.73,
+      "missing_ce_spectra": 113831,
+      "neg_spectra": 402243,
+      "non_e180_spectra": 585560,
+      "pos_spectra": 998845,
+      "single_ce_spectra": 931742,
+      "stepped_ce_spectra": 355515,
+      "total_peaks": 36043496,
+      "total_spectra": 1401088,
+      "train_molecules": 247532,
+      "train_non_e180_molecules": 78755,
+      "train_spectra": 1332558,
+      "unique_molecules": 260388,
+      "val_molecules": 12856,
+      "val_spectra": 68530
+    },
+    "files": {
+      "metasci_zs.npz": {
+        "bytes": 29010,
+        "sha256": "1758c9f0fa0145846cafbc76b2b01d6f53fe49469453f3e70f7db3dbd4208f80",
+        "sha256_ok": true
+      },
+      "metasci_zs_molecules.parquet": {
+        "bytes": 6634,
+        "sha256": "b582e48b9e385efbb753ee341b42a50c3f3d1d8c5f315448bf9312b6174a296f",
+        "sha256_ok": true
+      },
+      "molecules.parquet": {
+        "bytes": 8236524,
+        "sha256": "4864ae593800322361b2d6b5b710654b716c728ec93a1167f189d84cd2b0f6ce",
+        "sha256_ok": true
+      },
+      "spectra.npz": {
+        "bytes": 195476878,
+        "sha256": "0affa18ef9cc0207fcaf4a8ea50900d33769cd598befdad04c7027b6c1cb0486",
+        "sha256_ok": true
+      }
+    },
+    "pack_dir": "/home/dean/mass-spec-w28a-massformer-bidir-np/build/w28a_massformer_bidir_np/pack",
+    "schema_version": "w28a_specfwd_bidir_pack/v1",
+    "stage": "stage1_all5_leak_free"
+  },
+  "phase0_epochs": 6,
+  "phase0_gate_rule": {
+    "cohort": [
+      "enveda_natural_products",
+      "timsbench_plant_standards"
+    ],
+    "enveda_u16_hybrid_min": 0.4,
+    "n_molecules": 185,
+    "require_p0_health_rc_zero": true,
+    "require_p3_pass": true
+  },
+  "resume_from": {
+    "best_val_score": 0.61864,
+    "bytes": 612470693,
+    "global_step": 11670,
+    "path": "build/w31a_ringexo_fwd_v4/ep5_salvage/ringexo_v4_resume.pt",
+    "sha256": "43e906a1ac1ef5374666cdb2067a32f7a25da477a9b3377507e7179be2e080dd",
+    "sha256_verified": true,
+    "start_epoch": 5
+  },
+  "schema_version": "w31a_colab_launch_plan/v2",
+  "session": "w31a-ringexo-stage1",
+  "total_epochs": 24
+}

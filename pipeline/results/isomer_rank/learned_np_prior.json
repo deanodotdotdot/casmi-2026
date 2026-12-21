@@ -1,0 +1,2169 @@
+{
+ "experiment": "a learned natural-product prior for the PubChem-only class (pipeline/results/isomer_rank/learned_np_prior.md)",
+ "baseline": {
+  "default_set": "ranker-glacier-fragments-analogues",
+  "runs": "/home/dean/mass-spec-pubchem-only-share/build/evaluation_runs/branches/pubchem-only-share",
+  "other_branch_tables": "/home/dean/mass-spec-exp-structure-prior/build/structure_prior"
+ },
+ "training_pairs": {
+  "positives_pool": 354898,
+  "pairs_sampled": 220000,
+  "pairs_removed_for_an_answer_key": 3099,
+  "excluded_keys": 13761,
+  "rows": 433802,
+  "test_rows": 43164,
+  "formulas": 43228,
+  "seconds": 18.4
+ },
+ "training": {
+  "train_rows": 390638,
+  "test_rows": 43164,
+  "auc": {
+   "logistic regression": 0.8937,
+   "gradient boosting (xgboost)": 0.9388,
+   "NP_Score": 0.6552,
+   "SA_Score (lower is more natural-product-like? read as -SA)": 0.3607,
+   "train AUC, logistic regression": 0.8931,
+   "train AUC, gradient boosting": 0.949
+  },
+  "lr_seconds": 25.6,
+  "xgb_seconds": 80.0,
+  "platt": {
+   "logistic regression": [
+    1.0165117990672234,
+    0.013984603848432331
+   ],
+   "gradient boosting": [
+    1.3725404739379883,
+    -0.010957936756312847
+   ]
+  }
+ },
+ "within_formula_held_out": {
+  "natural products": 400,
+  "cap": 600,
+  "pubchem_only_isomers_median": 162.5,
+  "formulas_capped": 108,
+  "lr": {
+   "median_place": 6.0,
+   "share_first": 0.195,
+   "share_in_first_10": 0.61,
+   "median_share_of_isomers_above": 0.0424,
+   "mean_share_of_isomers_above": 0.1444
+  },
+  "xgb": {
+   "median_place": 2.0,
+   "share_first": 0.412,
+   "share_in_first_10": 0.77,
+   "median_share_of_isomers_above": 0.0067,
+   "mean_share_of_isomers_above": 0.0842
+  },
+  "np": {
+   "median_place": 18.0,
+   "share_first": 0.138,
+   "share_in_first_10": 0.407,
+   "median_share_of_isomers_above": 0.207,
+   "mean_share_of_isomers_above": 0.303
+  }
+ },
+ "answers_within_their_pubchem_only_candidates": {
+  "CASMI 2022 transfer, stratum, PubChem-only answers": {
+   "answers": 201,
+   "median PubChem-only candidates": 2736.0,
+   "np": {
+    "median share of PubChem-only candidates above": 0.0247,
+    "mean share above": 0.0911,
+    "median place": 35.0,
+    "share first": 0.015
+   },
+   "lr": {
+    "median share of PubChem-only candidates above": 0.0609,
+    "mean share above": 0.1281,
+    "median place": 96.0,
+    "share first": 0.01
+   },
+   "xgb": {
+    "median share of PubChem-only candidates above": 0.0224,
+    "mean share above": 0.0664,
+    "median place": 40.0,
+    "share first": 0.035
+   }
+  },
+  "CASMI 2022 transfer, stratum, annotated answers": {
+   "answers": 168,
+   "median PubChem-only candidates": 2485.0,
+   "np": {
+    "median share of PubChem-only candidates above": 0.0206,
+    "mean share above": 0.0734,
+    "median place": 28.5,
+    "share first": 0.048
+   },
+   "lr": {
+    "median share of PubChem-only candidates above": 0.0521,
+    "mean share above": 0.0993,
+    "median place": 68.0,
+    "share first": 0.006
+   },
+   "xgb": {
+    "median share of PubChem-only candidates above": 0.0157,
+    "mean share above": 0.048,
+    "median place": 26.0,
+    "share first": 0.042
+   }
+  },
+  "enveda_natural_products never seen folds 0-4 (annotated answers)": {
+   "answers": 166,
+   "median PubChem-only candidates": 2923.5,
+   "np": {
+    "median share of PubChem-only candidates above": 0.0342,
+    "mean share above": 0.1017,
+    "median place": 63.0,
+    "share first": 0.06
+   },
+   "lr": {
+    "median share of PubChem-only candidates above": 0.0363,
+    "mean share above": 0.0857,
+    "median place": 80.5,
+    "share first": 0.018
+   },
+   "xgb": {
+    "median share of PubChem-only candidates above": 0.0169,
+    "mean share above": 0.0581,
+    "median place": 35.0,
+    "share first": 0.06
+   }
+  },
+  "public_natural_products never seen folds 0-4 (annotated answers)": {
+   "answers": 828,
+   "median PubChem-only candidates": 2892.0,
+   "np": {
+    "median share of PubChem-only candidates above": 0.0231,
+    "mean share above": 0.0957,
+    "median place": 48.5,
+    "share first": 0.042
+   },
+   "lr": {
+    "median share of PubChem-only candidates above": 0.0347,
+    "mean share above": 0.0849,
+    "median place": 76.0,
+    "share first": 0.03
+   },
+   "xgb": {
+    "median share of PubChem-only candidates above": 0.0117,
+    "mean share above": 0.0449,
+    "median place": 30.0,
+    "share first": 0.063
+   }
+  }
+ },
+ "development": {
+  "grid": [
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 0.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.0019,
+     "hi": 0.0067,
+     "up": 56,
+     "down": 39,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0001,
+     "lo": -0.0015,
+     "hi": 0.0018,
+     "up": 34,
+     "down": 49,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00151
+   },
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 0.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.002,
+     "hi": 0.0068,
+     "up": 53,
+     "down": 47,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0128,
+     "lo": 0.0092,
+     "hi": 0.017,
+     "up": 166,
+     "down": 9,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00608
+   },
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 1.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0011,
+     "lo": -0.0033,
+     "hi": 0.0058,
+     "up": 47,
+     "down": 60,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0236,
+     "lo": 0.0182,
+     "hi": 0.0295,
+     "up": 198,
+     "down": 16,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.0092
+   },
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 1.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0022,
+     "lo": -0.0072,
+     "hi": 0.0031,
+     "up": 47,
+     "down": 73,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0343,
+     "lo": 0.0275,
+     "hi": 0.0415,
+     "up": 217,
+     "down": 21,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01094
+   },
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 2.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.002,
+     "lo": -0.0075,
+     "hi": 0.0037,
+     "up": 43,
+     "down": 81,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0393,
+     "lo": 0.0314,
+     "hi": 0.0476,
+     "up": 211,
+     "down": 29,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01287
+   },
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 2.47,
+    "real": {
+     "n": 1011,
+     "mean": -0.0026,
+     "lo": -0.0082,
+     "hi": 0.0031,
+     "up": 46,
+     "down": 81,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0443,
+     "lo": 0.0354,
+     "hi": 0.0536,
+     "up": 208,
+     "down": 43,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01428
+   },
+   {
+    "column": "np",
+    "form": "B",
+    "w_pubchem_only": 3.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0044,
+     "lo": -0.0104,
+     "hi": 0.0013,
+     "up": 46,
+     "down": 85,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0444,
+     "lo": 0.0349,
+     "hi": 0.0543,
+     "up": 211,
+     "down": 47,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01317
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 0.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.0019,
+     "hi": 0.0064,
+     "up": 56,
+     "down": 39,
+     "in_shortlist": 0.9525
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0008,
+     "lo": -0.001,
+     "hi": 0.0026,
+     "up": 37,
+     "down": 49,
+     "in_shortlist": 0.7962
+    },
+    "objective": 0.00176
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 0.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0024,
+     "lo": -0.0018,
+     "hi": 0.0066,
+     "up": 53,
+     "down": 47,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0141,
+     "lo": 0.0102,
+     "hi": 0.0183,
+     "up": 178,
+     "down": 8,
+     "in_shortlist": 0.8229
+    },
+    "objective": 0.00661
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 1.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0012,
+     "lo": -0.0033,
+     "hi": 0.0057,
+     "up": 48,
+     "down": 60,
+     "in_shortlist": 0.9466
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0261,
+     "lo": 0.0204,
+     "hi": 0.0323,
+     "up": 216,
+     "down": 16,
+     "in_shortlist": 0.8467
+    },
+    "objective": 0.01016
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 1.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0022,
+     "lo": -0.0074,
+     "hi": 0.003,
+     "up": 47,
+     "down": 72,
+     "in_shortlist": 0.9476
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0379,
+     "lo": 0.0308,
+     "hi": 0.0457,
+     "up": 237,
+     "down": 21,
+     "in_shortlist": 0.8625
+    },
+    "objective": 0.01224
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 2.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0019,
+     "lo": -0.0076,
+     "hi": 0.0034,
+     "up": 43,
+     "down": 80,
+     "in_shortlist": 0.9476
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0445,
+     "lo": 0.0367,
+     "hi": 0.0533,
+     "up": 236,
+     "down": 29,
+     "in_shortlist": 0.8684
+    },
+    "objective": 0.0148
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 2.47,
+    "real": {
+     "n": 1011,
+     "mean": -0.0025,
+     "lo": -0.0082,
+     "hi": 0.0031,
+     "up": 47,
+     "down": 80,
+     "in_shortlist": 0.9486
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0493,
+     "lo": 0.0396,
+     "hi": 0.0594,
+     "up": 232,
+     "down": 43,
+     "in_shortlist": 0.8655
+    },
+    "objective": 0.01615
+   },
+   {
+    "column": "np",
+    "form": "C",
+    "w_pubchem_only": 3.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0043,
+     "lo": -0.0104,
+     "hi": 0.0016,
+     "up": 47,
+     "down": 84,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0495,
+     "lo": 0.0395,
+     "hi": 0.0594,
+     "up": 234,
+     "down": 48,
+     "in_shortlist": 0.8536
+    },
+    "objective": 0.01507
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 0.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.0019,
+     "hi": 0.0066,
+     "up": 56,
+     "down": 39,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0001,
+     "lo": -0.0014,
+     "hi": 0.0018,
+     "up": 34,
+     "down": 49,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00151
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 0.25,
+    "real": {
+     "n": 1011,
+     "mean": 0.0025,
+     "lo": -0.0018,
+     "hi": 0.007,
+     "up": 51,
+     "down": 45,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0101,
+     "lo": 0.007,
+     "hi": 0.0136,
+     "up": 153,
+     "down": 12,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00524
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 0.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0018,
+     "lo": -0.0025,
+     "hi": 0.0063,
+     "up": 52,
+     "down": 51,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0193,
+     "lo": 0.015,
+     "hi": 0.0242,
+     "up": 187,
+     "down": 13,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.0081
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 0.75,
+    "real": {
+     "n": 1011,
+     "mean": 0.0017,
+     "lo": -0.0026,
+     "hi": 0.0061,
+     "up": 52,
+     "down": 56,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0257,
+     "lo": 0.0197,
+     "hi": 0.0322,
+     "up": 198,
+     "down": 23,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01034
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 1.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.001,
+     "lo": -0.0036,
+     "hi": 0.0058,
+     "up": 53,
+     "down": 61,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0292,
+     "lo": 0.0229,
+     "hi": 0.0363,
+     "up": 198,
+     "down": 32,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01115
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 1.25,
+    "real": {
+     "n": 1011,
+     "mean": 0.0005,
+     "lo": -0.0044,
+     "hi": 0.0053,
+     "up": 53,
+     "down": 63,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0295,
+     "lo": 0.0222,
+     "hi": 0.0371,
+     "up": 194,
+     "down": 43,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01094
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 1.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0008,
+     "lo": -0.0059,
+     "hi": 0.0043,
+     "up": 56,
+     "down": 67,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0274,
+     "lo": 0.0197,
+     "hi": 0.0355,
+     "up": 177,
+     "down": 60,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00935
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 2.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0001,
+     "lo": -0.0054,
+     "hi": 0.0056,
+     "up": 57,
+     "down": 63,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0184,
+     "lo": 0.0098,
+     "hi": 0.027,
+     "up": 147,
+     "down": 99,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00656
+   },
+   {
+    "column": "lr",
+    "form": "B",
+    "w_pubchem_only": 2.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0004,
+     "lo": -0.005,
+     "hi": 0.0059,
+     "up": 58,
+     "down": 57,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0083,
+     "lo": -0.001,
+     "hi": 0.0179,
+     "up": 123,
+     "down": 140,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00324
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 0.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.0018,
+     "hi": 0.0067,
+     "up": 56,
+     "down": 39,
+     "in_shortlist": 0.9525
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0008,
+     "lo": -0.0011,
+     "hi": 0.0028,
+     "up": 37,
+     "down": 49,
+     "in_shortlist": 0.7962
+    },
+    "objective": 0.00176
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 0.25,
+    "real": {
+     "n": 1011,
+     "mean": 0.0025,
+     "lo": -0.0018,
+     "hi": 0.007,
+     "up": 52,
+     "down": 45,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0126,
+     "lo": 0.009,
+     "hi": 0.0167,
+     "up": 164,
+     "down": 11,
+     "in_shortlist": 0.8249
+    },
+    "objective": 0.00614
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 0.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0019,
+     "lo": -0.0025,
+     "hi": 0.0066,
+     "up": 52,
+     "down": 51,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0229,
+     "lo": 0.0179,
+     "hi": 0.0282,
+     "up": 209,
+     "down": 13,
+     "in_shortlist": 0.8526
+    },
+    "objective": 0.00946
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 0.75,
+    "real": {
+     "n": 1011,
+     "mean": 0.0018,
+     "lo": -0.0026,
+     "hi": 0.0062,
+     "up": 52,
+     "down": 55,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0301,
+     "lo": 0.0238,
+     "hi": 0.0369,
+     "up": 225,
+     "down": 23,
+     "in_shortlist": 0.8724
+    },
+    "objective": 0.01199
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 1.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0011,
+     "lo": -0.0036,
+     "hi": 0.006,
+     "up": 53,
+     "down": 61,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0344,
+     "lo": 0.0277,
+     "hi": 0.0418,
+     "up": 228,
+     "down": 32,
+     "in_shortlist": 0.8764
+    },
+    "objective": 0.01309
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 1.25,
+    "real": {
+     "n": 1011,
+     "mean": 0.0006,
+     "lo": -0.0046,
+     "hi": 0.0057,
+     "up": 53,
+     "down": 63,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0351,
+     "lo": 0.0274,
+     "hi": 0.0436,
+     "up": 223,
+     "down": 43,
+     "in_shortlist": 0.8803
+    },
+    "objective": 0.01302
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 1.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0007,
+     "lo": -0.0058,
+     "hi": 0.0046,
+     "up": 56,
+     "down": 67,
+     "in_shortlist": 0.9525
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0341,
+     "lo": 0.0252,
+     "hi": 0.0428,
+     "up": 211,
+     "down": 60,
+     "in_shortlist": 0.8694
+    },
+    "objective": 0.01183
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 2.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0001,
+     "lo": -0.0053,
+     "hi": 0.0055,
+     "up": 57,
+     "down": 63,
+     "in_shortlist": 0.9585
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0249,
+     "lo": 0.0155,
+     "hi": 0.0348,
+     "up": 178,
+     "down": 99,
+     "in_shortlist": 0.8378
+    },
+    "objective": 0.0089
+   },
+   {
+    "column": "lr",
+    "form": "C",
+    "w_pubchem_only": 2.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0004,
+     "lo": -0.005,
+     "hi": 0.0059,
+     "up": 58,
+     "down": 56,
+     "in_shortlist": 0.9604
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0132,
+     "lo": 0.0034,
+     "hi": 0.0231,
+     "up": 145,
+     "down": 141,
+     "in_shortlist": 0.8042
+    },
+    "objective": 0.00501
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 0.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.0018,
+     "hi": 0.0064,
+     "up": 56,
+     "down": 39,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0001,
+     "lo": -0.0015,
+     "hi": 0.0017,
+     "up": 34,
+     "down": 49,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00151
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 0.25,
+    "real": {
+     "n": 1011,
+     "mean": 0.0021,
+     "lo": -0.0022,
+     "hi": 0.0067,
+     "up": 50,
+     "down": 48,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0166,
+     "lo": 0.0122,
+     "hi": 0.0211,
+     "up": 179,
+     "down": 5,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.00732
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 0.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0014,
+     "lo": -0.003,
+     "hi": 0.0059,
+     "up": 48,
+     "down": 56,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0276,
+     "lo": 0.0218,
+     "hi": 0.0336,
+     "up": 219,
+     "down": 7,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01083
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 0.75,
+    "real": {
+     "n": 1011,
+     "mean": -0.0,
+     "lo": -0.0047,
+     "hi": 0.0048,
+     "up": 45,
+     "down": 67,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0411,
+     "lo": 0.0334,
+     "hi": 0.0491,
+     "up": 242,
+     "down": 8,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.0148
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 1.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0012,
+     "lo": -0.006,
+     "hi": 0.0036,
+     "up": 48,
+     "down": 73,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0517,
+     "lo": 0.0424,
+     "hi": 0.0611,
+     "up": 244,
+     "down": 15,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01784
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 1.25,
+    "real": {
+     "n": 1011,
+     "mean": -0.0012,
+     "lo": -0.0063,
+     "hi": 0.0038,
+     "up": 48,
+     "down": 76,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0549,
+     "lo": 0.0448,
+     "hi": 0.0647,
+     "up": 238,
+     "down": 28,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.019
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 1.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0016,
+     "lo": -0.0074,
+     "hi": 0.0039,
+     "up": 49,
+     "down": 75,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.055,
+     "lo": 0.0448,
+     "hi": 0.0654,
+     "up": 229,
+     "down": 34,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01878
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 2.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0044,
+     "lo": -0.0102,
+     "hi": 0.0012,
+     "up": 51,
+     "down": 77,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0474,
+     "lo": 0.0372,
+     "hi": 0.0579,
+     "up": 203,
+     "down": 60,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01425
+   },
+   {
+    "column": "xgb",
+    "form": "B",
+    "w_pubchem_only": 2.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0042,
+     "lo": -0.0099,
+     "hi": 0.0014,
+     "up": 53,
+     "down": 78,
+     "in_shortlist": 0.9505
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0365,
+     "lo": 0.0259,
+     "hi": 0.0472,
+     "up": 188,
+     "down": 88,
+     "in_shortlist": 0.7943
+    },
+    "objective": 0.01045
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 0.0,
+    "real": {
+     "n": 1011,
+     "mean": 0.0023,
+     "lo": -0.0018,
+     "hi": 0.0066,
+     "up": 56,
+     "down": 39,
+     "in_shortlist": 0.9525
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0008,
+     "lo": -0.0011,
+     "hi": 0.0028,
+     "up": 37,
+     "down": 49,
+     "in_shortlist": 0.7962
+    },
+    "objective": 0.00176
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 0.25,
+    "real": {
+     "n": 1011,
+     "mean": 0.0022,
+     "lo": -0.0019,
+     "hi": 0.0068,
+     "up": 51,
+     "down": 48,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0199,
+     "lo": 0.0153,
+     "hi": 0.0255,
+     "up": 197,
+     "down": 5,
+     "in_shortlist": 0.8388
+    },
+    "objective": 0.00857
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 0.5,
+    "real": {
+     "n": 1011,
+     "mean": 0.0016,
+     "lo": -0.0029,
+     "hi": 0.0061,
+     "up": 49,
+     "down": 55,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0325,
+     "lo": 0.0264,
+     "hi": 0.039,
+     "up": 245,
+     "down": 7,
+     "in_shortlist": 0.8764
+    },
+    "objective": 0.01272
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 0.75,
+    "real": {
+     "n": 1011,
+     "mean": 0.0002,
+     "lo": -0.0043,
+     "hi": 0.0049,
+     "up": 46,
+     "down": 66,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0502,
+     "lo": 0.0419,
+     "hi": 0.0584,
+     "up": 276,
+     "down": 8,
+     "in_shortlist": 0.8942
+    },
+    "objective": 0.0182
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 1.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.001,
+     "lo": -0.006,
+     "hi": 0.0037,
+     "up": 48,
+     "down": 73,
+     "in_shortlist": 0.9486
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0628,
+     "lo": 0.053,
+     "hi": 0.0736,
+     "up": 277,
+     "down": 14,
+     "in_shortlist": 0.9021
+    },
+    "objective": 0.02197
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 1.25,
+    "real": {
+     "n": 1011,
+     "mean": -0.0011,
+     "lo": -0.0061,
+     "hi": 0.0041,
+     "up": 48,
+     "down": 76,
+     "in_shortlist": 0.9496
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0685,
+     "lo": 0.0574,
+     "hi": 0.0805,
+     "up": 271,
+     "down": 28,
+     "in_shortlist": 0.9031
+    },
+    "objective": 0.02396
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 1.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0016,
+     "lo": -0.0069,
+     "hi": 0.004,
+     "up": 49,
+     "down": 75,
+     "in_shortlist": 0.9525
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0688,
+     "lo": 0.057,
+     "hi": 0.0802,
+     "up": 260,
+     "down": 34,
+     "in_shortlist": 0.8991
+    },
+    "objective": 0.02374
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 2.0,
+    "real": {
+     "n": 1011,
+     "mean": -0.0043,
+     "lo": -0.0101,
+     "hi": 0.0014,
+     "up": 53,
+     "down": 77,
+     "in_shortlist": 0.9575
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0613,
+     "lo": 0.0497,
+     "hi": 0.0736,
+     "up": 227,
+     "down": 61,
+     "in_shortlist": 0.8773
+    },
+    "objective": 0.01932
+   },
+   {
+    "column": "xgb",
+    "form": "C",
+    "w_pubchem_only": 2.5,
+    "real": {
+     "n": 1011,
+     "mean": -0.0041,
+     "lo": -0.01,
+     "hi": 0.0014,
+     "up": 54,
+     "down": 78,
+     "in_shortlist": 0.9585
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0482,
+     "lo": 0.036,
+     "hi": 0.0603,
+     "up": 206,
+     "down": 89,
+     "in_shortlist": 0.8467
+    },
+    "objective": 0.01473
+   }
+  ],
+  "choice": {
+   "np/B": 2.47,
+   "np/C": 2.47,
+   "lr/B": 0.75,
+   "lr/C": 1.0,
+   "xgb/B": 1.25,
+   "xgb/C": 1.25
+  },
+  "cross_fitted": {
+   "np/B": {
+    "weights": {
+     "0": 2.0,
+     "1": 2.47,
+     "2": 2.47,
+     "3": 2.47,
+     "4": 2.47
+    },
+    "real": {
+     "n": 1011,
+     "mean": -0.0031,
+     "lo": -0.0088,
+     "hi": 0.003,
+     "up": 46,
+     "down": 83
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0423,
+     "lo": 0.0341,
+     "hi": 0.0512,
+     "up": 208,
+     "down": 37
+    },
+    "objective": 0.01325
+   },
+   "np/C": {
+    "weights": {
+     "0": 2.0,
+     "1": 2.47,
+     "2": 2.47,
+     "3": 2.47,
+     "4": 2.0
+    },
+    "real": {
+     "n": 1011,
+     "mean": -0.003,
+     "lo": -0.0085,
+     "hi": 0.0031,
+     "up": 45,
+     "down": 83
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0459,
+     "lo": 0.0376,
+     "hi": 0.0549,
+     "up": 233,
+     "down": 35
+    },
+    "objective": 0.01465
+   },
+   "lr/B": {
+    "weights": {
+     "0": 0.75,
+     "1": 1.0,
+     "2": 0.75,
+     "3": 0.75,
+     "4": 1.0
+    },
+    "real": {
+     "n": 1011,
+     "mean": 0.0011,
+     "lo": -0.0033,
+     "hi": 0.006,
+     "up": 52,
+     "down": 59
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0261,
+     "lo": 0.0201,
+     "hi": 0.0324,
+     "up": 201,
+     "down": 27
+    },
+    "objective": 0.01009
+   },
+   "lr/C": {
+    "weights": {
+     "0": 0.75,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 0.75,
+     "4": 1.0
+    },
+    "real": {
+     "n": 1011,
+     "mean": 0.0013,
+     "lo": -0.0032,
+     "hi": 0.0059,
+     "up": 54,
+     "down": 59
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0309,
+     "lo": 0.0245,
+     "hi": 0.0376,
+     "up": 226,
+     "down": 29
+    },
+    "objective": 0.01198
+   },
+   "xgb/B": {
+    "weights": {
+     "0": 1.25,
+     "1": 1.25,
+     "2": 1.25,
+     "3": 1.25,
+     "4": 1.0
+    },
+    "real": {
+     "n": 1011,
+     "mean": -0.0012,
+     "lo": -0.006,
+     "hi": 0.0036,
+     "up": 46,
+     "down": 76
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0536,
+     "lo": 0.0435,
+     "hi": 0.0639,
+     "up": 239,
+     "down": 27
+    },
+    "objective": 0.01852
+   },
+   "xgb/C": {
+    "weights": {
+     "0": 1.25,
+     "1": 1.25,
+     "2": 1.25,
+     "3": 1.25,
+     "4": 1.25
+    },
+    "real": {
+     "n": 1011,
+     "mean": -0.0011,
+     "lo": -0.0062,
+     "hi": 0.0039,
+     "up": 48,
+     "down": 76
+    },
+    "pseudo": {
+     "n": 1011,
+     "mean": 0.0685,
+     "lo": 0.0571,
+     "hi": 0.0803,
+     "up": 271,
+     "down": 28
+    },
+    "objective": 0.02396
+   }
+  }
+ },
+ "choice": {
+  "column": "xgb",
+  "form": "B (after the shortlist, as the external check is read)",
+  "w_pubchem_only": 1.25,
+  "w_annotated": 0.5654,
+  "rule": "0.64 x the real view's change + 0.36 x the pseudo view's, pooled; the smallest weight within 0.001 of the maximum; among the columns the largest objective"
+ },
+ "guard": {
+  "xgb B 1.25 (chosen)": {
+   "column": "xgb",
+   "w_pubchem_only": 1.25,
+   "w_annotated": 0.5654,
+   "annotated answers": {
+    "n": 1841,
+    "mean": -0.0009,
+    "lo": -0.0027,
+    "hi": 0.001,
+    "up": 20,
+    "down": 26
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.0052,
+    "lo": -0.0052,
+    "hi": 0.0155,
+    "up": 36,
+    "down": 27
+   }
+  },
+  "NP B 2.47 (the other branch's)": {
+   "column": "np_full",
+   "w_pubchem_only": 2.4665,
+   "w_annotated": 0.5654,
+   "annotated answers": {
+    "n": 1841,
+    "mean": -0.0004,
+    "lo": -0.0022,
+    "hi": 0.0013,
+    "up": 22,
+    "down": 29
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": -0.0008,
+    "lo": -0.0091,
+    "hi": 0.0074,
+    "up": 24,
+    "down": 22
+   }
+  },
+  "NP B 2.47, this harness's sampled normaliser": {
+   "column": "np",
+   "w_pubchem_only": 2.4665,
+   "w_annotated": 0.5654,
+   "annotated answers": {
+    "n": 1841,
+    "mean": 0.0001,
+    "lo": -0.0014,
+    "hi": 0.0018,
+    "up": 22,
+    "down": 26
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.0016,
+    "lo": -0.0066,
+    "hi": 0.0096,
+    "up": 27,
+    "down": 20
+   }
+  },
+  "lr B 0.75": {
+   "column": "lr",
+   "w_pubchem_only": 0.75,
+   "w_annotated": 0.5654,
+   "annotated answers": {
+    "n": 1841,
+    "mean": -0.0004,
+    "lo": -0.002,
+    "hi": 0.0012,
+    "up": 16,
+    "down": 22
+   },
+   "PubChem-only answers": {
+    "n": 500,
+    "mean": 0.0124,
+    "lo": 0.0056,
+    "hi": 0.0203,
+    "up": 29,
+    "down": 15
+   }
+  }
+ },
+ "external": {
+  "w_annotated": 0.5654,
+  "variants": {
+   "xgb B 1.25 (chosen on development)": {
+    "column": "xgb",
+    "w_pubchem_only": 1.25,
+    "rows": {
+     "casmi2022_transfer": {
+      "whole dataset": {
+       "default": 0.4132,
+       "variant": 0.4338,
+       "difference": {
+        "n": 468,
+        "mean": 0.0207,
+        "lo": 0.01,
+        "hi": 0.0321,
+        "up": 84,
+        "down": 35
+       },
+       "hit@25": {
+        "default": 0.7201,
+        "variant": 0.7393,
+        "difference": {
+         "n": 468,
+         "mean": 0.0192,
+         "lo": 0.0021,
+         "hi": 0.0385,
+         "up": 14,
+         "down": 5
+        }
+       },
+       "answer_in_the_shortlist": 0.8226
+      },
+      "never seen, no reference left (stratum)": {
+       "default": 0.3184,
+       "variant": 0.3446,
+       "difference": {
+        "n": 373,
+        "mean": 0.0261,
+        "lo": 0.0132,
+        "hi": 0.0402,
+        "up": 82,
+        "down": 32
+       },
+       "hit@25": {
+        "default": 0.681,
+        "variant": 0.7051,
+        "difference": {
+         "n": 373,
+         "mean": 0.0241,
+         "lo": 0.0027,
+         "hi": 0.0456,
+         "up": 13,
+         "down": 4
+        }
+       },
+       "answer_in_the_shortlist": 0.7962
+      },
+      "key row: stratum, annotated answer": {
+       "default": 0.3784,
+       "variant": 0.3827,
+       "difference": {
+        "n": 172,
+        "mean": 0.0043,
+        "lo": -0.0123,
+        "hi": 0.0212,
+        "up": 22,
+        "down": 26
+       },
+       "hit@25": {
+        "default": 0.8023,
+        "variant": 0.7965,
+        "difference": {
+         "n": 172,
+         "mean": -0.0058,
+         "lo": -0.0233,
+         "hi": 0.0116,
+         "up": 1,
+         "down": 2
+        }
+       },
+       "answer_in_the_shortlist": 0.8895
+      },
+      "stratum, PubChem-only answer": {
+       "default": 0.2671,
+       "variant": 0.312,
+       "difference": {
+        "n": 201,
+        "mean": 0.0448,
+        "lo": 0.0265,
+        "hi": 0.0655,
+        "up": 60,
+        "down": 6
+       },
+       "hit@25": {
+        "default": 0.5771,
+        "variant": 0.6269,
+        "difference": {
+         "n": 201,
+         "mean": 0.0498,
+         "lo": 0.0149,
+         "hi": 0.0846,
+         "up": 12,
+         "down": 2
+        }
+       },
+       "answer_in_the_shortlist": 0.7164
+      }
+     },
+     "casmi2017": {
+      "whole dataset": {
+       "default": 0.7082,
+       "variant": 0.7163,
+       "difference": {
+        "n": 164,
+        "mean": 0.0081,
+        "lo": -0.0041,
+        "hi": 0.0225,
+        "up": 9,
+        "down": 10
+       },
+       "hit@25": {
+        "default": 0.9329,
+        "variant": 0.9329,
+        "difference": {
+         "n": 164,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.9634
+      },
+      "never seen, no reference left (stratum)": {
+       "default": 0.3993,
+       "variant": 0.4553,
+       "difference": {
+        "n": 20,
+        "mean": 0.0559,
+        "lo": 0.002,
+        "hi": 0.137,
+        "up": 5,
+        "down": 3
+       },
+       "hit@25": {
+        "default": 0.9,
+        "variant": 0.9,
+        "difference": {
+         "n": 20,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.95
+      },
+      "key row: stratum, annotated answer": {
+       "default": 0.3985,
+       "variant": 0.4003,
+       "difference": {
+        "n": 16,
+        "mean": 0.0019,
+        "lo": -0.0057,
+        "hi": 0.0108,
+        "up": 2,
+        "down": 3
+       },
+       "hit@25": {
+        "default": 0.875,
+        "variant": 0.875,
+        "difference": {
+         "n": 16,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.9375
+      },
+      "stratum, PubChem-only answer": {
+       "default": 0.4028,
+       "variant": 0.675,
+       "difference": {
+        "n": 4,
+        "mean": 0.2722,
+        "lo": 0.0444,
+        "hi": 0.5222,
+        "up": 3,
+        "down": 0
+       },
+       "hit@25": {
+        "default": 1.0,
+        "variant": 1.0,
+        "difference": {
+         "n": 4,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 1.0
+      }
+     }
+    },
+    "manager_regression": 0.0301
+   },
+   "check: the other branch's (B)": {
+    "column": "np_full",
+    "w_pubchem_only": 2.4665,
+    "rows": {
+     "casmi2022_transfer": {
+      "whole dataset": {
+       "default": 0.4132,
+       "variant": 0.4366,
+       "difference": {
+        "n": 468,
+        "mean": 0.0234,
+        "lo": 0.0128,
+        "hi": 0.0349,
+        "up": 83,
+        "down": 39
+       },
+       "hit@25": {
+        "default": 0.7201,
+        "variant": 0.7436,
+        "difference": {
+         "n": 468,
+         "mean": 0.0235,
+         "lo": 0.0085,
+         "hi": 0.0406,
+         "up": 13,
+         "down": 2
+        }
+       },
+       "answer_in_the_shortlist": 0.8226
+      },
+      "never seen, no reference left (stratum)": {
+       "default": 0.3184,
+       "variant": 0.3481,
+       "difference": {
+        "n": 373,
+        "mean": 0.0296,
+        "lo": 0.0169,
+        "hi": 0.0442,
+        "up": 81,
+        "down": 36
+       },
+       "hit@25": {
+        "default": 0.681,
+        "variant": 0.7105,
+        "difference": {
+         "n": 373,
+         "mean": 0.0295,
+         "lo": 0.0107,
+         "hi": 0.0483,
+         "up": 12,
+         "down": 1
+        }
+       },
+       "answer_in_the_shortlist": 0.7962
+      },
+      "key row: stratum, annotated answer": {
+       "default": 0.3784,
+       "variant": 0.3788,
+       "difference": {
+        "n": 172,
+        "mean": 0.0004,
+        "lo": -0.0152,
+        "hi": 0.0177,
+        "up": 17,
+        "down": 33
+       },
+       "hit@25": {
+        "default": 0.8023,
+        "variant": 0.7965,
+        "difference": {
+         "n": 172,
+         "mean": -0.0058,
+         "lo": -0.0174,
+         "hi": 0.0,
+         "up": 0,
+         "down": 1
+        }
+       },
+       "answer_in_the_shortlist": 0.8895
+      },
+      "stratum, PubChem-only answer": {
+       "default": 0.2671,
+       "variant": 0.3218,
+       "difference": {
+        "n": 201,
+        "mean": 0.0546,
+        "lo": 0.0356,
+        "hi": 0.076,
+        "up": 64,
+        "down": 3
+       },
+       "hit@25": {
+        "default": 0.5771,
+        "variant": 0.6368,
+        "difference": {
+         "n": 201,
+         "mean": 0.0597,
+         "lo": 0.0299,
+         "hi": 0.0945,
+         "up": 12,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.7164
+      }
+     },
+     "casmi2017": {
+      "whole dataset": {
+       "default": 0.7082,
+       "variant": 0.7153,
+       "difference": {
+        "n": 164,
+        "mean": 0.0072,
+        "lo": -0.0053,
+        "hi": 0.0221,
+        "up": 10,
+        "down": 9
+       },
+       "hit@25": {
+        "default": 0.9329,
+        "variant": 0.939,
+        "difference": {
+         "n": 164,
+         "mean": 0.0061,
+         "lo": 0.0,
+         "hi": 0.0183,
+         "up": 1,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.9634
+      },
+      "never seen, no reference left (stratum)": {
+       "default": 0.3993,
+       "variant": 0.4577,
+       "difference": {
+        "n": 20,
+        "mean": 0.0584,
+        "lo": 0.0025,
+        "hi": 0.1397,
+        "up": 5,
+        "down": 3
+       },
+       "hit@25": {
+        "default": 0.9,
+        "variant": 0.9,
+        "difference": {
+         "n": 20,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.95
+      },
+      "key row: stratum, annotated answer": {
+       "default": 0.3985,
+       "variant": 0.4002,
+       "difference": {
+        "n": 16,
+        "mean": 0.0018,
+        "lo": -0.0031,
+        "hi": 0.0096,
+        "up": 2,
+        "down": 3
+       },
+       "hit@25": {
+        "default": 0.875,
+        "variant": 0.875,
+        "difference": {
+         "n": 16,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 0.9375
+      },
+      "stratum, PubChem-only answer": {
+       "default": 0.4028,
+       "variant": 0.6875,
+       "difference": {
+        "n": 4,
+        "mean": 0.2847,
+        "lo": 0.0694,
+        "hi": 0.5347,
+        "up": 3,
+        "down": 0
+       },
+       "hit@25": {
+        "default": 1.0,
+        "variant": 1.0,
+        "difference": {
+         "n": 4,
+         "mean": 0.0,
+         "lo": 0.0,
+         "hi": 0.0,
+         "up": 0,
+         "down": 0
+        }
+       },
+       "answer_in_the_shortlist": 1.0
+      }
+     }
+    },
+    "manager_regression": 0.0346
+   }
+  }
+ },
+ "contrast_with_np_likeness": {
+  "development": {
+   "B, real view: xgb 1.25 minus NP 2.47": {
+    "n": 1011,
+    "mean": 0.0013,
+    "lo": -0.002,
+    "hi": 0.0046,
+    "up": 53,
+    "down": 36
+   },
+   "B, pseudo view: xgb 1.25 minus NP 2.47": {
+    "n": 1011,
+    "mean": 0.0106,
+    "lo": 0.0017,
+    "hi": 0.0197,
+    "up": 137,
+    "down": 101
+   },
+   "C, real view: xgb 1.25 minus NP 2.47": {
+    "n": 1011,
+    "mean": 0.0014,
+    "lo": -0.002,
+    "hi": 0.0046,
+    "up": 52,
+    "down": 37
+   },
+   "C, pseudo view: xgb 1.25 minus NP 2.47": {
+    "n": 1011,
+    "mean": 0.0193,
+    "lo": 0.0092,
+    "hi": 0.0297,
+    "up": 164,
+    "down": 105
+   }
+  },
+  "external": {
+   "casmi2022_transfer": {
+    "whole dataset": {
+     "n": 468,
+     "mean": -0.0028,
+     "lo": -0.0115,
+     "hi": 0.0058,
+     "up": 57,
+     "down": 47
+    },
+    "stratum": {
+     "n": 373,
+     "mean": -0.0035,
+     "lo": -0.014,
+     "hi": 0.0072,
+     "up": 55,
+     "down": 47
+    },
+    "key row": {
+     "n": 172,
+     "mean": 0.0039,
+     "lo": -0.0059,
+     "hi": 0.0143,
+     "up": 29,
+     "down": 13
+    },
+    "PubChem-only row": {
+     "n": 201,
+     "mean": -0.0098,
+     "lo": -0.0289,
+     "hi": 0.0069,
+     "up": 26,
+     "down": 34
+    }
+   },
+   "casmi2017": {
+    "whole dataset": {
+     "n": 164,
+     "mean": 0.001,
+     "lo": -0.0074,
+     "hi": 0.0104,
+     "up": 7,
+     "down": 7
+    },
+    "stratum": {
+     "n": 20,
+     "mean": -0.0024,
+     "lo": -0.0088,
+     "hi": 0.0024,
+     "up": 2,
+     "down": 2
+    },
+    "key row": {
+     "n": 16,
+     "mean": 0.0001,
+     "lo": -0.0041,
+     "hi": 0.004,
+     "up": 2,
+     "down": 1
+    },
+    "PubChem-only row": {
+     "n": 4,
+     "mean": -0.0125,
+     "lo": -0.0375,
+     "hi": 0.0,
+     "up": 0,
+     "down": 1
+    }
+   }
+  }
+ },
+ "scoring": {
+  "distinct_smiles": 798006,
+  "seconds": 296.5,
+  "processes": 6,
+  "rows": {
+   "enveda_natural_products": 59288,
+   "timsbench_plant_standards": 6093,
+   "public_natural_products": 311946,
+   "gnps_timstof_stress": 532567,
+   "casmi2022_transfer": 159204,
+   "casmi2017": 62309
+  }
+ },
+ "git_commit": "b4273e5e47a344c516e88a77d64609c50e2dfb4d-dirty"
+}

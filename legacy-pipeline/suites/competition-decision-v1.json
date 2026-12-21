@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "name": "competition-transfer-v1",
+  "scope": "transfer",
+  "objective": {
+    "group": "class3_np",
+    "minimum_gain": 0.01
+  },
+  "groups": {
+    "class3_np": {
+      "selector": {
+        "condition": "class3",
+        "panel_kind": "natural-product-withheld"
+      },
+      "noninferiority_margin": 0.0,
+      "required": true
+    },
+    "class3_independent": {
+      "selector": {
+        "condition": "class3",
+        "panel_kind": "naturally-absent-independent"
+      },
+      "noninferiority_margin": 0.0,
+      "required": false
+    },
+    "class1": {
+      "selector": {
+        "condition": "class1"
+      },
+      "noninferiority_margin": 0.01,
+      "required": true
+    },
+    "class2": {
+      "selector": {
+        "condition": "class2"
+      },
+      "noninferiority_margin": 0.01,
+      "required": true
+    },
+    "regrouped_kept": {
+      "selector": {
+        "condition": "class2",
+        "regrouping": "kept"
+      },
+      "noninferiority_margin": 0.01,
+      "required": true
+    },
+    "regrouped_resampled": {
+      "selector": {
+        "condition": "class2",
+        "regrouping": "resampled"
+      },
+      "noninferiority_margin": 0.01,
+      "required": true
+    }
+  },
+  "inference": {
+    "samples": 5000,
+    "seed": 0,
+    "alpha": 0.05,
+    "minimum_clusters": 4,
+    "axes": [
+      "source",
+      "family"
+    ],
+    "weighting": "equal-molecule-within-group",
+    "multiplicity": "bonferroni-planned-comparisons-groups-axes"
+  },
+  "planned_comparisons": [
+    "class3-c3-vs-poolstruct"
+  ],
+  "mixtures": {
+    "low-novelty": {
+      "class1": 0.2,
+      "class2": 0.7,
+      "class3_np": 0.1
+    },
+    "high-novelty": {
+      "class1": 0.2,
+      "class2": 0.4,
+      "class3_np": 0.4
+    }
+  },
+  "transfer_requirements": [
+    "paired-clean-lineage",
+    "raw-serving",
+    "traces",
+    "independent-class3",
+    "confirmation-receipt"
+  ],
+  "transfer_objective": {
+    "group": "class3_independent",
+    "minimum_gain": 0.01
+  }
+}

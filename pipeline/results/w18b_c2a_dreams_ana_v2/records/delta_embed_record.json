@@ -1,0 +1,78 @@
+{
+  "schema_version": "w18b_c2a_delta_embed/v1",
+  "device": "NVIDIA L4",
+  "torch_version": "2.14.1+cu130",
+  "n_pool_b": 8825,
+  "n_pool_c": 838442,
+  "n_query": 19667,
+  "topk": 256,
+  "models": {
+    "dreams_emb": {
+      "url": "https://huggingface.co/roman-bushuiev/DreaMS/resolve/main/embedding_model.ckpt",
+      "bytes": 1241290418,
+      "md5": "4f6913c242b219b75e667dd1ed5add59",
+      "sha256": "630ba2e5fd0d2ac288fe32772ed73f9bc7d0f4c45759490cc856a96087dd12f4",
+      "load_info": {
+        "loaded_keys": 67,
+        "dropped_keys": [
+          "backbone.ff_out.ff.0.bias",
+          "backbone.ff_out.ff.0.weight",
+          "backbone.ro_out.weight"
+        ]
+      },
+      "parity_fp32_bf16_mean_cos": 0.999978244304657,
+      "parity_fp32_bf16_min_cos": 0.9999570846557617,
+      "exp1_space_parity_mean_cos": 1.0000022649765015,
+      "exp1_space_parity_min_cos": 0.9999480843544006,
+      "pool_c_int8_cos_rmse": 0.00034724609577097,
+      "seconds": 421.4
+    },
+    "ms2ds_v4": {
+      "url": "https://zenodo.org/records/17826815/files/ms2deepscore_model.pt?download=1",
+      "bytes": 416126840,
+      "md5": "2150e186969862e276287b2b958b9273",
+      "sha256": "d62426d95a0d167f638643a90ea09ccb6d7f4340be7588bc8e65a052f46cd6f0",
+      "settings_dl": {
+        "url": "https://zenodo.org/records/17826815/files/settings.json?download=1",
+        "bytes": 2836,
+        "md5": "518d5479e50ac9f7bc91b7baa7b49136",
+        "sha256": "f760fad9f72dcb75ae35fad2797ab2a4b3c556cbcb0dcfc1d157799b13082d65"
+      },
+      "load_info": {
+        "settings_summary": {
+          "base_dims": [
+            10000
+          ],
+          "embedding_dim": 500,
+          "min_mz": 10,
+          "max_mz": 1000,
+          "mz_bin_width": 0.1,
+          "intensity_scaling": 0.5,
+          "activation_function": "relu",
+          "additional_metadata": [
+            [
+              "CategoricalToBinary",
+              {
+                "metadata_field": "ionmode",
+                "entries_becoming_one": "positive",
+                "entries_becoming_zero": "negative"
+              }
+            ],
+            [
+              "StandardScaler",
+              {
+                "metadata_field": "precursor_mz",
+                "mean": 0,
+                "standard_deviation": 1000
+              }
+            ]
+          ]
+        },
+        "loaded_keys": 4,
+        "dropped_keys": []
+      },
+      "seconds": 302.0
+    }
+  },
+  "total_seconds": 724.3
+}

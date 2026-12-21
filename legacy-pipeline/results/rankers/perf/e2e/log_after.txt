@@ -1,0 +1,64 @@
+library 2,235,970 rows (112,461,713 peaks), loaded in 3s
+[19:31:05] tier 1: query embeddings from build/merge/query_embeddings_t1.npy (a fresh sample agrees to 0.0e+00)
+[19:31:08] pool counts pool.parquet tiers AB: 2,549,554 keys with a PubMed or patent count or taxa (2.5 s)
+[19:31:15] pool windows: 6,974,556 rows within 5 ppm of 2,634 masses, tiers B (89 of 89 row groups opened, 93,003,451 rows scanned, 6.2 s)
+[19:32:29] pool windows: 216,431 rows within 10 ppm of 460 masses, tiers B (56 of 89 row groups opened, 58,400,443 rows scanned, 4.0 s)
+[19:32:35] merge windows (AB): 2,634 molecules, 5 ppm window size median 1736.5, empty 0; 460 fill windows at 10 ppm (87.1 s)
+[19:32:37] fragments: 889,864 candidates from build/rankers/perf/e2e/fragments (0.5 s)
+[19:33:56] frag2: 637,669 structures in 43.2 s on 8 processes
+[19:35:03] glacier: build/rankers/glacier/kaggle_dataset/glacier_msg.ckpt on cpu
+[19:35:14] glacier: 527,039 cached simulations (11.2 s)
+[19:35:50] analogue index: 1,389,374 positive rows (38,683,966 prefilter entries), 517,019 negative rows (10,899,481 prefilter entries) (4 s)
+[19:35:50] analogue structures: 274,634 library molecules (0 s)
+[19:37:10] poolstruct: NP-likeness model .venv/lib/python3.12/site-packages/rdkit/Contrib/NP_Score/publicnp.model.gz (npscorer .venv/lib/python3.12/site-packages/rdkit/Contrib/NP_Score/npscorer.py); SA scorer .venv/lib/python3.12/site-packages/rdkit/Contrib/SA_Score/sascorer.py
+merge_rerank_combined3_regroup_top300_poolstruct@poolAB_perf t1 class1     n 2,634  MRR 0.713 [0.697, 0.729]  hit@1 0.632  hit@25 0.891  formula top1 0.910 (380s)
+[19:39:30] frag2: 12 structures in 0.0 s on 8 processes
+merge_rerank_combined3_regroup_top300_poolstruct@poolAB_perf t1 class1_k1  n 2,634  MRR 0.696 [0.680, 0.712]  hit@1 0.609  hit@25 0.889  formula top1 0.907 (83s)
+[19:40:53] frag2: 2 structures in 0.0 s on 8 processes
+merge_rerank_combined3_regroup_top300_poolstruct@poolAB_perf t1 class1_k3  n 2,634  MRR 0.697 [0.682, 0.713]  hit@1 0.610  hit@25 0.889  formula top1 0.908 (82s)
+merge_rerank_combined3_regroup_top300_poolstruct@poolAB_perf t1 class1_k10 n 2,634  MRR 0.705 [0.690, 0.721]  hit@1 0.622  hit@25 0.890  formula top1 0.909 (81s)
+[19:43:36] frag2: 5 structures in 0.0 s on 8 processes
+merge_rerank_combined3_regroup_top300_poolstruct@poolAB_perf t1 class2     n 2,634  MRR 0.696 [0.681, 0.712]  hit@1 0.611  hit@25 0.886  formula top1 0.904 (82s)
+[19:44:33] t1_top300: frag2 joined, 0.000% of rows without a score
+[19:44:33] t1_top300: glacier joined, 67.419% of rows without a score
+[19:44:33] t1_top300: analogue joined, 0.000% of rows without a score
+[19:44:34] t1_top300: poolstruct joined, 0.000% of rows without a score
+{
+ "method": "merge_rerank_combined3_regroup_top300_poolstruct",
+ "tier": 1,
+ "git_commit": "1404897-dirty",
+ "conditions": {
+  "class1": {
+   "end_to_end": 0.7128,
+   "tables": 0.7128,
+   "molecules_differing": 0,
+   "examples": []
+  },
+  "class1_k1": {
+   "end_to_end": 0.6956,
+   "tables": 0.6956,
+   "molecules_differing": 0,
+   "examples": []
+  },
+  "class1_k3": {
+   "end_to_end": 0.6973,
+   "tables": 0.6973,
+   "molecules_differing": 0,
+   "examples": []
+  },
+  "class1_k10": {
+   "end_to_end": 0.7051,
+   "tables": 0.7051,
+   "molecules_differing": 0,
+   "examples": []
+  },
+  "class2": {
+   "end_to_end": 0.696,
+   "tables": 0.696,
+   "molecules_differing": 0,
+   "examples": []
+  }
+ },
+ "pass": true
+}
+end_to_end_s 808 skew_s 43

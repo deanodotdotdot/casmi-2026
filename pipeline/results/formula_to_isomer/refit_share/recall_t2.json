@@ -1,0 +1,1696 @@
+{
+ "tier": 2,
+ "held_out_excluded": false,
+ "match": "candidate key == answers.molecule_key, exact",
+ "cut": 25,
+ "denominator": "every molecule of the set; an answer not among the candidates, or ranked below --keep, is a miss; the GNPS uploads in no database are misses by definition",
+ "readings": {
+  "nolib": "1. library off",
+  "hide_answer": "2. no public spectrum",
+  "hide_queries": "3. with public spectra",
+  "nolib_q15": "1, at q = 0.15",
+  "nolib_q50": "1, at q = 0.50",
+  "t1_nolib": "1. library off, tier 1",
+  "t1_hide_answer": "2. no public spectrum, tier 1",
+  "t1_hide_queries": "3. with public spectra, tier 1"
+ },
+ "mix": {
+  "coconut_no_library": {
+   "0": 0.7889,
+   "1-9": 0.1981,
+   "10-99": 0.0107,
+   "100+": 0.0023
+  }
+ },
+ "runs": {
+  "nolib": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_nolib",
+   "tier": 0,
+   "q": 0.3333333333333333,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_q33.parquet",
+    "sha256": "23fe9837fd357b6f1c92290388682f2261099a1f003e572d58f8379b12f5294d",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 3.7806,
+     "max": 4.0984
+    },
+    "lambda": {
+     "min": 0.0955,
+     "max": 0.1027
+    },
+    "b": null,
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": "none: every reference spectrum is visible",
+   "reference": null,
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": null,
+    "candidates_with_reference": 0,
+    "candidates_promoted": 0,
+    "molecules_with_a_promoted_candidate": 0,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 6.6,
+    "read_spectra": 0.9,
+    "score": 0.7,
+    "order": 2.4,
+    "write_ranked": 1.8,
+    "library_detail": null,
+    "total": 12.7
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "nolib_q15": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_nolib_q15",
+   "tier": 0,
+   "q": 0.15,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_q15.parquet",
+    "sha256": "ff80f0e1a916d5a5e98d7c67e4003c1714d2f2b220cf56d7d49bf7eae827b197",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 3.5787,
+     "max": 3.9342
+    },
+    "lambda": {
+     "min": 0.0665,
+     "max": 0.0742
+    },
+    "b": null,
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": "none: every reference spectrum is visible",
+   "reference": null,
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": null,
+    "candidates_with_reference": 0,
+    "candidates_promoted": 0,
+    "molecules_with_a_promoted_candidate": 0,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 7.5,
+    "read_spectra": 1.0,
+    "score": 0.8,
+    "order": 2.9,
+    "write_ranked": 2.4,
+    "library_detail": null,
+    "total": 14.9
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "nolib_q50": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_nolib_q50",
+   "tier": 0,
+   "q": 0.5,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_q50.parquet",
+    "sha256": "5997f7a2c3136f87c6360d1c5e6ecaf6b827301426ad0d21909a5c8ea06ae3aa",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 4.0127,
+     "max": 4.3191
+    },
+    "lambda": {
+     "min": 0.1252,
+     "max": 0.1323
+    },
+    "b": null,
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": "none: every reference spectrum is visible",
+   "reference": null,
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": null,
+    "candidates_with_reference": 0,
+    "candidates_promoted": 0,
+    "molecules_with_a_promoted_candidate": 0,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 8.2,
+    "read_spectra": 0.8,
+    "score": 0.6,
+    "order": 2.0,
+    "write_ranked": 2.2,
+    "library_detail": null,
+    "total": 14.2
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "hide_answer": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_hide_answer",
+   "tier": 0,
+   "q": 0.3333333333333333,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_q33.parquet",
+    "sha256": "23fe9837fd357b6f1c92290388682f2261099a1f003e572d58f8379b12f5294d",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 3.7806,
+     "max": 4.0984
+    },
+    "lambda": {
+     "min": 0.0955,
+     "max": 0.1027
+    },
+    "b": null,
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/hide_answer.parquet",
+    "sha256": "3226b35c8c1e0a178236247d1a33dd0ba4fb4bede8c067da2b9df83a4e2ecf5d",
+    "rows": 107718,
+    "rows_of_other_molecules": 0,
+    "molecules": 3172,
+    "observation_keys_not_in_the_reference": 0,
+    "pairs_hidden": 107718
+   },
+   "reference": {
+    "path": "/home/dean/mass-spec/build/isomer_rank/reference",
+    "git_commit": "ea2d650c623b68aea8a7a57186a5bc8c1a4ae7db-dirty",
+    "key": {
+     "function": "pipeline.formula_to_isomer.structures.competition_key",
+     "distinct_smiles": 278299,
+     "checked": 278299,
+     "sample": "every distinct SMILES",
+     "differ": 0,
+     "seconds": 215.3,
+     "filed_under": "the table's molecule_key column (equal to competition_key on every SMILES checked)"
+    },
+    "spectra": 2235970,
+    "keys": 274785
+   },
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": {
+     "candidates_with_a_reference_key": 74749,
+     "candidate_spectrum_pairs_with_a_reference_under_the_adduct": 281347,
+     "reference_pairs": 2004647,
+     "reference_pairs_hidden": 326190,
+     "cosines_computed": 1678457,
+     "candidates_with_a_library_cosine": 62259
+    },
+    "candidates_with_reference": 62259,
+    "candidates_promoted": 1405,
+    "molecules_with_a_promoted_candidate": 662,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 6.9,
+    "read_spectra": 0.8,
+    "score": 0.7,
+    "library": 3.8,
+    "order": 1.9,
+    "write_ranked": 2.3,
+    "library_detail": {
+     "pairs": 0.29,
+     "cosines": 0.27,
+     "reduce": 0.14,
+     "open": 0.0
+    },
+    "total": 16.8
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "hide_queries": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_hide_queries",
+   "tier": 0,
+   "q": 0.3333333333333333,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_q33.parquet",
+    "sha256": "23fe9837fd357b6f1c92290388682f2261099a1f003e572d58f8379b12f5294d",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 3.7806,
+     "max": 4.0984
+    },
+    "lambda": {
+     "min": 0.0955,
+     "max": 0.1027
+    },
+    "b": null,
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/hide_queries.parquet",
+    "sha256": "818c72e18f821ea810733e43f1549f932607caacf79f097cdfcd7809278af625",
+    "rows": 19834,
+    "rows_of_other_molecules": 0,
+    "molecules": 3172,
+    "observation_keys_not_in_the_reference": 0,
+    "pairs_hidden": 19834
+   },
+   "reference": {
+    "path": "/home/dean/mass-spec/build/isomer_rank/reference",
+    "git_commit": "ea2d650c623b68aea8a7a57186a5bc8c1a4ae7db-dirty",
+    "key": {
+     "function": "pipeline.formula_to_isomer.structures.competition_key",
+     "distinct_smiles": 278299,
+     "checked": 278299,
+     "sample": "every distinct SMILES",
+     "differ": 0,
+     "seconds": 215.3,
+     "filed_under": "the table's molecule_key column (equal to competition_key on every SMILES checked)"
+    },
+    "spectra": 2235970,
+    "keys": 274785
+   },
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": {
+     "candidates_with_a_reference_key": 74749,
+     "candidate_spectrum_pairs_with_a_reference_under_the_adduct": 281347,
+     "reference_pairs": 2004647,
+     "reference_pairs_hidden": 76217,
+     "cosines_computed": 1928430,
+     "candidates_with_a_library_cosine": 65155
+    },
+    "candidates_with_reference": 65155,
+    "candidates_promoted": 3907,
+    "molecules_with_a_promoted_candidate": 2605,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 6.7,
+    "read_spectra": 0.8,
+    "score": 0.7,
+    "library": 2.5,
+    "order": 1.8,
+    "write_ranked": 1.9,
+    "library_detail": {
+     "pairs": 0.29,
+     "cosines": 0.23,
+     "reduce": 0.15,
+     "open": 0.0
+    },
+    "total": 14.8
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "t1_nolib": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_t1_nolib",
+   "tier": 1,
+   "q": 0.3333333333333333,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_t1_legacy_q33.parquet",
+    "sha256": "af5ea82dfa650882edf70d81982f9ced7bdc9c7bd434ce0d2fc7213b7c5b4d7e",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 2.139,
+     "max": 2.7232
+    },
+    "lambda": {
+     "min": 0.0145,
+     "max": 0.0216
+    },
+    "b": {
+     "min": 24.2277,
+     "max": 24.8557
+    },
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": "none: every reference spectrum is visible",
+   "reference": null,
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": null,
+    "candidates_with_reference": 0,
+    "candidates_promoted": 0,
+    "molecules_with_a_promoted_candidate": 0,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 6.4,
+    "read_spectra": 0.8,
+    "spectral": 0.8,
+    "score": 0.8,
+    "order": 8.7,
+    "write_ranked": 2.2,
+    "library_detail": null,
+    "total": 20.0
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "t1_hide_answer": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_t1_hide_answer",
+   "tier": 1,
+   "q": 0.3333333333333333,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_t1_legacy_q33.parquet",
+    "sha256": "af5ea82dfa650882edf70d81982f9ced7bdc9c7bd434ce0d2fc7213b7c5b4d7e",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 2.139,
+     "max": 2.7232
+    },
+    "lambda": {
+     "min": 0.0145,
+     "max": 0.0216
+    },
+    "b": {
+     "min": 24.2277,
+     "max": 24.8557
+    },
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/hide_answer.parquet",
+    "sha256": "3226b35c8c1e0a178236247d1a33dd0ba4fb4bede8c067da2b9df83a4e2ecf5d",
+    "rows": 107718,
+    "rows_of_other_molecules": 0,
+    "molecules": 3172,
+    "observation_keys_not_in_the_reference": 0,
+    "pairs_hidden": 107718
+   },
+   "reference": {
+    "path": "/home/dean/mass-spec/build/isomer_rank/reference",
+    "git_commit": "ea2d650c623b68aea8a7a57186a5bc8c1a4ae7db-dirty",
+    "key": {
+     "function": "pipeline.formula_to_isomer.structures.competition_key",
+     "distinct_smiles": 278299,
+     "checked": 278299,
+     "sample": "every distinct SMILES",
+     "differ": 0,
+     "seconds": 215.3,
+     "filed_under": "the table's molecule_key column (equal to competition_key on every SMILES checked)"
+    },
+    "spectra": 2235970,
+    "keys": 274785
+   },
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": {
+     "candidates_with_a_reference_key": 74749,
+     "candidate_spectrum_pairs_with_a_reference_under_the_adduct": 281347,
+     "reference_pairs": 2004647,
+     "reference_pairs_hidden": 326190,
+     "cosines_computed": 1678457,
+     "candidates_with_a_library_cosine": 62259
+    },
+    "candidates_with_reference": 62259,
+    "candidates_promoted": 1405,
+    "molecules_with_a_promoted_candidate": 662,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 6.4,
+    "read_spectra": 0.9,
+    "spectral": 0.8,
+    "score": 0.8,
+    "library": 2.5,
+    "order": 7.7,
+    "write_ranked": 2.1,
+    "library_detail": {
+     "pairs": 0.33,
+     "cosines": 0.24,
+     "reduce": 0.13,
+     "open": 0.0
+    },
+    "total": 21.6
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  },
+  "t1_hide_queries": {
+   "path": "/home/dean/mass-spec-lookup-confidence/build/formula_to_isomer/tier2/isomer_rank_t1_hide_queries",
+   "tier": 1,
+   "q": 0.3333333333333333,
+   "cutoff": 0.7,
+   "keep": 100,
+   "weights": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/weights_t1_legacy_q33.parquet",
+    "sha256": "af5ea82dfa650882edf70d81982f9ced7bdc9c7bd434ce0d2fc7213b7c5b4d7e",
+    "per_molecule": true,
+    "distinct_weights": 5,
+    "a": {
+     "min": 2.139,
+     "max": 2.7232
+    },
+    "lambda": {
+     "min": 0.0145,
+     "max": 0.0216
+    },
+    "b": {
+     "min": 24.2277,
+     "max": 24.8557
+    },
+    "folds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "hide": {
+    "path": "/home/dean/mass-spec-lookup-confidence/build/isomer_rank/dev/tier2/hide_queries.parquet",
+    "sha256": "818c72e18f821ea810733e43f1549f932607caacf79f097cdfcd7809278af625",
+    "rows": 19834,
+    "rows_of_other_molecules": 0,
+    "molecules": 3172,
+    "observation_keys_not_in_the_reference": 0,
+    "pairs_hidden": 19834
+   },
+   "reference": {
+    "path": "/home/dean/mass-spec/build/isomer_rank/reference",
+    "git_commit": "ea2d650c623b68aea8a7a57186a5bc8c1a4ae7db-dirty",
+    "key": {
+     "function": "pipeline.formula_to_isomer.structures.competition_key",
+     "distinct_smiles": 278299,
+     "checked": 278299,
+     "sample": "every distinct SMILES",
+     "differ": 0,
+     "seconds": 215.3,
+     "filed_under": "the table's molecule_key column (equal to competition_key on every SMILES checked)"
+    },
+    "spectra": 2235970,
+    "keys": 274785
+   },
+   "spectra": "/home/dean/mass-spec-lookup-confidence/build/benchmark/tier2_queries.parquet",
+   "counts": {
+    "molecules": 3172,
+    "molecules_by_status": {
+     "ranked": 3169,
+     "fallback": 3
+    },
+    "molecules_by_isomer_status": {
+     "below_share": 2563,
+     "full": 342,
+     "no_formula": 1,
+     "no_usable_spectrum": 2,
+     "short": 264
+    },
+    "molecules_with_candidates": 3169,
+    "candidates": 16534718,
+    "duplicate_keys_dropped": 0,
+    "candidates_annotated": 288185,
+    "spectra": {
+     "rows": 19614,
+     "unknown_adduct": 0,
+     "empty": 0,
+     "sorted_here": 0,
+     "dropped_peaks": 0
+    },
+    "query_spectra_used": 19614,
+    "library": {
+     "candidates_with_a_reference_key": 74749,
+     "candidate_spectrum_pairs_with_a_reference_under_the_adduct": 281347,
+     "reference_pairs": 2004647,
+     "reference_pairs_hidden": 76217,
+     "cosines_computed": 1928430,
+     "candidates_with_a_library_cosine": 65155
+    },
+    "candidates_with_reference": 65155,
+    "candidates_promoted": 3907,
+    "molecules_with_a_promoted_candidate": 2605,
+    "rows_written": 314668,
+    "guesses_per_molecule": {
+     "median": 25.0,
+     "p90": 25.0,
+     "max": 25.0
+    },
+    "candidates_per_molecule": {
+     "median": 3788.5,
+     "p90": 11717.8,
+     "max": 43835.0
+    }
+   },
+   "timing_s": {
+    "read_candidates": 6.4,
+    "read_spectra": 0.9,
+    "spectral": 0.8,
+    "score": 0.8,
+    "library": 1.3,
+    "order": 7.8,
+    "write_ranked": 2.8,
+    "library_detail": {
+     "pairs": 0.26,
+     "cosines": 0.28,
+     "reduce": 0.12,
+     "open": 0.0
+    },
+    "total": 21.0
+   },
+   "git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty",
+   "candidates_git_commit": "a05d33b3c16205ebdb97f559bbddc3d40b366c2c-dirty"
+  }
+ },
+ "sets": {
+  "tier2_all": {
+   "molecules": 3172,
+   "answer_among_candidates": 3065,
+   "counted_found": 3065,
+   "readings": {
+    "nolib": {
+     "molecules": 3172,
+     "hit@1": 0.3134,
+     "hit@5": 0.575,
+     "hit@25": 0.8181,
+     "mrr@25": 0.4323,
+     "intervals": {
+      "mrr@25": [
+       0.4175,
+       0.447
+      ],
+      "hit@1": [
+       0.2973,
+       0.3298
+      ],
+      "hit@5": [
+       0.5567,
+       0.5917
+      ],
+      "hit@25": [
+       0.8049,
+       0.8313
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 678,
+       "hit@1": 0.059,
+       "hit@5": 0.2404,
+       "hit@25": 0.5885,
+       "mrr@25": 0.1504
+      },
+      "1-9": {
+       "molecules": 989,
+       "hit@1": 0.1638,
+       "hit@5": 0.4621,
+       "hit@25": 0.8342,
+       "mrr@25": 0.3019
+      },
+      "10-99": {
+       "molecules": 643,
+       "hit@1": 0.3624,
+       "hit@5": 0.7449,
+       "hit@25": 0.9611,
+       "mrr@25": 0.5287
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.7404,
+       "hit@5": 0.9603,
+       "hit@25": 0.9974,
+       "mrr@25": 0.8353
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1044.1,
+      "smallest_weighted_stratum": 643,
+      "hit@1": 0.0817,
+      "hit@5": 0.2815,
+      "hit@25": 0.6204,
+      "mrr@25": 0.1798
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1346,
+       "hit@1": 0.312,
+       "hit@5": 0.5617,
+       "hit@25": 0.7749,
+       "mrr@25": 0.4258
+      },
+      "negative only": {
+       "molecules": 368,
+       "hit@1": 0.2554,
+       "hit@5": 0.5245,
+       "hit@25": 0.8505,
+       "mrr@25": 0.3807
+      },
+      "both": {
+       "molecules": 1458,
+       "hit@1": 0.3292,
+       "hit@5": 0.6001,
+       "hit@25": 0.8498,
+       "mrr@25": 0.4513
+      }
+     }
+    },
+    "nolib_q15": {
+     "molecules": 3172,
+     "hit@1": 0.3036,
+     "hit@5": 0.5684,
+     "hit@25": 0.8181,
+     "mrr@25": 0.4243,
+     "intervals": {
+      "mrr@25": [
+       0.4111,
+       0.4387
+      ],
+      "hit@1": [
+       0.2885,
+       0.3197
+      ],
+      "hit@5": [
+       0.5514,
+       0.5851
+      ],
+      "hit@25": [
+       0.8055,
+       0.8313
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 678,
+       "hit@1": 0.0605,
+       "hit@5": 0.2434,
+       "hit@25": 0.5914,
+       "mrr@25": 0.1527
+      },
+      "1-9": {
+       "molecules": 989,
+       "hit@1": 0.1598,
+       "hit@5": 0.4611,
+       "hit@25": 0.8362,
+       "mrr@25": 0.3
+      },
+      "10-99": {
+       "molecules": 643,
+       "hit@1": 0.3499,
+       "hit@5": 0.7325,
+       "hit@25": 0.9549,
+       "mrr@25": 0.5162
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.7139,
+       "hit@5": 0.9417,
+       "hit@25": 0.9974,
+       "mrr@25": 0.8128
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1044.1,
+      "smallest_weighted_stratum": 643,
+      "hit@1": 0.0819,
+      "hit@5": 0.2835,
+      "hit@25": 0.623,
+      "mrr@25": 0.181
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1346,
+       "hit@1": 0.3031,
+       "hit@5": 0.552,
+       "hit@25": 0.7734,
+       "mrr@25": 0.4178
+      },
+      "negative only": {
+       "molecules": 368,
+       "hit@1": 0.2446,
+       "hit@5": 0.519,
+       "hit@25": 0.8533,
+       "mrr@25": 0.3729
+      },
+      "both": {
+       "molecules": 1458,
+       "hit@1": 0.3189,
+       "hit@5": 0.596,
+       "hit@25": 0.8505,
+       "mrr@25": 0.4432
+      }
+     }
+    },
+    "nolib_q50": {
+     "molecules": 3172,
+     "hit@1": 0.3168,
+     "hit@5": 0.5753,
+     "hit@25": 0.8175,
+     "mrr@25": 0.4353,
+     "intervals": {
+      "mrr@25": [
+       0.421,
+       0.4486
+      ],
+      "hit@1": [
+       0.3011,
+       0.3326
+      ],
+      "hit@5": [
+       0.559,
+       0.5908
+      ],
+      "hit@25": [
+       0.8042,
+       0.831
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 678,
+       "hit@1": 0.0546,
+       "hit@5": 0.233,
+       "hit@25": 0.5855,
+       "mrr@25": 0.1448
+      },
+      "1-9": {
+       "molecules": 989,
+       "hit@1": 0.1638,
+       "hit@5": 0.458,
+       "hit@25": 0.8322,
+       "mrr@25": 0.3014
+      },
+      "10-99": {
+       "molecules": 643,
+       "hit@1": 0.367,
+       "hit@5": 0.7558,
+       "hit@25": 0.9627,
+       "mrr@25": 0.5367
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.755,
+       "hit@5": 0.9642,
+       "hit@25": 0.9987,
+       "mrr@25": 0.8467
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1044.1,
+      "smallest_weighted_stratum": 643,
+      "hit@1": 0.0784,
+      "hit@5": 0.2752,
+      "hit@25": 0.6178,
+      "mrr@25": 0.1755
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1346,
+       "hit@1": 0.3128,
+       "hit@5": 0.5639,
+       "hit@25": 0.7741,
+       "mrr@25": 0.4277
+      },
+      "negative only": {
+       "molecules": 368,
+       "hit@1": 0.2527,
+       "hit@5": 0.5272,
+       "hit@25": 0.8478,
+       "mrr@25": 0.3797
+      },
+      "both": {
+       "molecules": 1458,
+       "hit@1": 0.3368,
+       "hit@5": 0.5981,
+       "hit@25": 0.8498,
+       "mrr@25": 0.4563
+      }
+     }
+    },
+    "hide_answer": {
+     "molecules": 3172,
+     "hit@1": 0.2806,
+     "hit@5": 0.5621,
+     "hit@25": 0.8149,
+     "mrr@25": 0.4073,
+     "intervals": {
+      "mrr@25": [
+       0.3935,
+       0.4213
+      ],
+      "hit@1": [
+       0.2651,
+       0.297
+      ],
+      "hit@5": [
+       0.5444,
+       0.5794
+      ],
+      "hit@25": [
+       0.8011,
+       0.8276
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 678,
+       "hit@1": 0.0546,
+       "hit@5": 0.233,
+       "hit@25": 0.5855,
+       "mrr@25": 0.1448
+      },
+      "1-9": {
+       "molecules": 989,
+       "hit@1": 0.1436,
+       "hit@5": 0.451,
+       "hit@25": 0.8271,
+       "mrr@25": 0.2831
+      },
+      "10-99": {
+       "molecules": 643,
+       "hit@1": 0.3219,
+       "hit@5": 0.7247,
+       "hit@25": 0.9611,
+       "mrr@25": 0.4954
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.6675,
+       "hit@5": 0.9444,
+       "hit@25": 0.996,
+       "mrr@25": 0.7882
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1044.1,
+      "smallest_weighted_stratum": 643,
+      "hit@1": 0.0739,
+      "hit@5": 0.2735,
+      "hit@25": 0.6168,
+      "mrr@25": 0.1714
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1346,
+       "hit@1": 0.2838,
+       "hit@5": 0.5513,
+       "hit@25": 0.7719,
+       "mrr@25": 0.4027
+      },
+      "negative only": {
+       "molecules": 368,
+       "hit@1": 0.2147,
+       "hit@5": 0.5082,
+       "hit@25": 0.8451,
+       "mrr@25": 0.3502
+      },
+      "both": {
+       "molecules": 1458,
+       "hit@1": 0.2942,
+       "hit@5": 0.5857,
+       "hit@25": 0.8471,
+       "mrr@25": 0.4258
+      }
+     },
+     "promotions": {
+      "molecules_with_a_promoted_candidate": 662,
+      "molecules_whose_first_place_is_promoted": 662,
+      "molecules_with_a_wrong_promotion": 662,
+      "wrong_promoted_candidates": 1405,
+      "molecules_whose_answer_is_promoted": 0,
+      "molecules_whose_first_place_is_a_wrong_promotion": 662
+     },
+     "minus_library_off": {
+      "delta": -0.025,
+      "interval": [
+       -0.0288,
+       -0.0212
+      ]
+     }
+    },
+    "hide_queries": {
+     "molecules_with_a_reference_of_the_answer_left": 3148,
+     "under_a_query_adduct": {
+      "molecules": 2999,
+      "hit@1": 0.8093,
+      "hit@5": 0.911,
+      "hit@25": 0.9473,
+      "mrr@25": 0.8552,
+      "intervals": {
+       "mrr@25": [
+        0.8442,
+        0.8661
+       ],
+       "hit@1": [
+        0.7949,
+        0.8233
+       ],
+       "hit@5": [
+        0.9006,
+        0.9206
+       ],
+       "hit@25": [
+        0.939,
+        0.9547
+       ]
+      }
+     },
+     "molecules_without_one": {
+      "molecules": 24,
+      "hit@1": 0.2083,
+      "hit@5": 0.25,
+      "hit@25": 0.6667,
+      "mrr@25": 0.2713
+     },
+     "molecules": 3148,
+     "hit@1": 0.7846,
+     "hit@5": 0.8955,
+     "hit@25": 0.9422,
+     "mrr@25": 0.8343,
+     "intervals": {
+      "mrr@25": [
+       0.8227,
+       0.8459
+      ],
+      "hit@1": [
+       0.77,
+       0.7986
+      ],
+      "hit@5": [
+       0.885,
+       0.906
+      ],
+      "hit@25": [
+       0.9342,
+       0.9501
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 670,
+       "hit@1": 0.7716,
+       "hit@5": 0.897,
+       "hit@25": 0.9358,
+       "mrr@25": 0.8269
+      },
+      "1-9": {
+       "molecules": 979,
+       "hit@1": 0.7722,
+       "hit@5": 0.8917,
+       "hit@25": 0.9683,
+       "mrr@25": 0.8262
+      },
+      "10-99": {
+       "molecules": 639,
+       "hit@1": 0.7981,
+       "hit@5": 0.9358,
+       "hit@25": 0.9953,
+       "mrr@25": 0.8598
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.9099,
+       "hit@5": 0.9894,
+       "hit@25": 1.0,
+       "mrr@25": 0.946
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1031.8,
+      "smallest_weighted_stratum": 639,
+      "hit@1": 0.7466,
+      "hit@5": 0.8667,
+      "hit@25": 0.9116,
+      "mrr@25": 0.7998
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1329,
+       "hit@1": 0.7652,
+       "hit@5": 0.8743,
+       "hit@25": 0.9105,
+       "mrr@25": 0.8122
+      },
+      "negative only": {
+       "molecules": 364,
+       "hit@1": 0.533,
+       "hit@5": 0.7527,
+       "hit@25": 0.9038,
+       "mrr@25": 0.6277
+      },
+      "both": {
+       "molecules": 1455,
+       "hit@1": 0.8653,
+       "hit@5": 0.9505,
+       "hit@25": 0.9808,
+       "mrr@25": 0.9063
+      }
+     },
+     "promotions": {
+      "molecules_with_a_promoted_candidate": 2604,
+      "molecules_whose_first_place_is_promoted": 2604,
+      "molecules_with_a_wrong_promotion": 661,
+      "wrong_promoted_candidates": 1404,
+      "molecules_whose_answer_is_promoted": 2502,
+      "molecules_whose_first_place_is_a_wrong_promotion": 274
+     },
+     "minus_library_off": {
+      "delta": 0.4008,
+      "interval": [
+       0.3851,
+       0.4165
+      ]
+     }
+    },
+    "t1_nolib": {
+     "molecules": 3172,
+     "hit@1": 0.4606,
+     "hit@5": 0.7323,
+     "hit@25": 0.8916,
+     "mrr@25": 0.5811,
+     "intervals": {
+      "mrr@25": [
+       0.567,
+       0.5963
+      ],
+      "hit@1": [
+       0.4442,
+       0.4786
+      ],
+      "hit@5": [
+       0.7169,
+       0.7475
+      ],
+      "hit@25": [
+       0.8805,
+       0.9023
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 678,
+       "hit@1": 0.5369,
+       "hit@5": 0.8142,
+       "hit@25": 0.9351,
+       "mrr@25": 0.6601
+      },
+      "1-9": {
+       "molecules": 989,
+       "hit@1": 0.361,
+       "hit@5": 0.6764,
+       "hit@25": 0.8787,
+       "mrr@25": 0.4999
+      },
+      "10-99": {
+       "molecules": 643,
+       "hit@1": 0.4899,
+       "hit@5": 0.7558,
+       "hit@25": 0.9347,
+       "mrr@25": 0.6048
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.5629,
+       "hit@5": 0.8159,
+       "hit@25": 0.9589,
+       "mrr@25": 0.6786
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1044.1,
+      "smallest_weighted_stratum": 643,
+      "hit@1": 0.4847,
+      "hit@5": 0.7598,
+      "hit@25": 0.8928,
+      "mrr@25": 0.6066
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1346,
+       "hit@1": 0.4584,
+       "hit@5": 0.7095,
+       "hit@25": 0.8529,
+       "mrr@25": 0.5704
+      },
+      "negative only": {
+       "molecules": 368,
+       "hit@1": 0.3641,
+       "hit@5": 0.7038,
+       "hit@25": 0.913,
+       "mrr@25": 0.5128
+      },
+      "both": {
+       "molecules": 1458,
+       "hit@1": 0.487,
+       "hit@5": 0.7606,
+       "hit@25": 0.9218,
+       "mrr@25": 0.6082
+      }
+     },
+     "minus_tier0": {
+      "delta": 0.1488,
+      "interval": [
+       0.1314,
+       0.164
+      ]
+     }
+    },
+    "t1_hide_answer": {
+     "molecules": 3172,
+     "hit@1": 0.4035,
+     "hit@5": 0.7194,
+     "hit@25": 0.8906,
+     "mrr@25": 0.5409,
+     "intervals": {
+      "mrr@25": [
+       0.5269,
+       0.5551
+      ],
+      "hit@1": [
+       0.3871,
+       0.4218
+      ],
+      "hit@5": [
+       0.7037,
+       0.7346
+      ],
+      "hit@25": [
+       0.8802,
+       0.9013
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 678,
+       "hit@1": 0.4454,
+       "hit@5": 0.8009,
+       "hit@25": 0.9351,
+       "mrr@25": 0.5982
+      },
+      "1-9": {
+       "molecules": 989,
+       "hit@1": 0.3215,
+       "hit@5": 0.6633,
+       "hit@25": 0.8787,
+       "mrr@25": 0.4698
+      },
+      "10-99": {
+       "molecules": 643,
+       "hit@1": 0.4292,
+       "hit@5": 0.7356,
+       "hit@25": 0.9331,
+       "mrr@25": 0.5595
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.5086,
+       "hit@5": 0.8079,
+       "hit@25": 0.9563,
+       "mrr@25": 0.6435
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1044.1,
+      "smallest_weighted_stratum": 643,
+      "hit@1": 0.4066,
+      "hit@5": 0.7469,
+      "hit@25": 0.8928,
+      "mrr@25": 0.5531
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1346,
+       "hit@1": 0.4071,
+       "hit@5": 0.6984,
+       "hit@25": 0.8529,
+       "mrr@25": 0.5349
+      },
+      "negative only": {
+       "molecules": 368,
+       "hit@1": 0.2935,
+       "hit@5": 0.7011,
+       "hit@25": 0.9103,
+       "mrr@25": 0.4634
+      },
+      "both": {
+       "molecules": 1458,
+       "hit@1": 0.428,
+       "hit@5": 0.7435,
+       "hit@25": 0.9204,
+       "mrr@25": 0.566
+      }
+     },
+     "minus_tier0": {
+      "delta": 0.1337,
+      "interval": [
+       0.1185,
+       0.1483
+      ]
+     },
+     "promotions": {
+      "molecules_with_a_promoted_candidate": 662,
+      "molecules_whose_first_place_is_promoted": 662,
+      "molecules_with_a_wrong_promotion": 662,
+      "wrong_promoted_candidates": 1405,
+      "molecules_whose_answer_is_promoted": 0,
+      "molecules_whose_first_place_is_a_wrong_promotion": 662
+     },
+     "minus_library_off": {
+      "delta": -0.0402,
+      "interval": [
+       -0.045,
+       -0.0352
+      ]
+     }
+    },
+    "t1_hide_queries": {
+     "molecules_with_a_reference_of_the_answer_left": 3148,
+     "under_a_query_adduct": {
+      "molecules": 2999,
+      "hit@1": 0.8243,
+      "hit@5": 0.9213,
+      "hit@25": 0.9517,
+      "mrr@25": 0.8684,
+      "intervals": {
+       "mrr@25": [
+        0.8575,
+        0.8791
+       ],
+       "hit@1": [
+        0.8099,
+        0.8379
+       ],
+       "hit@5": [
+        0.9113,
+        0.9303
+       ],
+       "hit@25": [
+        0.944,
+        0.959
+       ]
+      }
+     },
+     "molecules_without_one": {
+      "molecules": 24,
+      "hit@1": 0.4583,
+      "hit@5": 0.6667,
+      "hit@25": 0.7917,
+      "mrr@25": 0.5406
+     },
+     "molecules": 3148,
+     "hit@1": 0.8005,
+     "hit@5": 0.9114,
+     "hit@25": 0.9485,
+     "mrr@25": 0.8499,
+     "intervals": {
+      "mrr@25": [
+       0.8382,
+       0.8609
+      ],
+      "hit@1": [
+       0.7853,
+       0.8139
+      ],
+      "hit@5": [
+       0.9012,
+       0.9209
+      ],
+      "hit@25": [
+       0.9403,
+       0.9562
+      ]
+     },
+     "by_answer_pmid_stratum": {
+      "0": {
+       "molecules": 670,
+       "hit@1": 0.8254,
+       "hit@5": 0.9612,
+       "hit@25": 0.9925,
+       "mrr@25": 0.8859
+      },
+      "1-9": {
+       "molecules": 979,
+       "hit@1": 0.7947,
+       "hit@5": 0.9173,
+       "hit@25": 0.9673,
+       "mrr@25": 0.85
+      },
+      "10-99": {
+       "molecules": 639,
+       "hit@1": 0.8153,
+       "hit@5": 0.9405,
+       "hit@25": 0.9844,
+       "mrr@25": 0.8694
+      },
+      "100+": {
+       "molecules": 755,
+       "hit@1": 0.8848,
+       "hit@5": 0.9616,
+       "hit@25": 0.9868,
+       "mrr@25": 0.9196
+      }
+     },
+     "reweighted_to_coconut_no_library": {
+      "effective_molecules": 1031.8,
+      "smallest_weighted_stratum": 639,
+      "hit@1": 0.792,
+      "hit@5": 0.9205,
+      "hit@25": 0.9545,
+      "mrr@25": 0.8494
+     },
+     "by_ion_mode": {
+      "positive only": {
+       "molecules": 1329,
+       "hit@1": 0.7743,
+       "hit@5": 0.8811,
+       "hit@25": 0.9127,
+       "mrr@25": 0.8216
+      },
+      "negative only": {
+       "molecules": 364,
+       "hit@1": 0.5879,
+       "hit@5": 0.8187,
+       "hit@25": 0.9423,
+       "mrr@25": 0.6879
+      },
+      "both": {
+       "molecules": 1455,
+       "hit@1": 0.8777,
+       "hit@5": 0.9622,
+       "hit@25": 0.9828,
+       "mrr@25": 0.9164
+      }
+     },
+     "minus_tier0": {
+      "delta": 0.0156,
+      "interval": [
+       0.0091,
+       0.0215
+      ]
+     },
+     "promotions": {
+      "molecules_with_a_promoted_candidate": 2604,
+      "molecules_whose_first_place_is_promoted": 2604,
+      "molecules_with_a_wrong_promotion": 661,
+      "wrong_promoted_candidates": 1404,
+      "molecules_whose_answer_is_promoted": 2502,
+      "molecules_whose_first_place_is_a_wrong_promotion": 274
+     },
+     "minus_library_off": {
+      "delta": 0.2686,
+      "interval": [
+       0.2536,
+       0.2824
+      ]
+     }
+    }
+   }
+  }
+ },
+ "seconds_reading": 5.1
+}

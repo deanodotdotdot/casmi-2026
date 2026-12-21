@@ -1,0 +1,29 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_w10e_isdb_known_order",
+  "date_utc": "2026-12-04T00:15:00Z",
+  "branch": "exp-w10e-isdb-known-order",
+  "track": "track3",
+  "title": "W10-E2: Deconfounded Class-2 Known-Candidate ISDB v5.0.0 Order Check (#55-order)",
+  "verdict": "DROP",
+  "hypothesis": "Strictly has_isdb-conditioned (zero missingness/fame bonus) ISDB v5.0.0 10/20/40 eV METLIN-QTOF spectral similarity adds orthogonal CHO order signal on dev04_cube wave_d_s4_t1a_v2_t1c.",
+  "outcome": "DROP (0.0 GPU CU, 0 CASMI reads, zero production files modified). Once the in_wikidata presence/fame bias is removed via per-molecule centering over has_isdb_pol==True (uncovered=0.0), 5-fold OOF w_isdb>=0 fails all Track 3 order gates on official judge.py cube --tier dev04: noref np_cho -0.0001 [-0.0033, +0.0029] (< +0.010), np_0_4 +0.0002 [-0.0021, +0.0026], enveda_0_4 -0.0040 [-0.0115, +0.0005], timsbench -0.0098 [-0.0294, +0.0000], dev_pubchem_only +0.0042 [+0.0014, +0.0077]. Ultra-strict covered_only_swap gives np_cho -0.0015 [-0.0039, +0.0002] and np_0_4 -0.0011. Shuffled-within-covered negative control reads np_cho -0.0002 / np_0_4 -0.0012, confirming zero fame leakage. Standalone covered MRR on np_cho is 0.3912 for ISDB vs 0.6223 for GLACIER v2 (Spearman 0.6265).",
+  "metrics": {
+    "spearman_isdb_vs_g2_np_cho": 0.6265,
+    "spearman_isdb_vs_g2_np_0_4": 0.6513,
+    "standalone_mrr_isdb_covered_np_cho": 0.3912,
+    "standalone_mrr_g2_covered_np_cho": 0.6223,
+    "oof_noref_d_np_cho": -0.0001,
+    "oof_noref_d_np_0_4": 0.0002,
+    "oof_noref_d_enveda_0_4": -0.004,
+    "oof_noref_d_timsbench": -0.0098,
+    "oof_noref_d_dev_pubchem_only": 0.0042,
+    "swap_noref_d_np_cho": -0.0015,
+    "shuffled_ctrl_noref_d_np_cho": -0.0002,
+    "shuffled_ctrl_noref_d_np_0_4": -0.0012
+  },
+  "record_path": "pipeline/results/track3_w10e_isdb_known_order/README.md",
+  "commit": "854461fd0c8754db083850da1904298766e310b9",
+  "merged": false,
+  "notes": "0.0 GPU CUs, 0 CASMI reads, zero production files modified. Proposed graveyard.jsonl entry in README.md."
+}

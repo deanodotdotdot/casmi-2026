@@ -1,0 +1,1044 @@
+{
+ "what": "pc-votes record: four per-spectrum agreement columns (vote_top1, vote_top5, vote_rank_med, vote_spread) through the quick screen, candidate minus base",
+ "code": {
+  "columns": "rankers/pc_votes/votes.py",
+  "subgroups": "rankers/pc_votes/subgroups.py",
+  "diagnosis": "rankers/pc_votes/diagnose.py",
+  "screen": "rankers/quickscreen.py"
+ },
+ "base_arm": "/home/dean/mass-spec/build/quickscreen/base (seed 0, 720 rounds, 8 threads)",
+ "fit": {
+  "rounds": 720,
+  "threads": 8,
+  "seed": 0,
+  "gain_share_new": 0.01201,
+  "gain_share_each_new": {
+   "vote_rank_med": 0.00604,
+   "vote_spread": 0.00162,
+   "vote_top1": 0.00076,
+   "vote_top5": 0.00359
+  },
+  "training_molecules": 699,
+  "seconds": 146.8
+ },
+ "groups": {
+  "class1_refs": {
+   "base_mrr": 0.9068,
+   "better": 17,
+   "candidate_mrr": 0.9083,
+   "ci95": [
+    -0.0051,
+    0.0075
+   ],
+   "delta": 0.0014,
+   "n": 485,
+   "worse": 14
+  },
+  "class2_A": {
+   "base_mrr": 0.8364,
+   "better": 16,
+   "candidate_mrr": 0.8303,
+   "ci95": [
+    -0.0158,
+    0.0034
+   ],
+   "delta": -0.0061,
+   "n": 379,
+   "worse": 27
+  },
+  "class2_B": {
+   "base_mrr": 0.7556,
+   "better": 17,
+   "candidate_mrr": 0.7619,
+   "ci95": [
+    -0.012,
+    0.0254
+   ],
+   "delta": 0.0063,
+   "n": 230,
+   "worse": 12
+  },
+  "regrouped_kept": {
+   "base_mrr": 0.5868,
+   "better": 15,
+   "candidate_mrr": 0.5822,
+   "ci95": [
+    -0.0205,
+    0.0108
+   ],
+   "delta": -0.0046,
+   "n": 230,
+   "worse": 27
+  },
+  "regrouped_resampled": {
+   "base_mrr": 0.5602,
+   "better": 14,
+   "candidate_mrr": 0.5564,
+   "ci95": [
+    -0.0193,
+    0.011
+   ],
+   "delta": -0.0038,
+   "n": 230,
+   "worse": 21
+  }
+ },
+ "test_like": {
+  "board": {
+   "ci95": [
+    -0.0201,
+    0.0061
+   ],
+   "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+   "delta": -0.0063
+  },
+  "class2_A_refs0": {
+   "base_mrr": 0.6505,
+   "better": 3,
+   "candidate_mrr": 0.6244,
+   "ci95": [
+    -0.0733,
+    0.0121
+   ],
+   "delta": -0.0261,
+   "n": 51,
+   "worse": 8
+  },
+  "class2_B_refs0": {
+   "base_mrr": 0.6157,
+   "better": 6,
+   "candidate_mrr": 0.6185,
+   "ci95": [
+    -0.0305,
+    0.0368
+   ],
+   "delta": 0.0028,
+   "n": 78,
+   "worse": 5
+  },
+  "regrouped_kept_refs0": {
+   "base_mrr": 0.4032,
+   "better": 4,
+   "candidate_mrr": 0.4068,
+   "ci95": [
+    -0.0228,
+    0.0332
+   ],
+   "delta": 0.0037,
+   "n": 78,
+   "worse": 11
+  },
+  "regrouped_resampled_refs0": {
+   "base_mrr": 0.3862,
+   "better": 5,
+   "candidate_mrr": 0.3915,
+   "ci95": [
+    -0.0201,
+    0.0344
+   ],
+   "delta": 0.0052,
+   "n": 78,
+   "worse": 8
+  }
+ },
+ "expected_board": {
+  "0": {
+   "ci95": [
+    -0.0042,
+    0.0016
+   ],
+   "delta": -0.0014
+  },
+  "0.1": {
+   "ci95": [
+    -0.005,
+    0.0014
+   ],
+   "delta": -0.0018
+  },
+  "0.2": {
+   "ci95": [
+    -0.0063,
+    0.002
+   ],
+   "delta": -0.0023
+  },
+  "0.3": {
+   "ci95": [
+    -0.0079,
+    0.0027
+   ],
+   "delta": -0.0027
+  }
+ },
+ "control_null_random_r720": {
+  "what": "a random column, same fixed 720 rounds (the comparable control)",
+  "groups": {
+   "class1_refs": {
+    "base_mrr": 0.9068,
+    "better": 19,
+    "candidate_mrr": 0.9103,
+    "ci95": [
+     -0.0022,
+     0.0101
+    ],
+    "delta": 0.0035,
+    "n": 485,
+    "worse": 9
+   },
+   "class2_A": {
+    "base_mrr": 0.8364,
+    "better": 23,
+    "candidate_mrr": 0.8414,
+    "ci95": [
+     -0.0036,
+     0.0151
+    ],
+    "delta": 0.005,
+    "n": 379,
+    "worse": 15
+   },
+   "class2_B": {
+    "base_mrr": 0.7556,
+    "better": 16,
+    "candidate_mrr": 0.768,
+    "ci95": [
+     -0.0035,
+     0.0283
+    ],
+    "delta": 0.0124,
+    "n": 230,
+    "worse": 12
+   },
+   "regrouped_kept": {
+    "base_mrr": 0.5868,
+    "better": 14,
+    "candidate_mrr": 0.5871,
+    "ci95": [
+     -0.0118,
+     0.0124
+    ],
+    "delta": 0.0003,
+    "n": 230,
+    "worse": 19
+   },
+   "regrouped_resampled": {
+    "base_mrr": 0.5602,
+    "better": 14,
+    "candidate_mrr": 0.5626,
+    "ci95": [
+     -0.0066,
+     0.0126
+    ],
+    "delta": 0.0025,
+    "n": 230,
+    "worse": 17
+   }
+  },
+  "test_like_board": {
+   "ci95": [
+    -0.0074,
+    0.0136
+   ],
+   "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+   "delta": 0.0029
+  },
+  "expected_board": {
+   "0": {
+    "ci95": [
+     -0.0007,
+     0.0052
+    ],
+    "delta": 0.0021
+   },
+   "0.1": {
+    "ci95": [
+     -0.0008,
+     0.0056
+    ],
+    "delta": 0.0022
+   },
+   "0.2": {
+    "ci95": [
+     -0.0011,
+     0.0062
+    ],
+    "delta": 0.0024
+   },
+   "0.3": {
+    "ci95": [
+     -0.0015,
+     0.007
+    ],
+    "delta": 0.0025
+   }
+  },
+  "gain_share_new": 0.00099
+ },
+ "control_null_random": {
+  "what": "a random column with rounds selected per arm (363; not the same procedure, quoted as the brief asks)",
+  "test_like_board": {
+   "ci95": [
+    -0.0103,
+    0.0096
+   ],
+   "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+   "delta": -0.0002
+  },
+  "expected_board": {
+   "0": {
+    "ci95": [
+     -0.0001,
+     0.0073
+    ],
+    "delta": 0.0036
+   },
+   "0.1": {
+    "ci95": [
+     -0.0015,
+     0.0066
+    ],
+    "delta": 0.0024
+   },
+   "0.2": {
+    "ci95": [
+     -0.0034,
+     0.0062
+    ],
+    "delta": 0.0012
+   },
+   "0.3": {
+    "ci95": [
+     -0.006,
+     0.006
+    ],
+    "delta": 0.0
+   }
+  }
+ },
+ "noise_floor_seed": {
+  "source": "results/gap/bag/README.md",
+  "dev_group": 0.017,
+  "refs0_subset": 0.032,
+  "expected_board": 0.0013,
+  "test_like_board": 0.003
+ },
+ "subgroups": {
+  "n_spec 1": {
+   "class1_refs": {
+    "n": 111,
+    "delta": -0.002,
+    "ci95": [
+     -0.0212,
+     0.0169
+    ],
+    "better": 7,
+    "worse": 7
+   },
+   "class2_A": {
+    "n": 114,
+    "delta": -0.0148,
+    "ci95": [
+     -0.0391,
+     0.0051
+    ],
+    "better": 7,
+    "worse": 12
+   },
+   "class2_B": {
+    "n": 74,
+    "delta": -0.0007,
+    "ci95": [
+     -0.039,
+     0.0392
+    ],
+    "better": 6,
+    "worse": 6
+   },
+   "regrouped_kept": {
+    "n": 74,
+    "delta": 0.0005,
+    "ci95": [
+     -0.0223,
+     0.0293
+    ],
+    "better": 5,
+    "worse": 13
+   },
+   "regrouped_resampled": {
+    "n": 74,
+    "delta": -0.0008,
+    "ci95": [
+     -0.0241,
+     0.0261
+    ],
+    "better": 3,
+    "worse": 9
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": -0.0045,
+    "ci95": [
+     -0.0124,
+     0.0035
+    ]
+   }
+  },
+  "n_spec 2-3": {
+   "class1_refs": {
+    "n": 220,
+    "delta": 0.0061,
+    "ci95": [
+     -0.0005,
+     0.0152
+    ],
+    "better": 8,
+    "worse": 4
+   },
+   "class2_A": {
+    "n": 163,
+    "delta": 0.0022,
+    "ci95": [
+     -0.0102,
+     0.0147
+    ],
+    "better": 8,
+    "worse": 9
+   },
+   "class2_B": {
+    "n": 94,
+    "delta": 0.0066,
+    "ci95": [
+     -0.0229,
+     0.0354
+    ],
+    "better": 7,
+    "worse": 5
+   },
+   "regrouped_kept": {
+    "n": 94,
+    "delta": -0.0132,
+    "ci95": [
+     -0.0413,
+     0.0149
+    ],
+    "better": 7,
+    "worse": 11
+   },
+   "regrouped_resampled": {
+    "n": 94,
+    "delta": -0.0101,
+    "ci95": [
+     -0.0388,
+     0.0169
+    ],
+    "better": 9,
+    "worse": 10
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": -0.0001,
+    "ci95": [
+     -0.0061,
+     0.0054
+    ]
+   }
+  },
+  "n_spec 4+": {
+   "class1_refs": {
+    "n": 154,
+    "delta": -0.0027,
+    "ci95": [
+     -0.0152,
+     0.0075
+    ],
+    "better": 2,
+    "worse": 3
+   },
+   "class2_A": {
+    "n": 102,
+    "delta": -0.0096,
+    "ci95": [
+     -0.0238,
+     0.0005
+    ],
+    "better": 1,
+    "worse": 6
+   },
+   "class2_B": {
+    "n": 62,
+    "delta": 0.014,
+    "ci95": [
+     -0.0044,
+     0.0413
+    ],
+    "better": 4,
+    "worse": 1
+   },
+   "regrouped_kept": {
+    "n": 62,
+    "delta": 0.0022,
+    "ci95": [
+     -0.0222,
+     0.0246
+    ],
+    "better": 3,
+    "worse": 3
+   },
+   "regrouped_resampled": {
+    "n": 62,
+    "delta": 0.0023,
+    "ci95": [
+     -0.0196,
+     0.0257
+    ],
+    "better": 2,
+    "worse": 2
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": -0.0028,
+    "ci95": [
+     -0.0082,
+     0.0021
+    ]
+   }
+  },
+  "with [M+Na]+": {
+   "class1_refs": {
+    "n": 163,
+    "delta": 0.0037,
+    "ci95": [
+     -0.0073,
+     0.0152
+    ],
+    "better": 5,
+    "worse": 3
+   },
+   "class2_A": {
+    "n": 92,
+    "delta": -0.0023,
+    "ci95": [
+     -0.0068,
+     0.0009
+    ],
+    "better": 1,
+    "worse": 2
+   },
+   "class2_B": {
+    "n": 84,
+    "delta": 0.0128,
+    "ci95": [
+     -0.001,
+     0.0322
+    ],
+    "better": 6,
+    "worse": 1
+   },
+   "regrouped_kept": {
+    "n": 84,
+    "delta": 0.0086,
+    "ci95": [
+     -0.014,
+     0.0343
+    ],
+    "better": 5,
+    "worse": 6
+   },
+   "regrouped_resampled": {
+    "n": 84,
+    "delta": 0.0086,
+    "ci95": [
+     -0.0149,
+     0.0339
+    ],
+    "better": 3,
+    "worse": 5
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": 0.0014,
+    "ci95": [
+     -0.0025,
+     0.0058
+    ]
+   }
+  },
+  "without [M+Na]+": {
+   "class1_refs": {
+    "n": 322,
+    "delta": 0.0003,
+    "ci95": [
+     -0.0081,
+     0.0087
+    ],
+    "better": 12,
+    "worse": 11
+   },
+   "class2_A": {
+    "n": 287,
+    "delta": -0.0073,
+    "ci95": [
+     -0.0205,
+     0.0046
+    ],
+    "better": 15,
+    "worse": 25
+   },
+   "class2_B": {
+    "n": 146,
+    "delta": 0.0025,
+    "ci95": [
+     -0.0232,
+     0.029
+    ],
+    "better": 11,
+    "worse": 11
+   },
+   "regrouped_kept": {
+    "n": 146,
+    "delta": -0.0122,
+    "ci95": [
+     -0.0309,
+     0.0067
+    ],
+    "better": 10,
+    "worse": 21
+   },
+   "regrouped_resampled": {
+    "n": 146,
+    "delta": -0.0109,
+    "ci95": [
+     -0.0296,
+     0.0079
+    ],
+    "better": 11,
+    "worse": 16
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": -0.0038,
+    "ci95": [
+     -0.0087,
+     0.0008
+    ]
+   }
+  }
+ },
+ "subgroups_control": {
+  "n_spec 1": {
+   "class1_refs": {
+    "n": 111,
+    "delta": -0.0035,
+    "ci95": [
+     -0.0162,
+     0.0065
+    ],
+    "better": 7,
+    "worse": 3
+   },
+   "class2_A": {
+    "n": 114,
+    "delta": 0.0048,
+    "ci95": [
+     -0.016,
+     0.0268
+    ],
+    "better": 11,
+    "worse": 7
+   },
+   "class2_B": {
+    "n": 74,
+    "delta": 0.0237,
+    "ci95": [
+     -0.0101,
+     0.0634
+    ],
+    "better": 5,
+    "worse": 5
+   },
+   "regrouped_kept": {
+    "n": 74,
+    "delta": -0.0003,
+    "ci95": [
+     -0.0216,
+     0.0197
+    ],
+    "better": 6,
+    "worse": 8
+   },
+   "regrouped_resampled": {
+    "n": 74,
+    "delta": -0.0067,
+    "ci95": [
+     -0.0244,
+     0.0061
+    ],
+    "better": 4,
+    "worse": 8
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": 0.0001,
+    "ci95": [
+     -0.0066,
+     0.0071
+    ]
+   }
+  },
+  "n_spec 2-3": {
+   "class1_refs": {
+    "n": 220,
+    "delta": 0.0092,
+    "ci95": [
+     -0.0032,
+     0.022
+    ],
+    "better": 11,
+    "worse": 6
+   },
+   "class2_A": {
+    "n": 163,
+    "delta": 0.0074,
+    "ci95": [
+     -0.0042,
+     0.0207
+    ],
+    "better": 10,
+    "worse": 5
+   },
+   "class2_B": {
+    "n": 94,
+    "delta": 0.0155,
+    "ci95": [
+     -0.0066,
+     0.0387
+    ],
+    "better": 9,
+    "worse": 2
+   },
+   "regrouped_kept": {
+    "n": 94,
+    "delta": 0.0044,
+    "ci95": [
+     -0.0178,
+     0.0294
+    ],
+    "better": 5,
+    "worse": 9
+   },
+   "regrouped_resampled": {
+    "n": 94,
+    "delta": 0.0161,
+    "ci95": [
+     0.0016,
+     0.0339
+    ],
+    "better": 8,
+    "worse": 6
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": 0.0055,
+    "ci95": [
+     0.0003,
+     0.0104
+    ]
+   }
+  },
+  "n_spec 4+": {
+   "class1_refs": {
+    "n": 154,
+    "delta": 0.0003,
+    "ci95": [
+     0.0,
+     0.001
+    ],
+    "better": 1,
+    "worse": 0
+   },
+   "class2_A": {
+    "n": 102,
+    "delta": 0.0015,
+    "ci95": [
+     -0.0083,
+     0.0131
+    ],
+    "better": 2,
+    "worse": 3
+   },
+   "class2_B": {
+    "n": 62,
+    "delta": -0.0057,
+    "ci95": [
+     -0.0309,
+     0.0202
+    ],
+    "better": 2,
+    "worse": 5
+   },
+   "regrouped_kept": {
+    "n": 62,
+    "delta": -0.0052,
+    "ci95": [
+     -0.0243,
+     0.0069
+    ],
+    "better": 3,
+    "worse": 2
+   },
+   "regrouped_resampled": {
+    "n": 62,
+    "delta": -0.0072,
+    "ci95": [
+     -0.0253,
+     0.0042
+    ],
+    "better": 2,
+    "worse": 3
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": -0.0005,
+    "ci95": [
+     -0.0039,
+     0.0037
+    ]
+   }
+  },
+  "with [M+Na]+": {
+   "class1_refs": {
+    "n": 163,
+    "delta": 0.0019,
+    "ci95": [
+     -0.0051,
+     0.0102
+    ],
+    "better": 2,
+    "worse": 3
+   },
+   "class2_A": {
+    "n": 92,
+    "delta": 0.0004,
+    "ci95": [
+     -0.0077,
+     0.0082
+    ],
+    "better": 3,
+    "worse": 3
+   },
+   "class2_B": {
+    "n": 84,
+    "delta": -0.0117,
+    "ci95": [
+     -0.0298,
+     0.0027
+    ],
+    "better": 2,
+    "worse": 6
+   },
+   "regrouped_kept": {
+    "n": 84,
+    "delta": -0.0013,
+    "ci95": [
+     -0.0184,
+     0.0162
+    ],
+    "better": 4,
+    "worse": 6
+   },
+   "regrouped_resampled": {
+    "n": 84,
+    "delta": 0.0036,
+    "ci95": [
+     -0.0177,
+     0.0255
+    ],
+    "better": 4,
+    "worse": 6
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": 0.0007,
+    "ci95": [
+     -0.0029,
+     0.0046
+    ]
+   }
+  },
+  "without [M+Na]+": {
+   "class1_refs": {
+    "n": 322,
+    "delta": 0.0043,
+    "ci95": [
+     -0.0043,
+     0.0135
+    ],
+    "better": 17,
+    "worse": 6
+   },
+   "class2_A": {
+    "n": 287,
+    "delta": 0.0065,
+    "ci95": [
+     -0.005,
+     0.0187
+    ],
+    "better": 20,
+    "worse": 12
+   },
+   "class2_B": {
+    "n": 146,
+    "delta": 0.0263,
+    "ci95": [
+     0.0043,
+     0.0496
+    ],
+    "better": 14,
+    "worse": 6
+   },
+   "regrouped_kept": {
+    "n": 146,
+    "delta": 0.0012,
+    "ci95": [
+     -0.0144,
+     0.0183
+    ],
+    "better": 10,
+    "worse": 13
+   },
+   "regrouped_resampled": {
+    "n": 146,
+    "delta": 0.0019,
+    "ci95": [
+     -0.0081,
+     0.0107
+    ],
+    "better": 10,
+    "worse": 11
+   },
+   "board": {
+    "definition": "0.19 x class1_refs + 0.28 x class2_A + 0.16 x mean of the two regrouped tables, within the split",
+    "delta": 0.0029,
+    "ci95": [
+     -0.0011,
+     0.007
+    ]
+   }
+  }
+ },
+ "subgroup_facts_check": {
+  "compare_molecules": 609,
+  "in_both": 609,
+  "n_spec_equal": 609,
+  "na_equal": 609
+ },
+ "columns_build": {
+  "embed": {
+   "keys": 548622,
+   "without_tier_A_embedding": 470196,
+   "fingerprints_from_t1_cache": 331240,
+   "fingerprinted_here": 138956,
+   "smiles_found": 138956,
+   "fingerprint_failures": 0,
+   "embedded": 470196,
+   "without_embedding": 0
+  },
+  "tables": {
+   "t2_ordinary": {
+    "rows": 996532,
+    "lists": 3495,
+    "without_embedding": 0,
+    "tier_b_rows": 740535,
+    "check_rows": 996532,
+    "ranker_max_share_within_1e-5": 0.9810643311002557,
+    "ranker_min_share_within_1e-5": 0.9794788325914271,
+    "ranker_max_abs_diff_max": 0.06606203317642212,
+    "ranker_min_abs_diff_max": 0.04620644450187683,
+    "n_spectra_equal_share": 1.0
+   },
+   "t2_resampled": {
+    "rows": 194849,
+    "lists": 682,
+    "without_embedding": 0,
+    "tier_b_rows": 145165,
+    "check_rows": 194849,
+    "ranker_max_share_within_1e-5": 0.9807286668137891,
+    "ranker_min_share_within_1e-5": 0.9791120303414439,
+    "ranker_max_abs_diff_max": 0.06606203317642212,
+    "ranker_min_abs_diff_max": 0.04620644450187683,
+    "n_spectra_equal_share": 1.0
+   },
+   "t1_ordinary": {
+    "rows": 940665,
+    "lists": 3238,
+    "without_embedding": 0,
+    "tier_b_rows": 826235,
+    "check_rows": 940665,
+    "ranker_max_share_within_1e-5": 0.9835499354180287,
+    "ranker_min_share_within_1e-5": 0.9820361127500226,
+    "ranker_max_abs_diff_max": 0.03181341290473938,
+    "ranker_min_abs_diff_max": 0.04404968023300171,
+    "n_spectra_equal_share": 1.0
+   },
+   "t1_kept": {
+    "rows": 64996,
+    "lists": 220,
+    "without_embedding": 0,
+    "tier_b_rows": 58459,
+    "check_rows": 64996,
+    "ranker_max_share_within_1e-5": 0.9969228875623115,
+    "ranker_min_share_within_1e-5": 0.9916917964182411,
+    "ranker_max_abs_diff_max": 0.010493099689483643,
+    "ranker_min_abs_diff_max": 0.011875897645950317,
+    "n_spectra_equal_share": 1.0
+   },
+   "t1_resampled": {
+    "rows": 64996,
+    "lists": 220,
+    "without_embedding": 0,
+    "tier_b_rows": 58459,
+    "check_rows": 64996,
+    "ranker_max_share_within_1e-5": 0.9969228875623115,
+    "ranker_min_share_within_1e-5": 0.9916917964182411,
+    "ranker_max_abs_diff_max": 0.010493099689483643,
+    "ranker_min_abs_diff_max": 0.011875897645950317,
+    "n_spectra_equal_share": 1.0
+   }
+  },
+  "queries": {
+   "t1": {
+    "spectra": 6913,
+    "usable": 6913,
+    "sample_max_abs_difference": 0.0
+   },
+   "t2": {
+    "spectra": 19614,
+    "usable": 19614,
+    "sample_max_abs_difference": 0.0
+   }
+  },
+  "mismatch_by_list": {
+   "t1_ordinary": {
+    "lists": 3238,
+    "lists_all_rows_bad": 14,
+    "lists_some_rows_bad": 78,
+    "lists_clean": 3146,
+    "rows_bad": 15474
+   },
+   "t2_ordinary": {
+    "lists": 3495,
+    "lists_all_rows_bad": 20,
+    "lists_some_rows_bad": 135,
+    "lists_clean": 3340,
+    "rows_bad": 18870
+   }
+  }
+ },
+ "integrity": [
+  "no column reads is_answer (votes.table_rows asserts it is not among the columns read; it is never loaded)",
+  "not documentation columns: the resampled tables' donor rule does not apply; the cosine of a retiered answer is its own, as ranker_max/min already are",
+  "tier-1 blocks built only for the GLACIER-clean dev molecules minus benchmark/frozen/final_slice_t1.txt; tier 2 fits, tier 1 reads",
+  "both arms: 720 rounds, seed 0, 8 XGBoost threads; bootstrap 2,000 molecule resamples, seed 0"
+ ]
+}

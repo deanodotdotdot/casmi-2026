@@ -1,0 +1,314 @@
+........................................................................ [  7%]
+.......FF............................................................... [ 14%]
+.................................................s...s.................. [ 22%]
+......................s...................s.......s..................... [ 29%]
+........................................................................ [ 36%]
+..............s......................................................... [ 44%]
+......s.............ss.................................................. [ 51%]
+...............................ssssss.s.......ss...F.............s...... [ 58%]
+.........F.............................................................. [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 80%]
+...........s.......................................s.................... [ 88%]
+..s................s....s............................................... [ 95%]
+..s.....................s.....s............                              [100%]
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_casmi2022.py ___________________
+tests/test_casmi2022.py:10: in <module>
+    from clean.sources import SOURCES
+clean/sources.py:151: in <module>
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": _mona("BEH_C18_2_1_mm_Natural_Products_Pos", "yes", "unspecified", "none", None),
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clean/sources.py:102: in _mona
+    return Source(f"mona_natural_products:{short}", group, [(z, R.zip_member(z, ".msp"), "msp")], licence, energy,
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+clean/readers.py:164: in zip_member
+    with zipfile.ZipFile(path) as z:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/zipfile/__init__.py:1347: in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-gap-final/data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip'
+________________ ERROR collecting tests/test_readers_convert.py ________________
+tests/test_readers_convert.py:11: in <module>
+    from clean.sources import Source
+clean/sources.py:151: in <module>
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": _mona("BEH_C18_2_1_mm_Natural_Products_Pos", "yes", "unspecified", "none", None),
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+clean/sources.py:102: in _mona
+    return Source(f"mona_natural_products:{short}", group, [(z, R.zip_member(z, ".msp"), "msp")], licence, energy,
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+clean/readers.py:164: in zip_member
+    with zipfile.ZipFile(path) as z:
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/zipfile/__init__.py:1347: in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/dean/mass-spec-gap-final/data/mona_natural_products/MoNA-export-BEH_C18_2_1_mm_Natural_Products_Pos-msp.zip'
+=================================== FAILURES ===================================
+_________ test_panel_raw_prediction_judge_publication_and_reuse[False] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-dean/pytest-140/test_panel_raw_prediction_judg0')
+with_policy = False
+
+    @pytest.mark.parametrize("with_policy", [False, True])
+    def test_panel_raw_prediction_judge_publication_and_reuse(tmp_path, with_policy):
+        fixtures(tmp_path, 'class1')
+        def file(name, contract):
+            return {'file': str(tmp_path / name), 'contract': contract}
+        def edge(stage, name, contract):
+            return {'stage': stage, 'output': name, 'contract': contract}
+        def output(name, contract):
+            return {'path': name, 'contract': contract}
+        stages = {'panel': {'producer': 'labtools.stages.competition:panel', 'inputs': {
+            name: file(filename, contract) for name, filename, contract in [
+                ('enrollment', 'enrollment.json', 'competition-enrollment/v1'),
+                ('raw_source', 'raw.parquet', 'raw-spectra-source/v1'),
+                ('library', 'library.parquet', 'spectral-library/v1'),
+                ('pool', 'pool.parquet', 'structure-pool/v1'),
+                ('alias_map', 'aliases.json', 'identity-aliases/v1'),
+                ('exclude_ids', 'excluded.txt', 'molecule-ids/v1')]},
+            'outputs': {'serving': output('serving', 'competition-serving/v1'),
+                        'judge': output('judge', 'competition-judge/v1')}}}
+        for name, method in [('candidate', 'cosine_padded'), ('baseline', 'precursor_count')]:
+            stages[name] = {'producer': 'labtools.stages.competition:predict',
+                            'parameters': {'method': method, 'processes': 1},
+                            'inputs': {'serving': edge('panel', 'serving', 'competition-serving/v1'),
+                                       'merge_params': {'file': str(ROOT / 'predict/merge_params.json'), 'contract': 'merge-parameters/v1'}},
+                            'outputs': {'prediction': output('prediction', 'competition-prediction/v1')}}
+        stages['judge'] = {'producer': 'labtools.stages.competition:judge', 'parameters': {'bootstrap': 20},
+                           'inputs': {'judge': edge('panel', 'judge', 'competition-judge/v1'),
+                                      **{k: edge(k, 'prediction', 'competition-prediction/v1') for k in ('candidate', 'baseline')}},
+                           'outputs': {'evaluation': output('evaluation', EVALUATION)}}
+        target = 'judge'
+        if with_policy:
+            from test_decisions import spec
+            from benchmark.competition.decisions import POLICY, DECISION
+            (tmp_path / 'spec.json').write_text(json.dumps(spec()))
+            stages['policy'] = {'producer': 'labtools.stages.competition:policy',
+                'parameters': {'candidate': 'cosine_padded', 'baseline': 'precursor_count', 'comparison': 'test', 'processes': 1},
+                'inputs': {'spec': file('spec.json', 'competition-decision-spec/v1'), 'judge': edge('panel', 'judge', 'competition-judge/v1'),
+                           'merge_params': {'file': str(ROOT / 'predict/merge_params.json'), 'contract': 'merge-parameters/v1'}},
+                'outputs': {'policy': output('policy.json', POLICY)}}
+            for role in ('candidate', 'baseline'):
+                stages[role]['inputs']['policy'] = edge('policy', 'policy', POLICY)
+                stages[role]['parameters']['policy_role'] = role
+            stages['judge']['inputs']['policy'] = edge('policy', 'policy', POLICY)
+            stages['decision'] = {'producer': 'labtools.stages.competition:decision',
+                'inputs': {**stages['judge']['inputs'], 'evaluation': edge('judge', 'evaluation', EVALUATION)},
+                'outputs': {'decision': output('decision', DECISION)}}
+            target = 'decision'
+        for stage in stages.values():
+            stage['code'] = ['benchmark/competition', 'predict', 'clean', 'ranker', 'pool']
+        path = tmp_path / 'pipeline.json'
+        path.write_text(json.dumps({'version': 1, 'name': 'competition-test', 'target': target, 'stages': stages}))
+        kwargs = {'input_root': tmp_path, 'store': tmp_path / 'store'}
+        assert all(s['status'] == 'run' for s in plan(path, **kwargs)['stages'])
+>       _, run = execute(path, runs_root=tmp_path / 'runs', **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/competition/test_stages.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+labtools/stages/engine.py:306: in execute
+    validate_assignment(ROOT)
+labtools/registry.py:269: in validate_assignment
+    return Registry(root).validate(context['experiment_id'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labtools/registry.py:182: in validate
+    return self.validate(experiment_id, connection)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <labtools.registry.Registry object at 0x7905651da000>
+experiment_id = 'a6bd52d6daf442f5990727f54a5b1def'
+db = <sqlite3.Connection object at 0x79056521cd60>
+
+    def validate(self, experiment_id, db=None):
+        if db is None:
+            with self.connection() as connection:
+                if connection is None:
+                    raise ValueError(f'unknown experiment: {experiment_id}')
+                return self.validate(experiment_id, connection)
+        exp = self.get(db, 'experiment', experiment_id)
+        if exp['state'] not in ('creating', 'active'):
+>           raise ValueError(f'experiment is {exp["state"]}; it cannot start more work')
+E           ValueError: experiment is completed; it cannot start more work
+
+labtools/registry.py:185: ValueError
+_________ test_panel_raw_prediction_judge_publication_and_reuse[True] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-dean/pytest-140/test_panel_raw_prediction_judg1')
+with_policy = True
+
+    @pytest.mark.parametrize("with_policy", [False, True])
+    def test_panel_raw_prediction_judge_publication_and_reuse(tmp_path, with_policy):
+        fixtures(tmp_path, 'class1')
+        def file(name, contract):
+            return {'file': str(tmp_path / name), 'contract': contract}
+        def edge(stage, name, contract):
+            return {'stage': stage, 'output': name, 'contract': contract}
+        def output(name, contract):
+            return {'path': name, 'contract': contract}
+        stages = {'panel': {'producer': 'labtools.stages.competition:panel', 'inputs': {
+            name: file(filename, contract) for name, filename, contract in [
+                ('enrollment', 'enrollment.json', 'competition-enrollment/v1'),
+                ('raw_source', 'raw.parquet', 'raw-spectra-source/v1'),
+                ('library', 'library.parquet', 'spectral-library/v1'),
+                ('pool', 'pool.parquet', 'structure-pool/v1'),
+                ('alias_map', 'aliases.json', 'identity-aliases/v1'),
+                ('exclude_ids', 'excluded.txt', 'molecule-ids/v1')]},
+            'outputs': {'serving': output('serving', 'competition-serving/v1'),
+                        'judge': output('judge', 'competition-judge/v1')}}}
+        for name, method in [('candidate', 'cosine_padded'), ('baseline', 'precursor_count')]:
+            stages[name] = {'producer': 'labtools.stages.competition:predict',
+                            'parameters': {'method': method, 'processes': 1},
+                            'inputs': {'serving': edge('panel', 'serving', 'competition-serving/v1'),
+                                       'merge_params': {'file': str(ROOT / 'predict/merge_params.json'), 'contract': 'merge-parameters/v1'}},
+                            'outputs': {'prediction': output('prediction', 'competition-prediction/v1')}}
+        stages['judge'] = {'producer': 'labtools.stages.competition:judge', 'parameters': {'bootstrap': 20},
+                           'inputs': {'judge': edge('panel', 'judge', 'competition-judge/v1'),
+                                      **{k: edge(k, 'prediction', 'competition-prediction/v1') for k in ('candidate', 'baseline')}},
+                           'outputs': {'evaluation': output('evaluation', EVALUATION)}}
+        target = 'judge'
+        if with_policy:
+            from test_decisions import spec
+            from benchmark.competition.decisions import POLICY, DECISION
+            (tmp_path / 'spec.json').write_text(json.dumps(spec()))
+            stages['policy'] = {'producer': 'labtools.stages.competition:policy',
+                'parameters': {'candidate': 'cosine_padded', 'baseline': 'precursor_count', 'comparison': 'test', 'processes': 1},
+                'inputs': {'spec': file('spec.json', 'competition-decision-spec/v1'), 'judge': edge('panel', 'judge', 'competition-judge/v1'),
+                           'merge_params': {'file': str(ROOT / 'predict/merge_params.json'), 'contract': 'merge-parameters/v1'}},
+                'outputs': {'policy': output('policy.json', POLICY)}}
+            for role in ('candidate', 'baseline'):
+                stages[role]['inputs']['policy'] = edge('policy', 'policy', POLICY)
+                stages[role]['parameters']['policy_role'] = role
+            stages['judge']['inputs']['policy'] = edge('policy', 'policy', POLICY)
+            stages['decision'] = {'producer': 'labtools.stages.competition:decision',
+                'inputs': {**stages['judge']['inputs'], 'evaluation': edge('judge', 'evaluation', EVALUATION)},
+                'outputs': {'decision': output('decision', DECISION)}}
+            target = 'decision'
+        for stage in stages.values():
+            stage['code'] = ['benchmark/competition', 'predict', 'clean', 'ranker', 'pool']
+        path = tmp_path / 'pipeline.json'
+        path.write_text(json.dumps({'version': 1, 'name': 'competition-test', 'target': target, 'stages': stages}))
+        kwargs = {'input_root': tmp_path, 'store': tmp_path / 'store'}
+        assert all(s['status'] == 'run' for s in plan(path, **kwargs)['stages'])
+>       _, run = execute(path, runs_root=tmp_path / 'runs', **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/competition/test_stages.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+labtools/stages/engine.py:306: in execute
+    validate_assignment(ROOT)
+labtools/registry.py:269: in validate_assignment
+    return Registry(root).validate(context['experiment_id'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+labtools/registry.py:182: in validate
+    return self.validate(experiment_id, connection)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <labtools.registry.Registry object at 0x7905651d9f10>
+experiment_id = 'a6bd52d6daf442f5990727f54a5b1def'
+db = <sqlite3.Connection object at 0x790668951f30>
+
+    def validate(self, experiment_id, db=None):
+        if db is None:
+            with self.connection() as connection:
+                if connection is None:
+                    raise ValueError(f'unknown experiment: {experiment_id}')
+                return self.validate(experiment_id, connection)
+        exp = self.get(db, 'experiment', experiment_id)
+        if exp['state'] not in ('creating', 'active'):
+>           raise ValueError(f'experiment is {exp["state"]}; it cannot start more work')
+E           ValueError: experiment is completed; it cannot start more work
+
+labtools/registry.py:185: ValueError
+_________________________ test_complete_cli_and_report _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-dean/pytest-140/test_complete_cli_and_report0')
+
+    def test_complete_cli_and_report(tmp_path):
+        suite, candidate, baseline = fixture(tmp_path)
+        for name, doc in [('suite', suite), ('candidate', candidate), ('baseline', baseline)]:
+            (tmp_path / (name + '.json')).write_text(json.dumps(doc))
+        result = subprocess.run([sys.executable, str(ROOT / 'lab'), 'evaluate', '--suite-file', str(tmp_path / 'suite.json'),
+                                 '--experiment', str(tmp_path / 'candidate.json'), '--baseline', str(tmp_path / 'baseline.json'),
+                                 '--input-root', str(tmp_path), '--output', str(tmp_path / 'out')], capture_output=True, text=True)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: evaluate failed: experiment is completed; it cannot start more work
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/dean/mass-spec/.venv/bin/python', '/home/dean/mass-spec-gap-final/lab', 'evaluate', '--s...report0/out'], returncode=1, stdout='', stderr='evaluate failed: experiment is completed; it cannot start more work\n').returncode
+
+tests/test_lab.py:45: AssertionError
+______________ test_concurrent_same_scorer_different_experiments _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-dean/pytest-140/test_concurrent_same_scorer_di0')
+
+    def test_concurrent_same_scorer_different_experiments(tmp_path):
+        shared = tmp_path / 'shared'
+        score_inputs(shared)
+        before = tree_hashes(shared)
+        def run(name):
+            config = tmp_path / (name + '.json')
+            config.write_text(json.dumps({'name': name, 'version': 1, 'column': 'example_heavy', 'training_exclusions': []}))
+            p = subprocess.run([sys.executable, str(ROOT / 'lab'), 'run', '--experiment', str(config), '--input-root', str(shared),
+                                '--runs-root', str(tmp_path / 'runs'), '--producer', 'score', '--', '--scorer', 'example',
+                                '--tier', '1', '--conditions', 'class2'], capture_output=True, text=True)
+            assert p.returncode == 0, p.stdout + p.stderr + '\n' + '\n'.join(x.read_text() for x in (tmp_path / 'runs' / name).rglob('producer.log'))
+            scores = list((tmp_path / 'runs' / name).rglob('scores_t1.parquet'))
+            assert len(scores) == 1
+            return scores[0]
+        with ThreadPoolExecutor(2) as pool:
+>           a, b = list(pool.map(run, ['first', 'second']))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_lab_paths.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'first'
+
+    def run(name):
+        config = tmp_path / (name + '.json')
+        config.write_text(json.dumps({'name': name, 'version': 1, 'column': 'example_heavy', 'training_exclusions': []}))
+        p = subprocess.run([sys.executable, str(ROOT / 'lab'), 'run', '--experiment', str(config), '--input-root', str(shared),
+                            '--runs-root', str(tmp_path / 'runs'), '--producer', 'score', '--', '--scorer', 'example',
+                            '--tier', '1', '--conditions', 'class2'], capture_output=True, text=True)
+>       assert p.returncode == 0, p.stdout + p.stderr + '\n' + '\n'.join(x.read_text() for x in (tmp_path / 'runs' / name).rglob('producer.log'))
+E       AssertionError: run failed: experiment is completed; it cannot start more work
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/dean/mass-spec/.venv/bin/python', '/home/dean/mass-spec-gap-final/lab', 'run', '--experi...itions', 'class2'], returncode=1, stdout='', stderr='run failed: experiment is completed; it cannot start more work\n').returncode
+
+tests/test_lab_paths.py:53: AssertionError
+=============================== warnings summary ===============================
+tests/test_stab.py: 10 warnings
+  /home/dean/mass-spec-gap-final/predict/scorers/stab.py:246: DeprecationWarning: This process (pid=3672348) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/competition/test_stages.py::test_panel_raw_prediction_judge_publication_and_reuse[False]
+FAILED tests/competition/test_stages.py::test_panel_raw_prediction_judge_publication_and_reuse[True]
+FAILED tests/test_lab.py::test_complete_cli_and_report - AssertionError: eval...
+FAILED tests/test_lab_paths.py::test_concurrent_same_scorer_different_experiments
+ERROR tests/test_casmi2022.py - FileNotFoundError: [Errno 2] No such file or ...
+ERROR tests/test_readers_convert.py - FileNotFoundError: [Errno 2] No such fi...
+4 failed, 948 passed, 27 skipped, 10 warnings, 2 errors in 81.59s (0:01:21)

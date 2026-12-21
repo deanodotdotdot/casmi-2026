@@ -1,0 +1,2809 @@
+{
+ "what": "FIORA OS v1.0.0 beside GLACIER as a forward model: the answer's AUC among same-composition rivals",
+ "written": "2026-11-11 21:19",
+ "git_commit": "a1d2299",
+ "fiora": {
+  "repository": "https://github.com/BAMeScience/fiora",
+  "commit": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+  "state_sha256": "83221e187991f116a8aed1bf272dd656cf31721a177dcbb0239f414c8df31a0e",
+  "version": "FIORA OS v1.0.0",
+  "training_library": "MSnLib v7",
+  "precursor_modes": [
+   "[M+H]+",
+   "[M-H]-",
+   "[M]+",
+   "[M]-"
+  ],
+  "torch": "2.6.0+cpu",
+  "torch_geometric": "2.6.1",
+  "rdkit": "2024.09.6"
+ },
+ "constants": {
+  "G": 100,
+  "rivals": 9,
+  "boot": 2000,
+  "seed": 0,
+  "fixed_energies": [
+   20.0,
+   35.0,
+   60.0
+  ],
+  "glacier_ev": 35.0,
+  "tol_da": 0.01,
+  "tol_ppm": 15.0,
+  "below_precursor": 1.5
+ },
+ "msnlib_molecules": 46798,
+ "fiora_simulations": {
+  "wanted": 43986,
+  "simulations_made": 43986,
+  "seconds": 204.2,
+  "structures": 7704,
+  "structures_failed": 0,
+  "errors": []
+ },
+ "glacier_structures_with_simulation": 7704,
+ "sets": {
+  "a": {
+   "description": "tier-2 molecules GLACIER never trained on (Orbitrap and QTOF spectra)",
+   "molecules": 649,
+   "fiora_seen": 216,
+   "glacier_clean": 649,
+   "families": {
+    "N": {
+     "all": {
+      "molecules": 419,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6979,
+        "auc_ci": [
+         0.6716,
+         0.7242
+        ],
+        "top1": 0.2458
+       },
+       "fiora20": {
+        "auc": 0.7151,
+        "auc_ci": [
+         0.6862,
+         0.7423
+        ],
+        "top1": 0.3294,
+        "auc_minus_glacier35": 0.0172,
+        "auc_minus_glacier35_ci": [
+         -0.0157,
+         0.05
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7116,
+        "auc_ci": [
+         0.6813,
+         0.7393
+        ],
+        "top1": 0.3079,
+        "auc_minus_glacier35": 0.0137,
+        "auc_minus_glacier35_ci": [
+         -0.018,
+         0.0471
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6995,
+        "auc_ci": [
+         0.6707,
+         0.7268
+        ],
+        "top1": 0.3007,
+        "auc_minus_glacier35": 0.0016,
+        "auc_minus_glacier35_ci": [
+         -0.0303,
+         0.0338
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.7114,
+        "auc_ci": [
+         0.6826,
+         0.738
+        ],
+        "top1": 0.2983,
+        "auc_minus_glacier35": 0.0135,
+        "auc_minus_glacier35_ci": [
+         -0.0177,
+         0.045
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.7091,
+        "auc_ci": [
+         0.6794,
+         0.7369
+        ],
+        "top1": 0.3126,
+        "auc_minus_glacier35": 0.0112,
+        "auc_minus_glacier35_ci": [
+         -0.0218,
+         0.0451
+        ]
+       }
+      }
+     },
+     "fiora_unseen": {
+      "molecules": 238,
+      "settings": {
+       "glacier35": {
+        "auc": 0.7007,
+        "auc_ci": [
+         0.665,
+         0.7357
+        ],
+        "top1": 0.2563
+       },
+       "fiora20": {
+        "auc": 0.7157,
+        "auc_ci": [
+         0.6791,
+         0.7526
+        ],
+        "top1": 0.3487,
+        "auc_minus_glacier35": 0.0149,
+        "auc_minus_glacier35_ci": [
+         -0.0251,
+         0.0578
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7091,
+        "auc_ci": [
+         0.6712,
+         0.7461
+        ],
+        "top1": 0.3361,
+        "auc_minus_glacier35": 0.0084,
+        "auc_minus_glacier35_ci": [
+         -0.0306,
+         0.0511
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6989,
+        "auc_ci": [
+         0.6614,
+         0.7371
+        ],
+        "top1": 0.3235,
+        "auc_minus_glacier35": -0.0019,
+        "auc_minus_glacier35_ci": [
+         -0.0393,
+         0.0399
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.7086,
+        "auc_ci": [
+         0.6708,
+         0.7458
+        ],
+        "top1": 0.3277,
+        "auc_minus_glacier35": 0.0079,
+        "auc_minus_glacier35_ci": [
+         -0.0307,
+         0.0498
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.7067,
+        "auc_ci": [
+         0.6693,
+         0.7438
+        ],
+        "top1": 0.3319,
+        "auc_minus_glacier35": 0.006,
+        "auc_minus_glacier35_ci": [
+         -0.0337,
+         0.0496
+        ]
+       }
+      }
+     },
+     "fiora_seen": {
+      "molecules": 181,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6942,
+        "auc_ci": [
+         0.6533,
+         0.7346
+        ],
+        "top1": 0.232
+       },
+       "fiora20": {
+        "auc": 0.7143,
+        "auc_ci": [
+         0.6734,
+         0.7536
+        ],
+        "top1": 0.3039,
+        "auc_minus_glacier35": 0.0201,
+        "auc_minus_glacier35_ci": [
+         -0.0287,
+         0.0694
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7149,
+        "auc_ci": [
+         0.6735,
+         0.7538
+        ],
+        "top1": 0.2707,
+        "auc_minus_glacier35": 0.0207,
+        "auc_minus_glacier35_ci": [
+         -0.0294,
+         0.0693
+        ]
+       },
+       "fiora60": {
+        "auc": 0.7003,
+        "auc_ci": [
+         0.6595,
+         0.7386
+        ],
+        "top1": 0.2707,
+        "auc_minus_glacier35": 0.0061,
+        "auc_minus_glacier35_ci": [
+         -0.0453,
+         0.0565
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.7152,
+        "auc_ci": [
+         0.6767,
+         0.7521
+        ],
+        "top1": 0.2597,
+        "auc_minus_glacier35": 0.021,
+        "auc_minus_glacier35_ci": [
+         -0.0279,
+         0.0674
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.7122,
+        "auc_ci": [
+         0.6706,
+         0.7507
+        ],
+        "top1": 0.2873,
+        "auc_minus_glacier35": 0.018,
+        "auc_minus_glacier35_ci": [
+         -0.0314,
+         0.0674
+        ]
+       }
+      }
+     },
+     "neither_trained_on": {
+      "molecules": 238,
+      "settings": {
+       "glacier35": {
+        "auc": 0.7007,
+        "auc_ci": [
+         0.665,
+         0.7357
+        ],
+        "top1": 0.2563
+       },
+       "fiora20": {
+        "auc": 0.7157,
+        "auc_ci": [
+         0.6791,
+         0.7526
+        ],
+        "top1": 0.3487,
+        "auc_minus_glacier35": 0.0149,
+        "auc_minus_glacier35_ci": [
+         -0.0251,
+         0.0578
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7091,
+        "auc_ci": [
+         0.6712,
+         0.7461
+        ],
+        "top1": 0.3361,
+        "auc_minus_glacier35": 0.0084,
+        "auc_minus_glacier35_ci": [
+         -0.0306,
+         0.0511
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6989,
+        "auc_ci": [
+         0.6614,
+         0.7371
+        ],
+        "top1": 0.3235,
+        "auc_minus_glacier35": -0.0019,
+        "auc_minus_glacier35_ci": [
+         -0.0393,
+         0.0399
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.7086,
+        "auc_ci": [
+         0.6708,
+         0.7458
+        ],
+        "top1": 0.3277,
+        "auc_minus_glacier35": 0.0079,
+        "auc_minus_glacier35_ci": [
+         -0.0307,
+         0.0498
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.7067,
+        "auc_ci": [
+         0.6693,
+         0.7438
+        ],
+        "top1": 0.3319,
+        "auc_minus_glacier35": 0.006,
+        "auc_minus_glacier35_ci": [
+         -0.0337,
+         0.0496
+        ]
+       }
+      }
+     },
+     "glacier_alone": {
+      "molecules": 419,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6979,
+        "auc_ci": [
+         0.6716,
+         0.7242
+        ],
+        "top1": 0.2458
+       }
+      }
+     },
+     "direct_adduct_only": {
+      "adduct": "[M-H]-",
+      "fiora_unseen": {
+       "molecules": 231,
+       "settings": {
+        "glacier35": {
+         "auc": 0.7031,
+         "auc_ci": [
+          0.6694,
+          0.739
+         ],
+         "top1": 0.2641
+        },
+        "fiora20": {
+         "auc": 0.7171,
+         "auc_ci": [
+          0.6798,
+          0.7536
+         ],
+         "top1": 0.3463,
+         "auc_minus_glacier35": 0.0141,
+         "auc_minus_glacier35_ci": [
+          -0.0303,
+          0.0567
+         ]
+        },
+        "fiora35": {
+         "auc": 0.7105,
+         "auc_ci": [
+          0.6705,
+          0.749
+         ],
+         "top1": 0.3247,
+         "auc_minus_glacier35": 0.0075,
+         "auc_minus_glacier35_ci": [
+          -0.0354,
+          0.0491
+         ]
+        },
+        "fiora60": {
+         "auc": 0.7008,
+         "auc_ci": [
+          0.6615,
+          0.739
+         ],
+         "top1": 0.3203,
+         "auc_minus_glacier35": -0.0023,
+         "auc_minus_glacier35_ci": [
+          -0.0455,
+          0.0392
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7106,
+         "auc_ci": [
+          0.6718,
+          0.7462
+         ],
+         "top1": 0.3247,
+         "auc_minus_glacier35": 0.0075,
+         "auc_minus_glacier35_ci": [
+          -0.0349,
+          0.0494
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.7082,
+         "auc_ci": [
+          0.6695,
+          0.7451
+         ],
+         "top1": 0.3203,
+         "auc_minus_glacier35": 0.0051,
+         "auc_minus_glacier35_ci": [
+          -0.0375,
+          0.0478
+         ]
+        }
+       }
+      }
+     },
+     "with_energy_listed": {
+      "all": {
+       "molecules": 330,
+       "settings": {
+        "glacier35": {
+         "auc": 0.6913,
+         "auc_ci": [
+          0.6602,
+          0.7196
+         ],
+         "top1": 0.2303
+        },
+        "fiora20": {
+         "auc": 0.7066,
+         "auc_ci": [
+          0.6753,
+          0.7381
+         ],
+         "top1": 0.3182,
+         "auc_minus_glacier35": 0.0153,
+         "auc_minus_glacier35_ci": [
+          -0.0209,
+          0.052
+         ]
+        },
+        "fiora35": {
+         "auc": 0.7072,
+         "auc_ci": [
+          0.677,
+          0.7387
+         ],
+         "top1": 0.297,
+         "auc_minus_glacier35": 0.0159,
+         "auc_minus_glacier35_ci": [
+          -0.0211,
+          0.0527
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6944,
+         "auc_ci": [
+          0.6644,
+          0.7251
+         ],
+         "top1": 0.2848,
+         "auc_minus_glacier35": 0.0031,
+         "auc_minus_glacier35_ci": [
+          -0.0337,
+          0.0387
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7064,
+         "auc_ci": [
+          0.676,
+          0.7372
+         ],
+         "top1": 0.2848,
+         "auc_minus_glacier35": 0.0151,
+         "auc_minus_glacier35_ci": [
+          -0.0205,
+          0.0492
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.7036,
+         "auc_ci": [
+          0.6736,
+          0.7348
+         ],
+         "top1": 0.303,
+         "auc_minus_glacier35": 0.0123,
+         "auc_minus_glacier35_ci": [
+          -0.0248,
+          0.0494
+         ]
+        }
+       }
+      },
+      "fiora_unseen": {
+       "molecules": 154,
+       "settings": {
+        "glacier35": {
+         "auc": 0.6805,
+         "auc_ci": [
+          0.6351,
+          0.7254
+         ],
+         "top1": 0.2273
+        },
+        "fiora20": {
+         "auc": 0.696,
+         "auc_ci": [
+          0.6479,
+          0.7413
+         ],
+         "top1": 0.3377,
+         "auc_minus_glacier35": 0.0156,
+         "auc_minus_glacier35_ci": [
+          -0.0401,
+          0.0695
+         ]
+        },
+        "fiora35": {
+         "auc": 0.6936,
+         "auc_ci": [
+          0.6438,
+          0.7403
+         ],
+         "top1": 0.3247,
+         "auc_minus_glacier35": 0.0132,
+         "auc_minus_glacier35_ci": [
+          -0.044,
+          0.068
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6914,
+         "auc_ci": [
+          0.6435,
+          0.7391
+         ],
+         "top1": 0.2987,
+         "auc_minus_glacier35": 0.011,
+         "auc_minus_glacier35_ci": [
+          -0.0435,
+          0.0619
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6988,
+         "auc_ci": [
+          0.6526,
+          0.7463
+         ],
+         "top1": 0.3117,
+         "auc_minus_glacier35": 0.0184,
+         "auc_minus_glacier35_ci": [
+          -0.0362,
+          0.0705
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6898,
+         "auc_ci": [
+          0.643,
+          0.7357
+         ],
+         "top1": 0.3182,
+         "auc_minus_glacier35": 0.0094,
+         "auc_minus_glacier35_ci": [
+          -0.0488,
+          0.064
+         ]
+        }
+       }
+      }
+     },
+     "by_instrument_fiora_unseen": {
+      "Orbitrap": {
+       "molecules": 162,
+       "settings": {
+        "glacier35": {
+         "auc": 0.6753,
+         "auc_ci": [
+          0.6296,
+          0.7171
+         ],
+         "top1": 0.216
+        },
+        "fiora20": {
+         "auc": 0.7188,
+         "auc_ci": [
+          0.674,
+          0.7628
+         ],
+         "top1": 0.3704,
+         "auc_minus_glacier35": 0.0435,
+         "auc_minus_glacier35_ci": [
+          -0.0118,
+          0.0977
+         ]
+        },
+        "fiora35": {
+         "auc": 0.711,
+         "auc_ci": [
+          0.6641,
+          0.7562
+         ],
+         "top1": 0.3519,
+         "auc_minus_glacier35": 0.0358,
+         "auc_minus_glacier35_ci": [
+          -0.0169,
+          0.0899
+         ]
+        },
+        "fiora60": {
+         "auc": 0.7052,
+         "auc_ci": [
+          0.661,
+          0.7494
+         ],
+         "top1": 0.3333,
+         "auc_minus_glacier35": 0.03,
+         "auc_minus_glacier35_ci": [
+          -0.0221,
+          0.0809
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7118,
+         "auc_ci": [
+          0.6684,
+          0.7562
+         ],
+         "top1": 0.3519,
+         "auc_minus_glacier35": 0.0365,
+         "auc_minus_glacier35_ci": [
+          -0.0151,
+          0.0872
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.7079,
+         "auc_ci": [
+          0.6629,
+          0.7528
+         ],
+         "top1": 0.3333,
+         "auc_minus_glacier35": 0.0326,
+         "auc_minus_glacier35_ci": [
+          -0.0204,
+          0.0867
+         ]
+        }
+       }
+      },
+      "QTOF": {
+       "molecules": 114,
+       "settings": {
+        "glacier35": {
+         "auc": 0.7247,
+         "auc_ci": [
+          0.6735,
+          0.7719
+         ],
+         "top1": 0.2895
+        },
+        "fiora20": {
+         "auc": 0.7084,
+         "auc_ci": [
+          0.6572,
+          0.7593
+         ],
+         "top1": 0.3421,
+         "auc_minus_glacier35": -0.0163,
+         "auc_minus_glacier35_ci": [
+          -0.0753,
+          0.0424
+         ]
+        },
+        "fiora35": {
+         "auc": 0.7116,
+         "auc_ci": [
+          0.6589,
+          0.7642
+         ],
+         "top1": 0.3246,
+         "auc_minus_glacier35": -0.0131,
+         "auc_minus_glacier35_ci": [
+          -0.0725,
+          0.0461
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6957,
+         "auc_ci": [
+          0.638,
+          0.7487
+         ],
+         "top1": 0.2982,
+         "auc_minus_glacier35": -0.029,
+         "auc_minus_glacier35_ci": [
+          -0.0855,
+          0.0288
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7165,
+         "auc_ci": [
+          0.6624,
+          0.7669
+         ],
+         "top1": 0.3246,
+         "auc_minus_glacier35": -0.0081,
+         "auc_minus_glacier35_ci": [
+          -0.066,
+          0.0488
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.7055,
+         "auc_ci": [
+          0.6507,
+          0.7572
+         ],
+         "top1": 0.3158,
+         "auc_minus_glacier35": -0.0192,
+         "auc_minus_glacier35_ci": [
+          -0.0811,
+          0.0396
+         ]
+        }
+       }
+      }
+     },
+     "fiora35_peaks_per_simulation_median": 17.0
+    },
+    "H": {
+     "all": {
+      "molecules": 421,
+      "settings": {
+       "glacier35": {
+        "auc": 0.785,
+        "auc_ci": [
+         0.7584,
+         0.8099
+        ],
+        "top1": 0.4062
+       },
+       "fiora20": {
+        "auc": 0.6722,
+        "auc_ci": [
+         0.6426,
+         0.6984
+        ],
+        "top1": 0.2494,
+        "auc_minus_glacier35": -0.1128,
+        "auc_minus_glacier35_ci": [
+         -0.1422,
+         -0.0835
+        ]
+       },
+       "fiora35": {
+        "auc": 0.6717,
+        "auc_ci": [
+         0.6421,
+         0.6984
+        ],
+        "top1": 0.2589,
+        "auc_minus_glacier35": -0.1134,
+        "auc_minus_glacier35_ci": [
+         -0.1432,
+         -0.0824
+        ]
+       },
+       "fiora60": {
+        "auc": 0.664,
+        "auc_ci": [
+         0.6355,
+         0.6919
+        ],
+        "top1": 0.2542,
+        "auc_minus_glacier35": -0.121,
+        "auc_minus_glacier35_ci": [
+         -0.1524,
+         -0.0881
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.6774,
+        "auc_ci": [
+         0.6498,
+         0.7045
+        ],
+        "top1": 0.2708,
+        "auc_minus_glacier35": -0.1076,
+        "auc_minus_glacier35_ci": [
+         -0.1387,
+         -0.0764
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6705,
+        "auc_ci": [
+         0.6407,
+         0.6986
+        ],
+        "top1": 0.2637,
+        "auc_minus_glacier35": -0.1145,
+        "auc_minus_glacier35_ci": [
+         -0.1444,
+         -0.0834
+        ]
+       }
+      }
+     },
+     "fiora_unseen": {
+      "molecules": 282,
+      "settings": {
+       "glacier35": {
+        "auc": 0.784,
+        "auc_ci": [
+         0.7526,
+         0.8162
+        ],
+        "top1": 0.4291
+       },
+       "fiora20": {
+        "auc": 0.6767,
+        "auc_ci": [
+         0.6422,
+         0.7104
+        ],
+        "top1": 0.266,
+        "auc_minus_glacier35": -0.1073,
+        "auc_minus_glacier35_ci": [
+         -0.1434,
+         -0.0729
+        ]
+       },
+       "fiora35": {
+        "auc": 0.676,
+        "auc_ci": [
+         0.6424,
+         0.709
+        ],
+        "top1": 0.2624,
+        "auc_minus_glacier35": -0.108,
+        "auc_minus_glacier35_ci": [
+         -0.1438,
+         -0.0727
+        ]
+       },
+       "fiora60": {
+        "auc": 0.664,
+        "auc_ci": [
+         0.6288,
+         0.6981
+        ],
+        "top1": 0.2447,
+        "auc_minus_glacier35": -0.12,
+        "auc_minus_glacier35_ci": [
+         -0.159,
+         -0.0845
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.682,
+        "auc_ci": [
+         0.6479,
+         0.7146
+        ],
+        "top1": 0.2624,
+        "auc_minus_glacier35": -0.102,
+        "auc_minus_glacier35_ci": [
+         -0.1388,
+         -0.0672
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.674,
+        "auc_ci": [
+         0.6396,
+         0.7074
+        ],
+        "top1": 0.2589,
+        "auc_minus_glacier35": -0.1101,
+        "auc_minus_glacier35_ci": [
+         -0.1466,
+         -0.0754
+        ]
+       }
+      }
+     },
+     "fiora_seen": {
+      "molecules": 139,
+      "settings": {
+       "glacier35": {
+        "auc": 0.787,
+        "auc_ci": [
+         0.7448,
+         0.8276
+        ],
+        "top1": 0.3597
+       },
+       "fiora20": {
+        "auc": 0.663,
+        "auc_ci": [
+         0.6166,
+         0.7095
+        ],
+        "top1": 0.2158,
+        "auc_minus_glacier35": -0.124,
+        "auc_minus_glacier35_ci": [
+         -0.1785,
+         -0.07
+        ]
+       },
+       "fiora35": {
+        "auc": 0.6627,
+        "auc_ci": [
+         0.6154,
+         0.7116
+        ],
+        "top1": 0.2518,
+        "auc_minus_glacier35": -0.1243,
+        "auc_minus_glacier35_ci": [
+         -0.181,
+         -0.0672
+        ]
+       },
+       "fiora60": {
+        "auc": 0.664,
+        "auc_ci": [
+         0.616,
+         0.7137
+        ],
+        "top1": 0.2734,
+        "auc_minus_glacier35": -0.123,
+        "auc_minus_glacier35_ci": [
+         -0.1795,
+         -0.0667
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.668,
+        "auc_ci": [
+         0.6201,
+         0.7163
+        ],
+        "top1": 0.2878,
+        "auc_minus_glacier35": -0.119,
+        "auc_minus_glacier35_ci": [
+         -0.1752,
+         -0.0614
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6635,
+        "auc_ci": [
+         0.6149,
+         0.7114
+        ],
+        "top1": 0.2734,
+        "auc_minus_glacier35": -0.1235,
+        "auc_minus_glacier35_ci": [
+         -0.181,
+         -0.0651
+        ]
+       }
+      }
+     },
+     "neither_trained_on": {
+      "molecules": 282,
+      "settings": {
+       "glacier35": {
+        "auc": 0.784,
+        "auc_ci": [
+         0.7526,
+         0.8162
+        ],
+        "top1": 0.4291
+       },
+       "fiora20": {
+        "auc": 0.6767,
+        "auc_ci": [
+         0.6422,
+         0.7104
+        ],
+        "top1": 0.266,
+        "auc_minus_glacier35": -0.1073,
+        "auc_minus_glacier35_ci": [
+         -0.1434,
+         -0.0729
+        ]
+       },
+       "fiora35": {
+        "auc": 0.676,
+        "auc_ci": [
+         0.6424,
+         0.709
+        ],
+        "top1": 0.2624,
+        "auc_minus_glacier35": -0.108,
+        "auc_minus_glacier35_ci": [
+         -0.1438,
+         -0.0727
+        ]
+       },
+       "fiora60": {
+        "auc": 0.664,
+        "auc_ci": [
+         0.6288,
+         0.6981
+        ],
+        "top1": 0.2447,
+        "auc_minus_glacier35": -0.12,
+        "auc_minus_glacier35_ci": [
+         -0.159,
+         -0.0845
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.682,
+        "auc_ci": [
+         0.6479,
+         0.7146
+        ],
+        "top1": 0.2624,
+        "auc_minus_glacier35": -0.102,
+        "auc_minus_glacier35_ci": [
+         -0.1388,
+         -0.0672
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.674,
+        "auc_ci": [
+         0.6396,
+         0.7074
+        ],
+        "top1": 0.2589,
+        "auc_minus_glacier35": -0.1101,
+        "auc_minus_glacier35_ci": [
+         -0.1466,
+         -0.0754
+        ]
+       }
+      }
+     },
+     "glacier_alone": {
+      "molecules": 421,
+      "settings": {
+       "glacier35": {
+        "auc": 0.785,
+        "auc_ci": [
+         0.7584,
+         0.8099
+        ],
+        "top1": 0.4062
+       }
+      }
+     },
+     "direct_adduct_only": {
+      "adduct": "[M+H]+",
+      "fiora_unseen": {
+       "molecules": 254,
+       "settings": {
+        "glacier35": {
+         "auc": 0.7756,
+         "auc_ci": [
+          0.741,
+          0.8081
+         ],
+         "top1": 0.4291
+        },
+        "fiora20": {
+         "auc": 0.6948,
+         "auc_ci": [
+          0.6602,
+          0.7296
+         ],
+         "top1": 0.2874,
+         "auc_minus_glacier35": -0.0808,
+         "auc_minus_glacier35_ci": [
+          -0.1133,
+          -0.0478
+         ]
+        },
+        "fiora35": {
+         "auc": 0.6982,
+         "auc_ci": [
+          0.6628,
+          0.733
+         ],
+         "top1": 0.2913,
+         "auc_minus_glacier35": -0.0774,
+         "auc_minus_glacier35_ci": [
+          -0.1104,
+          -0.0437
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6859,
+         "auc_ci": [
+          0.6521,
+          0.7204
+         ],
+         "top1": 0.2638,
+         "auc_minus_glacier35": -0.0897,
+         "auc_minus_glacier35_ci": [
+          -0.1236,
+          -0.0549
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7033,
+         "auc_ci": [
+          0.6674,
+          0.7391
+         ],
+         "top1": 0.2874,
+         "auc_minus_glacier35": -0.0723,
+         "auc_minus_glacier35_ci": [
+          -0.1051,
+          -0.0381
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6973,
+         "auc_ci": [
+          0.6624,
+          0.7313
+         ],
+         "top1": 0.2835,
+         "auc_minus_glacier35": -0.0783,
+         "auc_minus_glacier35_ci": [
+          -0.1102,
+          -0.0443
+         ]
+        }
+       }
+      }
+     },
+     "with_energy_listed": {
+      "all": {
+       "molecules": 234,
+       "settings": {
+        "glacier35": {
+         "auc": 0.7612,
+         "auc_ci": [
+          0.7277,
+          0.7938
+         ],
+         "top1": 0.3675
+        },
+        "fiora20": {
+         "auc": 0.6323,
+         "auc_ci": [
+          0.5959,
+          0.6678
+         ],
+         "top1": 0.2051,
+         "auc_minus_glacier35": -0.1288,
+         "auc_minus_glacier35_ci": [
+          -0.1693,
+          -0.0895
+         ]
+        },
+        "fiora35": {
+         "auc": 0.6309,
+         "auc_ci": [
+          0.5946,
+          0.6685
+         ],
+         "top1": 0.2222,
+         "auc_minus_glacier35": -0.1303,
+         "auc_minus_glacier35_ci": [
+          -0.1703,
+          -0.0892
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6303,
+         "auc_ci": [
+          0.5935,
+          0.6667
+         ],
+         "top1": 0.2137,
+         "auc_minus_glacier35": -0.1308,
+         "auc_minus_glacier35_ci": [
+          -0.1734,
+          -0.0879
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6434,
+         "auc_ci": [
+          0.6059,
+          0.6798
+         ],
+         "top1": 0.2393,
+         "auc_minus_glacier35": -0.1178,
+         "auc_minus_glacier35_ci": [
+          -0.1603,
+          -0.0742
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6293,
+         "auc_ci": [
+          0.592,
+          0.6662
+         ],
+         "top1": 0.2222,
+         "auc_minus_glacier35": -0.1319,
+         "auc_minus_glacier35_ci": [
+          -0.1737,
+          -0.0905
+         ]
+        }
+       }
+      },
+      "fiora_unseen": {
+       "molecules": 102,
+       "settings": {
+        "glacier35": {
+         "auc": 0.7529,
+         "auc_ci": [
+          0.7028,
+          0.803
+         ],
+         "top1": 0.3529
+        },
+        "fiora20": {
+         "auc": 0.613,
+         "auc_ci": [
+          0.5552,
+          0.6685
+         ],
+         "top1": 0.1961,
+         "auc_minus_glacier35": -0.1399,
+         "auc_minus_glacier35_ci": [
+          -0.2008,
+          -0.0821
+         ]
+        },
+        "fiora35": {
+         "auc": 0.604,
+         "auc_ci": [
+          0.5467,
+          0.6589
+         ],
+         "top1": 0.1961,
+         "auc_minus_glacier35": -0.1488,
+         "auc_minus_glacier35_ci": [
+          -0.2112,
+          -0.0907
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6043,
+         "auc_ci": [
+          0.5465,
+          0.6566
+         ],
+         "top1": 0.1667,
+         "auc_minus_glacier35": -0.1486,
+         "auc_minus_glacier35_ci": [
+          -0.2138,
+          -0.0861
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6255,
+         "auc_ci": [
+          0.5672,
+          0.6777
+         ],
+         "top1": 0.1961,
+         "auc_minus_glacier35": -0.1274,
+         "auc_minus_glacier35_ci": [
+          -0.1934,
+          -0.0651
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6005,
+         "auc_ci": [
+          0.5405,
+          0.6544
+         ],
+         "top1": 0.1765,
+         "auc_minus_glacier35": -0.1524,
+         "auc_minus_glacier35_ci": [
+          -0.2179,
+          -0.0902
+         ]
+        }
+       }
+      }
+     },
+     "by_instrument_fiora_unseen": {
+      "Orbitrap": {
+       "molecules": 148,
+       "settings": {
+        "glacier35": {
+         "auc": 0.8186,
+         "auc_ci": [
+          0.7801,
+          0.8552
+         ],
+         "top1": 0.473
+        },
+        "fiora20": {
+         "auc": 0.7292,
+         "auc_ci": [
+          0.6842,
+          0.7724
+         ],
+         "top1": 0.3041,
+         "auc_minus_glacier35": -0.0894,
+         "auc_minus_glacier35_ci": [
+          -0.1285,
+          -0.0531
+         ]
+        },
+        "fiora35": {
+         "auc": 0.723,
+         "auc_ci": [
+          0.6782,
+          0.7683
+         ],
+         "top1": 0.2973,
+         "auc_minus_glacier35": -0.0955,
+         "auc_minus_glacier35_ci": [
+          -0.1336,
+          -0.0581
+         ]
+        },
+        "fiora60": {
+         "auc": 0.7202,
+         "auc_ci": [
+          0.6771,
+          0.7631
+         ],
+         "top1": 0.277,
+         "auc_minus_glacier35": -0.0984,
+         "auc_minus_glacier35_ci": [
+          -0.137,
+          -0.0624
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7295,
+         "auc_ci": [
+          0.6847,
+          0.7742
+         ],
+         "top1": 0.2973,
+         "auc_minus_glacier35": -0.0891,
+         "auc_minus_glacier35_ci": [
+          -0.1295,
+          -0.05
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.7235,
+         "auc_ci": [
+          0.6784,
+          0.769
+         ],
+         "top1": 0.2973,
+         "auc_minus_glacier35": -0.0951,
+         "auc_minus_glacier35_ci": [
+          -0.1348,
+          -0.0578
+         ]
+        }
+       }
+      },
+      "QTOF": {
+       "molecules": 143,
+       "settings": {
+        "glacier35": {
+         "auc": 0.7322,
+         "auc_ci": [
+          0.6816,
+          0.7874
+         ],
+         "top1": 0.3706
+        },
+        "fiora20": {
+         "auc": 0.6112,
+         "auc_ci": [
+          0.5642,
+          0.6585
+         ],
+         "top1": 0.2168,
+         "auc_minus_glacier35": -0.1211,
+         "auc_minus_glacier35_ci": [
+          -0.1747,
+          -0.0713
+         ]
+        },
+        "fiora35": {
+         "auc": 0.6189,
+         "auc_ci": [
+          0.5703,
+          0.6683
+         ],
+         "top1": 0.2238,
+         "auc_minus_glacier35": -0.1133,
+         "auc_minus_glacier35_ci": [
+          -0.1705,
+          -0.0629
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6062,
+         "auc_ci": [
+          0.5552,
+          0.6554
+         ],
+         "top1": 0.2098,
+         "auc_minus_glacier35": -0.1261,
+         "auc_minus_glacier35_ci": [
+          -0.1836,
+          -0.0707
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6252,
+         "auc_ci": [
+          0.5776,
+          0.6726
+         ],
+         "top1": 0.2238,
+         "auc_minus_glacier35": -0.1071,
+         "auc_minus_glacier35_ci": [
+          -0.1646,
+          -0.0532
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6154,
+         "auc_ci": [
+          0.5653,
+          0.6636
+         ],
+         "top1": 0.2098,
+         "auc_minus_glacier35": -0.1168,
+         "auc_minus_glacier35_ci": [
+          -0.1745,
+          -0.0659
+         ]
+        }
+       }
+      }
+     },
+     "fiora35_peaks_per_simulation_median": 19.0
+    }
+   }
+  },
+  "b": {
+   "description": "test-like tier-1 molecules, slices np and tb (timsTOF), final slice excluded",
+   "molecules": 185,
+   "fiora_seen": 164,
+   "glacier_clean": 13,
+   "families": {
+    "N": {
+     "all": {
+      "molecules": 101,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6815,
+        "auc_ci": [
+         0.6325,
+         0.7288
+        ],
+        "top1": 0.1584
+       },
+       "fiora20": {
+        "auc": 0.654,
+        "auc_ci": [
+         0.6029,
+         0.7068
+        ],
+        "top1": 0.1584,
+        "auc_minus_glacier35": -0.0275,
+        "auc_minus_glacier35_ci": [
+         -0.0979,
+         0.0413
+        ]
+       },
+       "fiora35": {
+        "auc": 0.687,
+        "auc_ci": [
+         0.6386,
+         0.7365
+        ],
+        "top1": 0.1782,
+        "auc_minus_glacier35": 0.0055,
+        "auc_minus_glacier35_ci": [
+         -0.0589,
+         0.0721
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6727,
+        "auc_ci": [
+         0.6226,
+         0.7206
+        ],
+        "top1": 0.1089,
+        "auc_minus_glacier35": -0.0088,
+        "auc_minus_glacier35_ci": [
+         -0.0737,
+         0.0578
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.6694,
+        "auc_ci": [
+         0.6199,
+         0.7195
+        ],
+        "top1": 0.1485,
+        "auc_minus_glacier35": -0.0121,
+        "auc_minus_glacier35_ci": [
+         -0.0781,
+         0.0556
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6678,
+        "auc_ci": [
+         0.6193,
+         0.7167
+        ],
+        "top1": 0.1683,
+        "auc_minus_glacier35": -0.0138,
+        "auc_minus_glacier35_ci": [
+         -0.077,
+         0.0512
+        ]
+       }
+      }
+     },
+     "fiora_unseen": {
+      "molecules": 7,
+      "settings": {
+       "glacier35": {
+        "auc": 0.619,
+        "auc_ci": [
+         0.4921,
+         0.746
+        ],
+        "top1": 0.0
+       },
+       "fiora20": {
+        "auc": 0.5873,
+        "auc_ci": [
+         0.3175,
+         0.8254
+        ],
+        "top1": 0.1429,
+        "auc_minus_glacier35": -0.0317,
+        "auc_minus_glacier35_ci": [
+         -0.3175,
+         0.254
+        ]
+       },
+       "fiora35": {
+        "auc": 0.5873,
+        "auc_ci": [
+         0.3492,
+         0.7937
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.0317,
+        "auc_minus_glacier35_ci": [
+         -0.3016,
+         0.2222
+        ]
+       },
+       "fiora60": {
+        "auc": 0.5714,
+        "auc_ci": [
+         0.3488,
+         0.7619
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.0476,
+        "auc_minus_glacier35_ci": [
+         -0.3333,
+         0.2063
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.5873,
+        "auc_ci": [
+         0.3492,
+         0.7937
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.0317,
+        "auc_minus_glacier35_ci": [
+         -0.3175,
+         0.2222
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.619,
+        "auc_ci": [
+         0.4286,
+         0.8095
+        ],
+        "top1": 0.1429,
+        "auc_minus_glacier35": 0.0,
+        "auc_minus_glacier35_ci": [
+         -0.2381,
+         0.2381
+        ]
+       }
+      }
+     },
+     "fiora_seen": {
+      "molecules": 94,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6862,
+        "auc_ci": [
+         0.633,
+         0.74
+        ],
+        "top1": 0.1702
+       },
+       "fiora20": {
+        "auc": 0.659,
+        "auc_ci": [
+         0.6087,
+         0.7098
+        ],
+        "top1": 0.1596,
+        "auc_minus_glacier35": -0.0272,
+        "auc_minus_glacier35_ci": [
+         -0.0987,
+         0.0449
+        ]
+       },
+       "fiora35": {
+        "auc": 0.6944,
+        "auc_ci": [
+         0.6466,
+         0.7459
+        ],
+        "top1": 0.1915,
+        "auc_minus_glacier35": 0.0083,
+        "auc_minus_glacier35_ci": [
+         -0.0568,
+         0.0763
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6803,
+        "auc_ci": [
+         0.63,
+         0.7305
+        ],
+        "top1": 0.117,
+        "auc_minus_glacier35": -0.0059,
+        "auc_minus_glacier35_ci": [
+         -0.0704,
+         0.0621
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.6755,
+        "auc_ci": [
+         0.6265,
+         0.7287
+        ],
+        "top1": 0.1596,
+        "auc_minus_glacier35": -0.0106,
+        "auc_minus_glacier35_ci": [
+         -0.0727,
+         0.0532
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6714,
+        "auc_ci": [
+         0.6223,
+         0.7228
+        ],
+        "top1": 0.1702,
+        "auc_minus_glacier35": -0.0148,
+        "auc_minus_glacier35_ci": [
+         -0.0763,
+         0.0526
+        ]
+       }
+      }
+     },
+     "neither_trained_on": {
+      "molecules": 3,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6296,
+        "auc_ci": [
+         0.5556,
+         0.7778
+        ],
+        "top1": 0.0
+       },
+       "fiora20": {
+        "auc": 0.7037,
+        "auc_ci": [
+         0.4444,
+         0.8889
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": 0.0741,
+        "auc_minus_glacier35_ci": [
+         -0.1111,
+         0.3333
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7037,
+        "auc_ci": [
+         0.5556,
+         0.8889
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": 0.0741,
+        "auc_minus_glacier35_ci": [
+         -0.1111,
+         0.3333
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6667,
+        "auc_ci": [
+         0.5556,
+         0.7778
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": 0.037,
+        "auc_minus_glacier35_ci": [
+         -0.2222,
+         0.2222
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.7037,
+        "auc_ci": [
+         0.5556,
+         0.7778
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": 0.0741,
+        "auc_minus_glacier35_ci": [
+         -0.2222,
+         0.2222
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6667,
+        "auc_ci": [
+         0.5556,
+         0.7778
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": 0.037,
+        "auc_minus_glacier35_ci": [
+         -0.2222,
+         0.2222
+        ]
+       }
+      }
+     },
+     "glacier_alone": {
+      "molecules": 101,
+      "settings": {
+       "glacier35": {
+        "auc": 0.6815,
+        "auc_ci": [
+         0.6325,
+         0.7288
+        ],
+        "top1": 0.1584
+       }
+      }
+     },
+     "direct_adduct_only": {
+      "adduct": "[M-H]-",
+      "fiora_unseen": {
+       "molecules": 7,
+       "settings": {
+        "glacier35": {
+         "auc": 0.619,
+         "auc_ci": [
+          0.4921,
+          0.746
+         ],
+         "top1": 0.0
+        },
+        "fiora20": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3175,
+          0.8254
+         ],
+         "top1": 0.1429,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3175,
+          0.254
+         ]
+        },
+        "fiora35": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3492,
+          0.7937
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3016,
+          0.2222
+         ]
+        },
+        "fiora60": {
+         "auc": 0.5714,
+         "auc_ci": [
+          0.3488,
+          0.7619
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0476,
+         "auc_minus_glacier35_ci": [
+          -0.3333,
+          0.2063
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3492,
+          0.7937
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3175,
+          0.2222
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.619,
+         "auc_ci": [
+          0.4286,
+          0.8095
+         ],
+         "top1": 0.1429,
+         "auc_minus_glacier35": 0.0,
+         "auc_minus_glacier35_ci": [
+          -0.2381,
+          0.2381
+         ]
+        }
+       }
+      }
+     },
+     "with_energy_listed": {
+      "all": {
+       "molecules": 97,
+       "settings": {
+        "glacier35": {
+         "auc": 0.6821,
+         "auc_ci": [
+          0.6294,
+          0.7331
+         ],
+         "top1": 0.1649
+        },
+        "fiora20": {
+         "auc": 0.6535,
+         "auc_ci": [
+          0.5996,
+          0.7062
+         ],
+         "top1": 0.1649,
+         "auc_minus_glacier35": -0.0286,
+         "auc_minus_glacier35_ci": [
+          -0.1014,
+          0.0447
+         ]
+        },
+        "fiora35": {
+         "auc": 0.6856,
+         "auc_ci": [
+          0.6357,
+          0.7377
+         ],
+         "top1": 0.1856,
+         "auc_minus_glacier35": 0.0034,
+         "auc_minus_glacier35_ci": [
+          -0.0664,
+          0.0705
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6707,
+         "auc_ci": [
+          0.6197,
+          0.7245
+         ],
+         "top1": 0.1134,
+         "auc_minus_glacier35": -0.0115,
+         "auc_minus_glacier35_ci": [
+          -0.0796,
+          0.0544
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6672,
+         "auc_ci": [
+          0.6168,
+          0.7205
+         ],
+         "top1": 0.1546,
+         "auc_minus_glacier35": -0.0149,
+         "auc_minus_glacier35_ci": [
+          -0.0808,
+          0.0515
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6655,
+         "auc_ci": [
+          0.6168,
+          0.716
+         ],
+         "top1": 0.1753,
+         "auc_minus_glacier35": -0.0166,
+         "auc_minus_glacier35_ci": [
+          -0.0819,
+          0.0493
+         ]
+        }
+       }
+      },
+      "fiora_unseen": {
+       "molecules": 7,
+       "settings": {
+        "glacier35": {
+         "auc": 0.619,
+         "auc_ci": [
+          0.4921,
+          0.746
+         ],
+         "top1": 0.0
+        },
+        "fiora20": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3175,
+          0.8254
+         ],
+         "top1": 0.1429,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3175,
+          0.254
+         ]
+        },
+        "fiora35": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3492,
+          0.7937
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3016,
+          0.2222
+         ]
+        },
+        "fiora60": {
+         "auc": 0.5714,
+         "auc_ci": [
+          0.3488,
+          0.7619
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0476,
+         "auc_minus_glacier35_ci": [
+          -0.3333,
+          0.2063
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3492,
+          0.7937
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3175,
+          0.2222
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.619,
+         "auc_ci": [
+          0.4286,
+          0.8095
+         ],
+         "top1": 0.1429,
+         "auc_minus_glacier35": 0.0,
+         "auc_minus_glacier35_ci": [
+          -0.2381,
+          0.2381
+         ]
+        }
+       }
+      }
+     },
+     "by_instrument_fiora_unseen": {
+      "timsTOF": {
+       "molecules": 7,
+       "settings": {
+        "glacier35": {
+         "auc": 0.619,
+         "auc_ci": [
+          0.4921,
+          0.746
+         ],
+         "top1": 0.0
+        },
+        "fiora20": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3175,
+          0.8254
+         ],
+         "top1": 0.1429,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3175,
+          0.254
+         ]
+        },
+        "fiora35": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3492,
+          0.7937
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3016,
+          0.2222
+         ]
+        },
+        "fiora60": {
+         "auc": 0.5714,
+         "auc_ci": [
+          0.3488,
+          0.7619
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0476,
+         "auc_minus_glacier35_ci": [
+          -0.3333,
+          0.2063
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.5873,
+         "auc_ci": [
+          0.3492,
+          0.7937
+         ],
+         "top1": 0.0,
+         "auc_minus_glacier35": -0.0317,
+         "auc_minus_glacier35_ci": [
+          -0.3175,
+          0.2222
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.619,
+         "auc_ci": [
+          0.4286,
+          0.8095
+         ],
+         "top1": 0.1429,
+         "auc_minus_glacier35": 0.0,
+         "auc_minus_glacier35_ci": [
+          -0.2381,
+          0.2381
+         ]
+        }
+       }
+      }
+     },
+     "fiora35_peaks_per_simulation_median": 15.0
+    },
+    "H": {
+     "all": {
+      "molecules": 171,
+      "settings": {
+       "glacier35": {
+        "auc": 0.8817,
+        "auc_ci": [
+         0.8531,
+         0.909
+        ],
+        "top1": 0.5614
+       },
+       "fiora20": {
+        "auc": 0.6875,
+        "auc_ci": [
+         0.6465,
+         0.7271
+        ],
+        "top1": 0.2515,
+        "auc_minus_glacier35": -0.1943,
+        "auc_minus_glacier35_ci": [
+         -0.2404,
+         -0.152
+        ]
+       },
+       "fiora35": {
+        "auc": 0.6764,
+        "auc_ci": [
+         0.6329,
+         0.7167
+        ],
+        "top1": 0.2398,
+        "auc_minus_glacier35": -0.2053,
+        "auc_minus_glacier35_ci": [
+         -0.2508,
+         -0.1637
+        ]
+       },
+       "fiora60": {
+        "auc": 0.652,
+        "auc_ci": [
+         0.6075,
+         0.6927
+        ],
+        "top1": 0.193,
+        "auc_minus_glacier35": -0.2297,
+        "auc_minus_glacier35_ci": [
+         -0.2755,
+         -0.1849
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.6637,
+        "auc_ci": [
+         0.6192,
+         0.7027
+        ],
+        "top1": 0.2164,
+        "auc_minus_glacier35": -0.218,
+        "auc_minus_glacier35_ci": [
+         -0.2632,
+         -0.1761
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6634,
+        "auc_ci": [
+         0.6156,
+         0.706
+        ],
+        "top1": 0.2222,
+        "auc_minus_glacier35": -0.2183,
+        "auc_minus_glacier35_ci": [
+         -0.269,
+         -0.1725
+        ]
+       }
+      }
+     },
+     "fiora_unseen": {
+      "molecules": 19,
+      "settings": {
+       "glacier35": {
+        "auc": 0.9064,
+        "auc_ci": [
+         0.8304,
+         0.9649
+        ],
+        "top1": 0.5789
+       },
+       "fiora20": {
+        "auc": 0.7105,
+        "auc_ci": [
+         0.576,
+         0.8275
+        ],
+        "top1": 0.2632,
+        "auc_minus_glacier35": -0.1959,
+        "auc_minus_glacier35_ci": [
+         -0.3421,
+         -0.0673
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7047,
+        "auc_ci": [
+         0.576,
+         0.8159
+        ],
+        "top1": 0.2105,
+        "auc_minus_glacier35": -0.2018,
+        "auc_minus_glacier35_ci": [
+         -0.3509,
+         -0.076
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6696,
+        "auc_ci": [
+         0.5351,
+         0.7895
+        ],
+        "top1": 0.1579,
+        "auc_minus_glacier35": -0.2368,
+        "auc_minus_glacier35_ci": [
+         -0.386,
+         -0.114
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.6754,
+        "auc_ci": [
+         0.5409,
+         0.8012
+        ],
+        "top1": 0.2105,
+        "auc_minus_glacier35": -0.231,
+        "auc_minus_glacier35_ci": [
+         -0.383,
+         -0.1053
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6579,
+        "auc_ci": [
+         0.5175,
+         0.7778
+        ],
+        "top1": 0.1053,
+        "auc_minus_glacier35": -0.2485,
+        "auc_minus_glacier35_ci": [
+         -0.4006,
+         -0.1227
+        ]
+       }
+      }
+     },
+     "fiora_seen": {
+      "molecules": 152,
+      "settings": {
+       "glacier35": {
+        "auc": 0.8787,
+        "auc_ci": [
+         0.8472,
+         0.9086
+        ],
+        "top1": 0.5592
+       },
+       "fiora20": {
+        "auc": 0.6846,
+        "auc_ci": [
+         0.64,
+         0.7288
+        ],
+        "top1": 0.25,
+        "auc_minus_glacier35": -0.1941,
+        "auc_minus_glacier35_ci": [
+         -0.2409,
+         -0.1495
+        ]
+       },
+       "fiora35": {
+        "auc": 0.6729,
+        "auc_ci": [
+         0.6275,
+         0.7171
+        ],
+        "top1": 0.2434,
+        "auc_minus_glacier35": -0.2058,
+        "auc_minus_glacier35_ci": [
+         -0.2533,
+         -0.1604
+        ]
+       },
+       "fiora60": {
+        "auc": 0.6499,
+        "auc_ci": [
+         0.6052,
+         0.6945
+        ],
+        "top1": 0.1974,
+        "auc_minus_glacier35": -0.2288,
+        "auc_minus_glacier35_ci": [
+         -0.2752,
+         -0.1838
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.6623,
+        "auc_ci": [
+         0.6195,
+         0.705
+        ],
+        "top1": 0.2171,
+        "auc_minus_glacier35": -0.2164,
+        "auc_minus_glacier35_ci": [
+         -0.2628,
+         -0.1718
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.6641,
+        "auc_ci": [
+         0.6184,
+         0.7102
+        ],
+        "top1": 0.2368,
+        "auc_minus_glacier35": -0.2145,
+        "auc_minus_glacier35_ci": [
+         -0.2646,
+         -0.1659
+        ]
+       }
+      }
+     },
+     "neither_trained_on": {
+      "molecules": 3,
+      "settings": {
+       "glacier35": {
+        "auc": 0.9259,
+        "auc_ci": [
+         0.8889,
+         1.0
+        ],
+        "top1": 0.3333
+       },
+       "fiora20": {
+        "auc": 0.6667,
+        "auc_ci": [
+         0.3333,
+         1.0
+        ],
+        "top1": 0.3333,
+        "auc_minus_glacier35": -0.2593,
+        "auc_minus_glacier35_ci": [
+         -0.6667,
+         0.1111
+        ]
+       },
+       "fiora35": {
+        "auc": 0.7778,
+        "auc_ci": [
+         0.6667,
+         0.8889
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.1481,
+        "auc_minus_glacier35_ci": [
+         -0.2222,
+         0.0
+        ]
+       },
+       "fiora60": {
+        "auc": 0.7407,
+        "auc_ci": [
+         0.5556,
+         0.8889
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.1852,
+        "auc_minus_glacier35_ci": [
+         -0.3333,
+         0.0
+        ]
+       },
+       "fiora_sum": {
+        "auc": 0.7407,
+        "auc_ci": [
+         0.5556,
+         0.8889
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.1852,
+        "auc_minus_glacier35_ci": [
+         -0.3333,
+         0.0
+        ]
+       },
+       "fiora_spec": {
+        "auc": 0.7778,
+        "auc_ci": [
+         0.6667,
+         0.8889
+        ],
+        "top1": 0.0,
+        "auc_minus_glacier35": -0.1481,
+        "auc_minus_glacier35_ci": [
+         -0.2222,
+         0.0
+        ]
+       }
+      }
+     },
+     "glacier_alone": {
+      "molecules": 171,
+      "settings": {
+       "glacier35": {
+        "auc": 0.8817,
+        "auc_ci": [
+         0.8531,
+         0.909
+        ],
+        "top1": 0.5614
+       }
+      }
+     },
+     "direct_adduct_only": {
+      "adduct": "[M+H]+",
+      "fiora_unseen": {
+       "molecules": 18,
+       "settings": {
+        "glacier35": {
+         "auc": 0.8951,
+         "auc_ci": [
+          0.821,
+          0.9508
+         ],
+         "top1": 0.5
+        },
+        "fiora20": {
+         "auc": 0.7315,
+         "auc_ci": [
+          0.5926,
+          0.8426
+         ],
+         "top1": 0.2778,
+         "auc_minus_glacier35": -0.1636,
+         "auc_minus_glacier35_ci": [
+          -0.3118,
+          -0.0525
+         ]
+        },
+        "fiora35": {
+         "auc": 0.713,
+         "auc_ci": [
+          0.574,
+          0.8272
+         ],
+         "top1": 0.2222,
+         "auc_minus_glacier35": -0.1821,
+         "auc_minus_glacier35_ci": [
+          -0.3364,
+          -0.0648
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6883,
+         "auc_ci": [
+          0.5339,
+          0.8179
+         ],
+         "top1": 0.2778,
+         "auc_minus_glacier35": -0.2068,
+         "auc_minus_glacier35_ci": [
+          -0.3766,
+          -0.0772
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6883,
+         "auc_ci": [
+          0.5309,
+          0.8179
+         ],
+         "top1": 0.2778,
+         "auc_minus_glacier35": -0.2068,
+         "auc_minus_glacier35_ci": [
+          -0.3796,
+          -0.0772
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6698,
+         "auc_ci": [
+          0.5093,
+          0.7933
+         ],
+         "top1": 0.1667,
+         "auc_minus_glacier35": -0.2253,
+         "auc_minus_glacier35_ci": [
+          -0.3951,
+          -0.0957
+         ]
+        }
+       }
+      }
+     },
+     "with_energy_listed": {
+      "all": {
+       "molecules": 154,
+       "settings": {
+        "glacier35": {
+         "auc": 0.8838,
+         "auc_ci": [
+          0.8514,
+          0.9127
+         ],
+         "top1": 0.5649
+        },
+        "fiora20": {
+         "auc": 0.6822,
+         "auc_ci": [
+          0.6364,
+          0.7262
+         ],
+         "top1": 0.2403,
+         "auc_minus_glacier35": -0.2017,
+         "auc_minus_glacier35_ci": [
+          -0.2496,
+          -0.1566
+         ]
+        },
+        "fiora35": {
+         "auc": 0.6746,
+         "auc_ci": [
+          0.6277,
+          0.7168
+         ],
+         "top1": 0.2273,
+         "auc_minus_glacier35": -0.2092,
+         "auc_minus_glacier35_ci": [
+          -0.2565,
+          -0.1649
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6548,
+         "auc_ci": [
+          0.6071,
+          0.697
+         ],
+         "top1": 0.1883,
+         "auc_minus_glacier35": -0.2291,
+         "auc_minus_glacier35_ci": [
+          -0.2771,
+          -0.1829
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6641,
+         "auc_ci": [
+          0.6187,
+          0.7053
+         ],
+         "top1": 0.2078,
+         "auc_minus_glacier35": -0.2197,
+         "auc_minus_glacier35_ci": [
+          -0.2662,
+          -0.1753
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6602,
+         "auc_ci": [
+          0.6104,
+          0.7045
+         ],
+         "top1": 0.2078,
+         "auc_minus_glacier35": -0.2237,
+         "auc_minus_glacier35_ci": [
+          -0.2763,
+          -0.1757
+         ]
+        }
+       }
+      },
+      "fiora_unseen": {
+       "molecules": 15,
+       "settings": {
+        "glacier35": {
+         "auc": 0.9407,
+         "auc_ci": [
+          0.8889,
+          0.9852
+         ],
+         "top1": 0.6667
+        },
+        "fiora20": {
+         "auc": 0.7704,
+         "auc_ci": [
+          0.6146,
+          0.8963
+         ],
+         "top1": 0.3333,
+         "auc_minus_glacier35": -0.1704,
+         "auc_minus_glacier35_ci": [
+          -0.3407,
+          -0.0222
+         ]
+        },
+        "fiora35": {
+         "auc": 0.763,
+         "auc_ci": [
+          0.6148,
+          0.8815
+         ],
+         "top1": 0.2667,
+         "auc_minus_glacier35": -0.1778,
+         "auc_minus_glacier35_ci": [
+          -0.3407,
+          -0.0296
+         ]
+        },
+        "fiora60": {
+         "auc": 0.7259,
+         "auc_ci": [
+          0.5704,
+          0.8593
+         ],
+         "top1": 0.2,
+         "auc_minus_glacier35": -0.2148,
+         "auc_minus_glacier35_ci": [
+          -0.3852,
+          -0.0667
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.7333,
+         "auc_ci": [
+          0.5778,
+          0.8667
+         ],
+         "top1": 0.2667,
+         "auc_minus_glacier35": -0.2074,
+         "auc_minus_glacier35_ci": [
+          -0.3778,
+          -0.0593
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.7037,
+         "auc_ci": [
+          0.5407,
+          0.8444
+         ],
+         "top1": 0.1333,
+         "auc_minus_glacier35": -0.237,
+         "auc_minus_glacier35_ci": [
+          -0.4222,
+          -0.0815
+         ]
+        }
+       }
+      }
+     },
+     "by_instrument_fiora_unseen": {
+      "timsTOF": {
+       "molecules": 19,
+       "settings": {
+        "glacier35": {
+         "auc": 0.9064,
+         "auc_ci": [
+          0.8304,
+          0.9649
+         ],
+         "top1": 0.5789
+        },
+        "fiora20": {
+         "auc": 0.7105,
+         "auc_ci": [
+          0.576,
+          0.8275
+         ],
+         "top1": 0.2632,
+         "auc_minus_glacier35": -0.1959,
+         "auc_minus_glacier35_ci": [
+          -0.3421,
+          -0.0673
+         ]
+        },
+        "fiora35": {
+         "auc": 0.7047,
+         "auc_ci": [
+          0.576,
+          0.8159
+         ],
+         "top1": 0.2105,
+         "auc_minus_glacier35": -0.2018,
+         "auc_minus_glacier35_ci": [
+          -0.3509,
+          -0.076
+         ]
+        },
+        "fiora60": {
+         "auc": 0.6696,
+         "auc_ci": [
+          0.5351,
+          0.7895
+         ],
+         "top1": 0.1579,
+         "auc_minus_glacier35": -0.2368,
+         "auc_minus_glacier35_ci": [
+          -0.386,
+          -0.114
+         ]
+        },
+        "fiora_sum": {
+         "auc": 0.6754,
+         "auc_ci": [
+          0.5409,
+          0.8012
+         ],
+         "top1": 0.2105,
+         "auc_minus_glacier35": -0.231,
+         "auc_minus_glacier35_ci": [
+          -0.383,
+          -0.1053
+         ]
+        },
+        "fiora_spec": {
+         "auc": 0.6579,
+         "auc_ci": [
+          0.5175,
+          0.7778
+         ],
+         "top1": 0.1053,
+         "auc_minus_glacier35": -0.2485,
+         "auc_minus_glacier35_ci": [
+          -0.4006,
+          -0.1227
+         ]
+        }
+       }
+      }
+     },
+     "fiora35_peaks_per_simulation_median": 15.0
+    }
+   }
+  }
+ },
+ "seconds": 224.9
+}

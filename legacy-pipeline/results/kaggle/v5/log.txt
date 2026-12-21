@@ -1,0 +1,119 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[   0.0 s] python 3.13.15 on Linux-6.18.55+-x86_64-with-glibc2.39, 4 cpus, method merge_tierA
+[   0.0 s] numpy 2.1.3
+[   1.2 s] pandas 2.3.3
+[   1.2 s] pyarrow 23.0.1
+[   1.3 s] scipy 1.16.3
+[   2.9 s] numba 0.61.2
+[   2.9 s] rdkit missing
+[   6.7 s] torch 2.11.0+cpu
+[   8.7 s] dataset /kaggle/input/datasets/deanodotdotdot/mass-spec-pipeline (built 2026-10-29T23:06:48+00:00, commit 85ab34b); competition files /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+[   8.7 s] /usr/bin/python3 -m pip install --no-index --no-deps --quiet --find-links /kaggle/input/datasets/deanodotdotdot/mass-spec-pipeline rdkit
+[  12.8 s] rdkit 2026.03.3
+[  16.7 s] code: ['clean', 'pool', 'predict', 'ranker']
+[  16.7 s] copying 6.30 GB to /tmp/mass-spec-data (1,126.0 GB free there)
+[  39.1 s] copied library.parquet (1,320 MB) in 22 s
+[  82.5 s] copied pool.parquet (2,169 MB) in 43 s
+[  83.3 s] copied pool_A.parquet (29 MB) in 1 s
+[  90.8 s] copied ranker.pt (425 MB) in 7 s
+[ 140.5 s] copied pool_A_embeddings.npy (2,336 MB) in 50 s
+[ 141.4 s] copied pool_A_embeddings_keys.parquet (18 MB) in 1 s
+[ 141.4 s] /usr/bin/python3 -m predict.run --spectra /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet --library /tmp/mass-spec-data/library.parquet --pool /tmp/mass-spec-data/pool.parquet --method merge_tierA --out /kaggle/working/submission.csv --timing-json /kaggle/working/timing.json --checkpoint /tmp/mass-spec-data/ranker.pt --pool-embeddings /tmp/mass-spec-data/pool_A_embeddings --pool-cache-dir /tmp/mass-spec-data --processes 4 --threads 4
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (1.1 s); method merge_tierA: tiers A, library True, order ranker
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (19.7 s)
+ranker /tmp/mass-spec-data/ranker.pt: tier-A pool 1,140,414 rows (9.9 s)
+embedded 1,213 query spectra (224.8 s)
+merge windows (A): 400 molecules, 5 ppm window size median 87.5, empty 0; 125 fill windows at 10 ppm (1.4 s)
+wrote /kaggle/working/submission.csv: 400 molecules, 5-25 guesses each (mean 24.61), 0 fallback, 400 with a promoted hit; 271.6 s
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (1.1 s); method merge_tierA: tiers A, library True, order ranker
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (19.7 s)
+ranker /tmp/mass-spec-data/ranker.pt: tier-A pool 1,140,414 rows (9.9 s)
+embedded 1,213 query spectra (224.8 s)
+merge windows (A): 400 molecules, 5 ppm window size median 87.5, empty 0; 125 fill windows at 10 ppm (1.4 s)
+wrote /kaggle/working/submission.csv: 400 molecules, 5-25 guesses each (mean 24.61), 0 fallback, 400 with a promoted hit; 271.6 s
+[ 416.2 s] wrote /kaggle/working/submission.csv: 400 molecules, 5-25 guesses each (mean 24.6)
+  molecule_id                                                                           smiles
+0    m_005e53  CN(Cc1ncccc1C(=O)O)CC1(c2ccc(Br)cc2)CC1;Cc1ccc(C(=O)NCC(=O)Nc2ccc(Br)c(C)c2)...
+1    m_006153  COc1ccc(N2CC(C(=O)Nc3nncn3C3CC3)CC2=O)cc1;COc1ccc(N2CC(C(=O)N3CCCn4ncnc43)CC...
+2    m_00b5aa  COc1ccnc(CN2CCOCC3(CCCC3)C2)c1OC;CC(C)Oc1cncc(C(=O)NCC(O)C2CCCCC2)c1;CC(C)Oc...
+{
+ "method": "merge_tierA",
+ "spectra": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+ "library": "/tmp/mass-spec-data/library.parquet",
+ "pool": "/tmp/mass-spec-data/pool.parquet",
+ "pool_tiers": "A",
+ "checkpoint": "/tmp/mass-spec-data/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "S1",
+  "tiers": "A",
+  "library": true,
+  "order": "ranker"
+ },
+ "n_spectra": 1213,
+ "spectra_counts": {
+  "spectra": 1213,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 400,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 400,
+ "guesses_min": 5,
+ "guesses_mean": 24.61,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "molecules": 400,
+  "fill_windows": 125
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 1.2,
+  "prepare_s": 1.4
+ },
+ "stages_s": {
+  "load": 1.1,
+  "index": 19.7,
+  "ranker_load": 9.9,
+  "embed_queries": 224.8,
+  "windows": 1.4,
+  "lists": 14.6
+ },
+ "total_s": 271.6
+}
+[ 416.2 s] done
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 14015 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 308527 bytes to __results__.html

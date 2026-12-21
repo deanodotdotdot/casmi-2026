@@ -1,0 +1,112 @@
+{
+ "what": "the formula stages on the placeholder test file, reading raw spectra against reading them cleaned once (pipeline/results/spectra/scripts/raw_against_cleaned.py)",
+ "spectra": "/home/dean/mass-spec/data/competition/test.parquet",
+ "answers": "/home/dean/mass-spec/build/predict/placeholder_answers.parquet",
+ "answers_unparsed_formula": 0,
+ "chain": "pipeline/run.py --precision-decimals 4, no library",
+ "readings": {
+  "raw": {
+   "molecules": 400,
+   "by_status": {
+    "full": 246,
+    "short": 154
+   },
+   "molecules_with_a_spectrum_the_scorer_cannot_use": 0,
+   "answer_formula_first": 173,
+   "answer_formula_in_the_20": 384,
+   "answer_among_candidates": 384,
+   "ranking_stage_without_library": {
+    "mrr@25": 0.0002,
+    "hit@1": 0.0,
+    "answers_in_the_first_100": 12
+   },
+   "answers_among_candidates_annotated": 0,
+   "answers_among_candidates_with_a_pubmed_record": 10,
+   "shares": {
+    "answer_formula_first": 0.4325,
+    "answer_formula_in_the_20": 0.96,
+    "answer_among_candidates": 0.96
+   }
+  },
+  "cleaned": {
+   "molecules": 400,
+   "by_status": {
+    "full": 246,
+    "short": 154
+   },
+   "molecules_with_a_spectrum_the_scorer_cannot_use": 0,
+   "answer_formula_first": 173,
+   "answer_formula_in_the_20": 384,
+   "answer_among_candidates": 384,
+   "ranking_stage_without_library": {
+    "mrr@25": 0.0002,
+    "hit@1": 0.0,
+    "answers_in_the_first_100": 12
+   },
+   "answers_among_candidates_annotated": 0,
+   "answers_among_candidates_with_a_pubmed_record": 10,
+   "shares": {
+    "answer_formula_first": 0.4325,
+    "answer_formula_in_the_20": 0.96,
+    "answer_among_candidates": 0.96
+   }
+  }
+ },
+ "runs": {
+  "raw": {
+   "out": "/home/dean/mass-spec/build/spectra_compare/raw",
+   "spectra_state": "cleaned",
+   "spectra_read": "/home/dean/mass-spec/data/competition/test.parquet",
+   "spectra_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+   "spectra_step": {
+    "rows": 1213,
+    "molecules": 400
+   },
+   "seconds": 10.2,
+   "formula_counts": {
+    "spectra": 1213,
+    "unknown_adduct": 0,
+    "bad_precursor": 0,
+    "out_of_range": 0
+   },
+   "git_commit": "ea2d650c623b68aea8a7a57186a5bc8c1a4ae7db-dirty"
+  },
+  "cleaned": {
+   "out": "/home/dean/mass-spec/build/spectra_compare/cleaned",
+   "spectra_state": "raw",
+   "spectra_read": "/home/dean/mass-spec/build/spectra_compare/cleaned/spectra/spectra.parquet",
+   "spectra_sha256": "7dc14cdd3fd97630451f96d7ac522f58b4c65efae09775fbe92cd35b9209f551",
+   "spectra_step": {
+    "rows": 1213,
+    "molecules": 400,
+    "peaks_in": 400707,
+    "changed_by_cleaning": 1132,
+    "emptied_by_cleaning": 0,
+    "without_peaks_before_cleaning": 0,
+    "without_peaks_after_cleaning": 0,
+    "peaks_out": 89790
+   },
+   "seconds": 7.7,
+   "formula_counts": {
+    "spectra": 1213,
+    "unknown_adduct": 0,
+    "bad_precursor": 0,
+    "out_of_range": 0
+   },
+   "git_commit": "ea2d650c623b68aea8a7a57186a5bc8c1a4ae7db-dirty"
+  }
+ },
+ "paired": {
+  "formula_first_only_raw": 1,
+  "formula_first_only_cleaned": 1,
+  "formula_rank_changed": 7,
+  "enumerator_formulas_identical": true,
+  "enumerator_molecules_identical": true
+ },
+ "cleaned_against_the_table": {
+  "rows": 1213,
+  "with_an_enveda_180_row_of_the_same_precursor": 1213,
+  "equal_peak_for_peak_to_one": 1210
+ },
+ "seconds": 32.6
+}

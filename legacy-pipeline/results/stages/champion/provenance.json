@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "base_commit": "487015330860fa060dedc432414a8b3e487f4471",
+  "implementation_commits": [
+    "dbd030e",
+    "bfa52e0",
+    "37aa6c6",
+    "d389ee8"
+  ],
+  "scorer_visibility_fix": "f7f8dc3",
+  "champion_sha256": "e1a40e62db4468749234e0c2e075b1b9abb84b87e27bd9bece1740679ba4ccdf",
+  "suite_sha256": "3206d6b443f15c8a9d36a0d20be0b54810fc31aa37c37ca9fe100d40d2792ec2",
+  "model_sha256": "0371990ab82d0653022b162ce00e8292cf072446bf1624f8d5030b54c0038f16",
+  "final_bundle_id": "5cd6ae6d28a95e661adf6ff91544068c2b665ed334de1f625535cd814ab4f544",
+  "training_plan": {
+    "stages": 49,
+    "blocked": [],
+    "sha256": "644c0094d063e0c4250ecce21713bd75dee8800b57c5a5d22b59e6697629d8ef"
+  },
+  "scorer_run": {
+    "path": "/Users/dean/dev/mass-spec-stage-integration-stage-champion/build/lab/stage-champion/scorer-check-fixed/runs/champion-scorer-parity/pipeline-87fa1dd73327424ca1973b1a7f500d9e/run.json",
+    "sha256": "96c0910dd529547b0436240d4f1ee345fcb06fe4a373d63a12dc2909cf07870f"
+  },
+  "commands": [
+    "/Users/dean/dev/mass-spec/.venv/bin/python lab evaluate --experiment experiments/stage-champion.json --input-root /Users/dean/dev/mass-spec --output build/lab/stage-champion/authoritative-dev",
+    "/Users/dean/dev/mass-spec/.venv/bin/python lab run --experiment build/lab/stage-champion/inference.json --input-root /Users/dean/dev/mass-spec --store build/lab/stage-store",
+    "/Users/dean/dev/mass-spec/.venv/bin/python -m labtools.recipes.verify_ordering --staged-run build/lab/champion-pipeline/pipeline-f22fc319ffaf4aa1960b26a1afbac3a4/run.json --authoritative-result build/lab/stage-champion/authoritative-dev/result.json --input-root /Users/dean/dev/mass-spec --output build/lab/stage-champion/ordering-parity.json",
+    "/Users/dean/dev/mass-spec/.venv/bin/python -m labtools.recipes.verify_training --bundle /Users/dean/dev/mass-spec-stage-integration-stage-bundles/build/lab/bundles/5733054866fa057427d4ad8d0a4d522177c336af3aca6fdbcc522a325d44b6b8/bundle.json --output build/lab/stage-champion/training-check",
+    "/Users/dean/dev/mass-spec/.venv/bin/python -m labtools.recipes.verify scorers --bundle champion-baseline --output build/lab/stage-champion/scorer-check-fixed --input-root /Users/dean/dev/mass-spec --store build/lab/stage-store",
+    "/Users/dean/dev/mass-spec/.venv/bin/python lab plan --experiment experiments/champion-training-pipeline.json --input-root /Users/dean/dev/mass-spec --json"
+  ],
+  "limitations": [
+    "Full 800-round historical model refit not run; existing model used for full dev inference.",
+    "Source-fold training declarations are historical evidence, not proof of past execution.",
+    "Scorer recomputation parity is representative, while candidate-order and suite parity cover the complete current dev population."
+  ],
+  "final_slice_evaluated": false,
+  "verification": {
+    "doctor_code_only": {
+      "passed": 37,
+      "warning": "pre-existing working serving code differs from champion pinned revision"
+    },
+    "lab_check": {
+      "passed": 10,
+      "seconds": 3.73
+    },
+    "pytest_recipe_and_stage_tests": {
+      "passed": 30,
+      "seconds": 47.63,
+      "command": "/Users/dean/dev/mass-spec/.venv/bin/python -m pytest labtools/recipe_tests labtools/stage_tests -q"
+    },
+    "git_diff_check": "passed"
+  }
+}

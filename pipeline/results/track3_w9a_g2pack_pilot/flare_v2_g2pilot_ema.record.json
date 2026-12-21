@@ -1,0 +1,98 @@
+{
+  "schema_version": "w9a_g2pack_pilot_train_record/v1",
+  "model_kind": "flare_v2",
+  "ckpt_path": "/content/train_out/flare_v2_g2pilot_ema.pt",
+  "ckpt_sha256": "7e9aacc4b77fb01f512d02b139e2b53941934a3ac7b089fee221ee2e5668d3a0",
+  "elapsed_s": 853.6,
+  "strip_stereo": false,
+  "use_instrument_token": true,
+  "instrument_vocab_size": 8,
+  "sim_instrument_id": 7,
+  "steps_completed": 2500,
+  "reverted_to_step0": false,
+  "nan_or_inf_steps": 0,
+  "loss_first": 0.41884,
+  "loss_last": 0.00549,
+  "train_score_std_mean": 0.252916,
+  "budget_check": {
+    "completed_steps": 100,
+    "total_steps": 2500,
+    "elapsed_s": 67.95,
+    "sec_per_step": 0.6795,
+    "projected_total_s": 1698.8,
+    "projected_total_min": 28.31,
+    "gpu": "L4",
+    "cu_per_hr": 2.73,
+    "projected_cu": 1.2882,
+    "max_cu_budget": 2.5,
+    "max_wall_seconds": 3000.0
+  },
+  "gate1_intended_modules": [
+    "spec_cond",
+    "mol_graphormer"
+  ],
+  "gate1_rel_l2_by_module": {
+    "mol_graphormer": 0.017024,
+    "scorer": 0.034065,
+    "spec_backbone": 0.000853,
+    "spec_cond": 0.08809
+  },
+  "gate1_overall_rel_l2": 0.000899,
+  "gate1_failed_modules": [],
+  "gate1_moved_ge_1pct": true,
+  "gate2_scalar_headroom": {
+    "scale": {
+      "value": 89.7518,
+      "min": 1.0,
+      "max": 150.0,
+      "ok": true
+    },
+    "alpha": {
+      "value": 0.3263,
+      "ok": true
+    },
+    "gamma": {
+      "value": 0.1446,
+      "max": 0.3,
+      "ok": true
+    }
+  },
+  "gate2_all_scalars_ok": true,
+  "gate2_conditioning_norms": {
+    "adduct_table_norm": 14.020107,
+    "adduct_unknown_row51_norm": 0.252009,
+    "instrument_table_norm": 0.478391,
+    "instrument_timstof_row0_norm": 0.220283,
+    "instrument_unknown_row6_norm": 0.182129,
+    "instrument_sim_row7_norm": 0.16982,
+    "energy_table_norm": 8.827125,
+    "energy_unknown_row30_norm": 0.587335
+  },
+  "gate2_grad_flow_verified": {
+    "adduct_table": true,
+    "adduct_unknown_row51": true,
+    "instrument_table": true,
+    "instrument_unknown_row6": true,
+    "instrument_sim_row7": true,
+    "energy_table": true,
+    "energy_unknown_row30": true
+  },
+  "config": {
+    "model_kind": "flare_v2",
+    "base_ckpt": "/content/base_ckpt.pt",
+    "strip_stereo": false,
+    "use_instrument_token": true,
+    "instrument_vocab_size": 8,
+    "sim_instrument_id": 7,
+    "sim_fraction": 0.333,
+    "p_adduct_drop": 0.1,
+    "p_inst_drop": 0.1,
+    "p_energy_drop": 0.5,
+    "batch_size": 64,
+    "k_neg": 4,
+    "total_steps": 2500,
+    "lr": 0.0001,
+    "lr_cond": 0.0003,
+    "intensity_transform": "linear"
+  }
+}

@@ -1,0 +1,114 @@
+{
+ "what": "Kaggle T4x2 submission of the Wave 1 Champion (S5): mean(sim67, sim67_timstof, final30B) + s3_arm3 positive timsTOF energy-matched GLACIER (merge204060) + s2_neg native negative timsTOF GLACIER (adduct_energy, zero shift) + hybrid (cosine+entropy, scope=all) + fragment_max/entropy library matching; fixed 0.425 weights, zero refitting",
+ "set": "ranker-mean-of-three-sim67timstof-final30b-glacier-fragments-water-substructure-npshare-before-obtainable",
+ "stack_options": {
+  "glacier_pos": "s3_arm3.pt",
+  "glacier_pos_instrument": "timsTOF",
+  "glacier_neg": "s2_neg.pt",
+  "glacier_neg_instrument": "timsTOF",
+  "glacier_neg_mode": "adduct_energy",
+  "glacier_energy_match": true,
+  "glacier_null_energy": "merge204060",
+  "glacier_merge_mode": "bpi",
+  "glacier_metric": "hybrid",
+  "glacier_metric_scope": "all",
+  "glacier_entropy_weight": 0.5,
+  "library_mode": "fragment_max",
+  "library_metric": "entropy",
+  "library_cross_adduct": true,
+  "library_min_matched": 2,
+  "library_tie_band": 0.0
+ },
+ "submission": {
+  "ref": 58906530,
+  "submitted_utc": "2026-11-25 19:27",
+  "public_score": 0.461,
+  "notebook": "mass-spec-pipeline-submit-wave1-stack, version 1 (--variant wave1-stack --gpu, 2x Tesla T4)",
+  "datasets": [
+   "mass-spec-ranker-wave1-stack, version 1 (sim67.pt, sim67_timstof.pt, final30B.pt, s3_arm3.pt, s2_neg.pt, RDKit 2026.3.3 wheels; legacy glacier_msg.ckpt omitted)",
+   "mass-spec-pipeline-code-wave1-stack, version 1"
+  ],
+  "code": "main 3cedb3806cc411c091c5966875c7d8bd718415c0 (clean, after independent review & merge of PRs #13-#18; 547 passed, 18 skipped)"
+ },
+ "checkpoints_sha256": {
+  "sim67.pt": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+  "sim67_timstof.pt": "6cb8772c4ddc562d4d7ec4f2f323f1bcc44d27bc8263ce255784fa350f0e66db",
+  "final30B.pt": "947dda5f617c20d124715e15040d1e50a3e6d3b7886e48b37f1ae2abd570c763",
+  "ensemble": "e79efaa50103094fe2f46bfe1811eafe79128eaf177da86bce31f9edb281f9ad",
+  "s3_arm3.pt": "ea88dc25c1d5c08dc8a814e16e979a7efea9cdc13cb46e58171b48c48aef3481",
+  "s2_neg.pt": "5f999cb4b020cb103d52f49b8f500f6e4af9543c386bf2dd26588091ca02daad"
+ },
+ "before_the_submission": {
+  "dev_folds_0_to_4_unseen_nolib": {
+   "n": 3402,
+   "delta_mrr25_vs_0425": 0.0236,
+   "ci95": [0.0172, 0.0298]
+  },
+  "dev_np_unseen_nolib": {
+   "n": 1055,
+   "delta_mrr25_vs_0425": 0.0444,
+   "ci95": [0.0322, 0.0569]
+  },
+  "enveda_np_nolib_and_s5": {
+   "n": 171,
+   "delta_mrr25_nolib": 0.0301,
+   "delta_mrr25_s5_twins": 0.0595
+  },
+  "casmi2022_transfer_key_172": {
+   "n": 172,
+   "delta_mrr25_nolib": 0.0641,
+   "ci95_nolib": [0.0246, 0.1067],
+   "delta_mrr25_s5": 0.0570,
+   "ci95_s5": [0.0183, 0.0960],
+   "hit1_before_nolib": 55,
+   "hit1_after_nolib": 70
+  },
+  "casmi2022_pubchem_201": {
+   "n": 201,
+   "delta_mrr25_nolib": 0.0292,
+   "delta_mrr25_s5": 0.0274
+  },
+  "casmi2017_unseen": {
+   "n": 49,
+   "delta_mrr25_nolib": 0.1185,
+   "ci95_nolib": [0.0529, 0.1880],
+   "delta_mrr25_s5_twins": 0.0886
+  },
+  "forecast_057x_key172_nolib": 0.4615,
+  "report": "pipeline/results/wave1_stack/README.md"
+ },
+ "notebook_run": {
+  "hardware": "2x Tesla T4 (torch 2.11.0+cu130, rdkit 2026.3.3, scipy 1.16.3)",
+  "molecules": 400,
+  "guesses_per_molecule": 25,
+  "fallback_guesses": 0,
+  "seconds_to_submission_csv": 4524,
+  "isomer_rank_seconds": 4356.4,
+  "timing_breakdown_s": {
+   "spectral_cuda_fp32": 532.1,
+   "np_score_cpu": 1102.6,
+   "glacier_routed_2x_t4": 2584.7,
+   "fragments": 36.0,
+   "analogues": 73.4,
+   "library_fmax_ent": 6.7
+  },
+  "glacier_gpu_simulations": {
+   "positive_s3_arm3": 94661,
+   "negative_s2_neg": 24832,
+   "total": 119493,
+   "empty": 0,
+   "raised": 0
+  },
+  "submission_csv_sha256": "f1c851de20c88d8e20eb401ef2fb0525ee232866b5121ed5e747a87c3a22a9fc",
+  "placeholder_mrr25": 0.9725,
+  "vs_local_sim67_timstof_top1_same": 395,
+  "record": "submission.check(parse=True) passed; 0 empty/raised GLACIER sims; 620 candidates promoted in 389 molecules"
+ },
+ "against_previous_default": {
+  "previous_best_set": "ranker-mean-of-three-final30b-glacier-fragments-water-substructure-npshare-before-obtainable",
+  "previous_submission_ref": 58660446,
+  "previous_public_score": 0.425,
+  "delta_public_score": 0.036
+ },
+ "reading": "+0.036 over the 0.425 default (+0.041 over sim67_timstof's 0.420), exceeding the 0.030 board noise floor and matching the 0.57x CASMI 2022 key-172 forecast (0.4615). Promoted to the repository's current best model on the user's decision of 25 November 2026; s3_arm3.pt and s2_neg.pt installed read-only in build/glacier/."
+}

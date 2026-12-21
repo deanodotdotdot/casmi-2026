@@ -1,0 +1,57 @@
+Extracted 10/400 parts; 73.9s
+Extracted 20/400 parts; 121.9s
+Extracted 30/400 parts; 161.3s
+Extracted 40/400 parts; 202.5s
+Extracted 50/400 parts; 239.2s
+Extracted 60/400 parts; 279.4s
+Extracted 70/400 parts; 311.0s
+Extracted 80/400 parts; 343.3s
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/train.py", line 81, in extract
+    ex=examples(s)
+       ^^^^^^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/model.py", line 16, in examples
+    pairs=pair_cuts(m,singles)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/chemistry.py", line 140, in pair_cuts
+    pc = PairCut(canonical(core),tuple(motifs),(context(core,1,1),context(core,2,1)),scaffold_keys(core),mass(core))
+                                                                                     ^^^^^^^^^^^^^^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/chemistry.py", line 70, in scaffold_keys
+    generic = MurckoScaffold.MakeScaffoldGeneric(sc)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dean/mass-spec/.venv/lib/python3.12/site-packages/rdkit/Chem/Scaffolds/MurckoScaffold.py", line 50, in MakeScaffoldGeneric
+    return Chem.RemoveHs(res)
+           ^^^^^^^^^^^^^^^^^^
+rdkit.Chem.rdchem.AtomValenceException: Explicit valence for atom # 2 C, 6, is greater than permitted
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/train.py", line 151, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/dean/mass-spec-dn15-learned/rankers/dn15_learned/train.py", line 119, in main
+    for i,r in enumerate(pool.map(extract,tasks,chunksize=1)):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+rdkit.Chem.rdchem.AtomValenceException: Explicit valence for atom # 2 C, 6, is greater than permitted

@@ -1,0 +1,27 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track2_w10b_duel_tier1",
+  "date_utc": "2026-12-04T00:28:00Z",
+  "branch": "exp-w10b-duel-tier1",
+  "track": "track2",
+  "title": "W10-B Track 2 Uncapped Multi-Parent + #36 Shift Tier-1 (#57) & Head-to-Head C_i-K_1 LocalIsomerDuel (#56)",
+  "verdict": "DROP",
+  "hypothesis": "Uncapped multi-parent + #36 shift Tier-1 (#57) and monotone per-polarity/high-CE C_i-K_1 LocalIsomerDuel (#56) lift dev04 LAO np_annotated Net@25% >= +0.0015 vs reach_v3_p12_hygiene at H_top1=0.0000.",
+  "outcome": "0-CU CPU kill-tests on dev04 folds 0-4 (#51a-filtered live pool, 35,828 CPU GLACIER v2 e35/e60 simulations, 0 CASMI reads). #56 LocalIsomerDuel = DROP: +0.0000 [-0.0001, +0.0001] np_annotated Net@25% (OOF AP 0.7253->0.7253, 4/6 monotone logistic weights collapse to 0.0 due to collinearity with existing *_minus_maxk and sp_minus_top1k). #57 Tier-1 = INCONCLUSIVE / BELOW-GATE DROP: strict 5-fold nested OOF with inner-fold hard veto achieves 0 Cond A triggers (H_top1=0.0000 exact) and 13/14 (92.9%) Cond B hits, lifting np_annotated by +0.001338 [+0.0006, +0.0022] (+11/-0, enveda +0.0022, 0 extra compute) alone and +0.001482 [+0.0007, +0.0024] (enveda +0.0035) with #36 v1_shift (+0.001361 with hard dd_composite>0 gate) — all strictly below the unrounded +0.001500 gate.",
+  "metrics": {
+    "idea57_t1_v1_np_annotated_delta_net25_noref": 0.001338,
+    "idea57_t1_v1_shift_np_annotated_delta_net25_noref": 0.001482,
+    "idea57_t1_v1_shift_enveda_delta_net25_noref": 0.0035,
+    "idea57_t1_dd_v1_shift_np_annotated_delta_net25_noref": 0.001361,
+    "idea57_condA_H_top1": 0.0,
+    "idea57_condA_triggers": 0,
+    "idea56_duel6_np_annotated_delta_net25_noref": 0.0,
+    "idea56_duel6_oof_np_ap": 0.7253,
+    "idea56_hgbr_json_parity_max_abs_dp": 0.0
+  },
+  "record_path": "pipeline/results/track2_w10b_duel_tier1/README.md",
+  "commit": "444ce2cfa3cf90ac3cbe8ba24f477e85cca281b4",
+  "merged": false,
+  "graveyard_id": "w10b-local-isomer-duel-04dec",
+  "notes": "Zero production files touched; pure record-only archival on exp-w10b-duel-tier1. Note that zero-cost idea57_t1_v1 (+0.001338, +11/-0, 0 Cond A triggers, 0 extra inference compute) is a clean zero-harm signal if the coordinator ever relaxes the +0.0015 threshold for zero-cost placement rules."
+}

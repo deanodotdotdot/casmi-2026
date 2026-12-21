@@ -1,0 +1,108 @@
+{
+  "schema": "w16_w1a_rerank_colab_launch/v1",
+  "session": "w16-w1a-rerank",
+  "gpus": [
+    "L4",
+    "A100"
+  ],
+  "cu_cap": 10.0,
+  "time_limit_s": 0,
+  "max_rounds": 20,
+  "retry_pause_seconds": 60,
+  "min_cu_balance_guard": 150.0,
+  "max_active_sessions": 6,
+  "stages": "ens4,w13c1,flare,glacier,anacross",
+  "n_uploads": 19,
+  "upload_bytes": 3052735718,
+  "uploads_rehashed": true,
+  "contains_answers": false,
+  "anacross_leak_audit": {
+    "n_contexts": 2076,
+    "n_queries_audited": 144,
+    "n_query_ref_pairs_checked": 165047,
+    "n_unique_rel_structs": 77852,
+    "min_refs_per_query": 42,
+    "max_T_four_way": 0.71875,
+    "unmapped_rels": 0,
+    "leaks": 0,
+    "passed": true
+  },
+  "review_gate": {
+    "record": "build/w16_w1a_rerank/rev_pregpu_pass_astra_r4.txt",
+    "commit": "0c3734dd8a55b5aa6cd66d9bce13ef2da1bfd504",
+    "sha256": "e70ccc02cb0deec8381608e113dcd5796fc8114556d5f756720f3b949247ca5e"
+  },
+  "dry_run": false,
+  "pack": {
+    "n_queries": 144,
+    "n_real_queries": 124,
+    "n_blind_queries": 20,
+    "pool_rows": 87510,
+    "parity_rows": 300,
+    "manifest_rows": 87810,
+    "unique_smiles": 85413
+  },
+  "config_path": "/home/dean/mass-spec-w16-w1a-rerank/build/w16_w1a_rerank/colab_w16-w1a-rerank/colab_meta/colab/sessions_w16-w1a-rerank.json",
+  "attempts": [
+    {
+      "round": 1,
+      "gpu": "L4",
+      "error": "Could not allocate Colab session -s w16-w1a-rerank on any GPU in ['L4']"
+    },
+    {
+      "round": 1,
+      "gpu": "A100",
+      "skipped": "remote budget 1452s < 2289s needed (1.3x projected 1760.6s job)"
+    },
+    {
+      "round": 2,
+      "gpu": "L4",
+      "error": "ted\": 300, \"max_abs\": 0.001116, \"median_abs\": 0.000219, \"p95_abs\": 0.000636, \"pearson_r\": 0.999982, \"tol_max\": 0.005, \"passed\": true}, \"glacier_v2\": {\"n\": 300, \"expected\": 300, \"max_abs\": 0.166007, \"median_abs\": 0.006069, \"p95_abs\": 0.075347, \"pearson_r\": 0.978981, \"rule\": {\"median\": 0.0005, \"p95\": 0.003, \"max\": 0.02}, \"passed\": false}}, \"anacross\": {\"required\": true, \"n_seed_files\": 2, \"n_jobs\": 317117, \"digest_ok\": true, \"nan_valid_slots\": 0, \"passed\": true}, \"reasons\": [\"channel w13c1_h1_bce failed (max_abs=1.41851, r=0.999993)\", \"channel glacier_v2 failed (max_abs=0.166007, r=0.978981)\"]}\n"
+    }
+  ],
+  "ladder": [
+    {
+      "gpu": "L4",
+      "manifest_rows": 87810,
+      "gpu_s": 2809.9,
+      "job_s": 2989.9,
+      "overhead_s": 900.0,
+      "total_s": 3889.9,
+      "cu_per_hr": 2.73,
+      "projected_cu": 2.95,
+      "rate_source": "Accelerated 4-verifier stack (w16-perf-verifiers-gpu AMP + length-bucketed batching): ~0.032 s/row on L4",
+      "session_s": 13173,
+      "timeout_s": 12273,
+      "budget_s": 11673,
+      "needed_s": 3886.9,
+      "budget_margin": 3.904,
+      "overhead_cu": 0.6825,
+      "poll_budget_cu": 9.308,
+      "try": true,
+      "reason": "fits"
+    },
+    {
+      "gpu": "A100",
+      "manifest_rows": 87810,
+      "gpu_s": 1580.6,
+      "job_s": 1760.6,
+      "overhead_s": 900.0,
+      "total_s": 2660.6,
+      "cu_per_hr": 12.0,
+      "projected_cu": 8.869,
+      "rate_source": "Accelerated 4-verifier stack (w16-perf-verifiers-gpu AMP + length-bucketed batching): ~0.018 s/row on A100",
+      "session_s": 2997,
+      "timeout_s": 2097,
+      "budget_s": 1497,
+      "needed_s": 2288.8,
+      "budget_margin": 0.85,
+      "overhead_cu": 3.0,
+      "poll_budget_cu": 6.991,
+      "try": false,
+      "reason": "remote budget 1497s < 2289s needed (1.3x projected 1760.6s job)"
+    }
+  ],
+  "stop_ok": true,
+  "stop_result": true,
+  "ledger_cu": 6.73
+}

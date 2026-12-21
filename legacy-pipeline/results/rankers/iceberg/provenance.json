@@ -1,0 +1,274 @@
+{
+ "git_commit": "b887801-dirty",
+ "zenodo": {
+  "record": 18502041,
+  "doi": "10.5281/zenodo.18502041",
+  "title": "Auxiliary datasets for Generative structural elucidation from mass spectra as a iterative optimization problem",
+  "creators": [
+   "Manjrekar, Mrunali",
+   "Wang, Runzhong",
+   "Goldman, Samuel",
+   "Fromer, Jenna",
+   "Coley, Connor"
+  ],
+  "license": "cc-by-4.0",
+  "publication_date": "2026-02-06",
+  "files": {
+   "msg_inten_cosine.ckpt": {
+    "bytes": 40574357,
+    "checksum": "md5:9795184f4ed992838012eb37e88cc4aa"
+   },
+   "msg_gen.ckpt": {
+    "bytes": 41525358,
+    "checksum": "md5:2650c6755e27984ad05e1d9471278fba"
+   },
+   "pubchem_formulae_inchikey.hdf5": {
+    "bytes": 6247103480,
+    "checksum": "md5:05df17777d3a2ee25179c994a2f8aff1"
+   },
+   "msgid_to_diffms_inchis_dict.h5": {
+    "bytes": 179188784,
+    "checksum": "md5:93dc44f625176b3282342228e2785d26"
+   },
+   "pubchem_formula_map.p": {
+    "bytes": 9245679614,
+    "checksum": "md5:0e4a242a17699379eebdeafb7a9f9640"
+   }
+  }
+ },
+ "files": {
+  "msg_gen.ckpt": {
+   "bytes": 41525358,
+   "md5": "2650c6755e27984ad05e1d9471278fba",
+   "sha256": "748761b24ed50726a8d63ce68d34c37e4a8eaabfcbbd470796a3f38c35b7a253",
+   "zenodo_md5_matches": true,
+   "url": "https://zenodo.org/api/records/18502041/files/msg_gen.ckpt/content"
+  },
+  "msg_inten_cosine.ckpt": {
+   "bytes": 40574357,
+   "md5": "9795184f4ed992838012eb37e88cc4aa",
+   "sha256": "e6bad54ed0407813831967178796f931a038fb49a8d51a0f21f2786e240c0e56",
+   "zenodo_md5_matches": true,
+   "url": "https://zenodo.org/api/records/18502041/files/msg_inten_cosine.ckpt/content"
+  }
+ },
+ "checkpoints": {
+  "msg_gen.ckpt": {
+   "pytorch_lightning_version": "1.6.0",
+   "epoch": 12,
+   "global_step": 75062,
+   "best_model_path": "results/dag_msg_allev/split_rnd1/version_10/best.ckpt",
+   "dirpath": "results/dag_msg_allev/split_rnd1/version_10",
+   "best_model_score": 0.19142508506774902,
+   "hyper_parameters": {
+    "hidden_size": 512,
+    "layers": 6,
+    "set_layers": 0,
+    "learning_rate": 0.000996,
+    "lr_decay_rate": 0.7214,
+    "weight_decay": 0.0,
+    "dropout": 0.2,
+    "mpnn_type": "GGNN",
+    "pool_op": "avg",
+    "node_feats": 46,
+    "pe_embed_k": 14,
+    "max_broken": 6,
+    "root_encode": "gnn",
+    "inject_early": false,
+    "warmup": 1000,
+    "embed_adduct": true,
+    "embed_collision": true,
+    "embed_instrument": true,
+    "embed_elem_group": true,
+    "encode_forms": true,
+    "add_hs": true
+   },
+   "state_dict_tensors": 39,
+   "parameters": 6329191
+  },
+  "msg_inten_cosine.ckpt": {
+   "pytorch_lightning_version": "1.6.0",
+   "epoch": 11,
+   "global_step": 71172,
+   "best_model_path": "results/dag_inten_msg/split_1_rnd1_cosine/version_4/best.ckpt",
+   "dirpath": "results/dag_inten_msg/split_1_rnd1_cosine/version_4",
+   "best_model_score": 0.5346623063087463,
+   "hyper_parameters": {
+    "hidden_size": 256,
+    "gnn_layers": 4,
+    "mlp_layers": 1,
+    "set_layers": 0,
+    "learning_rate": 0.000736,
+    "lr_decay_rate": 0.825,
+    "weight_decay": 1e-07,
+    "dropout": 0.1,
+    "mpnn_type": "GGNN",
+    "pool_op": "avg",
+    "node_feats": 32,
+    "pe_embed_k": 0,
+    "max_broken": 6,
+    "frag_set_layers": 3,
+    "loss_fn": "cosine",
+    "track_cosine": false,
+    "root_encode": "gnn",
+    "inject_early": false,
+    "warmup": 1000,
+    "embed_adduct": true,
+    "embed_collision": true,
+    "embed_elem_group": true,
+    "embed_instrument": true,
+    "include_unshifted_mz": true,
+    "binned_targs": true,
+    "encode_forms": true,
+    "add_hs": true,
+    "sk_tau": 0.05,
+    "contr_weight": 1.0,
+    "ppm_tol": 20.0
+   },
+   "state_dict_tensors": 80,
+   "parameters": 4114482
+  }
+ },
+ "ms_pred": {
+  "repository": "https://github.com/coleygroup/ms-pred",
+  "clone_head": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+  "pinned": "fc25cece7ee6ce65d41111e636eedd4708d0e964",
+  "pinned_branch": "fix-deps",
+  "pinned_date": "2026-02-10 02:26:09 -0500",
+  "training_configs_commit": "3d0822483585b563afc5c55acb6e0cfcd3778339",
+  "training_configs_commit_subject": "MassSpecGym support (#26) (Mrunali Manjrekar, 2025-09-02 18:42:23 -0400)",
+  "training_configs_commit_is_ancestor_of_pinned": true,
+  "inference_files_diff_training_to_pinned": "src/ms_pred/dag_pred/dag_data.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "configs": {
+   "configs/iceberg/dag_train_msg_allev.yaml": {
+    "experiment_name": [
+     "dag_msg_allev"
+    ],
+    "script_name": [
+     "src/ms_pred/dag_pred/train_gen.py"
+    ],
+    "dataset-name": [
+     "msg"
+    ],
+    "split-name": [
+     "split.tsv"
+    ],
+    "dataset-labels": [
+     "labels_withev.tsv"
+    ],
+    "save-dir": [
+     "split_rnd1",
+     "split_rnd2",
+     "split_rnd3"
+    ],
+    "learning-rate": [
+     "0.000996"
+    ],
+    "hidden-size": [
+     "512"
+    ],
+    "layers": [
+     "6"
+    ]
+   },
+   "configs/iceberg/dag_inten_train_msg_allev.yaml": {
+    "experiment_name": [
+     "dag_inten_msg"
+    ],
+    "script_name": [
+     "src/ms_pred/dag_pred/train_inten.py"
+    ],
+    "dataset-name": [
+     "msg"
+    ],
+    "split-name": [
+     "split.tsv"
+    ],
+    "dataset-labels": [
+     "labels_withev_validinst.tsv"
+    ],
+    "save-dir": [
+     "split_1_rnd1_cosine",
+     "split_1_rnd1_entropy",
+     "split_1_rnd2_cosine",
+     "split_1_rnd2_entropy",
+     "split_1_rnd3_cosine",
+     "split_1_rnd3_entropy"
+    ],
+    "loss-fn": [
+     "cosine",
+     "entropy"
+    ],
+    "magma-dag-folder": [
+     "results/dag_msg_allev/split_rnd1/preds_train_100_inten.hdf5",
+     "results/dag_msg_allev/split_rnd2/preds_train_100_inten.hdf5",
+     "results/dag_msg_allev/split_rnd3/preds_train_100_inten.hdf5"
+    ],
+    "learning-rate": [
+     "0.000736"
+    ],
+    "hidden-size": [
+     "256"
+    ],
+    "gnn-layers": [
+     "4"
+    ]
+   },
+   "configs/iceberg/dag_gen_predict_train_msg_allev.yaml": {
+    "experiment_name": [
+     "dag_msg_allev"
+    ],
+    "script_name": [
+     "src/ms_pred/dag_pred/predict_gen.py"
+    ],
+    "dataset-name": [
+     "msg"
+    ],
+    "split-name": [
+     "split.tsv"
+    ],
+    "dataset-labels": [
+     "labels_withev_validinst.tsv"
+    ],
+    "save-dir": [
+     "split_rnd1/preds_train_100",
+     "split_rnd2/preds_train_100",
+     "split_rnd3/preds_train_100"
+    ],
+    "max-nodes": [
+     "100"
+    ],
+    "threshold": [
+     "0.0"
+    ]
+   }
+  },
+  "environment_yml_at_training_commit": [
+   "- dglteam",
+   "- rdkit=2021.03.*",
+   "- pytorch-lightning=1.6.*",
+   "- pytorch::pytorch=1.9.1=py3.8_cuda11.1_cudnn8.0.5_0",
+   "- dgl-cuda11.1=0.8.2"
+  ]
+ },
+ "foam": {
+  "repository": "https://github.com/coleygroup/foam",
+  "commit": "f3ed69b11642c01be0301dd2cfcba5cb3ee8c793",
+  "readme_weights_line": "* MassSpecGym: weights available here: https://zenodo.org/uploads/18502041",
+  "readme_nist_line": "* NIST'20: since this model is trained on a commercial library, we cannot make these weights publicly available. Please email mrunali@mit.edu if you already have a NIST license and wish to obtain the weights.",
+  "oracle_loads": "from ms_pred.dag_pred import inten_model, gen_model, joint_model"
+ },
+ "massspecgym": {
+  "labels": "build/rankers/glacier/downloads/msg_all_extracted/data/msg_all/labels.tsv",
+  "spectra": 231104,
+  "adducts": {
+   "[M+H]+": 195237,
+   "[M+Na]+": 35867
+  },
+  "instruments": {
+   "Orbitrap": 177281,
+   "QTOF": 53823
+  }
+ },
+ "download_bytes_total": 271013915
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": "ma0b_sampler/v1",
+  "benchmarks": {
+    "K4": {
+      "selected_molecule_ids": {
+        "path": "/home/dean/mass-spec-6-513da9-ma0b-hygiene/build/w15_ma0b_hygiene/sampler_K4_selected_molecules.parquet",
+        "bytes": 442294,
+        "sha256": "07b9917349ee4eb40aac4fe9930e63ce08bbf60cb8eed95cc463c5e484614c3f"
+      },
+      "microbatches": 1000,
+      "groups": 16000,
+      "G": 16,
+      "K": 4,
+      "collate_ms": {
+        "median": 0.4526305,
+        "p95": 0.6940751,
+        "mean": 0.478774061
+      },
+      "sampling_ms_mean": 0.47332102099999995,
+      "empirical_E_V": 2.411375,
+      "V_counts": {
+        "1": 3166,
+        "2": 5518,
+        "3": 4884,
+        "4": 2432
+      },
+      "source_view_counts": {
+        "real": 19291,
+        "sim_glacier_v2": 18283,
+        "T25_na": 1008
+      },
+      "source_fractions": {
+        "real": 0.5,
+        "sim_glacier_v2": 0.47387382717329324,
+        "T25_na": 0.026126172826706755
+      },
+      "t25_fraction_of_sim": 0.05225234565341351,
+      "small_slate_fallback_count": 3438,
+      "small_slate_fallback_frequency": 0.214875,
+      "repeated_acquisition_draws": 6138,
+      "unique_query_molecules": 15807,
+      "unique_negative_molecules": 54792,
+      "leaked_molecules_3key": 0,
+      "leakage_evidence": "all selected IDs and all negative IDs are subsets of the three-key, alias-propagated clean allowlist",
+      "COLLATE_GATE": "PASS"
+    },
+    "K8": {
+      "selected_molecule_ids": {
+        "path": "/home/dean/mass-spec-6-513da9-ma0b-hygiene/build/w15_ma0b_hygiene/sampler_K8_selected_molecules.parquet",
+        "bytes": 683369,
+        "sha256": "e668418fd709cf79cd2856057b1e65c55ef288573fe657bdd50f7f6a6d67fd49"
+      },
+      "microbatches": 1000,
+      "groups": 16000,
+      "G": 16,
+      "K": 8,
+      "collate_ms": {
+        "median": 0.468115,
+        "p95": 0.7037551499999999,
+        "mean": 0.489793133
+      },
+      "sampling_ms_mean": 0.465035194,
+      "empirical_E_V": 2.409375,
+      "V_counts": {
+        "1": 3182,
+        "2": 5562,
+        "3": 4780,
+        "4": 2476
+      },
+      "source_view_counts": {
+        "real": 19275,
+        "sim_glacier_v2": 18292,
+        "T25_na": 983
+      },
+      "source_fractions": {
+        "real": 0.5,
+        "sim_glacier_v2": 0.4745006485084306,
+        "T25_na": 0.02549935149156939
+      },
+      "t25_fraction_of_sim": 0.05099870298313878,
+      "small_slate_fallback_count": 6900,
+      "small_slate_fallback_frequency": 0.43125,
+      "repeated_acquisition_draws": 6057,
+      "unique_query_molecules": 15802,
+      "unique_negative_molecules": 93197,
+      "leaked_molecules_3key": 0,
+      "leakage_evidence": "all selected IDs and all negative IDs are subsets of the three-key, alias-propagated clean allowlist",
+      "COLLATE_GATE": "PASS"
+    }
+  },
+  "RAW_PACK_LEAKAGE_GATE": "FAIL",
+  "CLEAN_ALLOWLIST_GATE": "PASS",
+  "sampler_allowlist_manifest_sha256": "df0d76b4444cc438bfb9344086f021a1e6ac9ba45aeca9ab84a68ce2f445f2ea",
+  "excluded_molecule_counts": {
+    "duplicate_identity_group": 1300,
+    "banned_identity_group": 11
+  },
+  "nominal_V_probabilities": [
+    0.2,
+    0.35,
+    0.3,
+    0.15
+  ],
+  "exact_E_V": 2.4,
+  "scope": "raw-peak collation only; excludes graph featurization, subformula tokenization, PG-01 augmentation, model execution and disk startup",
+  "short_view_pool_policy": "with-replacement draws explicitly counted; these are not independent measured acquisitions",
+  "small_slate_policy": "retain all available same-formula negatives; pad -1 with false mask; never change formula or leak",
+  "T25_hygiene": {
+    "spectra_schema": "mol_idx: int32\nik14: string\nformula_key: uint64\nformula_str: string\npolarity: string\nadduct: string\nprecursor_mz: float\nce_ev: float\nis_stepped_ce: bool\nis_e180: bool\nis_real_timstof_non_e180: bool\nsource_kind: string\nmz: list<element: float>\n  child 0, element: float\ninten: list<element: float>\n  child 0, element: float\nnum_peaks: int16",
+    "columns": [
+      "mol_idx",
+      "ik14",
+      "formula_key",
+      "formula_str",
+      "polarity",
+      "adduct",
+      "precursor_mz",
+      "ce_ev",
+      "is_stepped_ce",
+      "is_e180",
+      "is_real_timstof_non_e180",
+      "source_kind",
+      "mz",
+      "inten",
+      "num_peaks"
+    ],
+    "metadata": {
+      "already_styled": "true",
+      "styling_template_bank": "legacy_pg01_real_mix",
+      "source_kind": "iceberg21_timstof_alkali_pg01",
+      "pg02_adduct_dropout_json": "{\"[M+K]+\": 0.54, \"[M+Na]+\": 0.46, \"[M-H2O+H]+\": 0.2}"
+    },
+    "sidecar_join_columns": [
+      "mol_idx",
+      "ik14",
+      "formula_key",
+      "formula_str"
+    ],
+    "sidecar_join_mismatches": 0,
+    "sidecar_rows": 80000,
+    "sodium_spectra": 80000,
+    "sodium_spectra_after_allowlist": 79838,
+    "glacier_overlap_after_allowlist": 75799,
+    "glacier_overlap_molecules": 75812,
+    "default_adducts": [
+      "[M+Na]+"
+    ],
+    "excluded_by_default": [
+      "[M+K]+",
+      "[M-H2O+H]+"
+    ],
+    "already_styled": true,
+    "PG01_double_applications": 0,
+    "PG02": "subformula-assignment dropout; measured peaks are preserved"
+  },
+  "input_sha256": {
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/real_spectra.parquet": "f05252b30aad29351754763f387856101d139c1402e4e8d72c6861b804117fd3",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/sim_spectra.parquet": "de27897d0ef7b4e85842614bf593b8e4648c159ee6fdb9cc3fa4edbe54124a06",
+    "/home/dean/mass-spec/build/w14_t25_iceberg_alkali_pack/alkali_dehyd_sim_spectra.parquet": "c3504620253eb0896b2b88f17bb9f7ef73a7e66aa4a16bda3450108eb503af63"
+  },
+  "leakage_manifest_sha256": "50f07bce91293a196d8623c9ed2933368bad046725aa6ce9fa4c24f41fcfb7c5",
+  "casmi_files_read": 0,
+  "sealed_1_3_read": false,
+  "external_check_read": false
+}

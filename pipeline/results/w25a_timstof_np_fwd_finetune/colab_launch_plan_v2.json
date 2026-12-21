@@ -1,0 +1,142 @@
+{
+  "cu_checks": {
+    "A100": {
+      "approx_cu_per_hr": {
+        "A100": 12.0
+      },
+      "candidate_gpus": [
+        "A100"
+      ],
+      "effective_timeout_seconds": 2400,
+      "job_timeout_seconds": 1800,
+      "max_cu_budget": 10.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 0.667,
+      "timeout_seconds": 2400,
+      "within_budget": true,
+      "worst_case_cu": 8.0,
+      "worst_case_cu_by_gpu": {
+        "A100": 8.0
+      }
+    },
+    "L4": {
+      "approx_cu_per_hr": {
+        "L4": 2.73
+      },
+      "candidate_gpus": [
+        "L4"
+      ],
+      "effective_timeout_seconds": 4200,
+      "job_timeout_seconds": 3600,
+      "max_cu_budget": 10.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 1.167,
+      "timeout_seconds": 4200,
+      "within_budget": true,
+      "worst_case_cu": 3.185,
+      "worst_case_cu_by_gpu": {
+        "L4": 3.185
+      }
+    },
+    "T4": {
+      "approx_cu_per_hr": {
+        "T4": 1.2
+      },
+      "candidate_gpus": [
+        "T4"
+      ],
+      "effective_timeout_seconds": 6000,
+      "job_timeout_seconds": 5400,
+      "max_cu_budget": 10.0,
+      "session_overhead_seconds": 600,
+      "timeout_hours": 1.667,
+      "timeout_seconds": 6000,
+      "within_budget": true,
+      "worst_case_cu": 2.0,
+      "worst_case_cu_by_gpu": {
+        "T4": 2.0
+      }
+    }
+  },
+  "dry_run": true,
+  "eval_mode": "holdout",
+  "gpus": [
+    "A100",
+    "L4",
+    "T4"
+  ],
+  "has_metasci_zs": true,
+  "holdout_bundle_info": {
+    "casmi_files_read": 0,
+    "datasets": [
+      "enveda_natural_products",
+      "timsbench_plant_standards"
+    ],
+    "n_candidate_rows": 18447,
+    "n_molecules": 185,
+    "n_u16_spectra": 858,
+    "n_u3_spectra": 467
+  },
+  "hyperparams": {
+    "adduct_lr_mult": 4.0,
+    "batch_size": 256,
+    "cond_lr_mult": 2.5,
+    "e180_frac": 0.22,
+    "ema_decay": 0.995,
+    "epoch_samples": 256000,
+    "epochs": 3,
+    "lr": 0.00018,
+    "min_lr": 2e-05,
+    "new_np_share": 0.3,
+    "qtof_replay_share": 0.45,
+    "save_all_epochs": true,
+    "seed": 20261213,
+    "select_mode": "non_e180_pub_np",
+    "timstof_np_inst_remap": "QTOF",
+    "timstof_np_repeat": 1.5
+  },
+  "init_ckpt": "/home/dean/mass-spec/build/w18b_c2a_fiora_ik14_v2/fiora_timstof_best.pt",
+  "init_ckpt_sha256": "0ac0774d671446f7d07963d0367e0cfb33896ba48224038abafc3d9088ec1112",
+  "max_cu_budget": 10.0,
+  "pack_dir": "/home/dean/mass-spec-w25a-timstof-np-fwd-finetune/build/w25a_timstof_np_fwd_finetune/pack",
+  "pack_manifest_counts": {
+    "e180_spectra": 815533,
+    "mean_peaks_per_spectrum": 24.36,
+    "missing_ce_spectra": 154422,
+    "non_e180_spectra": 706814,
+    "single_ce_spectra": 1002498,
+    "stepped_ce_spectra": 365427,
+    "timstof_non_e180_spectra_total": 14258,
+    "timstof_non_e180_train_spectra": 12668,
+    "timstof_non_e180_val_spectra": 1590,
+    "total_peaks": 37083981,
+    "total_spectra": 1522347,
+    "train_molecules": 255404,
+    "train_non_e180_molecules": 86627,
+    "train_spectra": 1440537,
+    "train_timstof_np_molecules": 4951,
+    "unique_molecules": 269231,
+    "unlocked_new_molecules_total": 8843,
+    "unlocked_new_non_e180_train_spectra": 107974,
+    "unlocked_new_non_e180_val_spectra": 13280,
+    "unlocked_new_train_molecules": 7872,
+    "unlocked_new_val_molecules": 971,
+    "unlocked_pub_np_train_molecules": 2663,
+    "unlocked_pub_np_train_spectra": 69624,
+    "unlocked_pub_np_val_molecules": 302,
+    "unlocked_pub_np_val_spectra": 8012,
+    "val_molecules": 13827,
+    "val_spectra": 81810,
+    "val_timstof_np_molecules": 621
+  },
+  "remote_command": "{ cd /content/w25a_fiora_np && python3 -u pipeline/fiora_timstof/train_fiora_timstof_np.py --pack /content/w25a_fiora_np/pack --init-ckpt /content/w25a_fiora_np/init/fiora_timstof_best.pt --expected-init-sha256 0ac0774d671446f7d07963d0367e0cfb33896ba48224038abafc3d9088ec1112 --out /content/w25a_fiora_np/ckpt --epochs 3 --epoch-samples 256000 --batch-size 256 --lr 0.00018 --min-lr 2e-05 --cond-lr-mult 2.5 --adduct-lr-mult 4.0 --e180-frac 0.22 --timstof-np-repeat 1.5 --new-np-share 0.3 --qtof-replay-share 0.45 --timstof-np-inst-remap QTOF --select-mode non_e180_pub_np --save-all-epochs --ema-decay 0.995 --seed 20261213 --n-proc 8 && (python3 -u pipeline/model_health.py /content/w25a_fiora_np/ckpt/fiora_timstof_np_best.record.json || echo 'WARN: model_health.py returned non-zero; continuing to GPU holdout scoring (merge still strictly gated)') && python3 -u pipeline/fiora_timstof/train_fiora_timstof_np.py --score-holdouts --ckpts /content/w25a_fiora_np/ckpt/fiora_timstof_np_ep1.pt /content/w25a_fiora_np/ckpt/fiora_timstof_np_ep2.pt /content/w25a_fiora_np/ckpt/fiora_timstof_np_ep3.pt --dev04-bundle /content/w25a_fiora_np/dev04_bundle --out /content/w25a_fiora_np/eval --device cuda --batch-size 128 --n-proc 8; }",
+  "schema_version": "w25a_colab_launch_plan/v2",
+  "session": "w25a-fiora-timstof-np-v2",
+  "uploads_mb": {
+    "code_tar": 0.06,
+    "eval_bundle_tar": 6.0,
+    "init_ckpt": 128.25,
+    "molecules.parquet": 8.59,
+    "spectra.npz": 203.09
+  }
+}

@@ -1,0 +1,829 @@
+{
+  "schema_version": "w14_t06_m3_diag/v1",
+  "profile": "wave_d_s4_t1a_v2_t1c_reach_v4_shift_p59_fb",
+  "unsupported_knobs": [
+    "deep_reach_formula_rescue=True",
+    "deep_reach_formula_rescue_cap=16",
+    "deep_reach_formula_rescue_min_modcos=0.68",
+    "deep_reach_formula_rescue_min_place=4",
+    "deep_reach_predicted_parent_k=20",
+    "deep_reach_predicted_parent_min_modcos=0.6",
+    "deep_reach_predicted_parent_min_place=4",
+    "deep_reach_predicted_parent_store='$INPUTS/w12_coconut_glacier_parents/coconut_glacier_parents.parquet'",
+    "reach_novel_formula_rescue=True"
+  ],
+  "n_boards": 20,
+  "board_size": 400,
+  "total_evals": 8000,
+  "c1_total_evals": 1600,
+  "casmi_reads": 0,
+  "elapsed_seconds": 142.77,
+  "baseline": {
+    "overall_mrr": 0.431293,
+    "per_stratum": {
+      "Class1_twins": 0.898422,
+      "Class2A_coconut": 0.747243,
+      "Class2B_unannot": 0.401175,
+      "Class3A_1hop": 0.022578,
+      "Class3B_cluster": 0.011914
+    },
+    "c1_total_loss_mrr": 0.101578
+  },
+  "class1_loss_split_coarse": {
+    "not_promoted_total_loss": {
+      "n_evals": 160,
+      "n_unique_mols": 41,
+      "loss_mrr_c1": 0.079852,
+      "loss_mrr_overall": 0.01597,
+      "share_of_c1_loss": 0.786113
+    },
+    "not_promoted_in_060_cut": {
+      "n_evals": 48,
+      "n_unique_mols": 12,
+      "loss_mrr_c1": 0.021229,
+      "loss_mrr_overall": 0.004246,
+      "share_of_c1_loss": 0.208994
+    },
+    "not_promoted_lt_060": {
+      "n_evals": 112,
+      "n_unique_mols": 29,
+      "loss_mrr_c1": 0.058623,
+      "loss_mrr_overall": 0.011725,
+      "share_of_c1_loss": 0.57712
+    },
+    "wrongly_promoted": {
+      "n_evals": 19,
+      "n_unique_mols": 4,
+      "loss_mrr_c1": 0.009896,
+      "loss_mrr_overall": 0.001979,
+      "share_of_c1_loss": 0.097421
+    },
+    "promoted_wrong_order": {
+      "n_evals": 35,
+      "n_unique_mols": 9,
+      "loss_mrr_c1": 0.01183,
+      "loss_mrr_overall": 0.002366,
+      "share_of_c1_loss": 0.116466
+    }
+  },
+  "class1_loss_split_detailed": {
+    "correct_place1__not_promoted": {
+      "n_evals": 361,
+      "share_of_c1_evals": 0.225625,
+      "n_unique_mols": 111,
+      "loss_mrr_c1": 0.0,
+      "loss_mrr_overall": 0.0,
+      "share_of_c1_loss": 0.0
+    },
+    "correct_place1__promoted": {
+      "n_evals": 1025,
+      "share_of_c1_evals": 0.640625,
+      "n_unique_mols": 392,
+      "loss_mrr_c1": 0.0,
+      "loss_mrr_overall": 0.0,
+      "share_of_c1_loss": 0.0
+    },
+    "not_promoted__in_060_cut__place2": {
+      "n_evals": 23,
+      "share_of_c1_evals": 0.014375,
+      "n_unique_mols": 7,
+      "loss_mrr_c1": 0.007188,
+      "loss_mrr_overall": 0.001437,
+      "share_of_c1_loss": 0.070758
+    },
+    "not_promoted__in_060_cut__place_ge3": {
+      "n_evals": 25,
+      "share_of_c1_evals": 0.015625,
+      "n_unique_mols": 5,
+      "loss_mrr_c1": 0.014042,
+      "loss_mrr_overall": 0.002808,
+      "share_of_c1_loss": 0.138235
+    },
+    "not_promoted__lt_058": {
+      "n_evals": 112,
+      "share_of_c1_evals": 0.07,
+      "n_unique_mols": 29,
+      "loss_mrr_c1": 0.058623,
+      "loss_mrr_overall": 0.011725,
+      "share_of_c1_loss": 0.57712
+    },
+    "promoted_wrong_order": {
+      "n_evals": 35,
+      "share_of_c1_evals": 0.021875,
+      "n_unique_mols": 9,
+      "loss_mrr_c1": 0.01183,
+      "loss_mrr_overall": 0.002366,
+      "share_of_c1_loss": 0.116466
+    },
+    "wrongly_promoted": {
+      "n_evals": 19,
+      "share_of_c1_evals": 0.011875,
+      "n_unique_mols": 4,
+      "loss_mrr_c1": 0.009896,
+      "loss_mrr_overall": 0.001979,
+      "share_of_c1_loss": 0.097421
+    }
+  },
+  "class1_band_counts": {
+    "in_060_cut_not_promoted_total": 297,
+    "in_060_cut_not_promoted_rank1": 249,
+    "in_060_cut_not_promoted_rank2": 23,
+    "in_060_cut_not_promoted_rank_ge3": 25,
+    "in_060_cut_not_promoted_rank_ge3_best_in_band_is_ans": 25,
+    "in_060_cut_not_promoted_rank_ge3_best_in_band_is_false": 0,
+    "in_058_cut_not_promoted_total": 303,
+    "in_058_cut_not_promoted_rank_ge3": 25,
+    "in_058_cut_not_promoted_rank_ge3_sp_plus_f_le5": 0,
+    "in_058_cut_not_promoted_rank_ge3_sp_plus_f_le10": 4,
+    "in_058_cut_not_promoted_rank_ge3_sp_all_le5": 0,
+    "in_058_cut_not_promoted_rank_ge3_sp_all_le10": 4
+  },
+  "variants": {
+    "p74_pure_060": {
+      "low_cut": 0.6,
+      "neural_col": null,
+      "max_neural_rank": null,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.431008,
+      "overall_delta": -0.000285,
+      "overall_ci95": [
+        -0.001616,
+        0.001223
+      ],
+      "c1_gain_evals": 25,
+      "c1_gain_unique_mols": 5,
+      "c1_gain_mrr_raw_sum": 9.966667,
+      "c1_gain_mrr_c1_units": 0.006229,
+      "c1_gain_mrr_overall_units": 0.001246,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 703,
+      "c23_displaced_place2_evals": 43,
+      "c23_displaced_place2_unique_mols": 13,
+      "c23_displaced_place2_mrr_raw_sum": 7.166667,
+      "c23_displaced_place2_mrr_overall_units": 0.000896,
+      "c23_displaced_place23_evals": 75,
+      "c23_displaced_place23_unique_mols": 23,
+      "c23_displaced_place23_mrr_raw_sum": 9.833333,
+      "c23_displaced_place23_mrr_overall_units": 0.001229,
+      "c23_displaced_all_evals": 136,
+      "c23_displaced_all_unique_mols": 38,
+      "c23_displaced_all_mrr_raw_sum": 11.243715,
+      "c23_displaced_all_mrr_overall_units": 0.001405,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.8864,
+      "gain_to_total_cost_ratio": 0.814,
+      "gain_to_c23_place2_cost_ratio": 1.3907,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.904026,
+          "delta": 0.005604,
+          "ci95": [
+            0.000608,
+            0.012097
+          ],
+          "gain_mrr_stratum": 0.006229,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.744818,
+          "delta": -0.002425,
+          "ci95": [
+            -0.004886,
+            -0.000475
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.002425
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.397107,
+          "delta": -0.004069,
+          "ci95": [
+            -0.006407,
+            -0.002105
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.004069
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022405,
+          "delta": -0.000173,
+          "ci95": [
+            -0.00039,
+            -2.7e-05
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000173
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011791,
+          "delta": -0.000123,
+          "ci95": [
+            -0.000365,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000123
+        }
+      }
+    },
+    "e07_058_sp_plus_f_r5": {
+      "low_cut": 0.58,
+      "neural_col": "sp_plus_f",
+      "max_neural_rank": 5,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.430999,
+      "overall_delta": -0.000294,
+      "overall_ci95": [
+        -0.000732,
+        -2.8e-05
+      ],
+      "c1_gain_evals": 0,
+      "c1_gain_unique_mols": 0,
+      "c1_gain_mrr_raw_sum": 0.0,
+      "c1_gain_mrr_c1_units": 0.0,
+      "c1_gain_mrr_overall_units": 0.0,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 339,
+      "c23_displaced_place2_evals": 5,
+      "c23_displaced_place2_unique_mols": 2,
+      "c23_displaced_place2_mrr_raw_sum": 0.833333,
+      "c23_displaced_place2_mrr_overall_units": 0.000104,
+      "c23_displaced_place23_evals": 9,
+      "c23_displaced_place23_unique_mols": 4,
+      "c23_displaced_place23_mrr_raw_sum": 1.166667,
+      "c23_displaced_place23_mrr_overall_units": 0.000146,
+      "c23_displaced_all_evals": 14,
+      "c23_displaced_all_unique_mols": 6,
+      "c23_displaced_all_mrr_raw_sum": 1.35,
+      "c23_displaced_all_mrr_overall_units": 0.000169,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.0,
+      "gain_to_total_cost_ratio": 0.0,
+      "gain_to_c23_place2_cost_ratio": 0.0,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.897797,
+          "delta": -0.000625,
+          "ci95": [
+            -0.001975,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.746912,
+          "delta": -0.000331,
+          "ci95": [
+            -0.00102,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000331
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.400779,
+          "delta": -0.000396,
+          "ci95": [
+            -0.001025,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000396
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022506,
+          "delta": -7.2e-05,
+          "ci95": [
+            -0.000231,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 7.2e-05
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011914,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.0
+        }
+      }
+    },
+    "e07_058_sp_plus_f_r10": {
+      "low_cut": 0.58,
+      "neural_col": "sp_plus_f",
+      "max_neural_rank": 10,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.431163,
+      "overall_delta": -0.00013,
+      "overall_ci95": [
+        -0.000668,
+        0.000394
+      ],
+      "c1_gain_evals": 4,
+      "c1_gain_unique_mols": 1,
+      "c1_gain_mrr_raw_sum": 1.333333,
+      "c1_gain_mrr_c1_units": 0.000833,
+      "c1_gain_mrr_overall_units": 0.000167,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 394,
+      "c23_displaced_place2_evals": 5,
+      "c23_displaced_place2_unique_mols": 2,
+      "c23_displaced_place2_mrr_raw_sum": 0.833333,
+      "c23_displaced_place2_mrr_overall_units": 0.000104,
+      "c23_displaced_place23_evals": 9,
+      "c23_displaced_place23_unique_mols": 4,
+      "c23_displaced_place23_mrr_raw_sum": 1.166667,
+      "c23_displaced_place23_mrr_overall_units": 0.000146,
+      "c23_displaced_all_evals": 15,
+      "c23_displaced_all_unique_mols": 7,
+      "c23_displaced_all_mrr_raw_sum": 1.37381,
+      "c23_displaced_all_mrr_overall_units": 0.000172,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.9705,
+      "gain_to_total_cost_ratio": 0.5617,
+      "gain_to_c23_place2_cost_ratio": 1.6,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.89863,
+          "delta": 0.000208,
+          "ci95": [
+            -0.001822,
+            0.002551
+          ],
+          "gain_mrr_stratum": 0.000833,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.746912,
+          "delta": -0.000331,
+          "ci95": [
+            -0.00102,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000331
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.400779,
+          "delta": -0.000396,
+          "ci95": [
+            -0.001025,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000396
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022493,
+          "delta": -8.5e-05,
+          "ci95": [
+            -0.000262,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 8.5e-05
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011914,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.0
+        }
+      }
+    },
+    "e07_058_sp_all_r5": {
+      "low_cut": 0.58,
+      "neural_col": "sp_all",
+      "max_neural_rank": 5,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.430999,
+      "overall_delta": -0.000294,
+      "overall_ci95": [
+        -0.000732,
+        -2.8e-05
+      ],
+      "c1_gain_evals": 0,
+      "c1_gain_unique_mols": 0,
+      "c1_gain_mrr_raw_sum": 0.0,
+      "c1_gain_mrr_c1_units": 0.0,
+      "c1_gain_mrr_overall_units": 0.0,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 339,
+      "c23_displaced_place2_evals": 5,
+      "c23_displaced_place2_unique_mols": 2,
+      "c23_displaced_place2_mrr_raw_sum": 0.833333,
+      "c23_displaced_place2_mrr_overall_units": 0.000104,
+      "c23_displaced_place23_evals": 9,
+      "c23_displaced_place23_unique_mols": 4,
+      "c23_displaced_place23_mrr_raw_sum": 1.166667,
+      "c23_displaced_place23_mrr_overall_units": 0.000146,
+      "c23_displaced_all_evals": 14,
+      "c23_displaced_all_unique_mols": 6,
+      "c23_displaced_all_mrr_raw_sum": 1.35,
+      "c23_displaced_all_mrr_overall_units": 0.000169,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.0,
+      "gain_to_total_cost_ratio": 0.0,
+      "gain_to_c23_place2_cost_ratio": 0.0,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.897797,
+          "delta": -0.000625,
+          "ci95": [
+            -0.001975,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.746912,
+          "delta": -0.000331,
+          "ci95": [
+            -0.00102,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000331
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.400779,
+          "delta": -0.000396,
+          "ci95": [
+            -0.001025,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000396
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022506,
+          "delta": -7.2e-05,
+          "ci95": [
+            -0.000231,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 7.2e-05
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011914,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.0
+        }
+      }
+    },
+    "e07_058_sp_all_r10": {
+      "low_cut": 0.58,
+      "neural_col": "sp_all",
+      "max_neural_rank": 10,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.431163,
+      "overall_delta": -0.00013,
+      "overall_ci95": [
+        -0.000668,
+        0.000394
+      ],
+      "c1_gain_evals": 4,
+      "c1_gain_unique_mols": 1,
+      "c1_gain_mrr_raw_sum": 1.333333,
+      "c1_gain_mrr_c1_units": 0.000833,
+      "c1_gain_mrr_overall_units": 0.000167,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 394,
+      "c23_displaced_place2_evals": 5,
+      "c23_displaced_place2_unique_mols": 2,
+      "c23_displaced_place2_mrr_raw_sum": 0.833333,
+      "c23_displaced_place2_mrr_overall_units": 0.000104,
+      "c23_displaced_place23_evals": 9,
+      "c23_displaced_place23_unique_mols": 4,
+      "c23_displaced_place23_mrr_raw_sum": 1.166667,
+      "c23_displaced_place23_mrr_overall_units": 0.000146,
+      "c23_displaced_all_evals": 15,
+      "c23_displaced_all_unique_mols": 7,
+      "c23_displaced_all_mrr_raw_sum": 1.37381,
+      "c23_displaced_all_mrr_overall_units": 0.000172,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.9705,
+      "gain_to_total_cost_ratio": 0.5617,
+      "gain_to_c23_place2_cost_ratio": 1.6,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.89863,
+          "delta": 0.000208,
+          "ci95": [
+            -0.001822,
+            0.002551
+          ],
+          "gain_mrr_stratum": 0.000833,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.746912,
+          "delta": -0.000331,
+          "ci95": [
+            -0.00102,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000331
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.400779,
+          "delta": -0.000396,
+          "ci95": [
+            -0.001025,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000396
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022493,
+          "delta": -8.5e-05,
+          "ci95": [
+            -0.000262,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 8.5e-05
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011914,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.0
+        }
+      }
+    },
+    "e07_060_sp_plus_f_r5": {
+      "low_cut": 0.6,
+      "neural_col": "sp_plus_f",
+      "max_neural_rank": 5,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.430999,
+      "overall_delta": -0.000294,
+      "overall_ci95": [
+        -0.000732,
+        -2.8e-05
+      ],
+      "c1_gain_evals": 0,
+      "c1_gain_unique_mols": 0,
+      "c1_gain_mrr_raw_sum": 0.0,
+      "c1_gain_mrr_c1_units": 0.0,
+      "c1_gain_mrr_overall_units": 0.0,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 339,
+      "c23_displaced_place2_evals": 5,
+      "c23_displaced_place2_unique_mols": 2,
+      "c23_displaced_place2_mrr_raw_sum": 0.833333,
+      "c23_displaced_place2_mrr_overall_units": 0.000104,
+      "c23_displaced_place23_evals": 9,
+      "c23_displaced_place23_unique_mols": 4,
+      "c23_displaced_place23_mrr_raw_sum": 1.166667,
+      "c23_displaced_place23_mrr_overall_units": 0.000146,
+      "c23_displaced_all_evals": 14,
+      "c23_displaced_all_unique_mols": 6,
+      "c23_displaced_all_mrr_raw_sum": 1.35,
+      "c23_displaced_all_mrr_overall_units": 0.000169,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.0,
+      "gain_to_total_cost_ratio": 0.0,
+      "gain_to_c23_place2_cost_ratio": 0.0,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.897797,
+          "delta": -0.000625,
+          "ci95": [
+            -0.001975,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.746912,
+          "delta": -0.000331,
+          "ci95": [
+            -0.00102,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000331
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.400779,
+          "delta": -0.000396,
+          "ci95": [
+            -0.001025,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000396
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022506,
+          "delta": -7.2e-05,
+          "ci95": [
+            -0.000231,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 7.2e-05
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011914,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.0
+        }
+      }
+    },
+    "e07_060_sp_plus_f_r10": {
+      "low_cut": 0.6,
+      "neural_col": "sp_plus_f",
+      "max_neural_rank": 10,
+      "overall_base_mrr": 0.431293,
+      "overall_cand_mrr": 0.431163,
+      "overall_delta": -0.00013,
+      "overall_ci95": [
+        -0.000668,
+        0.000394
+      ],
+      "c1_gain_evals": 4,
+      "c1_gain_unique_mols": 1,
+      "c1_gain_mrr_raw_sum": 1.333333,
+      "c1_gain_mrr_c1_units": 0.000833,
+      "c1_gain_mrr_overall_units": 0.000167,
+      "c1_cost_evals": 6,
+      "c1_cost_unique_mols": 1,
+      "c1_cost_mrr_overall_units": 0.000125,
+      "c23_triggered_false_evals": 386,
+      "c23_displaced_place2_evals": 5,
+      "c23_displaced_place2_unique_mols": 2,
+      "c23_displaced_place2_mrr_raw_sum": 0.833333,
+      "c23_displaced_place2_mrr_overall_units": 0.000104,
+      "c23_displaced_place23_evals": 9,
+      "c23_displaced_place23_unique_mols": 4,
+      "c23_displaced_place23_mrr_raw_sum": 1.166667,
+      "c23_displaced_place23_mrr_overall_units": 0.000146,
+      "c23_displaced_all_evals": 15,
+      "c23_displaced_all_unique_mols": 7,
+      "c23_displaced_all_mrr_raw_sum": 1.37381,
+      "c23_displaced_all_mrr_overall_units": 0.000172,
+      "c23_accidental_gain_evals": 0,
+      "c23_accidental_gain_mrr_overall_units": 0.0,
+      "gain_to_c23_all_cost_ratio": 0.9705,
+      "gain_to_total_cost_ratio": 0.5617,
+      "gain_to_c23_place2_cost_ratio": 1.6,
+      "passes_r6_kill_gate_2x_vs_c23_all": false,
+      "passes_r6_kill_gate_2x_vs_total_cost": false,
+      "passes_r6_kill_gate_2x_vs_c23_place2": false,
+      "by_stratum": {
+        "Class1_twins": {
+          "base_mrr": 0.898422,
+          "cand_mrr": 0.89863,
+          "delta": 0.000208,
+          "ci95": [
+            -0.001822,
+            0.002551
+          ],
+          "gain_mrr_stratum": 0.000833,
+          "cost_mrr_stratum": 0.000625
+        },
+        "Class2A_coconut": {
+          "base_mrr": 0.747243,
+          "cand_mrr": 0.746912,
+          "delta": -0.000331,
+          "ci95": [
+            -0.00102,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000331
+        },
+        "Class2B_unannot": {
+          "base_mrr": 0.401175,
+          "cand_mrr": 0.400779,
+          "delta": -0.000396,
+          "ci95": [
+            -0.001025,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.000396
+        },
+        "Class3A_1hop": {
+          "base_mrr": 0.022578,
+          "cand_mrr": 0.022493,
+          "delta": -8.5e-05,
+          "ci95": [
+            -0.000262,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 8.5e-05
+        },
+        "Class3B_cluster": {
+          "base_mrr": 0.011914,
+          "cand_mrr": 0.011914,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gain_mrr_stratum": 0.0,
+          "cost_mrr_stratum": 0.0
+        }
+      }
+    }
+  }
+}

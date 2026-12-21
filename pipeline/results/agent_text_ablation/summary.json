@@ -1,0 +1,23 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "agent-text-ablation-04dec",
+  "date_utc": "2026-12-04T17:18:49Z",
+  "branch": "exp-agent-text-audit",
+  "track": "infra",
+  "title": "Agent-facing text audit and instruction ablation",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Most of the 35 KB root AGENTS.md restates code or other docs or can be enforced by tests; the rest (judgment rules) earns its context only if agents score >= 2 points higher with it (pre-registered).",
+  "outcome": "Inventory: about 60% of AGENTS.md restated code/docs or is now test-enforced; root cut from 35,374 to 9,283 bytes, with 6 new checks, a model-health checker and a test-suite admission gate. The ablation gave no valid verdict: the scored round was stopped after it exhausted host memory (the kernel OOM killer killed another agent), and all 3 minimal-text runs recovered the old AGENTS.md from git history. Judgment rules kept untested.",
+  "metrics": {
+    "agents_md_bytes_before": 35374,
+    "agents_md_bytes_after": 9283,
+    "t1_median_total_full_text": 18,
+    "t1_median_total_minimal_text_leaked": 18,
+    "scored_runs_completed": 7,
+    "scored_runs_planned": 18
+  },
+  "record_path": "pipeline/results/agent_text_ablation/README.md",
+  "commit": "1e0a2e26",
+  "merged": false,
+  "graveyard_id": null
+}

@@ -1,0 +1,73 @@
+{
+ "written_utc": "2026-11-11T14:57:29+00:00",
+ "written_before_the_submission": true,
+ "what": "a probe, not a submission meant to score: tier 1's 25 guesses per molecule (the submission that scored 0.264) in a seeded random order, to estimate on the hidden test the share of molecules whose answer is anywhere among the 25 (hit@25)",
+ "how": {
+  "option": "pipeline/submission.py --shuffle-seed 0 (kaggle_upload.py notebook --tier 1 --shuffle-seed 0)",
+  "seed": 0,
+  "seed_chosen": "before any shuffled reading; the public-file check below used it once and 100 other seeds for the spread",
+  "estimate": "hit@25 = public score / mean(1/k for k in 1..25)",
+  "mean_reciprocal_place": 0.1526,
+  "assumes": "every molecule has 25 guesses (true of all 400 on the public file; a shorter list has a larger mean and would raise the score a little)"
+ },
+ "check_on_the_public_test_file": {
+  "what": "the placeholder file's 400 molecules, whose structures are known (build/predict/placeholder_answers.parquet); tier 1's local run",
+  "hit@25": 0.96,
+  "mrr@25_as_ranked": 0.96,
+  "estimate_seed_0": 0.9734,
+  "estimate_over_100_other_seeds": {
+   "mean": 0.9673,
+   "sd": 0.0673,
+   "min": 0.825,
+   "max": 1.141
+  }
+ },
+ "expected_noise": "the placement alone gives the estimate a standard error of about 0.05 (400 scored molecules) to 0.07 (200) at a hit rate of 0.35 to 0.5; the board scores part of the test and prints three decimals (0.001 of score is 0.0066 of hit@25)",
+ "local_hit@25_tier_1": {
+  "with_public_spectra (tier 2)": 0.905,
+  "annotated_without (tier 2)": 0.8471,
+  "annotated_without (annotated GNPS uploads)": 0.8215,
+  "pubchem_only_without (GNPS uploads)": 0.5331
+ },
+ "expected": {
+  "hit@25_from_the_assumed_class_shares (0.19 / 0.28 / 0.15)": 0.489,
+  "hit@25_from_the_shares_the_two_board_scores_imply (0.208 / 0.129 / 0.15)": 0.377,
+  "hit@25_from_tier_1s_board_score_and_the_local_ratio_of_MRR_to_hit@25": 0.392,
+  "floor": "hit@25 cannot be below tier 1's MRR@25 on the board, 0.264",
+  "central_hit@25": 0.39,
+  "range_hit@25": [
+   0.33,
+   0.49
+  ],
+  "central_public_score": 0.06,
+  "range_public_score": [
+   0.05,
+   0.075
+  ]
+ },
+ "reading_it": "hit@25 is the share of scored molecules with the answer among our 25; divided by the local share of in-database molecules whose answer makes the 25 (0.75 to 0.85 without a public spectrum, 0.90 with), it bounds the share of the test in a database, and the rest is in none or was cut before the ranking",
+ "outcome": {
+  "public_score": 0.083,
+  "submission_ref": 58242614,
+  "notebook_version": 5,
+  "submitted_utc": "2026-11-11T15:28:28",
+  "code": "mass-spec-pipeline-code version 4, from bc13030 with the shuffle option uncommitted (code.json says -dirty)",
+  "notebook_check": "all 400 public-file molecules carry the same 25 guesses as notebook version 4 (the 0.264 submission), none in the same order; 399 identical to the local shuffle of the local tier-1 run",
+  "hit@25_estimate": 0.544,
+  "from_the_printed_three_decimals": [
+   0.54,
+   0.547
+  ],
+  "standard_error_from_the_placement": {
+   "if 400 molecules are scored": 0.055,
+   "if 200": 0.078
+  },
+  "against_the_expectation": "above it: 0.060 expected (0.050 to 0.075), a hit@25 of 0.39 (0.33 to 0.49)",
+  "what_follows": {
+   "mean_reciprocal_rank_when_the_answer_is_among_the_25": 0.486,
+   "ceiling_of_reordering_the_same_25": "a perfect order of these 25 would score the hit@25 itself, about 0.54 against tier 1's 0.264",
+   "share_of_the_test_in_a_database": "at least the hit@25; divided by the local share of in-database answers that reach the 25 (0.75 to 0.90) it is about 0.60 to 0.72",
+   "share_in_no_database_or_cut_before_the_ranking": "about 0.28 to 0.40 by that division, at most about 0.46 by the central estimate alone; each carries the placement's standard error"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+  "approx_cu_per_hr": {
+    "A100": 12.0,
+    "H100": 18.0,
+    "L4": 2.73,
+    "T4": 1.2
+  },
+  "audited_w13c1_v2_run": {
+    "a100_batch_profile": {
+      "batch_size": 128,
+      "grad_accum": 4,
+      "grad_checkpointing": false,
+      "memory_bank_size": 256
+    },
+    "assumed_setup_overhead_seconds_per_segment": 360,
+    "avg_sec_per_step_l4": 1.941,
+    "avg_steps_per_l4_segment": 1205.7,
+    "checkpoint_record": "/home/dean/mass-spec/build/w13c1_subformula_v2/last.record.json",
+    "cu_per_1k_steps_l4_nominal": 1.7,
+    "cu_per_epoch_l4_nominal": 0.473,
+    "effective_batch_size": 512,
+    "epoch": 26,
+    "epoch_size": 131072,
+    "global_step": 7234,
+    "gpu_used": "L4",
+    "installed_manifest": "/home/dean/mass-spec/build/w13c1_subformula_v2/INSTALLED.json",
+    "l4_batch_profile": {
+      "batch_size": 64,
+      "grad_accum": 8,
+      "grad_checkpointing": true,
+      "memory_bank_size": 256
+    },
+    "merge_commit": "0d87147e",
+    "n_segments": 6,
+    "nominal_epochs": 28,
+    "nominal_total_steps": 7168,
+    "segment_max_wall_seconds": 2340,
+    "segment_timeout_seconds": 2700,
+    "source_commit": "19bb881e",
+    "steps_per_epoch": 256,
+    "stopped_early": true
+  },
+  "casmi_files_read": 0,
+  "pricing": {
+    "T28_#75_multiseed_ensemble_l4": {
+      "2_new_seeds_total_3seed_ens": {
+        "conservative_cu_budget": 28.26,
+        "nominal_cu": 24.57,
+        "nominal_gpu_hrs": 9.0
+      },
+      "3_new_seeds_total_4seed_ens": {
+        "conservative_cu_budget": 42.38,
+        "nominal_cu": 36.86,
+        "nominal_gpu_hrs": 13.5
+      }
+    },
+    "T32_E12_v3_retrain_l4": {
+      "1_seed_28ep_standard": {
+        "conservative_cu_budget": 14.13,
+        "nominal_cu": 12.29,
+        "nominal_gpu_hrs": 4.5
+      },
+      "1_seed_40ep_extended_10240_steps": {
+        "conservative_cu_budget": 20.0,
+        "nominal_cu": 17.39,
+        "nominal_gpu_hrs": 6.37,
+        "scale_factor": 1.416
+      }
+    },
+    "per_seed_26ep_a100_est": {
+      "est_billed_cu": [
+        15.17,
+        21.12
+      ],
+      "est_billed_gpu_hrs": [
+        1.26,
+        1.76
+      ],
+      "est_speedup_vs_l4": [
+        2.5,
+        3.5
+      ],
+      "gpu": "A100",
+      "note": "L4 is ~1.1x-1.6x cheaper in CU per seed than A100 (at 2.73 vs 12.0 CU/hr), though A100 finishes in 1-2 segments vs 6."
+    },
+    "per_seed_26ep_l4": {
+      "billed_conservative_cu": 14.13,
+      "billed_conservative_gpu_hrs": 5.175,
+      "billed_nominal_cu": 12.29,
+      "billed_nominal_gpu_hrs": 4.5,
+      "gpu": "L4",
+      "segments": 6,
+      "steps": 7234,
+      "train_only_cu": 10.65,
+      "train_only_gpu_hrs": 3.9
+    }
+  },
+  "schema": "w14_t04_m7_w13c1_cu_audit/v1",
+  "timestamp_utc": "2026-12-05T16:43:20Z"
+}

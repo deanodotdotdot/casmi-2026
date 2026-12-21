@@ -1,0 +1,90 @@
+{
+ "step_c": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c",
+ "class_weights": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c-class-weights",
+ "attached_equal": true,
+ "attached": [
+  "index",
+  "reference",
+  "code",
+  "ranker",
+  "analogue",
+  "obtainable"
+ ],
+ "kernel_metadata_equal": true,
+ "kernel_metadata_under_variant_class_weights": {
+  "title": "mass-spec-pipeline-submit-class-weights",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+   "USER/mass-spec-isomer-index",
+   "USER/mass-spec-reference-spectra",
+   "USER/mass-spec-pipeline-code-class-weights",
+   "USER/mass-spec-ranker-class-weights",
+   "USER/mass-spec-analogue-structures",
+   "USER/mass-spec-coconut-obtainable"
+  ],
+  "competition_sources": [
+   "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+ },
+ "further_checkpoints_equal": true,
+ "further_checkpoints": [
+  "sim50.pt",
+  "final30.pt"
+ ],
+ "inputs_equal": true,
+ "inputs": {
+  "checkpoint": null,
+  "checkpoints": [
+   "sim67.pt",
+   "sim50.pt",
+   "final30.pt"
+  ],
+  "glacier": true,
+  "structures": true,
+  "embedding": false,
+  "obtainable": true
+ },
+ "call_to_submission_run_equal_but_the_set_name": true,
+ "call_step_c": {
+  "test": "<input>/input/test.parquet/test.parquet",
+  "index": "<input>/input/index.arrow",
+  "reference": "<input>/input/peak_mz.npy",
+  "weights": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c",
+  "ranker": "<input>/input/ranker",
+  "parse_guesses": false,
+  "shuffle_seed": null,
+  "structures": "<input>/input/structures.parquet/structures.parquet",
+  "glacier": "<input>/input/ranker/glacier_msg.ckpt",
+  "obtainable": "<input>/input/coconut_obtainable.parquet/coconut_obtainable.parquet"
+ },
+ "call_class_weights": {
+  "test": "<input>/input/test.parquet/test.parquet",
+  "index": "<input>/input/index.arrow",
+  "reference": "<input>/input/peak_mz.npy",
+  "weights": "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c-class-weights",
+  "ranker": "<input>/input/ranker",
+  "parse_guesses": false,
+  "shuffle_seed": null,
+  "structures": "<input>/input/structures.parquet/structures.parquet",
+  "glacier": "<input>/input/ranker/glacier_msg.ckpt",
+  "obtainable": "<input>/input/coconut_obtainable.parquet/coconut_obtainable.parquet"
+ },
+ "call_differences": {
+  "weights": [
+   "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c",
+   "ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c-class-weights"
+  ]
+ },
+ "source_lines_changed": [
+  "-WEIGHTS = 'ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c'  # set by kaggle_upload.py notebook --weights",
+  "+WEIGHTS = 'ranker-mean-of-three-glacier-fragments-substructure-npshare-before-obtainable-refit-c-class-weights'  # set by kaggle_upload.py notebook --weights"
+ ]
+}

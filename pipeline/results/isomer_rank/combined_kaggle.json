@@ -1,0 +1,65 @@
+{
+ "what": "the Kaggle path of ranker-mean-of-three-glacier-fragments-substructure-npshare-before, locally on the public test file (no upload, no submission)",
+ "command": "pipeline/submission.py --spectra /home/dean/mass-spec/data/competition/test.parquet --out build/submission_combined --weights ranker-mean-of-three-glacier-fragments-substructure-npshare-before --ranker build/kaggle/ranker --processes 4 --simulations <the stores of build/combined/stores.txt>",
+ "ranker_directory": "build/kaggle/ranker, assembled by kaggle_upload.py prepare --weights <the set>: sim67.pt, sim50.pt, final30.pt (SHA-256 247494853cca, 75377ed06b3f, 00120a542f2c, the set's), their records, glacier_msg.ckpt and the RDKit wheels",
+ "box": "this box, 4 processes, under a load of about 30 on 32 cores (other agents)",
+ "wall_s": 2304,
+ "pipeline_s": 2302.1,
+ "ranking_stage_timing_s": {
+  "read_candidates": 1.0,
+  "read_spectra": 0.1,
+  "spectral": 1664.7,
+  "natural_product_likeness_share": 132.1,
+  "score": 133.4,
+  "simulated": 456.4,
+  "fragment": 9.0,
+  "analogue": 32.0,
+  "library": 0.4,
+  "order": 1.0,
+  "write_ranked": 0.2,
+  "library_detail": {
+   "pairs": 0.02,
+   "cosines": 0.07,
+   "reduce": 0.02,
+   "open": 0.04
+  },
+  "total": 2298.4
+ },
+ "glacier": {
+  "structures": 39213,
+  "from_the_stores": 26184,
+  "simulated": 13029,
+  "simulations_per_second": 29.6
+ },
+ "submission": {
+  "sha256": "915b81f6a6fae49ef2ee4cd50bacdd95ecb78f1ef80608ca332cbee1e0002c25",
+  "molecules": 400,
+  "fallback": 0,
+  "check": "submission.check with RDKit's parse: passed",
+  "first_guess_differs_from_the_default_dry_run": 8
+ },
+ "kaggle_estimate_s": {
+  "default_on_kaggle": {
+   "total": 5129,
+   "glacier": 3398,
+   "cosines": 1380
+  },
+  "cosines": {
+   "low": 3380,
+   "high": 5700,
+   "low_rule": "the ensemble experiment's CPU scaling: +2,000 s for two more checkpoints",
+   "high_rule": "this run's 3-checkpoint time over one checkpoint's 403 s at 4 threads here (dry_run_tier1.json), times Kaggle's 1,380 s; today's load inflates it"
+  },
+  "natural_product_likeness": 452,
+  "np_rule": "this run's 132 s times 1,380/403",
+  "glacier": 3518,
+  "glacier_rule": "Kaggle simulates every shortlisted structure: 3,398 s times 39,213/37,874 structures",
+  "other": 358,
+  "total_low": 7708,
+  "total_high": 10028,
+  "added_low": 2579,
+  "added_high": 4899,
+  "limit": "9 hours (pipeline/deploy/README.md)"
+ },
+ "not_measured": "the Kaggle run itself; every Kaggle figure is an estimate by the ratios named"
+}

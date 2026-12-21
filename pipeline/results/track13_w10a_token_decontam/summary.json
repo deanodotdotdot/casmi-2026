@@ -1,0 +1,33 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track13_w10a_token_decontam",
+  "date_utc": "2026-12-03T23:48:00Z",
+  "branch": "exp-w10a-token-decontam",
+  "track": "Track 1",
+  "title": "W10-A Idea #64: Decontaminate instrument_timsTOF Token on Shipped Stereo-Intact ens4_AB_ema + FLARE v1/v2",
+  "verdict": "DROP",
+  "hypothesis": "Remapping 100%-e180-contaminated instrument_timsTOF to QTOF, unknown, or 0.5*timsTOF+0.5*QTOF on shipped stereo-intact ens4_AB_ema + FLARE v1/v2 lifts dev04 enveda_0_4 noref >= +0.0030 without dropping timsbench or K=100 shortlist recall.",
+  "outcome": "DROP (exact 0-CU architectural and empirical no-op): All 6 shipped stereo-intact checkpoints (ranker_v2_v2_{A,B}_best_ema.pt, sim67.pt, final30B.pt, flare_v1_last.pt, flare_v2_ema.pt) were trained with use_instrument_token=False and contain zero instrument embedding parameters (instrument_vocab_size=0, uses_molecule_conditioning=False). Empirical verification on dev04_cube enveda_natural_products (171 mols, 432 timsTOF spectra) and timsbench_plant_standards (17 mols, 44 timsTOF spectra) confirms exact cube parity (max_abs_diff <= 5.13e-6 < 1e-5) when override=None and exact bit-for-bit invariance (max_abs_diff == 0.0) under timsTOF->QTOF and timsTOF->unknown across all 6 checkpoints. All dev04 judge diffs are +0.0000 [+0.0000, +0.0000] across noref/twins/nolib and K=100 shortlist recall delta is 0.0000. W9-A's +0.0494/+0.0129 timsTOF->QTOF lift applied only to W9-A's use_instrument_token=True warm-start pilot checkpoints.",
+  "metrics": {
+    "enveda_0_4_noref_diff": 0.0,
+    "timsbench_noref_diff": 0.0,
+    "np_0_4_noref_diff": 0.0,
+    "np_cho_noref_diff": 0.0,
+    "np_chno_noref_diff": 0.0,
+    "dev_pubchem_only_noref_diff": 0.0,
+    "enveda_k100_recall_all_mols": 0.988304,
+    "enveda_k100_recall_delta": 0.0,
+    "ranker_max_cube_parity_diff": 5.364e-07,
+    "flare_max_cube_parity_diff": 5.126e-06,
+    "max_override_abs_diff_all_6_ckpts": 0.0,
+    "shipped_ckpts_with_instrument_token": 0,
+    "gpu_cu_spent": 0.0,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/track13_w10a_token_decontam/judge_cube_dev04_w10a_noop.json",
+  "commit": "a51bc762",
+  "merged": false,
+  "graveyard_id": "w10a-token-decontam-03dec",
+  "profile": null,
+  "submission_id": null
+}

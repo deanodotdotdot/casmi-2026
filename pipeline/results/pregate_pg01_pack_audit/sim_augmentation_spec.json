@@ -1,0 +1,50 @@
+{
+  "attention_mask_mode": "key",
+  "attention_mask_mode_audit": {
+    "flare_default_dreams_args_mode": "legacy_query",
+    "flare_valid_modes": [
+      "legacy_query",
+      "key"
+    ],
+    "key_mode_validated": true,
+    "ranker_valid_modes": [
+      "legacy_query",
+      "key"
+    ],
+    "recommended_scratch_retrain_mode": "key",
+    "required_constructor_kwarg": "attention_mask_mode=\"key\"",
+    "spec_prose_key_padding_rejected": true,
+    "verified_locations": [
+      "pipeline/flare/model.py:92 (DEFAULT_DREAMS_ARGS['attention_mask_mode'] = 'legacy_query')",
+      "pipeline/flare/model.py:1187 (FlareMaxSimModel.build(..., attention_mask_mode='key'))",
+      "pipeline/flare/model.py:1266 (FlareMaxSimModel.from_pretrained(..., attention_mask_mode='key'))",
+      "pipeline/flare/_dreams.py:156 (ATTENTION_MASK_MODES = ('legacy_query', 'key'))",
+      "pipeline/isomer_rank/dreams_layers.py:157 (ATTENTION_MASK_MODES = ('legacy_query', 'key'))"
+    ]
+  },
+  "casmi_files_read": 0,
+  "schema_version": "pg01_sim_augmentation_spec/v1",
+  "sim_augment_config": {
+    "enable_c13_backfill": true,
+    "extra_ce_dropout_prob": 0.0,
+    "hard_floor": 0.001,
+    "interior_log_jitter_std": 0.03,
+    "max_peaks": 100,
+    "min_peak_upward_jitter_std": 0.005,
+    "mz_jitter_ppm": 3.0,
+    "pairing_pool": "real_spectra.parquet (train split, shared-3 adducts, matched to real batch mix)",
+    "precursor_tol_da": 0.02,
+    "precursor_tol_ppm": 20.0,
+    "survival_intensity_power": 0.65,
+    "version": "pg01_sim_aug/v3_online_real_profile"
+  },
+  "verified_domain_auc": {
+    "augmented_sim_vs_enveda04_clean001_hgbc_auc": 0.88883,
+    "augmented_sim_vs_enveda04_clean001_logistic_auc": 0.7499,
+    "augmented_sim_vs_real_hgbc_auc": 0.51975,
+    "augmented_sim_vs_real_logistic_auc": 0.51152,
+    "baseline_sim_vs_real_hgbc_auc": 0.99389,
+    "baseline_sim_vs_real_logistic_auc": 0.98976,
+    "target_auc_lt_060_passed": true
+  }
+}

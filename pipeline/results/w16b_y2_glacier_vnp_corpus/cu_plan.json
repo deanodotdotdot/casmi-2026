@@ -1,0 +1,346 @@
+{
+  "schema_version": "glacier_vnp_corpus_cu_plan/v1",
+  "basis": "launch.py plan: per shard, expected CU = (rows / rate + setup 600 s) / 3600 * CU per hour; worst case = the hard session timeout ((rows / rate) * 1.25 + 600 s setup + 420 s download, rounded up to a minute) * CU per hour. Rates are molecules per second per GPU, both polarities, 3 energies + stepped merge per molecule.",
+  "precedent": "pipeline/results/glacier_neg/README.md: s2_neg on 1x L4, 2 processes, 464.2 single-energy spectra/s; one molecule here is 6 single-energy spectra (2 polarities x 3 energies), so about 77 molecules/s if nothing is shared between energies",
+  "scenarios": {
+    "40": {
+      "structures": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/structures_1m.parquet",
+      "rows": 1050000,
+      "num_shards": 3,
+      "mols_per_sec": 40.0,
+      "shards": [
+        {
+          "shard": 0,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 46.75,
+              "worst_case_cu": 60.0
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 31.17,
+              "worst_case_cu": 40.0
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 7.09,
+              "worst_case_cu": 9.1
+            }
+          }
+        },
+        {
+          "shard": 1,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 46.75,
+              "worst_case_cu": 60.0
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 31.17,
+              "worst_case_cu": 40.0
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 7.09,
+              "worst_case_cu": 9.1
+            }
+          }
+        },
+        {
+          "shard": 2,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 46.75,
+              "worst_case_cu": 60.0
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 31.17,
+              "worst_case_cu": 40.0
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 145.8,
+              "timeout_s": 12000,
+              "expected_cu": 7.09,
+              "worst_case_cu": 9.1
+            }
+          }
+        }
+      ],
+      "expected_cu_total_by_gpu": {
+        "H100": 140.25,
+        "A100": 93.51,
+        "L4": 21.27
+      },
+      "worst_case_cu_total_by_gpu": {
+        "H100": 180.0,
+        "A100": 120.0,
+        "L4": 27.3
+      },
+      "cu_per_hr": {
+        "H100": 18.0,
+        "A100": 12.0,
+        "L4": 2.73
+      }
+    },
+    "70": {
+      "structures": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/structures_1m.parquet",
+      "rows": 1050000,
+      "num_shards": 3,
+      "mols_per_sec": 70.0,
+      "shards": [
+        {
+          "shard": 0,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 28.0,
+              "worst_case_cu": 36.6
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 18.67,
+              "worst_case_cu": 24.4
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 4.25,
+              "worst_case_cu": 5.55
+            }
+          }
+        },
+        {
+          "shard": 1,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 28.0,
+              "worst_case_cu": 36.6
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 18.67,
+              "worst_case_cu": 24.4
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 4.25,
+              "worst_case_cu": 5.55
+            }
+          }
+        },
+        {
+          "shard": 2,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 28.0,
+              "worst_case_cu": 36.6
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 18.67,
+              "worst_case_cu": 24.4
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 83.3,
+              "timeout_s": 7320,
+              "expected_cu": 4.25,
+              "worst_case_cu": 5.55
+            }
+          }
+        }
+      ],
+      "expected_cu_total_by_gpu": {
+        "H100": 84.0,
+        "A100": 56.01,
+        "L4": 12.75
+      },
+      "worst_case_cu_total_by_gpu": {
+        "H100": 109.8,
+        "A100": 73.2,
+        "L4": 16.65
+      },
+      "cu_per_hr": {
+        "H100": 18.0,
+        "A100": 12.0,
+        "L4": 2.73
+      }
+    },
+    "100": {
+      "structures": "/home/dean/mass-spec-6-0a5a15-w16b-y2-glacier-vnp/build/w16b_y2_glacier_vnp_corpus/structures_1m.parquet",
+      "rows": 1050000,
+      "num_shards": 3,
+      "mols_per_sec": 100.0,
+      "shards": [
+        {
+          "shard": 0,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 20.5,
+              "worst_case_cu": 27.0
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 13.67,
+              "worst_case_cu": 18.0
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 3.11,
+              "worst_case_cu": 4.09
+            }
+          }
+        },
+        {
+          "shard": 1,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 20.5,
+              "worst_case_cu": 27.0
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 13.67,
+              "worst_case_cu": 18.0
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 3.11,
+              "worst_case_cu": 4.09
+            }
+          }
+        },
+        {
+          "shard": 2,
+          "rows": 350000,
+          "by_gpu": {
+            "H100": {
+              "gpu": "H100",
+              "cu_per_hr": 18.0,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 20.5,
+              "worst_case_cu": 27.0
+            },
+            "A100": {
+              "gpu": "A100",
+              "cu_per_hr": 12.0,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 13.67,
+              "worst_case_cu": 18.0
+            },
+            "L4": {
+              "gpu": "L4",
+              "cu_per_hr": 2.73,
+              "run_min": 58.3,
+              "timeout_s": 5400,
+              "expected_cu": 3.11,
+              "worst_case_cu": 4.09
+            }
+          }
+        }
+      ],
+      "expected_cu_total_by_gpu": {
+        "H100": 61.5,
+        "A100": 41.01,
+        "L4": 9.33
+      },
+      "worst_case_cu_total_by_gpu": {
+        "H100": 81.0,
+        "A100": 54.0,
+        "L4": 12.27
+      },
+      "cu_per_hr": {
+        "H100": 18.0,
+        "A100": 12.0,
+        "L4": 2.73
+      }
+    }
+  }
+}

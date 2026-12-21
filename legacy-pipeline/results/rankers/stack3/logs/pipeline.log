@@ -1,0 +1,32 @@
+[2026-11-04 16:03:00] start presimulate: .venv/bin/python -I rankers/glacier2/presimulate.py --tag b75 --top 300 --glacier-top 100 --tables t1_retier t1_retier_resample t2_retier_resample t2 t1 --molecules build/rankers/regroup/dev_glacier_clean.txt --processes 4 --threads 4 --out build/rankers/stack3/presimulate.json
+[2026-11-04 16:03:56] end presimulate (56 s) rc=0 watchdog=0
+[2026-11-04 16:04:04] start glacier2_t1r: .venv/bin/python -I rankers/score.py --scorer glacier2 --tier 1 --retier --top 300 --tag b75 --glacier-top 100 --processes 4
+[2026-11-04 16:04:04] start poolstruct_t1r: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --retier --top 300 --tag b75 --processes 16
+[2026-11-04 16:04:21] end poolstruct_t1r (17 s) rc=0 watchdog=0
+[2026-11-04 16:04:21] start poolstruct_t1rs: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --retier --variant resample --top 300 --tag b75 --processes 16
+[2026-11-04 16:04:35] end glacier2_t1r (31 s) rc=0 watchdog=0
+[2026-11-04 16:04:35] start glacier2_t1rs: .venv/bin/python -I rankers/score.py --scorer glacier2 --tier 1 --retier --variant resample --top 300 --tag b75 --glacier-top 100 --processes 4
+[2026-11-04 16:04:36] end poolstruct_t1rs (15 s) rc=0 watchdog=0
+[2026-11-04 16:04:36] start poolstruct_t2r: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 2 --retier --variant resample --top 300 --tag b75 --processes 16
+[2026-11-04 16:05:06] end glacier2_t1rs (31 s) rc=0 watchdog=0
+[2026-11-04 16:05:06] start glacier2_t2r: .venv/bin/python -I rankers/score.py --scorer glacier2 --tier 2 --retier --variant resample --molecules build/rankers/regroup/dev_glacier_clean.txt --top 300 --tag b75 --glacier-top 100 --processes 4
+[2026-11-04 16:05:47] end glacier2_t2r (41 s) rc=0 watchdog=0
+[2026-11-04 16:05:47] start glacier2_t2: .venv/bin/python -I rankers/score.py --scorer glacier2 --tier 2 --molecules build/rankers/regroup/dev_glacier_clean.txt --top 300 --tag b75 --glacier-top 100 --processes 4
+[2026-11-04 16:06:02] end poolstruct_t2r (86 s) rc=0 watchdog=0
+[2026-11-04 16:06:03] start poolstruct_t2: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 2 --top 300 --tag b75 --processes 16
+[2026-11-04 16:06:27] end glacier2_t2 (40 s) rc=0 watchdog=0
+[2026-11-04 16:06:27] start glacier2_t1: .venv/bin/python -I rankers/score.py --scorer glacier2 --tier 1 --top 300 --tag b75 --glacier-top 100 --processes 4
+[2026-11-04 16:07:49] end poolstruct_t2 (106 s) rc=0 watchdog=0
+[2026-11-04 16:07:49] start poolstruct_t1: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --top 300 --tag b75 --processes 16
+[2026-11-04 16:08:10] end glacier2_t1 (103 s) rc=0 watchdog=0
+[2026-11-04 16:08:10] start glacier2_casmi: .venv/bin/python -I rankers/score.py --scorer glacier2 --external casmi_b75 --glacier-top 100 --processes 4
+[2026-11-04 16:09:42] end poolstruct_t1 (112 s) rc=0 watchdog=0
+[2026-11-04 16:09:42] start poolstruct_casmi: .venv/bin/python -I rankers/score.py --scorer poolstruct --external casmi_b75 --processes 16
+[2026-11-04 16:09:42] start stack: .venv/bin/python -I rankers/stack.py --scorers frag2 glacier glacier2 analogue poolstruct --keep-ids build/rankers/regroup/dev_glacier_clean.txt --top 300 --tag b75 --max-rounds 800 --threads 12 --retier-train resample --retier-weight-share 0.20 --label combined3_regroup_top300_b75_poolstruct_glacier2 --oof-dir build/rankers/stack3 --export
+[2026-11-04 16:10:02] end poolstruct_casmi (20 s) rc=0 watchdog=0
+[2026-11-04 16:10:27] end glacier2_casmi (137 s) rc=0 watchdog=0
+[2026-11-04 16:17:27] end stack (465 s) rc=0 watchdog=0
+[2026-11-04 16:17:32] start compare: .venv/bin/python -I rankers/scope.py compare --pair combined3_regroup_top300_b75_poolstruct_glacier2 300:b75 combined3_regroup_top300_poolstruct 300 --pair combined3_regroup_top300_b75_poolstruct_glacier2 300:b75 combined3_regroup_top300 300 --pair combined3_regroup_top300_b75_poolstruct_glacier2 300:b75 combined3_regroup_top300_b75 300:b75 --oof combined3_regroup_top300_b75_poolstruct_glacier2=build/rankers/stack3/oof_combined3_regroup_top300_b75_poolstruct_glacier2.parquet --oof combined3_regroup_top300_poolstruct=build/rankers/poolprior/oof_combined3_regroup_top300_poolstruct.parquet --oof combined3_regroup_top300=build/rankers/scope/oof_combined3_regroup_top300.parquet --oof combined3_regroup_top300_b75=build/rankers/b75/oof_combined3_regroup_top300_b75.parquet --model combined3_regroup_top300_b75_poolstruct_glacier2=build/rankers/stack3/models/rerank_model_combined3_regroup_top300_b75_poolstruct_glacier2.json --model combined3_regroup_top300_b75=build/rankers/b75/models/rerank_model_combined3_regroup_top300_b75.json --name compare --out-dir results/rankers/stack3
+[2026-11-04 16:24:10] end compare (398 s) rc=0 watchdog=0
+[2026-11-04 16:25:32] start casmi_read: .venv/bin/python -I rankers/casmidiag/read_casmi.py --external casmi_b75 --models combined3_regroup_top300_b75_poolstruct_glacier2 --model combined3_regroup_top300_b75_poolstruct_glacier2=build/rankers/stack3/models/rerank_model_combined3_regroup_top300_b75_poolstruct_glacier2.json --name stack3_read --recorded combined3_regroup_top300_b75=results/benchmark/casmi2022/b75_read_combined3_regroup_top300_b75.rr.csv merge_rerank_combined3_regroup_top300_glacier2=results/benchmark/casmi2022/glacier2_read_merge_rerank_combined3_regroup_top300_glacier2.rr.csv --log stack3 (results/rankers/stack3/rule.md): S1's recipe on the final30B75 tables with glacier2 and poolstruct appended (combined3_regroup_top300_b75_poolstruct_glacier2) read on the CASMI feature table built with that checkpoint, against S1's and P's served reads; the b75 recipe's and glacier2's recorded table reads paired, not re-read
+[2026-11-04 16:25:42] end casmi_read (10 s) rc=0 watchdog=0

@@ -1,0 +1,137 @@
+{
+  "all_passed": true,
+  "init_ckpt": "/home/dean/mass-spec/build/w29a_fiora_g3_graphormer/fiora_g3_s15_best.pt",
+  "init_ckpt_sha256": "3c03c33b875a753face7bec225bed2402079c66ed0b6dfebddd7450eb407ae85",
+  "n_params": 27605392,
+  "schema_version": "w33a_cpu_smoke/v1",
+  "smoke_hyperparams": {
+    "base_lr": 0.0006,
+    "batch_size": 8,
+    "cond_emb_lr_mult": 16.0,
+    "cond_mlp_lr_mult": 2.5,
+    "ema_decay": 0.5,
+    "max_steps": 22,
+    "min_lr": 0.0002,
+    "node_edge_lr_mult": 6.0,
+    "parity_mode": "cpu_only",
+    "slow_emb_lr_mult": 45.0
+  },
+  "smoke_hyperparams_note": "Smoke runs 22 CPU steps at base_lr=6e-4->2e-4, ema=0.50 (faster than GPU 4,500-step 1.2e-4->1.5e-5, ema=0.995 schedule; GPU health calibrated via Stage-1.5 summed-LR projections in colab_launch_plan.json).",
+  "step_a": {
+    "bottom6_rel_l2": {
+      "cond_enc.adduct_emb": 0.021332,
+      "frag_pool_gate": 0.02156,
+      "loss_attn_emb": 0.015906,
+      "loss_id_emb": 0.018301,
+      "virtual_node": 0.022973,
+      "vnode_cond_proj": 0.020224
+    },
+    "global_step": 22,
+    "hygiene": {
+      "native_enveda_timstof": 0,
+      "native_metasci_timstof": 0,
+      "remaining_non_e180_stray_timstof": 0,
+      "remapped_stray_extra": 0,
+      "remapped_total": 14258,
+      "remapped_train": 12668,
+      "remapped_val": 1590
+    },
+    "metasci45_overlap": 0,
+    "min_rel_l2": 0.015906,
+    "model_health_cli": {
+      "passed": true,
+      "record_path": "/home/dean/mass-spec-w33a-fiora-g3-stage2-timstof/build/w33a_fiora_g3_stage2_timstof/cpu_smoke/s2a/fiora_g3_s2a_leakfree_best.record.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PASS /home/dean/mass-spec-w33a-fiora-g3-stage2-timstof/build/w33a_fiora_g3_stage2_timstof/cpu_smoke/s2a/fiora_g3_s2a_leakfree_best.record.json"
+    },
+    "p3": {
+      "p3_blind_max_abs": 0.0,
+      "p3_blind_pass": true,
+      "p3_pass": true,
+      "p3_stereo_max_abs_diff": 0.0,
+      "p3_stereo_n_checked": 12,
+      "p3_stereo_pass": true
+    },
+    "spread_ratio_dev04": {
+      "mean_std_new": 0.143868,
+      "mean_std_ref": 0.163439,
+      "n_mols": 4,
+      "pass_le_1_25": true,
+      "ratio_new_over_ref": 0.880258,
+      "two_sided_ratio": 1.13603
+    },
+    "step1_zero_grad_modules": []
+  },
+  "step_b": {
+    "bottom6_rel_l2": {
+      "cond_enc.instrument_emb": 0.021434,
+      "frag_pool_gate": 0.019595,
+      "loss_attn_emb": 0.015118,
+      "loss_id_emb": 0.019366,
+      "spd_bias": 0.021967,
+      "vnode_cond_proj": 0.019693
+    },
+    "ensemble_bundle": {
+      "bundle_size_bytes": 221101061,
+      "combine": "raw_mean",
+      "format": "fiora_g3_ensemble_v1",
+      "timsbench_max_abs_diff_vs_avg": 0.00042691,
+      "weights_only_roundtrip_exact": true
+    },
+    "evaluated_datasets_strictly_unseen": [
+      "gnps_timstof_stress",
+      "public_natural_products",
+      "timsbench_plant_standards"
+    ],
+    "global_step": 22,
+    "hygiene": {
+      "native_enveda_timstof": 813,
+      "native_metasci_timstof": 627,
+      "remaining_non_e180_stray_timstof": 0,
+      "remapped_stray_extra": 0,
+      "remapped_total": 14357,
+      "remapped_train": 14357,
+      "remapped_val": 0
+    },
+    "min_rel_l2": 0.015118,
+    "model_health_cli": {
+      "passed": true,
+      "record_path": "/home/dean/mass-spec-w33a-fiora-g3-stage2-timstof/build/w33a_fiora_g3_stage2_timstof/cpu_smoke/s2b/fiora_g3_s2b_fulldata_best.record.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PASS /home/dean/mass-spec-w33a-fiora-g3-stage2-timstof/build/w33a_fiora_g3_stage2_timstof/cpu_smoke/s2b/fiora_g3_s2b_fulldata_best.record.json"
+    },
+    "p3_ens50": {
+      "p3_blind_max_abs": 0.0,
+      "p3_blind_pass": true,
+      "p3_pass": true,
+      "p3_stereo_max_abs_diff": 0.0,
+      "p3_stereo_n_checked": 1,
+      "p3_stereo_pass": true
+    },
+    "spread_ratio_timsbench": {
+      "mean_std_new": 0.091217,
+      "mean_std_ref": 0.099444,
+      "n_mols": 1,
+      "pass_le_1_25": true,
+      "ratio_new_over_ref": 0.917273,
+      "two_sided_ratio": 1.090188
+    },
+    "step1_zero_grad_modules": []
+  },
+  "timestamp_utc": "2026-12-13T21:30:28Z",
+  "total_seconds": 190.66,
+  "zero_leakage_audit": {
+    "casmi_files_read": 0,
+    "final_slice_t1_count": 491,
+    "s2a_overlap_enveda": 0,
+    "s2a_overlap_final_slice_t1": 0,
+    "s2a_overlap_gnps_dev04": 0,
+    "s2a_overlap_metasci45": 0,
+    "s2a_overlap_public_np_dev04": 0,
+    "s2a_overlap_timsbench": 0,
+    "s2b_overlap_final_slice_t1": 0,
+    "s2b_overlap_timsbench": 0
+  }
+}

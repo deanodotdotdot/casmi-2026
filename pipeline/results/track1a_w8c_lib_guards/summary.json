@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track1a_w8c_lib_guards",
+  "date_utc": "2026-12-03T18:25:00Z",
+  "branch": "exp-w8c-lib-guards",
+  "track": "track1",
+  "title": "Wave 8 W8-C (Ideas #44, #43, #45): Intra-promoted near-tie ordering, MetaPhoenix corpus ion-entropy weighting, and contrastive Spec2Vec dual-gate",
+  "verdict": "DROP",
+  "hypothesis": "Intra-promoted shared-spectrum/zero-prior sp_plus_f near-tie ordering (#44), leak-free 0.01 Da MetaPhoenix corpus ion-entropy peak weighting & sparse-query cutoffs (#43), and leak-free cross-instrument contrastive Spec2Vec dual-gate (#45) improve Track 1A on dev04 over wave_d_s4_t1a_v2 without hurting twins.",
+  "outcome": "DROP on all three ideas (0 GPU CUs, 0 CASMI reads; production files untouched). Idea #44: shared-spectrum alone hurts twins (-0.0026 np_0_4 has_ref_twins, -0.0050 enveda_0_4 twins); zero-prior sp_plus_f near-tie ordering yields +0.0002 [-0.0025, +0.0029] 5-fold OOF on np_0_4 has_ref_twins (< +0.0015 gate), -0.0030 enveda_0_4 twins, -0.0005 dev_0_4 has_ref_twins (noref invariant +0.0000). Idea #43: leak-free 0.01 Da corpus IDF dual-metric guard beats random-weight control (+0.0047 on np_0_4 noref) but fails 5-fold OOF twins (-0.0027 < -0.0015), fails has_ref_twins (-0.0030 < -0.0020), hurts dev_0_4 twins (-0.0023 [-0.0042, -0.0004]), and is Pareto-dominated by raising t1a_v2 unweighted cutoff to 0.79 (np_nr +0.0069, np_tw -0.0015, dev_tw +0.0002); sparse-query cutoffs yield <= +0.0017 np_0_4 noref. Idea #45: leak-free peak+loss SVD Spec2Vec + contrastive head lifts offline phase1_pairs test net from 0.5003 to 0.6645 (+0.1642) but collapses dev04 noref (-0.0125 to -0.0654 np_0_4 noref across every threshold) while enveda_0_4 twins gains only +0.0000 to +0.0006.",
+  "metrics": {
+    "idea44_np_0_4_has_ref_twins_oof_vs_t1a_v2": 0.0002,
+    "idea44_enveda_0_4_twins_oof_vs_t1a_v2": -0.003,
+    "idea44_dev_0_4_has_ref_twins_oof_vs_t1a_v2": -0.0005,
+    "idea44_np_0_4_noref_oof_vs_t1a_v2": 0.0,
+    "idea43_np_0_4_noref_oof_vs_t1a_v2": 0.0055,
+    "idea43_np_0_4_twins_oof_vs_t1a_v2": -0.0027,
+    "idea43_np_0_4_has_ref_twins_oof_vs_t1a_v2": -0.003,
+    "idea43_dev_0_4_twins_oof_vs_t1a_v2": -0.0023,
+    "idea43_idf_minus_rand_np_0_4_noref": 0.0047,
+    "idea43_sparse_max_np_0_4_noref_vs_t1a_v2": 0.0017,
+    "idea45_phase1_test_net_vs_identity": 0.1642,
+    "idea45_dev04_np_0_4_noref_strictest_vs_t1a_v2": -0.0125,
+    "idea45_dev04_np_0_4_noref_best_twins_vs_t1a_v2": -0.037,
+    "idea45_dev04_enveda_0_4_twins_best_vs_t1a_v2": 0.0006
+  },
+  "record_path": "pipeline/results/track1a_w8c_lib_guards/README.md",
+  "commit": "53fb93e010406f15939f8943b8197ec2047f75ee",
+  "merged": false,
+  "profile": null,
+  "notes": "All three ideas cleanly dropped on dev04 vs wave_d_s4_t1a_v2. Official judge.py cube records vs wave_d_s4_t1a saved in pipeline/results/track1a_w8c_lib_guards/judge_cube_dev04_*.json. Proposed 3 graveyard.jsonl entries in README.md."
+}

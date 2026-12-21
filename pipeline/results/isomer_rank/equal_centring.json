@@ -1,0 +1,968 @@
+{
+ "what": "the equal centring of the fragment, loss and analogue terms against the probability centring (pipeline/results/isomer_rank/scripts/equal_centring.py)",
+ "date": "2026-11-14",
+ "git_commit": "8d703e932826e1348483197e9a3030a8b0b2c09f-dirty",
+ "criterion": "> Equal-weight centring is adopted for every set of weights fitted from now on when both of these hold. The reading is board-like MRR@25 (the library rule, the query's own twins hidden), on molecules the ranker never saw, paired by molecule, with a 95 % interval from 2,000 bootstrap resamples (seed 0). Each side uses its own f, l and an, fitted on the natural-product development datasets by `fit.py --fit fragments` without the molecule's fold. The set is `ranker-fragments-analogues`.\n>\n> (a) On Enveda natural products, the lower end of the interval of (equal centring \u2212 probability centring) is above \u22120.02.\n> (b) On Public natural products, the lower end of the same interval is above \u22120.02.\n>\n> If (a) or (b) fails, the probability centring stays for new fits too, and the result is reported.\n>\n> Then the form that the criterion keeps is read once on CASMI 2022 transfer and CASMI 2017: equal centring with its weights fitted on all development folds against `ranker-fragments-analogues` as shipped, paired, on every molecule and on the key row. This read chooses nothing. If the key row's lower end is below \u22120.02, equal centring is not used in a set proposed for submission until the user decides.",
+ "reading": "board-like MRR@25: the library rule with the query's own twins hidden, the place of the first accepted answer among the 100 kept, its reciprocal up to 25, 0 for an answer not reachable; paired by molecule, 2,000 bootstrap resamples (seed 0)",
+ "tree": "build/compare/new",
+ "out": "build/centring",
+ "fits": {
+  "shipped (13 November 2026, the probability centring)": {
+   "record": "/home/dean/mass-spec-ranking-stage-decoupled/pipeline/results/isomer_rank/fit_evidence_evaluation.json",
+   "centring": "probability",
+   "sets": {
+    "ranker-fragments": {
+     "all": {
+      "f": 2.7476,
+      "l": 0.5488,
+      "sets": 955,
+      "mean_log_probability_of_the_answer_within_its_set": -2.1293
+     },
+     "without_each_fold": {
+      "0": {
+       "f": 2.9454,
+       "l": 0.4641
+      },
+      "1": {
+       "f": 2.599,
+       "l": 0.4306
+      },
+      "2": {
+       "f": 2.9878,
+       "l": 0.5352
+      },
+      "3": {
+       "f": 2.4834,
+       "l": 0.6934
+      },
+      "4": {
+       "f": 2.7524,
+       "l": 0.6179
+      }
+     },
+     "within_set": {
+      "sets": 955,
+      "mrr": 0.5467,
+      "first": 0.3822
+     }
+    },
+    "ranker-fragments-analogues": {
+     "all": {
+      "f": 2.3578,
+      "l": 0.2871,
+      "an": 3.1566,
+      "sets": 955,
+      "mean_log_probability_of_the_answer_within_its_set": -1.9047
+     },
+     "without_each_fold": {
+      "0": {
+       "f": 2.4502,
+       "l": 0.2279,
+       "an": 3.2001
+      },
+      "1": {
+       "f": 2.1393,
+       "l": 0.1155,
+       "an": 3.162
+      },
+      "2": {
+       "f": 2.8364,
+       "l": 0.2613,
+       "an": 3.2197
+      },
+      "3": {
+       "f": 2.0631,
+       "l": 0.4304,
+       "an": 3.0968
+      },
+      "4": {
+       "f": 2.3702,
+       "l": 0.3882,
+       "an": 3.1155
+      }
+     },
+     "within_set": {
+      "sets": 955,
+      "mrr": 0.6121,
+      "first": 0.4586
+     }
+    }
+   }
+  },
+  "probability, fitted again": {
+   "record": "build/centring/fits/probability/record.json",
+   "centring": "probability",
+   "sets": {
+    "ranker-fragments": {
+     "all": {
+      "f": 2.7476,
+      "l": 0.5488,
+      "sets": 955,
+      "mean_log_probability_of_the_answer_within_its_set": -2.1293
+     },
+     "without_each_fold": {
+      "0": {
+       "f": 2.9454,
+       "l": 0.4641
+      },
+      "1": {
+       "f": 2.599,
+       "l": 0.4306
+      },
+      "2": {
+       "f": 2.9878,
+       "l": 0.5352
+      },
+      "3": {
+       "f": 2.4834,
+       "l": 0.6934
+      },
+      "4": {
+       "f": 2.7524,
+       "l": 0.6179
+      }
+     },
+     "within_set": {
+      "sets": 955,
+      "mrr": 0.5467,
+      "first": 0.3822
+     }
+    },
+    "ranker-fragments-analogues": {
+     "all": {
+      "f": 2.3578,
+      "l": 0.2871,
+      "an": 3.1566,
+      "sets": 955,
+      "mean_log_probability_of_the_answer_within_its_set": -1.9047
+     },
+     "without_each_fold": {
+      "0": {
+       "f": 2.4502,
+       "l": 0.2279,
+       "an": 3.2001
+      },
+      "1": {
+       "f": 2.1393,
+       "l": 0.1155,
+       "an": 3.162
+      },
+      "2": {
+       "f": 2.8364,
+       "l": 0.2613,
+       "an": 3.2197
+      },
+      "3": {
+       "f": 2.0631,
+       "l": 0.4304,
+       "an": 3.0968
+      },
+      "4": {
+       "f": 2.3702,
+       "l": 0.3882,
+       "an": 3.1155
+      }
+     },
+     "within_set": {
+      "sets": 955,
+      "mrr": 0.6121,
+      "first": 0.4586
+     }
+    }
+   }
+  },
+  "equal": {
+   "record": "/home/dean/mass-spec-ranking-stage-decoupled/pipeline/results/isomer_rank/fit_evidence_equal_centring.json",
+   "centring": "equal",
+   "sets": {
+    "ranker-fragments": {
+     "all": {
+      "f": 2.7476,
+      "l": 0.5488,
+      "sets": 955,
+      "mean_log_probability_of_the_answer_within_its_set": -2.1293
+     },
+     "without_each_fold": {
+      "0": {
+       "f": 2.9454,
+       "l": 0.4641
+      },
+      "1": {
+       "f": 2.599,
+       "l": 0.4306
+      },
+      "2": {
+       "f": 2.9878,
+       "l": 0.5352
+      },
+      "3": {
+       "f": 2.4834,
+       "l": 0.6934
+      },
+      "4": {
+       "f": 2.7524,
+       "l": 0.6179
+      }
+     },
+     "within_set": {
+      "sets": 955,
+      "mrr": 0.5467,
+      "first": 0.3822
+     }
+    },
+    "ranker-fragments-analogues": {
+     "all": {
+      "f": 2.3578,
+      "l": 0.2871,
+      "an": 3.1566,
+      "sets": 955,
+      "mean_log_probability_of_the_answer_within_its_set": -1.9047
+     },
+     "without_each_fold": {
+      "0": {
+       "f": 2.4502,
+       "l": 0.2279,
+       "an": 3.2001
+      },
+      "1": {
+       "f": 2.1393,
+       "l": 0.1155,
+       "an": 3.162
+      },
+      "2": {
+       "f": 2.8364,
+       "l": 0.2613,
+       "an": 3.2197
+      },
+      "3": {
+       "f": 2.0631,
+       "l": 0.4304,
+       "an": 3.0968
+      },
+      "4": {
+       "f": 2.3702,
+       "l": 0.3882,
+       "an": 3.1155
+      }
+     },
+     "within_set": {
+      "sets": 955,
+      "mrr": 0.6121,
+      "first": 0.4586
+     }
+    }
+   }
+  }
+ },
+ "development": {
+  "enveda_natural_products": {
+   "molecules": {
+    "every": 168,
+    "never_seen": 168,
+    "key_like": 0
+   },
+   "fragments_analogues_out_of_fold": {
+    "every": {
+     "n": 168,
+     "base": 0.8243,
+     "new": 0.8243,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 168,
+     "base": 0.8243,
+     "new": 0.8243,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    }
+   },
+   "fragments_out_of_fold": {
+    "every": {
+     "n": 168,
+     "base": 0.8091,
+     "new": 0.8091,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 168,
+     "base": 0.8091,
+     "new": 0.8091,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    }
+   },
+   "shipped_weights": {
+    "every": {
+     "n": 168,
+     "base": 0.8243,
+     "new": 0.8243,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 168,
+     "base": 0.8243,
+     "new": 0.8243,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    }
+   },
+   "first_guess": {
+    "fragments_analogues_out_of_fold": {
+     "molecules": 171,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "fragments_out_of_fold": {
+     "molecules": 171,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "shipped_weights": {
+     "molecules": 171,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "molecules": {
+    "every": 17,
+    "never_seen": 17,
+    "key_like": 0
+   },
+   "fragments_analogues_out_of_fold": {
+    "every": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    }
+   },
+   "fragments_out_of_fold": {
+    "every": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    }
+   },
+   "shipped_weights": {
+    "every": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "never_seen": {
+     "n": 17,
+     "base": 0.8824,
+     "new": 0.8824,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    },
+    "key_like": {
+     "n": 0
+    }
+   },
+   "first_guess": {
+    "fragments_analogues_out_of_fold": {
+     "molecules": 17,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "fragments_out_of_fold": {
+     "molecules": 17,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    },
+    "shipped_weights": {
+     "molecules": 17,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    }
+   }
+  },
+  "public_natural_products": {
+   "molecules": {
+    "every": 3226,
+    "never_seen": 844,
+    "key_like": 34
+   },
+   "fragments_analogues_out_of_fold": {
+    "every": {
+     "n": 3226,
+     "base": 0.7078,
+     "new": 0.7081,
+     "difference": 0.0003,
+     "interval": [
+      0.0,
+      0.0007
+     ],
+     "higher": 8,
+     "lower": 2
+    },
+    "never_seen": {
+     "n": 844,
+     "base": 0.6591,
+     "new": 0.659,
+     "difference": -0.0,
+     "interval": [
+      -0.0003,
+      0.0002
+     ],
+     "higher": 2,
+     "lower": 1
+    },
+    "key_like": {
+     "n": 34,
+     "base": 0.4847,
+     "new": 0.4847,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    }
+   },
+   "fragments_out_of_fold": {
+    "every": {
+     "n": 3226,
+     "base": 0.6882,
+     "new": 0.6884,
+     "difference": 0.0002,
+     "interval": [
+      -0.0,
+      0.0005
+     ],
+     "higher": 5,
+     "lower": 1
+    },
+    "never_seen": {
+     "n": 844,
+     "base": 0.6277,
+     "new": 0.6277,
+     "difference": 0.0,
+     "interval": [
+      -0.0002,
+      0.0002
+     ],
+     "higher": 2,
+     "lower": 1
+    },
+    "key_like": {
+     "n": 34,
+     "base": 0.4739,
+     "new": 0.4739,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    }
+   },
+   "shipped_weights": {
+    "every": {
+     "n": 3226,
+     "base": 0.7075,
+     "new": 0.7078,
+     "difference": 0.0003,
+     "interval": [
+      0.0,
+      0.0007
+     ],
+     "higher": 7,
+     "lower": 3
+    },
+    "never_seen": {
+     "n": 844,
+     "base": 0.6579,
+     "new": 0.6579,
+     "difference": -0.0,
+     "interval": [
+      -0.0002,
+      0.0002
+     ],
+     "higher": 2,
+     "lower": 2
+    },
+    "key_like": {
+     "n": 34,
+     "base": 0.4818,
+     "new": 0.4818,
+     "difference": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 0
+    }
+   },
+   "first_guess": {
+    "fragments_analogues_out_of_fold": {
+     "molecules": 3331,
+     "first_guess_changed": 5,
+     "of_them_between_two_formulas": 5,
+     "of_them_within_one_formula": 0
+    },
+    "fragments_out_of_fold": {
+     "molecules": 3331,
+     "first_guess_changed": 4,
+     "of_them_between_two_formulas": 4,
+     "of_them_within_one_formula": 0
+    },
+    "shipped_weights": {
+     "molecules": 3331,
+     "first_guess_changed": 4,
+     "of_them_between_two_formulas": 4,
+     "of_them_within_one_formula": 0
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "molecules": {
+    "every": 8012,
+    "never_seen": 2341,
+    "key_like": 32
+   },
+   "fragments_analogues_out_of_fold": {
+    "every": {
+     "n": 8012,
+     "base": 0.6608,
+     "new": 0.6619,
+     "difference": 0.001,
+     "interval": [
+      0.0004,
+      0.0016
+     ],
+     "higher": 43,
+     "lower": 26
+    },
+    "never_seen": {
+     "n": 2341,
+     "base": 0.458,
+     "new": 0.4593,
+     "difference": 0.0012,
+     "interval": [
+      0.0001,
+      0.0026
+     ],
+     "higher": 13,
+     "lower": 10
+    },
+    "key_like": {
+     "n": 32,
+     "base": 0.5096,
+     "new": 0.507,
+     "difference": -0.0026,
+     "interval": [
+      -0.0078,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 1
+    }
+   },
+   "fragments_out_of_fold": {
+    "every": {
+     "n": 8012,
+     "base": 0.6536,
+     "new": 0.6539,
+     "difference": 0.0003,
+     "interval": [
+      -0.0003,
+      0.0008
+     ],
+     "higher": 39,
+     "lower": 28
+    },
+    "never_seen": {
+     "n": 2341,
+     "base": 0.4476,
+     "new": 0.4473,
+     "difference": -0.0003,
+     "interval": [
+      -0.0016,
+      0.0009
+     ],
+     "higher": 17,
+     "lower": 12
+    },
+    "key_like": {
+     "n": 32,
+     "base": 0.4675,
+     "new": 0.4489,
+     "difference": -0.0186,
+     "interval": [
+      -0.0528,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 2
+    }
+   },
+   "shipped_weights": {
+    "every": {
+     "n": 8012,
+     "base": 0.6609,
+     "new": 0.6618,
+     "difference": 0.0009,
+     "interval": [
+      0.0003,
+      0.0015
+     ],
+     "higher": 38,
+     "lower": 26
+    },
+    "never_seen": {
+     "n": 2341,
+     "base": 0.458,
+     "new": 0.4591,
+     "difference": 0.0011,
+     "interval": [
+      -0.0,
+      0.0024
+     ],
+     "higher": 12,
+     "lower": 10
+    },
+    "key_like": {
+     "n": 32,
+     "base": 0.5094,
+     "new": 0.5068,
+     "difference": -0.0026,
+     "interval": [
+      -0.0078,
+      0.0
+     ],
+     "higher": 0,
+     "lower": 1
+    }
+   },
+   "first_guess": {
+    "fragments_analogues_out_of_fold": {
+     "molecules": 8020,
+     "first_guess_changed": 110,
+     "of_them_between_two_formulas": 110,
+     "of_them_within_one_formula": 0
+    },
+    "fragments_out_of_fold": {
+     "molecules": 8020,
+     "first_guess_changed": 99,
+     "of_them_between_two_formulas": 98,
+     "of_them_within_one_formula": 1
+    },
+    "shipped_weights": {
+     "molecules": 8020,
+     "first_guess_changed": 110,
+     "of_them_between_two_formulas": 110,
+     "of_them_within_one_formula": 0
+    }
+   }
+  }
+ },
+ "runs_read": {
+  "enveda_natural_products": {
+   "fragments_analogues_equal_oof": "build/centring/enveda_natural_products/isomer_rank_fragments_analogues_equal_oof",
+   "fragments_analogues_probability_oof": "build/centring/enveda_natural_products/isomer_rank_fragments_analogues_probability_oof",
+   "fragments_equal_oof": "build/centring/enveda_natural_products/isomer_rank_fragments_equal_oof",
+   "fragments_probability_oof": "build/centring/enveda_natural_products/isomer_rank_fragments_probability_oof",
+   "fragments_analogues_equal_all": "build/centring/enveda_natural_products/isomer_rank_fragments_analogues_equal_all",
+   "shipped": "build/compare/new/enveda_natural_products/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  },
+  "timsbench_plant_standards": {
+   "fragments_analogues_equal_oof": "build/centring/timsbench_plant_standards/isomer_rank_fragments_analogues_equal_oof",
+   "fragments_analogues_probability_oof": "build/centring/timsbench_plant_standards/isomer_rank_fragments_analogues_probability_oof",
+   "fragments_equal_oof": "build/centring/timsbench_plant_standards/isomer_rank_fragments_equal_oof",
+   "fragments_probability_oof": "build/centring/timsbench_plant_standards/isomer_rank_fragments_probability_oof",
+   "fragments_analogues_equal_all": "build/centring/timsbench_plant_standards/isomer_rank_fragments_analogues_equal_all",
+   "shipped": "build/compare/new/timsbench_plant_standards/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  },
+  "public_natural_products": {
+   "fragments_analogues_equal_oof": "build/centring/public_natural_products/isomer_rank_fragments_analogues_equal_oof",
+   "fragments_analogues_probability_oof": "build/centring/public_natural_products/isomer_rank_fragments_analogues_probability_oof",
+   "fragments_equal_oof": "build/centring/public_natural_products/isomer_rank_fragments_equal_oof",
+   "fragments_probability_oof": "build/centring/public_natural_products/isomer_rank_fragments_probability_oof",
+   "fragments_analogues_equal_all": "build/centring/public_natural_products/isomer_rank_fragments_analogues_equal_all",
+   "shipped": "build/compare/new/public_natural_products/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  },
+  "gnps_timstof_stress": {
+   "fragments_analogues_equal_oof": "build/centring/gnps_timstof_stress/isomer_rank_fragments_analogues_equal_oof",
+   "fragments_analogues_probability_oof": "build/centring/gnps_timstof_stress/isomer_rank_fragments_analogues_probability_oof",
+   "fragments_equal_oof": "build/centring/gnps_timstof_stress/isomer_rank_fragments_equal_oof",
+   "fragments_probability_oof": "build/centring/gnps_timstof_stress/isomer_rank_fragments_probability_oof",
+   "fragments_analogues_equal_all": "build/centring/gnps_timstof_stress/isomer_rank_fragments_analogues_equal_all",
+   "shipped": "build/compare/new/gnps_timstof_stress/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run"
+  }
+ },
+ "verdict": {
+  "a_enveda_natural_products": {
+   "n": 168,
+   "base": 0.8243,
+   "new": 0.8243,
+   "difference": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "higher": 0,
+   "lower": 0,
+   "holds": true
+  },
+  "b_public_natural_products": {
+   "n": 844,
+   "base": 0.6591,
+   "new": 0.659,
+   "difference": -0.0,
+   "interval": [
+    -0.0003,
+    0.0002
+   ],
+   "higher": 2,
+   "lower": 1,
+   "holds": true
+  },
+  "equal_centring_adopted_for_new_fits": true,
+  "kept": "equal"
+ },
+ "seconds_report": 83.3,
+ "note": "How long it took (14 November 2026): the equal tables 7.8 min; the two fits 1.9 min; the 20 runs on the development datasets 14 min on the natural products and 29 min on GNPS timsTOF stress, two jobs of 12 processes at once; the report 1.4 min; the external read 45 s. The runs read the frozen copy of this commit's source (build/centring/code), so that later edits could not reach them. The check that no shipped set moved: [refactor_check_centring.md](refactor_check_centring.md).",
+ "external": {
+  "form_read": "the equal centring, f, l and an fitted on every development fold, against ranker-fragments-analogues as shipped",
+  "datasets": {
+   "casmi2022_transfer": {
+    "molecules": {
+     "every": 468,
+     "never_seen": 396,
+     "key_row": 172
+    },
+    "shipped_against_equal": {
+     "every": {
+      "n": 468,
+      "base": 0.3946,
+      "new": 0.395,
+      "difference": 0.0004,
+      "interval": [
+       -0.0014,
+       0.0019
+      ],
+      "higher": 6,
+      "lower": 3
+     },
+     "never_seen": {
+      "n": 396,
+      "base": 0.3214,
+      "new": 0.3219,
+      "difference": 0.0005,
+      "interval": [
+       -0.0016,
+       0.0023
+      ],
+      "higher": 6,
+      "lower": 3
+     },
+     "key_row": {
+      "n": 172,
+      "base": 0.3673,
+      "new": 0.3669,
+      "difference": -0.0004,
+      "interval": [
+       -0.0052,
+       0.003
+      ],
+      "higher": 2,
+      "lower": 2
+     }
+    },
+    "first_guess": {
+     "molecules": 467,
+     "first_guess_changed": 3,
+     "of_them_between_two_formulas": 3,
+     "of_them_within_one_formula": 0
+    }
+   },
+   "casmi2017": {
+    "molecules": {
+     "every": 164,
+     "never_seen": 49,
+     "key_row": 16
+    },
+    "shipped_against_equal": {
+     "every": {
+      "n": 164,
+      "base": 0.7022,
+      "new": 0.7022,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "never_seen": {
+      "n": 49,
+      "base": 0.5632,
+      "new": 0.5632,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     },
+     "key_row": {
+      "n": 16,
+      "base": 0.3361,
+      "new": 0.3361,
+      "difference": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "higher": 0,
+      "lower": 0
+     }
+    },
+    "first_guess": {
+     "molecules": 163,
+     "first_guess_changed": 0,
+     "of_them_between_two_formulas": 0,
+     "of_them_within_one_formula": 0
+    }
+   }
+  },
+  "runs_read": {
+   "casmi2022_transfer": {
+    "shipped": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/casmi2022_transfer/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+    "fragments_analogues_equal_all": "/home/dean/mass-spec-ranking-stage-decoupled/build/centring/casmi2022_transfer/isomer_rank_fragments_analogues_equal_all"
+   },
+   "casmi2017": {
+    "shipped": "/home/dean/mass-spec-ranking-stage-decoupled/build/compare/new/casmi2017/up_to_3_spectra/isomer_rank_ranker_fragments_analogues_twins_run",
+    "fragments_analogues_equal_all": "/home/dean/mass-spec-ranking-stage-decoupled/build/centring/casmi2017/isomer_rank_fragments_analogues_equal_all"
+   }
+  },
+  "key_row": {
+   "n": 172,
+   "base": 0.3673,
+   "new": 0.3669,
+   "difference": -0.0004,
+   "interval": [
+    -0.0052,
+    0.003
+   ],
+   "higher": 2,
+   "lower": 2
+  },
+  "key_row_lower_end_above_bar": true,
+  "consequence": "none: the key row's lower end is above -0.02",
+  "date": "2026-11-14",
+  "git_commit": "8d703e932826e1348483197e9a3030a8b0b2c09f-dirty"
+ }
+}

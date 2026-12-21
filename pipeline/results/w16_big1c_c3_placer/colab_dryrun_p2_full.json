@@ -1,0 +1,54 @@
+{
+  "schema_version": "colab_job/v1",
+  "session": "w16-c3-placer-p2",
+  "gpus": [
+    "H100",
+    "A100",
+    "L4"
+  ],
+  "timeout_seconds": 5400,
+  "stall_timeout_seconds": 1800,
+  "max_cu_budget": 30.0,
+  "budget_check": {
+    "candidate_gpus": [
+      "H100",
+      "A100",
+      "L4"
+    ],
+    "timeout_seconds": 5400,
+    "timeout_hours": 1.5,
+    "max_cu_budget": 30.0,
+    "approx_cu_per_hr": {
+      "H100": 18.0,
+      "A100": 12.0,
+      "L4": 2.73
+    },
+    "worst_case_cu_by_gpu": {
+      "H100": 27.0,
+      "A100": 18.0,
+      "L4": 4.095
+    },
+    "worst_case_cu": 27.0,
+    "within_budget": true
+  },
+  "cumulative_cu_check": {
+    "prior_cu": 0.0,
+    "segment_worst_cu": 27.0,
+    "startup_buffer_cu": 0.5,
+    "projected_cumulative_cu": 27.5,
+    "hard_cap_cu": 60.0
+  },
+  "tarball_bytes": 1290260,
+  "simulable_mask": {
+    "present": false,
+    "path": null
+  },
+  "job_prefix": "/content/job/c3_placer",
+  "remote_cmd": "bash -c 'set -u\nmkdir -p /content/c3/out\nrm -f /content/c3/.stop_sync\n( n=0; while [ ! -e /content/c3/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/c3/out_partial.tgz.tmp -C /content/c3 out && mv /content/c3/out_partial.tgz.tmp /content/c3/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/c3/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/c3/out.tgz -C /content/c3 out; exit $rc; }\ntrap finish EXIT\ncd /content/code && python -u -m pipeline.c3_placer.gpu_score --pack /content/c3/pack --inputs /content/c3/inputs --out /content/c3/out --stages w13c1,spectral,anacross --budget-seconds 4500\n'",
+  "dry_run": true,
+  "status": "ok",
+  "upload_bytes": 2997638631,
+  "n_uploads": 22,
+  "min_cu": 150.0,
+  "stages": "w13c1,spectral,anacross"
+}

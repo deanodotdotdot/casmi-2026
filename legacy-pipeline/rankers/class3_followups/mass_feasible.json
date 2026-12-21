@@ -1,0 +1,30 @@
+{
+  "format": "class3-development-candidate-1",
+  "method": "merge_rerank_combined3_regroup_top300_poolstruct_t1_class3_mass_feasible",
+  "base_method": "merge_rerank_combined3_regroup_top300_poolstruct_t1",
+  "class3": {
+    "model": "class3/channel_c3.json",
+    "slots": [
+      2,
+      5,
+      10
+    ],
+    "threshold": 0.02,
+    "gate_library": false,
+    "relatives": 20,
+    "max_candidates": 300,
+    "pairs": true,
+    "relative_selection": "mass_feasible",
+    "analogue_depth": 1000
+  },
+  "status": "persisted development candidate",
+  "champion_changed": false,
+  "source_experiment": "experiments/c3r10-mass-feasible.md",
+  "follow_up": "results/c3_followups/README.md",
+  "reproduce": [
+    "rankers/class3_followups/run.py prepare",
+    "rankers/class3_followups/run.py generate",
+    "rankers/class3_followups/run.py rank",
+    "rankers/class3_followups/run.py read"
+  ]
+}

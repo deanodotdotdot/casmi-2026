@@ -1,0 +1,48 @@
+{
+ "what": "The dev-set coverage of the scope-500 tables (results/rankers/scope500/README.md, phase 1's coverage table; added in review): per class-2 table of tier 1 at N = 500, the molecules of the dev set (tier 1 without the final slice benchmark/frozen/final_slice_t1.txt, whose rows are filtered out at the read) whose first accepted answer is within S4's first 25, 100, 300 and 500, and the median first position over the molecules with the answer in the table. Writes results/rankers/scope500/coverage_top500.json. Reads the tables only (no model, no score).",
+ "final_slice": "benchmark/frozen/final_slice_t1.txt",
+ "final_slice_md5": "17a8b76f9649527754297aaee448260f",
+ "final_slice_molecules": 488,
+ "sets": {
+  "regrouped, counts kept": {
+   "table": "build/merge/rerank_t1_retier_top500.parquet",
+   "md5": "1947a253d21019c51e71131c39763a81",
+   "molecules": 232,
+   "answer_in_table": 216,
+   "within": {
+    "25": 141,
+    "100": 188,
+    "300": 209,
+    "500": 216
+   },
+   "first_position_median": 11.0
+  },
+  "regrouped, counts resampled": {
+   "table": "build/merge/rerank_t1_retier_resample_top500.parquet",
+   "md5": "8fb4a9a128867e379945945f48c1dc7c",
+   "molecules": 232,
+   "answer_in_table": 214,
+   "within": {
+    "25": 138,
+    "100": 182,
+    "300": 207,
+    "500": 214
+   },
+   "first_position_median": 11.0
+  },
+  "plain class 2, all dev molecules": {
+   "table": "build/merge/rerank_t1_top500.parquet",
+   "md5": "02d971fb85aabc405da2637a6c6c377d",
+   "molecules": 2146,
+   "answer_in_table": 1970,
+   "within": {
+    "25": 1843,
+    "100": 1919,
+    "300": 1953,
+    "500": 1970
+   },
+   "first_position_median": 2.0
+  }
+ },
+ "git_commit": "02d7cb4"
+}

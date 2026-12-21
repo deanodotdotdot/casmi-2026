@@ -1,0 +1,57 @@
+{
+ "experiment": "c3-temporal exp2: the class-3 channel read on the panel's dev part",
+ "written_before": "any stage of experiment 2 that labels a candidate or reads a method outcome (the panel's tables, P, the choice and the scores); after experiment 1 (the frozen panel, its diagnostics and the oracle's ceilings)",
+ "panel": "results/evaluation/class3-temporal/exp1/panel.json (sha256 in panel_manifest.json), the dev part only; the confirmation part is never read",
+ "candidate": "the class-3 channel as registered (merge_rerank_combined3_regroup_top300_poolstruct_class3_c3's class3 block): predict/class3/channel_c3.json unchanged, 20 relatives, 300 candidates, pairs on; the rule slots 2, 5 and 10, P >= 0.02, one per metric key, no pool row the view leaves visible at the candidate's own mass, no library gate",
+ "retrieval": "predict.scorers.analogue.AnalogueScorer.find (rankers/class3/dump.py's call) on the dev molecules' frozen query spectra, fed as the cleaned table's rows (never cleaned again), over the view's visible library rows; the relatives' SMILES from the ranker's tier-A pool cache (rankers/class3/table.py relative_smiles); the features by rankers/class3/table.py's workers and the ranker's columns (query embeddings by ranker.score.embed_queries, StructureEmbedder; torch at 4 threads as table.py)",
+ "views": {
+  "primary": "asof",
+  "sensitivity": [
+   "exact",
+   "loo"
+  ],
+  "loo": "the exact-identity condition one molecule at a time (exp1 README, Amendment): the analogue search over the whole library with the molecule's own keys dropped from its analogues (at most 99), the pool whole with its own keys forbidden"
+ },
+ "per_molecule": {
+  "reach": "the answer (rankers.class3.oracle.is_answer: metric key or InChIKey first block) among the scored candidates (at most 300)",
+  "rank_given_reach": "the answer's rank by P among them",
+  "rr": "1/slot when a chosen candidate is the answer by metric key and heavy-atom composition (benchmark.scorer.key_and_composition), else 0; the pool's list cannot hold the hidden answer, so the channel's slot is the answer's rank"
+ },
+ "groups": [
+  "all",
+  "headline (primary)",
+  "np_like / not",
+  "timstof / not",
+  "documented / not",
+  "multiplex / not",
+  "enveda180 / not",
+  "tier1"
+ ],
+ "intervals": "95 % bootstrap over molecules, clustered by generic Murcko scaffold (an acyclic molecule its own cluster), 2,000 resamples, seed 0",
+ "exposure": "the MRR is exposure-affected: the panel's molecules (outside tier 1) were not held out of the contrastive ranker's training, and four of the channel's features (rk_score, rk_rank, rk_z, rk_gap) are the ranker's. The same reading with those four set to NaN (the trees' missing-value branches) is information, not a candidate",
+ "comparison": {
+  "tier1_dev_class3": {
+   "would-be A": {
+    "mrr": 0.0943,
+    "reach": "205 of 894 (22.9 %)"
+   },
+   "would-be 3": {
+    "mrr": 0.0051,
+    "reach": "15 of 1,010 (1.5 %)"
+   },
+   "would-be B": {
+    "mrr": 0.0256,
+    "reach": "15 of 242 (6.2 %)"
+   },
+   "dev set": {
+    "mrr": 0.0446
+   },
+   "source": "results/rankers/class3/README.md, read_c3.json"
+  },
+  "disagreement": "the panel (headline, asof) disagrees with the tier-1 proxies if its MRR lies outside [+0.0051, +0.0943] with its 95 % interval excluding the nearer end, or if its reach lies outside [0.75 %, 45.8 %] (more than a factor of 2 beyond both proxies' reaches). Otherwise it lies within their span, and where it lies is reported"
+ },
+ "board_consistency": "the share of dev answers (all and headline) that are multiplex-library structures (tier C's coverage); the implied upper bound on tier C's class-3 gain: share x 0.374 (tier C's reading per covered would-be-3 molecule, results/rankers/tierc/README.md) and share x 1. The panel is consistent with the board's tier-C reading (public 0.401 against 0.404) if 0.3 x share x 0.374 < 0.03 (the board's noise floor at p3 0.3)",
+ "power": "molecules needed to resolve a class-3 difference of 0.03 at 80 % power, two-sided 5 %, from the asof headline (and all) per-molecule sd of the reciprocal rank and the scaffold clustering's design effect (clustered over iid bootstrap variance): against a base scoring 0 (one sample) and between two channels with uncorrelated per-molecule differences",
+ "recommendation_rule": "recommend the panel as a standing class-3 evaluation, asof view at T 2024-01-01, if (i) its dev headline part has at least 150 molecules, (ii) it is consistent with the board (above), and (iii) the asof view differs from loo or exact (experiment 1: median nn_lib by >= 0.02 or oracle reach by >= 2 points; or here: the asof MRR's interval does not overlap theirs) or the panel disagrees with the tier-1 proxies. If (i) fails: modify (an earlier T or the confirmation part added later). If (ii) fails: drop the multiplex stratum from any headline. If (iii) fails: the exact-identity condition (loo, or the whole panel hidden) is as good, and the panel is kept as a third class-3 group, not as a new view",
+ "one_read": "one model, one rule, read once per view; nothing is tuned on this reading; no fallback"
+}

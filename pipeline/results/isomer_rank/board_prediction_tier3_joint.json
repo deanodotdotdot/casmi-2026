@@ -1,0 +1,95 @@
+{
+ "what": "the public-board prediction for tier 3 on the tier-1 weights of 12 November 2026, its three evidence weights fitted together on the natural-product development datasets; written before its submission",
+ "date": "2026-11-13",
+ "pipeline": "tier 3: tier 1 (sim67, a 2.0887, lambda 0.0143, b 24.8251: the weights of notebook version 8) plus f 2.3578 x frag + l 0.2871 x loss + an 3.1566 x ana, every term computed from tier 1's score over each molecule's first 100 candidates (pipeline/results/isomer_rank/joint_evidence.md; weights.py's TIER3)",
+ "board_readings": {
+  "notebook_version_8": {
+   "public_score": 0.348,
+   "pipeline": "tier 1, sim67, a 2.0887, lambda 0.0143, b 24.8251"
+  },
+  "notebook_version_10": {
+   "public_score": 0.328,
+   "pipeline": "tier 1, lambda 0.5 and b 70 chosen by MRR@25 on the development folds"
+  },
+  "notebook_version_9": {
+   "public_score": 0.371,
+   "pipeline": "tier 3 on the weights of version 10: f 6.1797, l 1.3153, an 9.4392, each fitted on the score before it"
+  }
+ },
+ "readings": {
+  "source": "pipeline/results/isomer_rank/evaluation_joint.json and evaluation_joint_against_submitted.json (the external check, read once for this change), and build/isomer_rank/dev/evaluation/refit/per_molecule_evaluation_{refit,joint,joint_against_submitted}.parquet for the split by the answer's class; board-like MRR@25",
+  "casmi2022_transfer_never_seen_no_reference_left": {
+   "molecules": 373,
+   "notebook_version_8": 0.232,
+   "notebook_version_10": 0.247,
+   "notebook_version_9": 0.3,
+   "this_pipeline": 0.294,
+   "against_version_8": {
+    "difference": 0.061,
+    "interval": [
+     0.045,
+     0.079
+    ],
+    "higher": 130,
+    "lower": 20
+   },
+   "against_version_9": {
+    "difference": -0.006,
+    "interval": [
+     -0.021,
+     0.009
+    ],
+    "higher": 63,
+    "lower": 82
+   }
+  },
+  "the_same_molecules_by_the_answers_class": {
+   "annotated_answers": {
+    "molecules": 172,
+    "notebook_version_8": 0.297,
+    "notebook_version_10": 0.268,
+    "notebook_version_9": 0.336,
+    "this_pipeline": 0.367
+   },
+   "pubchem_only_answers": {
+    "molecules": 201,
+    "notebook_version_8": 0.177,
+    "notebook_version_10": 0.229,
+    "notebook_version_9": 0.269,
+    "this_pipeline": 0.231
+   }
+  },
+  "casmi2022_transfer_all": {
+   "molecules": 468,
+   "notebook_version_8": 0.343,
+   "notebook_version_9": 0.399,
+   "this_pipeline": 0.395
+  }
+ },
+ "method": [
+  "The local sets do not separate this pipeline from notebook version 9: CASMI 2022 transfer's never-seen molecules with no reference left read 0.294 against 0.300 (-0.006 [-0.021, +0.009]), and every development dataset reads a little lower. They read the weights of version 10 above those of version 8 in the same way (+0.015), and the board scored them 0.020 lower. So the whole-stratum reading is not what the board follows.",
+  "Split by the answer's class, the two board moves have one reading. Against version 8, version 10 read -0.029 on annotated answers and +0.052 on PubChem-only answers, and the board moved -0.020; version 9 read +0.039 and +0.092, and the board moved +0.023. Solved for the two weights, the board moves by 0.65 of the gain on annotated answers and by -0.02 of the gain on PubChem-only answers: as if the hidden test held next to no PubChem-only answers (Enveda natural products, the closest public set, has 1 in 168; CASMI 2022's stratum has 201 in 373).",
+  "This pipeline reads +0.070 on the annotated answers and +0.054 on the PubChem-only ones: 0.348 + 0.65 x 0.070 - 0.02 x 0.054 = 0.392.",
+  "Two board readings fix two weights exactly, so the fit has no residual to judge it by. With each board reading moved by 0.008 either way the prediction runs from 0.376 to 0.409.",
+  "The other routes: at the terms' transfer on version 10's weights (+0.043 on the board for +0.053 on the stratum, 0.81) the stratum's +0.061 gives 0.397; at the whole change's transfer (0.34) it gives 0.369; at CASMI 2022's whole-set factor (0.348 / 0.343) its 0.395 gives 0.401."
+ ],
+ "prediction": {
+  "central": 0.39,
+  "range": [
+   0.37,
+   0.41
+  ]
+ },
+ "what_it_would_teach": {
+  "at or above 0.385": "the board follows the annotated answers: the terms belong on the tier-1 weights of 12 November, and CASMI 2022's annotated never-seen answers without a reference (172 molecules) are the local reading to judge a change by",
+  "at 0.371 or below": "the split by class does not carry: notebook version 9's weights are at least as good, and the board's -0.020 for version 10 was not about the tier-1 weights alone"
+ },
+ "outcome": {
+  "public_score": 0.386,
+  "submission": 58316440,
+  "date_utc": "2026-11-13 17:23",
+  "notebook_version": 12,
+  "code": "a462e39",
+  "reading": "Inside the range, 0.006 under the forecast of 0.392 made from the answers' classes: +0.038 over notebook version 8's 0.348 and +0.015 over version 9's 0.371, where CASMI 2022 transfer's never-seen molecules with no reference left read this pipeline 0.006 below version 9. The board followed the annotated answers a third time: one weight of 0.57 on their gain fits the three board moves within 0.004; one weight on the whole stratum misses by up to 0.026."
+ }
+}

@@ -1,0 +1,1057 @@
+{
+ "what": "gap-npdoc: the COCONUT columns and the substance-count columns read per query slice with GLACIER-free arms over every tier-1 dev molecule (final slice excluded)",
+ "question": "Read over all dev molecules with GLACIER-free arms, do the COCONUT columns and the substance-count columns help on the Enveda natural-product slice while they do not on the gnps slice?",
+ "design": {
+  "fits": "rankers/quickscreen.py fit --rounds 720 --threads 8 --drop (the seven glacier_* columns): base_ng (no blocks), coco_ng (ten COCONUT columns), sid_ng (nine substance-count columns); tier-2 blocks: the two experiments' own (sha256 in each arm's fit.json)",
+  "reads": "rankers/quickscreen.py read --base base_ng --keep-ids build/gap_npdoc/dev_all_nofinal.txt --tag all with the tier-1 blocks rebuilt by rankers/gap_npdoc/build.py (blocks.json)",
+  "bootstrap": "over molecules, 2,000 resamples, seed 0"
+ },
+ "decisions": [
+  "The reads' --keep-ids is build/quickscreen/dev_all.txt minus the final slice's ids, not dev_all.txt itself: dev_all.txt names the final slice's 488 molecules, the read's table join wants a block row for every row of the kept molecules, and building those rows would load final-slice molecules (their is_answer included, for the donor rule). The suite removes the final slice either way, so the molecules scored are the same.",
+  "The tier-1 blocks were rebuilt for every kept molecule with the two builders' functions; on the GLACIER-clean molecules they are bit-identical to the experiments' own blocks (blocks.json).",
+  "No random-column arm was fitted without GLACIER's columns: the noise quoted is the manager's control with GLACIER's columns on the GLACIER-clean molecules (null_random_r720_*), as the brief says."
+ ],
+ "kept_ids": {
+  "file": "/home/dean/mass-spec-gap-npdoc/build/gap_npdoc/dev_all_nofinal.txt",
+  "sha256": "56c18a3b59be2a1214593f1edf3b9c35e2dfca5d11e01c140ea8ee302a26c3ab",
+  "dev_all": 2634,
+  "final_slice_removed": 488,
+  "kept": 2146,
+  "glacier_clean": 2318,
+  "glacier_clean_in_kept": 1619
+ },
+ "base_fit": {
+  "rounds": 720,
+  "rounds_fixed": true,
+  "threads": 8,
+  "seed": 0,
+  "dropped": [
+   "glacier_cos",
+   "glacier_cos_gap",
+   "glacier_cos_max",
+   "glacier_cos_rank",
+   "glacier_cos_z",
+   "glacier_n",
+   "glacier_na_cos"
+  ],
+  "training_molecules": 699,
+  "n_features": 85
+ },
+ "arms": {
+  "coco_ng": {
+   "fit": {
+    "rounds": 720,
+    "rounds_fixed": true,
+    "threads": 8,
+    "seed": 0,
+    "dropped": [
+     "glacier_cos",
+     "glacier_cos_gap",
+     "glacier_cos_max",
+     "glacier_cos_rank",
+     "glacier_cos_z",
+     "glacier_n",
+     "glacier_na_cos"
+    ],
+    "new_columns": [
+     "coco_in",
+     "coco_collections",
+     "coco_organisms",
+     "coco_dois",
+     "coco_synonyms",
+     "coco_annotation",
+     "coco_has_cas",
+     "coco_doc",
+     "coco_doc_rank",
+     "coco_doc_gap"
+    ],
+    "gain_share_new": 0.04041,
+    "gain_share_each_new": {
+     "coco_annotation": 0.00151,
+     "coco_collections": 0.0028,
+     "coco_doc": 0.00143,
+     "coco_doc_gap": 0.00178,
+     "coco_doc_rank": 0.0061,
+     "coco_dois": 0.0013,
+     "coco_has_cas": 9e-05,
+     "coco_in": 0.01001,
+     "coco_organisms": 0.00127,
+     "coco_synonyms": 0.01411
+    },
+    "training_molecules": 699
+   },
+   "n_features": 95,
+   "groups": {
+    "class1_refs": {
+     "base_mrr": 0.8847,
+     "better": 42,
+     "candidate_mrr": 0.8556,
+     "ci95": [
+      -0.0389,
+      -0.0194
+     ],
+     "delta": -0.0291,
+     "n": 1011,
+     "worse": 107
+    },
+    "class2_A": {
+     "base_mrr": 0.8316,
+     "better": 56,
+     "candidate_mrr": 0.7826,
+     "ci95": [
+      -0.0619,
+      -0.0366
+     ],
+     "delta": -0.049,
+     "n": 894,
+     "worse": 149
+    },
+    "class2_B": {
+     "base_mrr": 0.7185,
+     "better": 10,
+     "candidate_mrr": 0.6766,
+     "ci95": [
+      -0.0625,
+      -0.0206
+     ],
+     "delta": -0.0419,
+     "n": 242,
+     "worse": 47
+    },
+    "regrouped_kept": {
+     "base_mrr": 0.5173,
+     "better": 42,
+     "candidate_mrr": 0.5385,
+     "ci95": [
+      0.0034,
+      0.0408
+     ],
+     "delta": 0.0211,
+     "n": 242,
+     "worse": 26
+    },
+    "regrouped_resampled": {
+     "base_mrr": 0.4912,
+     "better": 38,
+     "candidate_mrr": 0.5103,
+     "ci95": [
+      0.0037,
+      0.0361
+     ],
+     "delta": 0.0191,
+     "n": 242,
+     "worse": 24
+    }
+   },
+   "test_like": {
+    "board": {
+     "ci95": [
+      -0.0142,
+      0.0073
+     ],
+     "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+     "delta": -0.0029
+    },
+    "class2_A_refs0": {
+     "base_mrr": 0.6156,
+     "better": 8,
+     "candidate_mrr": 0.612,
+     "ci95": [
+      -0.0383,
+      0.0296
+     ],
+     "delta": -0.0037,
+     "n": 52,
+     "worse": 5
+    },
+    "class2_B_refs0": {
+     "base_mrr": 0.5801,
+     "better": 4,
+     "candidate_mrr": 0.5449,
+     "ci95": [
+      -0.0718,
+      0.0022
+     ],
+     "delta": -0.0353,
+     "n": 78,
+     "worse": 13
+    },
+    "regrouped_kept_refs0": {
+     "base_mrr": 0.3742,
+     "better": 16,
+     "candidate_mrr": 0.4038,
+     "ci95": [
+      0.0032,
+      0.0598
+     ],
+     "delta": 0.0297,
+     "n": 78,
+     "worse": 4
+    },
+    "regrouped_resampled_refs0": {
+     "base_mrr": 0.3651,
+     "better": 10,
+     "candidate_mrr": 0.3813,
+     "ci95": [
+      -0.0048,
+      0.044
+     ],
+     "delta": 0.0161,
+     "n": 78,
+     "worse": 4
+    }
+   },
+   "expected_board": {
+    "kept": {
+     "0": {
+      "ci95": [
+       -0.0234,
+       -0.0151
+      ],
+      "delta": -0.0192
+     },
+     "0.1": {
+      "ci95": [
+       -0.0217,
+       -0.0124
+      ],
+      "delta": -0.0171
+     },
+     "0.2": {
+      "ci95": [
+       -0.0205,
+       -0.0092
+      ],
+      "delta": -0.015
+     },
+     "0.3": {
+      "ci95": [
+       -0.0198,
+       -0.0055
+      ],
+      "delta": -0.0129
+     }
+    },
+    "mean": {
+     "0": {
+      "ci95": [
+       -0.0234,
+       -0.0151
+      ],
+      "delta": -0.0192
+     },
+     "0.1": {
+      "ci95": [
+       -0.0217,
+       -0.0125
+      ],
+      "delta": -0.0172
+     },
+     "0.2": {
+      "ci95": [
+       -0.0205,
+       -0.0095
+      ],
+      "delta": -0.0152
+     },
+     "0.3": {
+      "ci95": [
+       -0.0195,
+       -0.0061
+      ],
+      "delta": -0.0132
+     }
+    },
+    "resampled": {
+     "0": {
+      "ci95": [
+       -0.0234,
+       -0.0151
+      ],
+      "delta": -0.0192
+     },
+     "0.1": {
+      "ci95": [
+       -0.0218,
+       -0.0126
+      ],
+      "delta": -0.0173
+     },
+     "0.2": {
+      "ci95": [
+       -0.0208,
+       -0.0097
+      ],
+      "delta": -0.0154
+     },
+     "0.3": {
+      "ci95": [
+       -0.0201,
+       -0.0063
+      ],
+      "delta": -0.0135
+     }
+    }
+   },
+   "slices": {
+    "class1_refs_np": {
+     "n": 171,
+     "base_mrr": 0.8775,
+     "candidate_mrr": 0.7961,
+     "delta": -0.0813,
+     "ci95": [
+      -0.1163,
+      -0.0469
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 5,
+     "worse": 40
+    },
+    "class1_refs_gnps": {
+     "n": 823,
+     "base_mrr": 0.8868,
+     "candidate_mrr": 0.87,
+     "delta": -0.0168,
+     "ci95": [
+      -0.0265,
+      -0.0074
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 37,
+     "worse": 64
+    },
+    "class1_refs_tb": {
+     "n": 17,
+     "base_mrr": 0.8529,
+     "candidate_mrr": 0.758,
+     "delta": -0.0949,
+     "ci95": [
+      -0.2238,
+      0.0
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 0,
+     "worse": 3
+    },
+    "class2_A_np": {
+     "n": 171,
+     "base_mrr": 0.8781,
+     "candidate_mrr": 0.8039,
+     "delta": -0.0742,
+     "ci95": [
+      -0.1068,
+      -0.044
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 7,
+     "worse": 36
+    },
+    "class2_A_gnps": {
+     "n": 706,
+     "base_mrr": 0.8197,
+     "candidate_mrr": 0.7786,
+     "delta": -0.0411,
+     "ci95": [
+      -0.0557,
+      -0.0276
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 47,
+     "worse": 108
+    },
+    "class2_A_tb": {
+     "n": 17,
+     "base_mrr": 0.8578,
+     "candidate_mrr": 0.7339,
+     "delta": -0.1239,
+     "ci95": [
+      -0.2332,
+      -0.0245
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 2,
+     "worse": 5
+    },
+    "class2_B_np": {
+     "n": 0
+    },
+    "class2_B_gnps": {
+     "n": 242,
+     "base_mrr": 0.7185,
+     "candidate_mrr": 0.6766,
+     "delta": -0.0419,
+     "ci95": [
+      -0.0625,
+      -0.0206
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 10,
+     "worse": 47
+    },
+    "class2_B_tb": {
+     "n": 0
+    },
+    "regrouped_kept_np": {
+     "n": 0
+    },
+    "regrouped_kept_gnps": {
+     "n": 242,
+     "base_mrr": 0.5173,
+     "candidate_mrr": 0.5385,
+     "delta": 0.0211,
+     "ci95": [
+      0.0034,
+      0.0408
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 42,
+     "worse": 26
+    },
+    "regrouped_kept_tb": {
+     "n": 0
+    },
+    "regrouped_resampled_np": {
+     "n": 0
+    },
+    "regrouped_resampled_gnps": {
+     "n": 242,
+     "base_mrr": 0.4912,
+     "candidate_mrr": 0.5103,
+     "delta": 0.0191,
+     "ci95": [
+      0.0037,
+      0.0361
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 38,
+     "worse": 24
+    },
+    "regrouped_resampled_tb": {
+     "n": 0
+    }
+   },
+   "np_minus_gnps": {
+    "class1_refs": {
+     "np_minus_gnps": -0.0645,
+     "ci95": [
+      -0.1001,
+      -0.0291
+     ],
+     "n_np": 171,
+     "n_gnps": 823
+    },
+    "class2_A": {
+     "np_minus_gnps": -0.0331,
+     "ci95": [
+      -0.0676,
+      0.0025
+     ],
+     "n_np": 171,
+     "n_gnps": 706
+    },
+    "class2_B": null,
+    "regrouped_kept": null,
+    "regrouped_resampled": null
+   },
+   "evaluation_manifest_sha256": "0e47eb336a1a3fa0ac641c265e1d270b1bfffaaf95b3c14101bf03680a30792b",
+   "molecules_read": 2146
+  },
+  "sid_ng": {
+   "fit": {
+    "rounds": 720,
+    "rounds_fixed": true,
+    "threads": 8,
+    "seed": 0,
+    "dropped": [
+     "glacier_cos",
+     "glacier_cos_gap",
+     "glacier_cos_max",
+     "glacier_cos_rank",
+     "glacier_cos_z",
+     "glacier_n",
+     "glacier_na_cos"
+    ],
+    "new_columns": [
+     "sid_log",
+     "sidpm_log",
+     "pop_public",
+     "sid_log_rank",
+     "sid_log_z",
+     "sid_log_gap",
+     "pop_public_rank",
+     "pop_public_z",
+     "pop_public_gap"
+    ],
+    "gain_share_new": 0.06019,
+    "gain_share_each_new": {
+     "pop_public": 0.00784,
+     "pop_public_gap": 0.00176,
+     "pop_public_rank": 0.00927,
+     "pop_public_z": 0.01155,
+     "sid_log": 0.00595,
+     "sid_log_gap": 0.0027,
+     "sid_log_rank": 0.00234,
+     "sid_log_z": 0.00476,
+     "sidpm_log": 0.01403
+    },
+    "training_molecules": 699
+   },
+   "n_features": 94,
+   "groups": {
+    "class1_refs": {
+     "base_mrr": 0.8847,
+     "better": 57,
+     "candidate_mrr": 0.8779,
+     "ci95": [
+      -0.0149,
+      0.0013
+     ],
+     "delta": -0.0068,
+     "n": 1011,
+     "worse": 70
+    },
+    "class2_A": {
+     "base_mrr": 0.8316,
+     "better": 83,
+     "candidate_mrr": 0.8355,
+     "ci95": [
+      -0.0069,
+      0.014
+     ],
+     "delta": 0.0039,
+     "n": 894,
+     "worse": 68
+    },
+    "class2_B": {
+     "base_mrr": 0.7185,
+     "better": 22,
+     "candidate_mrr": 0.6714,
+     "ci95": [
+      -0.076,
+      -0.0214
+     ],
+     "delta": -0.0471,
+     "n": 242,
+     "worse": 51
+    },
+    "regrouped_kept": {
+     "base_mrr": 0.5173,
+     "better": 34,
+     "candidate_mrr": 0.5289,
+     "ci95": [
+      -0.0078,
+      0.0306
+     ],
+     "delta": 0.0115,
+     "n": 242,
+     "worse": 30
+    },
+    "regrouped_resampled": {
+     "base_mrr": 0.4912,
+     "better": 37,
+     "candidate_mrr": 0.4895,
+     "ci95": [
+      -0.0219,
+      0.0165
+     ],
+     "delta": -0.0018,
+     "n": 242,
+     "worse": 36
+    }
+   },
+   "test_like": {
+    "board": {
+     "ci95": [
+      -0.0142,
+      0.0228
+     ],
+     "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+     "delta": 0.0044
+    },
+    "class2_A_refs0": {
+     "base_mrr": 0.6156,
+     "better": 10,
+     "candidate_mrr": 0.6391,
+     "ci95": [
+      -0.0393,
+      0.0867
+     ],
+     "delta": 0.0235,
+     "n": 52,
+     "worse": 9
+    },
+    "class2_B_refs0": {
+     "base_mrr": 0.5801,
+     "better": 6,
+     "candidate_mrr": 0.4921,
+     "ci95": [
+      -0.1391,
+      -0.0388
+     ],
+     "delta": -0.088,
+     "n": 78,
+     "worse": 24
+    },
+    "regrouped_kept_refs0": {
+     "base_mrr": 0.3742,
+     "better": 8,
+     "candidate_mrr": 0.3686,
+     "ci95": [
+      -0.04,
+      0.0288
+     ],
+     "delta": -0.0056,
+     "n": 78,
+     "worse": 10
+    },
+    "regrouped_resampled_refs0": {
+     "base_mrr": 0.3651,
+     "better": 11,
+     "candidate_mrr": 0.3594,
+     "ci95": [
+      -0.0388,
+      0.0295
+     ],
+     "delta": -0.0058,
+     "n": 78,
+     "worse": 9
+    }
+   },
+   "expected_board": {
+    "kept": {
+     "0": {
+      "ci95": [
+       -0.0038,
+       0.0033
+      ],
+      "delta": -0.0002
+     },
+     "0.1": {
+      "ci95": [
+       -0.0029,
+       0.0052
+      ],
+      "delta": 0.001
+     },
+     "0.2": {
+      "ci95": [
+       -0.0029,
+       0.0072
+      ],
+      "delta": 0.0021
+     },
+     "0.3": {
+      "ci95": [
+       -0.0035,
+       0.0096
+      ],
+      "delta": 0.0033
+     }
+    },
+    "mean": {
+     "0": {
+      "ci95": [
+       -0.0038,
+       0.0033
+      ],
+      "delta": -0.0002
+     },
+     "0.1": {
+      "ci95": [
+       -0.0036,
+       0.0043
+      ],
+      "delta": 0.0003
+     },
+     "0.2": {
+      "ci95": [
+       -0.0038,
+       0.0056
+      ],
+      "delta": 0.0008
+     },
+     "0.3": {
+      "ci95": [
+       -0.0047,
+       0.0074
+      ],
+      "delta": 0.0013
+     }
+    },
+    "resampled": {
+     "0": {
+      "ci95": [
+       -0.0038,
+       0.0033
+      ],
+      "delta": -0.0002
+     },
+     "0.1": {
+      "ci95": [
+       -0.0044,
+       0.0038
+      ],
+      "delta": -0.0004
+     },
+     "0.2": {
+      "ci95": [
+       -0.0057,
+       0.0045
+      ],
+      "delta": -0.0005
+     },
+     "0.3": {
+      "ci95": [
+       -0.0076,
+       0.0061
+      ],
+      "delta": -0.0007
+     }
+    }
+   },
+   "slices": {
+    "class1_refs_np": {
+     "n": 171,
+     "base_mrr": 0.8775,
+     "candidate_mrr": 0.8765,
+     "delta": -0.0009,
+     "ci95": [
+      -0.0256,
+      0.0234
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 12,
+     "worse": 15
+    },
+    "class1_refs_gnps": {
+     "n": 823,
+     "base_mrr": 0.8868,
+     "candidate_mrr": 0.8795,
+     "delta": -0.0074,
+     "ci95": [
+      -0.016,
+      0.0006
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 44,
+     "worse": 52
+    },
+    "class1_refs_tb": {
+     "n": 17,
+     "base_mrr": 0.8529,
+     "candidate_mrr": 0.8165,
+     "delta": -0.0364,
+     "ci95": [
+      -0.1317,
+      0.059
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 1,
+     "worse": 3
+    },
+    "class2_A_np": {
+     "n": 171,
+     "base_mrr": 0.8781,
+     "candidate_mrr": 0.8943,
+     "delta": 0.0162,
+     "ci95": [
+      -0.0046,
+      0.0387
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 15,
+     "worse": 10
+    },
+    "class2_A_gnps": {
+     "n": 706,
+     "base_mrr": 0.8197,
+     "candidate_mrr": 0.8219,
+     "delta": 0.0022,
+     "ci95": [
+      -0.0102,
+      0.0135
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 67,
+     "worse": 56
+    },
+    "class2_A_tb": {
+     "n": 17,
+     "base_mrr": 0.8578,
+     "candidate_mrr": 0.8098,
+     "delta": -0.048,
+     "ci95": [
+      -0.1255,
+      0.0098
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 1,
+     "worse": 2
+    },
+    "class2_B_np": {
+     "n": 0
+    },
+    "class2_B_gnps": {
+     "n": 242,
+     "base_mrr": 0.7185,
+     "candidate_mrr": 0.6714,
+     "delta": -0.0471,
+     "ci95": [
+      -0.076,
+      -0.0214
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 22,
+     "worse": 51
+    },
+    "class2_B_tb": {
+     "n": 0
+    },
+    "regrouped_kept_np": {
+     "n": 0
+    },
+    "regrouped_kept_gnps": {
+     "n": 242,
+     "base_mrr": 0.5173,
+     "candidate_mrr": 0.5289,
+     "delta": 0.0115,
+     "ci95": [
+      -0.0078,
+      0.0306
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 34,
+     "worse": 30
+    },
+    "regrouped_kept_tb": {
+     "n": 0
+    },
+    "regrouped_resampled_np": {
+     "n": 0
+    },
+    "regrouped_resampled_gnps": {
+     "n": 242,
+     "base_mrr": 0.4912,
+     "candidate_mrr": 0.4895,
+     "delta": -0.0018,
+     "ci95": [
+      -0.0219,
+      0.0165
+     ],
+     "ci95_from": "the screen (labtools.evaluate's paired bootstrap)",
+     "better": 37,
+     "worse": 36
+    },
+    "regrouped_resampled_tb": {
+     "n": 0
+    }
+   },
+   "np_minus_gnps": {
+    "class1_refs": {
+     "np_minus_gnps": 0.0064,
+     "ci95": [
+      -0.0205,
+      0.0329
+     ],
+     "n_np": 171,
+     "n_gnps": 823
+    },
+    "class2_A": {
+     "np_minus_gnps": 0.014,
+     "ci95": [
+      -0.0107,
+      0.0398
+     ],
+     "n_np": 171,
+     "n_gnps": 706
+    },
+    "class2_B": null,
+    "regrouped_kept": null,
+    "regrouped_resampled": null
+   },
+   "evaluation_manifest_sha256": "f34d4bc2d337155fc356e9d65a3bc38cc16496beeda79ea21071bce425751e99",
+   "molecules_read": 2146
+  }
+ },
+ "random_column_control": {
+  "what": "the manager's control: one random column at 720 rounds, with GLACIER's columns, read on the GLACIER-clean dev molecules (not this experiment's arms or molecules)",
+  "groups": {
+   "class1_refs": {
+    "base_mrr": 0.9068,
+    "better": 19,
+    "candidate_mrr": 0.9103,
+    "ci95": [
+     -0.0022,
+     0.0101
+    ],
+    "delta": 0.0035,
+    "n": 485,
+    "worse": 9
+   },
+   "class2_A": {
+    "base_mrr": 0.8364,
+    "better": 23,
+    "candidate_mrr": 0.8414,
+    "ci95": [
+     -0.0036,
+     0.0151
+    ],
+    "delta": 0.005,
+    "n": 379,
+    "worse": 15
+   },
+   "class2_B": {
+    "base_mrr": 0.7556,
+    "better": 16,
+    "candidate_mrr": 0.768,
+    "ci95": [
+     -0.0035,
+     0.0283
+    ],
+    "delta": 0.0124,
+    "n": 230,
+    "worse": 12
+   },
+   "regrouped_kept": {
+    "base_mrr": 0.5868,
+    "better": 14,
+    "candidate_mrr": 0.5871,
+    "ci95": [
+     -0.0118,
+     0.0124
+    ],
+    "delta": 0.0003,
+    "n": 230,
+    "worse": 19
+   },
+   "regrouped_resampled": {
+    "base_mrr": 0.5602,
+    "better": 14,
+    "candidate_mrr": 0.5626,
+    "ci95": [
+     -0.0066,
+     0.0126
+    ],
+    "delta": 0.0025,
+    "n": 230,
+    "worse": 17
+   }
+  },
+  "test_like": {
+   "board": {
+    "ci95": [
+     -0.0074,
+     0.0136
+    ],
+    "definition": "0.19 x class1_refs + 0.28 x class2_A (refs 0) + 0.16 x mean of the two regrouped tables (refs 0)",
+    "delta": 0.0029
+   },
+   "class2_A_refs0": {
+    "base_mrr": 0.6505,
+    "better": 6,
+    "candidate_mrr": 0.6545,
+    "ci95": [
+     -0.031,
+     0.041
+    ],
+    "delta": 0.004,
+    "n": 51,
+    "worse": 3
+   },
+   "class2_B_refs0": {
+    "base_mrr": 0.6157,
+    "better": 6,
+    "candidate_mrr": 0.6308,
+    "ci95": [
+     -0.0141,
+     0.049
+    ],
+    "delta": 0.0151,
+    "n": 78,
+    "worse": 4
+   },
+   "regrouped_kept_refs0": {
+    "base_mrr": 0.4032,
+    "better": 6,
+    "candidate_mrr": 0.4115,
+    "ci95": [
+     -0.0051,
+     0.0275
+    ],
+    "delta": 0.0083,
+    "n": 78,
+    "worse": 5
+   },
+   "regrouped_resampled_refs0": {
+    "base_mrr": 0.3862,
+    "better": 5,
+    "candidate_mrr": 0.3919,
+    "ci95": [
+     -0.0006,
+     0.0144
+    ],
+    "delta": 0.0057,
+    "n": 78,
+    "worse": 5
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "base_ng_fit.json",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/base_ng/fit.json",
+   "sha256": "e6d5787429c65577bb54724d249d8606ee590c90f8a5f5bdbb72c157a335fbe8"
+  },
+  {
+   "file": "coco_ng_fit.json",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/coco_ng/fit.json",
+   "sha256": "9c6cfa4fa6e959c2229ad90b6258fcbfac26c6c61c39e943d523dc5882cd0204"
+  },
+  {
+   "file": "coco_ng_screen_all.json",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/coco_ng/screen_all.json",
+   "sha256": "bf6d4e3faa8bffecd3ed9b708c5231dd99ecea5260d68aee5e916a26ee243ed1"
+  },
+  {
+   "file": "coco_ng_screen_all.md",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/coco_ng/screen_all.md",
+   "sha256": "a0276ff9fb11aedafd03638679adb0a2316eff0b143a77f10c8cb4bafdffe0f8"
+  },
+  {
+   "file": "sid_ng_fit.json",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/sid_ng/fit.json",
+   "sha256": "9c6b99e3056594639dd24569b3457359e38818b19f3e3572bdfb4b0bdf9555c4"
+  },
+  {
+   "file": "sid_ng_screen_all.json",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/sid_ng/screen_all.json",
+   "sha256": "6d83aae154430c9904a7182fd6fd317a847644568c7e8680b0a94a4a04ebc346"
+  },
+  {
+   "file": "sid_ng_screen_all.md",
+   "from": "/home/dean/mass-spec-gap-npdoc/build/quickscreen/sid_ng/screen_all.md",
+   "sha256": "e297e555bf5c0fef159c5aff89893b3cd337cc284a91a427e005ba6fb0c6e4be"
+  },
+  {
+   "file": "null_random_r720_fit.json",
+   "from": "/home/dean/mass-spec/build/quickscreen/null_random_r720/fit.json",
+   "sha256": "6eefc3b5acdeca9ea186265918b3e727c9ba9456854270c05fa30d27a5591e6a"
+  },
+  {
+   "file": "null_random_r720_screen.json",
+   "from": "/home/dean/mass-spec/build/quickscreen/null_random_r720/screen.json",
+   "sha256": "a30eff3b833e54e4971e4ecbe24cd81eeb8c30a8376a7093a407f5acade328b0"
+  },
+  {
+   "file": "null_random_r720_screen.md",
+   "from": "/home/dean/mass-spec/build/quickscreen/null_random_r720/screen.md",
+   "sha256": "e9015ccc24aed9b293d508a1e9db2766acbab742a1142194b5ab15c4c7c3a37f"
+  },
+  {
+   "file": "blocks.json",
+   "sha256": "55dd2f525ac91a4ed87ec943c2aff8a500a736059088a2dc72dc0e3606653430"
+  }
+ ],
+ "started": "2026-11-06T15:37:38Z",
+ "collected": "2026-11-06T15:45:40Z"
+}

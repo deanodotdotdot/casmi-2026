@@ -1,0 +1,295 @@
+{
+ "what": "tier 3's an on the evaluation datasets (pipeline/isomer_rank/fit.py --population evaluation --tier 3)",
+ "offset": "tier 2's score under the variant mrr_frag's per-molecule weights",
+ "feature": "analogue_term ana",
+ "eps": 0.05,
+ "scope": 100,
+ "power": 3,
+ "rule": "score3 = score2 + an * ana over each molecule's first SCOPE candidates by tier 2 (library off); ana = log((EPS + K) / (EPS + the tier-2-probability-weighted mean of K over c's formula in the scope)), K = max over the analogues of s^3 * Tanimoto (1 for the same key)",
+ "l2": 0.0001,
+ "weighted_to": {
+  "coconut_no_library": {
+   "0": 0.7889,
+   "1-9": 0.1981,
+   "10-99": 0.0107,
+   "100+": 0.0023
+  }
+ },
+ "molecules_read": "the development folds' molecules the ranker never saw whose answer is among their candidates",
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "fragments": "build/isomer_rank/dev/evaluation/fragments/mrr",
+ "analogues": "build/isomer_rank/dev/evaluation/analogues/mrr_frag",
+ "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+ "sources": {
+  "enveda_natural_products": {
+   "candidates": "/home/dean/mass-spec/build/evaluation_runs_sim67/enveda_natural_products/up_to_3_spectra/formula_to_isomer",
+   "candidates_sha256": "c9cd69be9a31081a24bbebafe652b3caa3dfc49242023728a02129d98ad3a9a9",
+   "cache": {
+    "path": "build/evaluation_cosines/sim67/enveda_natural_products",
+    "candidates_sha256": "c9cd69be9a31081a24bbebafe652b3caa3dfc49242023728a02129d98ad3a9a9",
+    "spectra_sha256": "c0612c747f45bea541d5db5bc997a2e38db7869ed0b7e34baea719a8ff008ffd",
+    "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+    "rows": 786615,
+    "pairs": 1988922
+   },
+   "cosine_fill": {
+    "rows_without_cosine": 0,
+    "molecules_scored_as_tier_0": 0,
+    "rows_of_molecules_scored_as_tier_0": 0
+   },
+   "repeated_keys_left_out": 0,
+   "row_offset": 0,
+   "rows": 786615,
+   "molecule_offset": 0
+  },
+  "timsbench_plant_standards": {
+   "candidates": "/home/dean/mass-spec/build/evaluation_runs_sim67/timsbench_plant_standards/up_to_3_spectra/formula_to_isomer",
+   "candidates_sha256": "d30053f971325d43be32047e324c8ac6f42d1819b81e0d4f07d2399b8e7247a5",
+   "cache": {
+    "path": "build/evaluation_cosines/sim67/timsbench_plant_standards",
+    "candidates_sha256": "d30053f971325d43be32047e324c8ac6f42d1819b81e0d4f07d2399b8e7247a5",
+    "spectra_sha256": "a53fc2e22e36318837503c6c0adf3abe29adacba3c82a6d5cdb395d60948b9c9",
+    "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+    "rows": 113423,
+    "pairs": 304275
+   },
+   "cosine_fill": {
+    "rows_without_cosine": 0,
+    "molecules_scored_as_tier_0": 0,
+    "rows_of_molecules_scored_as_tier_0": 0
+   },
+   "repeated_keys_left_out": 0,
+   "row_offset": 786615,
+   "rows": 113423,
+   "molecule_offset": 171
+  },
+  "public_natural_products": {
+   "candidates": "/home/dean/mass-spec/build/evaluation_runs_sim67/public_natural_products/up_to_3_spectra/formula_to_isomer",
+   "candidates_sha256": "35aac67e7b90ccb769dcf6c8d8d1d19ccf00a02d0d1b511b1e7599dac2549975",
+   "cache": {
+    "path": "build/evaluation_cosines/sim67/public_natural_products",
+    "candidates_sha256": "35aac67e7b90ccb769dcf6c8d8d1d19ccf00a02d0d1b511b1e7599dac2549975",
+    "spectra_sha256": "f09ed3dff1521b1db597f7d4728ced95cffa3abe0c413166bfe1ec1e9b76f0ce",
+    "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+    "rows": 13490754,
+    "pairs": 34460004
+   },
+   "cosine_fill": {
+    "rows_without_cosine": 0,
+    "molecules_scored_as_tier_0": 0,
+    "rows_of_molecules_scored_as_tier_0": 0
+   },
+   "repeated_keys_left_out": 0,
+   "row_offset": 900038,
+   "rows": 13490754,
+   "molecule_offset": 188
+  },
+  "gnps_timstof_stress": {
+   "candidates": "/home/dean/mass-spec/build/evaluation_runs_sim67/gnps_timstof_stress/up_to_3_spectra/formula_to_isomer",
+   "candidates_sha256": "2474e979cd2a88183c423d9192c63696401f8e7a00d077b4dc66ea5fff292a36",
+   "cache": {
+    "path": "build/evaluation_cosines/sim67/gnps_timstof_stress",
+    "candidates_sha256": "2474e979cd2a88183c423d9192c63696401f8e7a00d077b4dc66ea5fff292a36",
+    "spectra_sha256": "486a7cc2299c71ecfcdb697a5906ab2643f55e0b820628a8f529cde56b33cbb3",
+    "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+    "rows": 48697783,
+    "pairs": 100638588
+   },
+   "cosine_fill": {
+    "rows_without_cosine": 0,
+    "molecules_scored_as_tier_0": 0,
+    "rows_of_molecules_scored_as_tier_0": 0
+   },
+   "repeated_keys_left_out": 0,
+   "row_offset": 14390792,
+   "rows": 48697783,
+   "molecule_offset": 3520
+  },
+  "casmi2022_transfer": {
+   "candidates": "/home/dean/mass-spec/build/evaluation_runs_sim67/casmi2022_transfer/up_to_3_spectra/formula_to_isomer",
+   "candidates_sha256": "a77bfb9448debc032035f52ae306a81d638544124152fe3881d2764f0e503574",
+   "cache": {
+    "path": "build/evaluation_cosines/sim67/casmi2022_transfer",
+    "candidates_sha256": "a77bfb9448debc032035f52ae306a81d638544124152fe3881d2764f0e503574",
+    "spectra_sha256": "6524efb89e53e03f2e3dd1575b081822ae49208e40d83bfa15afe18d88be1492",
+    "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+    "rows": 1717803,
+    "pairs": 5057589
+   },
+   "cosine_fill": {
+    "rows_without_cosine": 0,
+    "molecules_scored_as_tier_0": 0,
+    "rows_of_molecules_scored_as_tier_0": 0
+   },
+   "repeated_keys_left_out": 0,
+   "row_offset": 63088575,
+   "rows": 1717803,
+   "molecule_offset": 11553
+  },
+  "casmi2017": {
+   "candidates": "/home/dean/mass-spec/build/evaluation_runs_sim67/casmi2017/up_to_3_spectra/formula_to_isomer",
+   "candidates_sha256": "e51d96890fc351b2aa3f9dd72c51df27b8003c9dc2bd9509233409bcf4b9c2b3",
+   "cache": {
+    "path": "build/evaluation_cosines/sim67/casmi2017",
+    "candidates_sha256": "e51d96890fc351b2aa3f9dd72c51df27b8003c9dc2bd9509233409bcf4b9c2b3",
+    "spectra_sha256": "2e01406617d15a0c973d5c98aa0c4497eaf928a908a46ad317ee544898fb21d9",
+    "ranker_sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+    "rows": 744558,
+    "pairs": 1022904
+   },
+   "cosine_fill": {
+    "rows_without_cosine": 0,
+    "molecules_scored_as_tier_0": 0,
+    "rows_of_molecules_scored_as_tier_0": 0
+   },
+   "repeated_keys_left_out": 0,
+   "row_offset": 64806378,
+   "rows": 744558,
+   "molecule_offset": 12020
+  }
+ },
+ "all": {
+  "an": 9.4392,
+  "molecules": 3135,
+  "candidates": 14562274,
+  "by_stratum": {
+   "0": 1204,
+   "1-9": 541,
+   "10-99": 534,
+   "100+": 856
+  },
+  "by_dataset": {
+   "enveda_natural_products": 166,
+   "gnps_timstof_stress": 2124,
+   "public_natural_products": 828,
+   "timsbench_plant_standards": 17
+  },
+  "mean_log_probability_of_the_answer": -6.3287,
+  "converged": true,
+  "iterations": 6,
+  "seconds": 1.8
+ },
+ "folds_fit": {
+  "0": {
+   "an": 9.8446,
+   "molecules": 2528,
+   "candidates": 11670980,
+   "by_stratum": {
+    "0": 963,
+    "1-9": 441,
+    "10-99": 422,
+    "100+": 702
+   },
+   "by_dataset": {
+    "enveda_natural_products": 133,
+    "gnps_timstof_stress": 1717,
+    "public_natural_products": 664,
+    "timsbench_plant_standards": 14
+   },
+   "mean_log_probability_of_the_answer": -6.2915,
+   "converged": true,
+   "iterations": 6,
+   "seconds": 1.6
+  },
+  "1": {
+   "an": 9.7299,
+   "molecules": 2490,
+   "candidates": 11529217,
+   "by_stratum": {
+    "0": 951,
+    "1-9": 418,
+    "10-99": 428,
+    "100+": 693
+   },
+   "by_dataset": {
+    "enveda_natural_products": 133,
+    "gnps_timstof_stress": 1694,
+    "public_natural_products": 649,
+    "timsbench_plant_standards": 14
+   },
+   "mean_log_probability_of_the_answer": -6.4818,
+   "converged": true,
+   "iterations": 6,
+   "seconds": 1.6
+  },
+  "2": {
+   "an": 9.3833,
+   "molecules": 2469,
+   "candidates": 11487262,
+   "by_stratum": {
+    "0": 943,
+    "1-9": 428,
+    "10-99": 438,
+    "100+": 660
+   },
+   "by_dataset": {
+    "enveda_natural_products": 133,
+    "gnps_timstof_stress": 1670,
+    "public_natural_products": 653,
+    "timsbench_plant_standards": 13
+   },
+   "mean_log_probability_of_the_answer": -6.3314,
+   "converged": true,
+   "iterations": 6,
+   "seconds": 1.5
+  },
+  "3": {
+   "an": 9.0579,
+   "molecules": 2517,
+   "candidates": 11856949,
+   "by_stratum": {
+    "0": 976,
+    "1-9": 439,
+    "10-99": 427,
+    "100+": 675
+   },
+   "by_dataset": {
+    "enveda_natural_products": 131,
+    "gnps_timstof_stress": 1710,
+    "public_natural_products": 663,
+    "timsbench_plant_standards": 13
+   },
+   "mean_log_probability_of_the_answer": -6.2184,
+   "converged": true,
+   "iterations": 6,
+   "seconds": 1.5
+  },
+  "4": {
+   "an": 9.1992,
+   "molecules": 2536,
+   "candidates": 11704688,
+   "by_stratum": {
+    "0": 983,
+    "1-9": 438,
+    "10-99": 421,
+    "100+": 694
+   },
+   "by_dataset": {
+    "enveda_natural_products": 134,
+    "gnps_timstof_stress": 1705,
+    "public_natural_products": 683,
+    "timsbench_plant_standards": 14
+   },
+   "mean_log_probability_of_the_answer": -6.3216,
+   "converged": true,
+   "iterations": 6,
+   "seconds": 1.5
+  }
+ },
+ "spread_between_folds": {
+  "an": {
+   "min": 9.0579,
+   "max": 9.8446
+  }
+ },
+ "weights_out": "/home/dean/mass-spec-ranking-evidence/build/isomer_rank/dev/evaluation/weights/mrr_frag_ana/<dataset>.parquet",
+ "git_commit": "bedb26020d99195b741b7de3f863262b22a310f3-dirty",
+ "date": "2026-11-13",
+ "seconds": 67.0
+}

@@ -1,0 +1,238 @@
+{
+ "bundle": "/home/dean/mass-spec/build/lab/bundles/9f91b972317fd6c8c057909cefd29318162ea3ce146cc2b46d38642dc58c23df/bundle.json",
+ "bundle_sha256": "dcc45b92d811e0fe52d3c7358e9d9f49ebd6abf984cb0a4feeec269943f04742",
+ "version": 1,
+ "name": "en-bondcut-base",
+ "recipe": "champion-inference",
+ "target": "evaluate",
+ "parameters": {},
+ "overrides": {
+  "candidate_ordinary": {
+   "replace": {
+    "producer": "predict",
+    "parameters": {
+     "method": "merge_rerank_combined3_regroup_top300_poolstruct",
+     "top": 300,
+     "scorer_extra": {
+      "glacier_top_positions": 100
+     }
+    },
+    "inputs": {
+     "candidates": {
+      "stage": "candidates_ordinary",
+      "output": "candidates",
+      "contract": "candidates/v1"
+     },
+     "model": {
+      "file": "/home/dean/mass-spec-en-bondcut/build/rankers/fragbde/fit_base/model.json",
+      "contract": "tree-model/v1"
+     },
+     "merge_parameters": {
+      "stage": "policy",
+      "output": "merge_parameters",
+      "contract": "merge-parameters/v1"
+     },
+     "metric_keys": {
+      "stage": "policy",
+      "output": "metric_keys",
+      "contract": "metric-keys/v1"
+     },
+     "dev_ids": {
+      "stage": "policy",
+      "output": "dev_ids",
+      "contract": "molecule-ids/v1"
+     },
+     "exclude_ids": {
+      "stage": "policy",
+      "output": "exclude",
+      "contract": "molecule-ids/v1"
+     },
+     "keep_ids": {
+      "stage": "policy",
+      "output": "keep_ids",
+      "contract": "molecule-ids/v1"
+     },
+     "features_frag2": {
+      "stage": "features_frag2_ordinary",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_glacier": {
+      "stage": "features_glacier_ordinary",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_analogue": {
+      "stage": "features_analogue_ordinary",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_poolstruct": {
+      "stage": "features_poolstruct_ordinary",
+      "output": "features",
+      "contract": "features/v1"
+     }
+    },
+    "outputs": {
+     "predictions": {
+      "path": "predictions.parquet",
+      "contract": "candidate-order/v1"
+     }
+    }
+   }
+  },
+  "candidate_kept": {
+   "replace": {
+    "producer": "predict",
+    "parameters": {
+     "method": "merge_rerank_combined3_regroup_top300_poolstruct",
+     "top": 300,
+     "scorer_extra": {
+      "glacier_top_positions": 100
+     }
+    },
+    "inputs": {
+     "candidates": {
+      "stage": "candidates_kept",
+      "output": "candidates",
+      "contract": "candidates/v1"
+     },
+     "model": {
+      "file": "/home/dean/mass-spec-en-bondcut/build/rankers/fragbde/fit_base/model.json",
+      "contract": "tree-model/v1"
+     },
+     "merge_parameters": {
+      "stage": "policy",
+      "output": "merge_parameters",
+      "contract": "merge-parameters/v1"
+     },
+     "metric_keys": {
+      "stage": "policy",
+      "output": "metric_keys",
+      "contract": "metric-keys/v1"
+     },
+     "dev_ids": {
+      "stage": "policy",
+      "output": "dev_ids",
+      "contract": "molecule-ids/v1"
+     },
+     "exclude_ids": {
+      "stage": "policy",
+      "output": "exclude",
+      "contract": "molecule-ids/v1"
+     },
+     "keep_ids": {
+      "stage": "policy",
+      "output": "keep_ids",
+      "contract": "molecule-ids/v1"
+     },
+     "features_frag2": {
+      "stage": "features_frag2_kept",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_glacier": {
+      "stage": "features_glacier_kept",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_analogue": {
+      "stage": "features_analogue_kept",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_poolstruct": {
+      "stage": "features_poolstruct_kept",
+      "output": "features",
+      "contract": "features/v1"
+     }
+    },
+    "outputs": {
+     "predictions": {
+      "path": "predictions.parquet",
+      "contract": "candidate-order/v1"
+     }
+    }
+   }
+  },
+  "candidate_resampled": {
+   "replace": {
+    "producer": "predict",
+    "parameters": {
+     "method": "merge_rerank_combined3_regroup_top300_poolstruct",
+     "top": 300,
+     "scorer_extra": {
+      "glacier_top_positions": 100
+     }
+    },
+    "inputs": {
+     "candidates": {
+      "stage": "candidates_resampled",
+      "output": "candidates",
+      "contract": "candidates/v1"
+     },
+     "model": {
+      "file": "/home/dean/mass-spec-en-bondcut/build/rankers/fragbde/fit_base/model.json",
+      "contract": "tree-model/v1"
+     },
+     "merge_parameters": {
+      "stage": "policy",
+      "output": "merge_parameters",
+      "contract": "merge-parameters/v1"
+     },
+     "metric_keys": {
+      "stage": "policy",
+      "output": "metric_keys",
+      "contract": "metric-keys/v1"
+     },
+     "dev_ids": {
+      "stage": "policy",
+      "output": "dev_ids",
+      "contract": "molecule-ids/v1"
+     },
+     "exclude_ids": {
+      "stage": "policy",
+      "output": "exclude",
+      "contract": "molecule-ids/v1"
+     },
+     "keep_ids": {
+      "stage": "policy",
+      "output": "keep_ids",
+      "contract": "molecule-ids/v1"
+     },
+     "features_frag2": {
+      "stage": "features_frag2_resampled",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_glacier": {
+      "stage": "features_glacier_resampled",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_analogue": {
+      "stage": "features_analogue_resampled",
+      "output": "features",
+      "contract": "features/v1"
+     },
+     "features_poolstruct": {
+      "stage": "features_poolstruct_resampled",
+      "output": "features",
+      "contract": "features/v1"
+     }
+    },
+    "outputs": {
+     "predictions": {
+      "path": "predictions.parquet",
+      "contract": "candidate-order/v1"
+     }
+    }
+   }
+  },
+  "evaluate": {
+   "parameters": {
+    "candidate_name": "en-bondcut-base-refit"
+   }
+  }
+ }
+}

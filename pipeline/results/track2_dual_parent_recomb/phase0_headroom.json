@@ -1,0 +1,3934 @@
+{
+ "what": "Phase 0 headroom audit for dual-parent complementary-peak recombination (Deep Research Idea #29); see phase0_headroom_audit.py",
+ "stop_rule": "stop when (c) on np_0_4 noref (Condition B, peak-mask rule) is under 12 for both parent sets",
+ "c_np_0_4_noref": {
+  "open": 19,
+  "shipped_deltas": 21
+ },
+ "decision": "PASS",
+ "config": {
+  "top_parents": 12,
+  "min_modcos": 0.45,
+  "min_matched_peaks": 2,
+  "mass_window_da": 350.0,
+  "cross_adduct": true,
+  "n_top_formulas": 2,
+  "max_cut_bonds": 40,
+  "coverage_margin": 2,
+  "max_stitches_per_mol": 200000,
+  "mmp_top_n_deltas": 120,
+  "processes": 4,
+  "search_batch_pairs": 4000000
+ },
+ "datasets_audited": [
+  "enveda_natural_products",
+  "gnps_timstof_stress",
+  "public_natural_products",
+  "timsbench_plant_standards"
+ ],
+ "formula_window": {
+  "enveda_natural_products": {
+   "ppm": 10.0,
+   "adducts": "the labels as given (clean.adducts.norm_adduct), no calibration"
+  },
+  "timsbench_plant_standards": {
+   "ppm": 10.0,
+   "adducts": "the labels as given (clean.adducts.norm_adduct), no calibration"
+  },
+  "public_natural_products": {
+   "ppm": 10.0,
+   "adducts": "the labels as given (clean.adducts.norm_adduct), no calibration"
+  },
+  "gnps_timstof_stress": {
+   "ppm": 10.0,
+   "adducts": "the labels as given (clean.adducts.norm_adduct), no calibration"
+  }
+ },
+ "per_dataset_checks": {
+  "enveda_natural_products": {
+   "n_molecules": 168,
+   "n_mols_topf_B_differs_from_A": 0,
+   "n_mols_answer_group_has_extra_keys": 0,
+   "n_answer_parent_condition_A": 142,
+   "have_open_search": true,
+   "n_shipped_deltas": 218,
+   "generation": {
+    "n_tasks": 168,
+    "n_truncated": 0,
+    "max_attempts": 1868,
+    "n_parents_without_pieces": 21,
+    "seconds_total": 79.7
+   },
+   "seconds": 68.9
+  },
+  "timsbench_plant_standards": {
+   "n_molecules": 17,
+   "n_mols_topf_B_differs_from_A": 0,
+   "n_mols_answer_group_has_extra_keys": 1,
+   "n_answer_parent_condition_A": 14,
+   "have_open_search": true,
+   "n_shipped_deltas": 218,
+   "generation": {
+    "n_tasks": 17,
+    "n_truncated": 0,
+    "max_attempts": 377,
+    "n_parents_without_pieces": 12,
+    "seconds_total": 2.4
+   },
+   "seconds": 8.9
+  },
+  "public_natural_products": {
+   "n_molecules": 844,
+   "n_mols_topf_B_differs_from_A": 1,
+   "n_mols_answer_group_has_extra_keys": 208,
+   "n_answer_parent_condition_A": 483,
+   "have_open_search": true,
+   "n_shipped_deltas": 218,
+   "generation": {
+    "n_tasks": 819,
+    "n_truncated": 0,
+    "max_attempts": 2581,
+    "n_parents_without_pieces": 123,
+    "seconds_total": 430.9
+   },
+   "seconds": 261.5
+  },
+  "gnps_timstof_stress": {
+   "n_molecules": 2341,
+   "n_mols_topf_B_differs_from_A": 2,
+   "n_mols_answer_group_has_extra_keys": 110,
+   "n_answer_parent_condition_A": 0,
+   "have_open_search": false,
+   "n_shipped_deltas": 218,
+   "generation": {
+    "n_tasks": 1438,
+    "n_truncated": 0,
+    "max_attempts": 1135,
+    "n_parents_without_pieces": 37,
+    "seconds_total": 121.7
+   },
+   "seconds": 354.6
+  }
+ },
+ "open_search": {
+  "enveda_natural_products": {
+   "dataset": "enveda_natural_products",
+   "n_molecules": 168,
+   "n_query_spectra": 423,
+   "pairs_scored": 312035854,
+   "pairs_kept_ge_min_modcos": 1240060,
+   "seconds": 295.1,
+   "config": {
+    "top_parents": 12,
+    "min_modcos": 0.45,
+    "min_matched_peaks": 2,
+    "mass_window_da": 350.0,
+    "cross_adduct": true,
+    "n_top_formulas": 2,
+    "max_cut_bonds": 40,
+    "coverage_margin": 2,
+    "max_stitches_per_mol": 200000,
+    "mmp_top_n_deltas": 120,
+    "processes": 4,
+    "search_batch_pairs": 4000000
+   },
+   "numba_threads": "4"
+  },
+  "timsbench_plant_standards": {
+   "dataset": "timsbench_plant_standards",
+   "n_molecules": 17,
+   "n_query_spectra": 44,
+   "pairs_scored": 34641514,
+   "pairs_kept_ge_min_modcos": 71773,
+   "seconds": 24.5,
+   "config": {
+    "top_parents": 12,
+    "min_modcos": 0.45,
+    "min_matched_peaks": 2,
+    "mass_window_da": 350.0,
+    "cross_adduct": true,
+    "n_top_formulas": 2,
+    "max_cut_bonds": 40,
+    "coverage_margin": 2,
+    "max_stitches_per_mol": 200000,
+    "mmp_top_n_deltas": 120,
+    "processes": 4,
+    "search_batch_pairs": 4000000
+   },
+   "numba_threads": "4"
+  },
+  "public_natural_products": {
+   "dataset": "public_natural_products",
+   "n_molecules": 844,
+   "n_query_spectra": 2148,
+   "pairs_scored": 1255266420,
+   "pairs_kept_ge_min_modcos": 2534456,
+   "seconds": 930.4,
+   "config": {
+    "top_parents": 12,
+    "min_modcos": 0.45,
+    "min_matched_peaks": 2,
+    "mass_window_da": 350.0,
+    "cross_adduct": true,
+    "n_top_formulas": 2,
+    "max_cut_bonds": 40,
+    "coverage_margin": 2,
+    "max_stitches_per_mol": 200000,
+    "mmp_top_n_deltas": 120,
+    "processes": 4,
+    "search_batch_pairs": 4000000
+   },
+   "numba_threads": "4"
+  }
+ },
+ "table": {
+  "enveda_natural_products": {
+   "n_molecules": 168,
+   "open/noref": {
+    "a_oracle_no_mask": 81,
+    "a_split_single_source_raw_has_answer": 80,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 78,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 6.387,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.6726
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 6.714,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.7262
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 8.452,
+     "median": 4.0,
+     "max": 119,
+     "share_nonzero": 0.7262
+    },
+    "c_disjoint_from_live_pool_mask": 3,
+    "c_disjoint_from_live_pool_no_mask": 3,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-d7c8273e4158e8ad",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 5.923,
+     "median": 1.0,
+     "max": 100,
+     "share_nonzero": 0.6071
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 6.232,
+     "median": 2.0,
+     "max": 100,
+     "share_nonzero": 0.6548
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 11.857,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 1.0
+    },
+    "mols_with_ge2_parents_B": 168,
+    "mask_pairs_share_B": 0.824,
+    "answer_stitched_but_known_A": 81,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2,
+     "3_ref_mmp_1cut_mc45": 1
+    }
+   },
+   "open/twins": {
+    "a_oracle_no_mask": 81,
+    "a_split_single_source_raw_has_answer": 80,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 78,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 6.387,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.6726
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 6.714,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.7262
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 8.452,
+     "median": 4.0,
+     "max": 119,
+     "share_nonzero": 0.7262
+    },
+    "c_disjoint_from_live_pool_mask": 3,
+    "c_disjoint_from_live_pool_no_mask": 3,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-d7c8273e4158e8ad",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 6.06,
+     "median": 2.0,
+     "max": 99,
+     "share_nonzero": 0.6369
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 6.31,
+     "median": 2.0,
+     "max": 99,
+     "share_nonzero": 0.6845
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 11.857,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 1.0
+    },
+    "mols_with_ge2_parents_B": 168,
+    "mask_pairs_share_B": 0.824,
+    "answer_stitched_but_known_A": 131,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2,
+     "3_ref_mmp_1cut_mc45": 1
+    }
+   },
+   "shipped_deltas/noref": {
+    "a_oracle_no_mask": 90,
+    "a_split_single_source_raw_has_answer": 89,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 88,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 10.833,
+     "median": 4.0,
+     "max": 140,
+     "share_nonzero": 0.8155
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 11.399,
+     "median": 4.0,
+     "max": 148,
+     "share_nonzero": 0.8393
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 13.298,
+     "median": 7.0,
+     "max": 143,
+     "share_nonzero": 0.8333
+    },
+    "c_disjoint_from_live_pool_mask": 2,
+    "c_disjoint_from_live_pool_no_mask": 2,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 10.31,
+     "median": 3.0,
+     "max": 139,
+     "share_nonzero": 0.75
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 10.863,
+     "median": 3.5,
+     "max": 147,
+     "share_nonzero": 0.7738
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 10.095,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9464
+    },
+    "mols_with_ge2_parents_B": 154,
+    "mask_pairs_share_B": 0.873,
+    "answer_stitched_but_known_A": 90,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2
+    }
+   },
+   "shipped_deltas/twins": {
+    "a_oracle_no_mask": 90,
+    "a_split_single_source_raw_has_answer": 89,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 88,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 10.833,
+     "median": 4.0,
+     "max": 140,
+     "share_nonzero": 0.8155
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 11.399,
+     "median": 4.0,
+     "max": 148,
+     "share_nonzero": 0.8393
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 13.298,
+     "median": 7.0,
+     "max": 143,
+     "share_nonzero": 0.8333
+    },
+    "c_disjoint_from_live_pool_mask": 2,
+    "c_disjoint_from_live_pool_no_mask": 2,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 10.31,
+     "median": 3.0,
+     "max": 139,
+     "share_nonzero": 0.75
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 10.863,
+     "median": 3.5,
+     "max": 147,
+     "share_nonzero": 0.7738
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 10.095,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9464
+    },
+    "mols_with_ge2_parents_B": 154,
+    "mask_pairs_share_B": 0.873,
+    "answer_stitched_but_known_A": 90,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2
+    }
+   }
+  },
+  "timsbench_plant_standards": {
+   "n_molecules": 17,
+   "open/noref": {
+    "a_oracle_no_mask": 6,
+    "a_split_single_source_raw_has_answer": 5,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 6,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 17,
+     "mean": 1.941,
+     "median": 1.0,
+     "max": 10,
+     "share_nonzero": 0.5294
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 17,
+     "mean": 2.118,
+     "median": 1.0,
+     "max": 11,
+     "share_nonzero": 0.5294
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 17,
+     "mean": 3.118,
+     "median": 1.0,
+     "max": 11,
+     "share_nonzero": 0.5882
+    },
+    "c_disjoint_from_live_pool_mask": 1,
+    "c_disjoint_from_live_pool_no_mask": 1,
+    "c_molecule_ids": [
+     "ev-25ad8d6546cc52eb"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 17,
+     "mean": 1.588,
+     "median": 0.0,
+     "max": 9,
+     "share_nonzero": 0.4706
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 17,
+     "mean": 1.765,
+     "median": 0.0,
+     "max": 10,
+     "share_nonzero": 0.4706
+    },
+    "parents_per_mol_B": {
+     "n": 17,
+     "mean": 12.0,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 1.0
+    },
+    "mols_with_ge2_parents_B": 17,
+    "mask_pairs_share_B": 0.6996,
+    "answer_stitched_but_known_A": 6,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 1
+    }
+   },
+   "open/twins": {
+    "a_oracle_no_mask": 6,
+    "a_split_single_source_raw_has_answer": 5,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 6,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 17,
+     "mean": 1.941,
+     "median": 1.0,
+     "max": 10,
+     "share_nonzero": 0.5294
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 17,
+     "mean": 2.118,
+     "median": 1.0,
+     "max": 11,
+     "share_nonzero": 0.5294
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 17,
+     "mean": 3.118,
+     "median": 1.0,
+     "max": 11,
+     "share_nonzero": 0.5882
+    },
+    "c_disjoint_from_live_pool_mask": 1,
+    "c_disjoint_from_live_pool_no_mask": 1,
+    "c_molecule_ids": [
+     "ev-25ad8d6546cc52eb"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 17,
+     "mean": 1.353,
+     "median": 0.0,
+     "max": 9,
+     "share_nonzero": 0.4706
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 17,
+     "mean": 1.529,
+     "median": 0.0,
+     "max": 10,
+     "share_nonzero": 0.4706
+    },
+    "parents_per_mol_B": {
+     "n": 17,
+     "mean": 12.0,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 1.0
+    },
+    "mols_with_ge2_parents_B": 17,
+    "mask_pairs_share_B": 0.6996,
+    "answer_stitched_but_known_A": 12,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 1
+    }
+   },
+   "shipped_deltas/noref": {
+    "a_oracle_no_mask": 9,
+    "a_split_single_source_raw_has_answer": 8,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 9,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 17,
+     "mean": 4.588,
+     "median": 2.0,
+     "max": 15,
+     "share_nonzero": 0.8235
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 17,
+     "mean": 4.882,
+     "median": 3.0,
+     "max": 15,
+     "share_nonzero": 0.8235
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 17,
+     "mean": 6.471,
+     "median": 5.0,
+     "max": 20,
+     "share_nonzero": 0.8235
+    },
+    "c_disjoint_from_live_pool_mask": 1,
+    "c_disjoint_from_live_pool_no_mask": 1,
+    "c_molecule_ids": [
+     "ev-25ad8d6546cc52eb"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 17,
+     "mean": 4.059,
+     "median": 2.0,
+     "max": 14,
+     "share_nonzero": 0.7059
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 17,
+     "mean": 4.353,
+     "median": 3.0,
+     "max": 14,
+     "share_nonzero": 0.7059
+    },
+    "parents_per_mol_B": {
+     "n": 17,
+     "mean": 10.941,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9412
+    },
+    "mols_with_ge2_parents_B": 16,
+    "mask_pairs_share_B": 0.8389,
+    "answer_stitched_but_known_A": 9,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 1
+    }
+   },
+   "shipped_deltas/twins": {
+    "a_oracle_no_mask": 9,
+    "a_split_single_source_raw_has_answer": 8,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 9,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 17,
+     "mean": 4.588,
+     "median": 2.0,
+     "max": 15,
+     "share_nonzero": 0.8235
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 17,
+     "mean": 4.882,
+     "median": 3.0,
+     "max": 15,
+     "share_nonzero": 0.8235
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 17,
+     "mean": 6.471,
+     "median": 5.0,
+     "max": 20,
+     "share_nonzero": 0.8235
+    },
+    "c_disjoint_from_live_pool_mask": 1,
+    "c_disjoint_from_live_pool_no_mask": 1,
+    "c_molecule_ids": [
+     "ev-25ad8d6546cc52eb"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 17,
+     "mean": 4.059,
+     "median": 2.0,
+     "max": 14,
+     "share_nonzero": 0.7059
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 17,
+     "mean": 4.353,
+     "median": 3.0,
+     "max": 14,
+     "share_nonzero": 0.7059
+    },
+    "parents_per_mol_B": {
+     "n": 17,
+     "mean": 10.941,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9412
+    },
+    "mols_with_ge2_parents_B": 16,
+    "mask_pairs_share_B": 0.8389,
+    "answer_stitched_but_known_A": 9,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 1
+    }
+   }
+  },
+  "public_natural_products": {
+   "n_molecules": 844,
+   "open/noref": {
+    "a_oracle_no_mask": 287,
+    "a_split_single_source_raw_has_answer": 272,
+    "a_split_single_source_raw_lacks_answer": 15,
+    "b_with_mask_rule": 253,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 844,
+     "mean": 5.302,
+     "median": 1.0,
+     "max": 317,
+     "share_nonzero": 0.545
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 844,
+     "mean": 6.36,
+     "median": 2.0,
+     "max": 317,
+     "share_nonzero": 0.6209
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 844,
+     "mean": 6.815,
+     "median": 2.0,
+     "max": 365,
+     "share_nonzero": 0.5983
+    },
+    "c_disjoint_from_live_pool_mask": 15,
+    "c_disjoint_from_live_pool_no_mask": 19,
+    "c_molecule_ids": [
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-160e031ec2ace063",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6b07abbca450ebb9",
+     "ev-90c6206531960b95",
+     "ev-95c28f3b982ecae6",
+     "ev-a5e98d89ae2ed7dc",
+     "ev-af227065b7544217",
+     "ev-b44035c984eb9364",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d17cc1e568355a20",
+     "ev-d27bac39efecf399",
+     "ev-da5a242f2a7448ec"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 844,
+     "mean": 5.002,
+     "median": 0.0,
+     "max": 316,
+     "share_nonzero": 0.4941
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 844,
+     "mean": 6.015,
+     "median": 1.0,
+     "max": 316,
+     "share_nonzero": 0.5652
+    },
+    "parents_per_mol_B": {
+     "n": 844,
+     "mean": 11.4,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9751
+    },
+    "mols_with_ge2_parents_B": 817,
+    "mask_pairs_share_B": 0.6449,
+    "answer_stitched_but_known_A": 288,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 7,
+     "3_ref_mmp_1cut_mc45": 7,
+     "7_same_generic_scaffold": 1
+    }
+   },
+   "open/twins": {
+    "a_oracle_no_mask": 287,
+    "a_split_single_source_raw_has_answer": 272,
+    "a_split_single_source_raw_lacks_answer": 15,
+    "b_with_mask_rule": 253,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 844,
+     "mean": 5.302,
+     "median": 1.0,
+     "max": 317,
+     "share_nonzero": 0.545
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 844,
+     "mean": 6.36,
+     "median": 2.0,
+     "max": 317,
+     "share_nonzero": 0.6209
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 844,
+     "mean": 6.815,
+     "median": 2.0,
+     "max": 365,
+     "share_nonzero": 0.5983
+    },
+    "c_disjoint_from_live_pool_mask": 15,
+    "c_disjoint_from_live_pool_no_mask": 19,
+    "c_molecule_ids": [
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-160e031ec2ace063",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6b07abbca450ebb9",
+     "ev-90c6206531960b95",
+     "ev-95c28f3b982ecae6",
+     "ev-a5e98d89ae2ed7dc",
+     "ev-af227065b7544217",
+     "ev-b44035c984eb9364",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d17cc1e568355a20",
+     "ev-d27bac39efecf399",
+     "ev-da5a242f2a7448ec"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 844,
+     "mean": 5.053,
+     "median": 1.0,
+     "max": 323,
+     "share_nonzero": 0.5201
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 844,
+     "mean": 6.12,
+     "median": 1.0,
+     "max": 323,
+     "share_nonzero": 0.5936
+    },
+    "parents_per_mol_B": {
+     "n": 844,
+     "mean": 11.4,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9751
+    },
+    "mols_with_ge2_parents_B": 817,
+    "mask_pairs_share_B": 0.6449,
+    "answer_stitched_but_known_A": 488,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 7,
+     "3_ref_mmp_1cut_mc45": 7,
+     "7_same_generic_scaffold": 1
+    }
+   },
+   "shipped_deltas/noref": {
+    "a_oracle_no_mask": 322,
+    "a_split_single_source_raw_has_answer": 307,
+    "a_split_single_source_raw_lacks_answer": 15,
+    "b_with_mask_rule": 289,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 844,
+     "mean": 8.733,
+     "median": 2.0,
+     "max": 546,
+     "share_nonzero": 0.6422
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 844,
+     "mean": 10.36,
+     "median": 4.0,
+     "max": 615,
+     "share_nonzero": 0.7073
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 844,
+     "mean": 10.757,
+     "median": 5.0,
+     "max": 602,
+     "share_nonzero": 0.6801
+    },
+    "c_disjoint_from_live_pool_mask": 18,
+    "c_disjoint_from_live_pool_no_mask": 20,
+    "c_molecule_ids": [
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-3110b86ab019c819",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6a82b880d7fba505",
+     "ev-6b07abbca450ebb9",
+     "ev-6fc5982db153fdaa",
+     "ev-70814f258767089a",
+     "ev-72aa12e539be766a",
+     "ev-939d4dc02271b97c",
+     "ev-95c28f3b982ecae6",
+     "ev-969fdb486273e3ba",
+     "ev-a9bdc78762cc0183",
+     "ev-af227065b7544217",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d661a235850a36ca",
+     "ev-ef727f4152cc2d5e"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 844,
+     "mean": 8.392,
+     "median": 2.0,
+     "max": 545,
+     "share_nonzero": 0.5995
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 844,
+     "mean": 9.972,
+     "median": 3.0,
+     "max": 614,
+     "share_nonzero": 0.66
+    },
+    "parents_per_mol_B": {
+     "n": 844,
+     "mean": 8.85,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.8436
+    },
+    "mols_with_ge2_parents_B": 688,
+    "mask_pairs_share_B": 0.7188,
+    "answer_stitched_but_known_A": 322,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 11,
+     "3_ref_mmp_1cut_mc45": 6,
+     "7_same_generic_scaffold": 1
+    }
+   },
+   "shipped_deltas/twins": {
+    "a_oracle_no_mask": 322,
+    "a_split_single_source_raw_has_answer": 307,
+    "a_split_single_source_raw_lacks_answer": 15,
+    "b_with_mask_rule": 289,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 844,
+     "mean": 8.733,
+     "median": 2.0,
+     "max": 546,
+     "share_nonzero": 0.6422
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 844,
+     "mean": 10.36,
+     "median": 4.0,
+     "max": 615,
+     "share_nonzero": 0.7073
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 844,
+     "mean": 10.757,
+     "median": 5.0,
+     "max": 602,
+     "share_nonzero": 0.6801
+    },
+    "c_disjoint_from_live_pool_mask": 18,
+    "c_disjoint_from_live_pool_no_mask": 20,
+    "c_molecule_ids": [
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-3110b86ab019c819",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6a82b880d7fba505",
+     "ev-6b07abbca450ebb9",
+     "ev-6fc5982db153fdaa",
+     "ev-70814f258767089a",
+     "ev-72aa12e539be766a",
+     "ev-939d4dc02271b97c",
+     "ev-95c28f3b982ecae6",
+     "ev-969fdb486273e3ba",
+     "ev-a9bdc78762cc0183",
+     "ev-af227065b7544217",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d661a235850a36ca",
+     "ev-ef727f4152cc2d5e"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 844,
+     "mean": 8.392,
+     "median": 2.0,
+     "max": 545,
+     "share_nonzero": 0.5995
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 844,
+     "mean": 9.972,
+     "median": 3.0,
+     "max": 614,
+     "share_nonzero": 0.66
+    },
+    "parents_per_mol_B": {
+     "n": 844,
+     "mean": 8.85,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.8436
+    },
+    "mols_with_ge2_parents_B": 688,
+    "mask_pairs_share_B": 0.7188,
+    "answer_stitched_but_known_A": 322,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 11,
+     "3_ref_mmp_1cut_mc45": 6,
+     "7_same_generic_scaffold": 1
+    }
+   }
+  },
+  "gnps_timstof_stress": {
+   "n_molecules": 2341,
+   "shipped_deltas/noref": {
+    "a_oracle_no_mask": 502,
+    "a_split_single_source_raw_has_answer": 407,
+    "a_split_single_source_raw_lacks_answer": 95,
+    "b_with_mask_rule": 463,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 2341,
+     "mean": 7.478,
+     "median": 0.0,
+     "max": 117,
+     "share_nonzero": 0.4613
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 2341,
+     "mean": 8.687,
+     "median": 1.0,
+     "max": 117,
+     "share_nonzero": 0.5006
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 2341,
+     "mean": 8.105,
+     "median": 0.0,
+     "max": 118,
+     "share_nonzero": 0.4703
+    },
+    "c_disjoint_from_live_pool_mask": 137,
+    "c_disjoint_from_live_pool_no_mask": 152,
+    "c_molecule_ids": [
+     "ev-016a0bdc8afac420",
+     "ev-054f24250be4ec41",
+     "ev-05ed57bed6578b99",
+     "ev-10d58c91bb5dbdd5",
+     "ev-14530f0d2a2b4fd9",
+     "ev-16470ac4273f1df7",
+     "ev-167666e28a9390f7",
+     "ev-17648b2d8237d8ad",
+     "ev-18cc83844787ce68",
+     "ev-1bc3dd64a2e85db3",
+     "ev-1c04e89b2f2d3388",
+     "ev-1dc5906800203a5a",
+     "ev-1f2a29a16d04edfe",
+     "ev-21ed029c33e5d14d",
+     "ev-2372b77438c34f40",
+     "ev-2404124e45a903ad",
+     "ev-2a0252de45e4b7ca",
+     "ev-2a23ad2b582c913e",
+     "ev-2aad7f7eca54c664",
+     "ev-2ba8d19153c6100c",
+     "ev-2e387efa4b2d96cd",
+     "ev-2e51121d51c025b7",
+     "ev-2f0b4980f49bc493",
+     "ev-2f528f53550b04df",
+     "ev-317816dd3cb1ac6d",
+     "ev-32a847a0039e6329",
+     "ev-3506bc0a80d629ea",
+     "ev-35e604d6405aa0d7",
+     "ev-372fb196750f32c4",
+     "ev-37bebc9ae3e2ec4c",
+     "ev-3805cfaf305c75b6",
+     "ev-45d98da2fe9bb833",
+     "ev-4619b3ca45c4278a",
+     "ev-4967accf73ba2e78",
+     "ev-4bdfdcd154489893",
+     "ev-5065cb85ae845db8",
+     "ev-50c4b24738fb720a",
+     "ev-51e9079d7cc27106",
+     "ev-52bc9368582ae377",
+     "ev-535c9c37394d579c",
+     "ev-54788327e691a173",
+     "ev-55deb7ea8407fd39",
+     "ev-5637c031955ab40c",
+     "ev-57c8af7a9527d698",
+     "ev-59648c6ce7d8374b",
+     "ev-5a09d2e8334e00c8",
+     "ev-5a9510a577dbff6e",
+     "ev-5ad50ab20182f1a1",
+     "ev-5d024aea31de4436",
+     "ev-5de5cedbf5cbfe38",
+     "ev-5e64ff90f4521a67",
+     "ev-5e7cd7d02a0fe39c",
+     "ev-5fa9be30b50c4335",
+     "ev-5fdac79e2994933c",
+     "ev-68f824bfa38b3b68",
+     "ev-6a3e6e92003a47fd",
+     "ev-6ac64df9e3ca88c0",
+     "ev-6c423695a2388b56",
+     "ev-6d62ddea1be0b179",
+     "ev-722a82bbec0f6bc3",
+     "ev-7249440f9acece4f",
+     "ev-73de995c88f857b1",
+     "ev-76695ef8309e3f65",
+     "ev-78793603e26de065",
+     "ev-7c24bc2123f66d6e",
+     "ev-7c9cd3d9a5303cbf",
+     "ev-7e5a142b11ad7494",
+     "ev-8276e0f385ed1662",
+     "ev-88248fd60847cf6c",
+     "ev-88ed041529758857",
+     "ev-8c03b000b256ce24",
+     "ev-8ca7a1a5b0e8194e",
+     "ev-8d796d833aa96d9b",
+     "ev-8f48297a766d5c47",
+     "ev-8f90a717555f6662",
+     "ev-9048644842caf6ed",
+     "ev-92d8041a078b3632",
+     "ev-9428c1ab016608ae",
+     "ev-950ee012efd55be8",
+     "ev-964d1cc1dc50dc94",
+     "ev-976212c9a70d6052",
+     "ev-99112ff362fc3772",
+     "ev-9b25ad3e75975f52",
+     "ev-a0389a8202a8aa56",
+     "ev-a1792fea938d9e37",
+     "ev-a2f1c69c3772df1d",
+     "ev-a39c1622ab451357",
+     "ev-aad4efd491171d0a",
+     "ev-ac4725a2feb198a8",
+     "ev-ac7b477d4a70af5b",
+     "ev-ad790ad33af5f2fa",
+     "ev-aebfec8403edc536",
+     "ev-af334496540a36bf",
+     "ev-b1944f743061d170",
+     "ev-b327e6b43b1dfe4d",
+     "ev-b33b0cdb8b3d56be",
+     "ev-b36457220ad3b7a7",
+     "ev-b394a3e9c8c23c07",
+     "ev-b438a3aef5e6c3a7",
+     "ev-b7a422dac14cd161",
+     "ev-b96588bcc8f64326",
+     "ev-bce01605f1f190a4",
+     "ev-bdf91ed43aa817a9",
+     "ev-be0d96c4959453a6",
+     "ev-bf8032a06b236b7b",
+     "ev-c229e4d9245b364b",
+     "ev-c2ba71ecaa543006",
+     "ev-c2cca51ad4a30c93",
+     "ev-c4e9483a742ba83f",
+     "ev-c50734cedbb4020e",
+     "ev-c55ea06bc5a8b581",
+     "ev-cae62ed32b52ee43",
+     "ev-cd932b15a6cd73d1",
+     "ev-cf44df722c8a8da5",
+     "ev-d1113d015cdbde16",
+     "ev-d4b15e97754bdb0d",
+     "ev-d554968cb711e6eb",
+     "ev-d57aa1c0ed2b699a",
+     "ev-d8813b2def59e6ad",
+     "ev-d8e1c6eb2e8de061",
+     "ev-d964833cf868d0fc",
+     "ev-e06a7132c0cc9736",
+     "ev-e4cad28f86827442",
+     "ev-e5b1c190cd2cb9fa",
+     "ev-e9782beca7e013d9",
+     "ev-eace4549dfcf0851",
+     "ev-eae8cecbaff79141",
+     "ev-eaed908e5f7e540e",
+     "ev-ebf1268cec24d85d",
+     "ev-ee8bcfbb4f83a028",
+     "ev-f0b1052b58864e4b",
+     "ev-f6ddc43b53108004",
+     "ev-f8fc91ae39c56a4f",
+     "ev-f9f5823d9d080955",
+     "ev-fdfe94106ef27811",
+     "ev-fe04651c07522c9f",
+     "ev-fe34cb8a18eff756"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 2341,
+     "mean": 7.281,
+     "median": 0.0,
+     "max": 116,
+     "share_nonzero": 0.449
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 2341,
+     "mean": 8.472,
+     "median": 0.0,
+     "max": 116,
+     "share_nonzero": 0.487
+    },
+    "parents_per_mol_B": {
+     "n": 2341,
+     "mean": 6.044,
+     "median": 5.0,
+     "max": 12,
+     "share_nonzero": 0.6805
+    },
+    "mols_with_ge2_parents_B": 1437,
+    "mask_pairs_share_B": 0.768,
+    "answer_stitched_but_known_A": 502,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "not_computed": 137
+    }
+   },
+   "shipped_deltas/twins": {
+    "a_oracle_no_mask": 502,
+    "a_split_single_source_raw_has_answer": 407,
+    "a_split_single_source_raw_lacks_answer": 95,
+    "b_with_mask_rule": 463,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 2341,
+     "mean": 7.478,
+     "median": 0.0,
+     "max": 117,
+     "share_nonzero": 0.4613
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 2341,
+     "mean": 8.687,
+     "median": 1.0,
+     "max": 117,
+     "share_nonzero": 0.5006
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 2341,
+     "mean": 8.105,
+     "median": 0.0,
+     "max": 118,
+     "share_nonzero": 0.4703
+    },
+    "c_disjoint_from_live_pool_mask": 137,
+    "c_disjoint_from_live_pool_no_mask": 152,
+    "c_molecule_ids": [
+     "ev-016a0bdc8afac420",
+     "ev-054f24250be4ec41",
+     "ev-05ed57bed6578b99",
+     "ev-10d58c91bb5dbdd5",
+     "ev-14530f0d2a2b4fd9",
+     "ev-16470ac4273f1df7",
+     "ev-167666e28a9390f7",
+     "ev-17648b2d8237d8ad",
+     "ev-18cc83844787ce68",
+     "ev-1bc3dd64a2e85db3",
+     "ev-1c04e89b2f2d3388",
+     "ev-1dc5906800203a5a",
+     "ev-1f2a29a16d04edfe",
+     "ev-21ed029c33e5d14d",
+     "ev-2372b77438c34f40",
+     "ev-2404124e45a903ad",
+     "ev-2a0252de45e4b7ca",
+     "ev-2a23ad2b582c913e",
+     "ev-2aad7f7eca54c664",
+     "ev-2ba8d19153c6100c",
+     "ev-2e387efa4b2d96cd",
+     "ev-2e51121d51c025b7",
+     "ev-2f0b4980f49bc493",
+     "ev-2f528f53550b04df",
+     "ev-317816dd3cb1ac6d",
+     "ev-32a847a0039e6329",
+     "ev-3506bc0a80d629ea",
+     "ev-35e604d6405aa0d7",
+     "ev-372fb196750f32c4",
+     "ev-37bebc9ae3e2ec4c",
+     "ev-3805cfaf305c75b6",
+     "ev-45d98da2fe9bb833",
+     "ev-4619b3ca45c4278a",
+     "ev-4967accf73ba2e78",
+     "ev-4bdfdcd154489893",
+     "ev-5065cb85ae845db8",
+     "ev-50c4b24738fb720a",
+     "ev-51e9079d7cc27106",
+     "ev-52bc9368582ae377",
+     "ev-535c9c37394d579c",
+     "ev-54788327e691a173",
+     "ev-55deb7ea8407fd39",
+     "ev-5637c031955ab40c",
+     "ev-57c8af7a9527d698",
+     "ev-59648c6ce7d8374b",
+     "ev-5a09d2e8334e00c8",
+     "ev-5a9510a577dbff6e",
+     "ev-5ad50ab20182f1a1",
+     "ev-5d024aea31de4436",
+     "ev-5de5cedbf5cbfe38",
+     "ev-5e64ff90f4521a67",
+     "ev-5e7cd7d02a0fe39c",
+     "ev-5fa9be30b50c4335",
+     "ev-5fdac79e2994933c",
+     "ev-68f824bfa38b3b68",
+     "ev-6a3e6e92003a47fd",
+     "ev-6ac64df9e3ca88c0",
+     "ev-6c423695a2388b56",
+     "ev-6d62ddea1be0b179",
+     "ev-722a82bbec0f6bc3",
+     "ev-7249440f9acece4f",
+     "ev-73de995c88f857b1",
+     "ev-76695ef8309e3f65",
+     "ev-78793603e26de065",
+     "ev-7c24bc2123f66d6e",
+     "ev-7c9cd3d9a5303cbf",
+     "ev-7e5a142b11ad7494",
+     "ev-8276e0f385ed1662",
+     "ev-88248fd60847cf6c",
+     "ev-88ed041529758857",
+     "ev-8c03b000b256ce24",
+     "ev-8ca7a1a5b0e8194e",
+     "ev-8d796d833aa96d9b",
+     "ev-8f48297a766d5c47",
+     "ev-8f90a717555f6662",
+     "ev-9048644842caf6ed",
+     "ev-92d8041a078b3632",
+     "ev-9428c1ab016608ae",
+     "ev-950ee012efd55be8",
+     "ev-964d1cc1dc50dc94",
+     "ev-976212c9a70d6052",
+     "ev-99112ff362fc3772",
+     "ev-9b25ad3e75975f52",
+     "ev-a0389a8202a8aa56",
+     "ev-a1792fea938d9e37",
+     "ev-a2f1c69c3772df1d",
+     "ev-a39c1622ab451357",
+     "ev-aad4efd491171d0a",
+     "ev-ac4725a2feb198a8",
+     "ev-ac7b477d4a70af5b",
+     "ev-ad790ad33af5f2fa",
+     "ev-aebfec8403edc536",
+     "ev-af334496540a36bf",
+     "ev-b1944f743061d170",
+     "ev-b327e6b43b1dfe4d",
+     "ev-b33b0cdb8b3d56be",
+     "ev-b36457220ad3b7a7",
+     "ev-b394a3e9c8c23c07",
+     "ev-b438a3aef5e6c3a7",
+     "ev-b7a422dac14cd161",
+     "ev-b96588bcc8f64326",
+     "ev-bce01605f1f190a4",
+     "ev-bdf91ed43aa817a9",
+     "ev-be0d96c4959453a6",
+     "ev-bf8032a06b236b7b",
+     "ev-c229e4d9245b364b",
+     "ev-c2ba71ecaa543006",
+     "ev-c2cca51ad4a30c93",
+     "ev-c4e9483a742ba83f",
+     "ev-c50734cedbb4020e",
+     "ev-c55ea06bc5a8b581",
+     "ev-cae62ed32b52ee43",
+     "ev-cd932b15a6cd73d1",
+     "ev-cf44df722c8a8da5",
+     "ev-d1113d015cdbde16",
+     "ev-d4b15e97754bdb0d",
+     "ev-d554968cb711e6eb",
+     "ev-d57aa1c0ed2b699a",
+     "ev-d8813b2def59e6ad",
+     "ev-d8e1c6eb2e8de061",
+     "ev-d964833cf868d0fc",
+     "ev-e06a7132c0cc9736",
+     "ev-e4cad28f86827442",
+     "ev-e5b1c190cd2cb9fa",
+     "ev-e9782beca7e013d9",
+     "ev-eace4549dfcf0851",
+     "ev-eae8cecbaff79141",
+     "ev-eaed908e5f7e540e",
+     "ev-ebf1268cec24d85d",
+     "ev-ee8bcfbb4f83a028",
+     "ev-f0b1052b58864e4b",
+     "ev-f6ddc43b53108004",
+     "ev-f8fc91ae39c56a4f",
+     "ev-f9f5823d9d080955",
+     "ev-fdfe94106ef27811",
+     "ev-fe04651c07522c9f",
+     "ev-fe34cb8a18eff756"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 2341,
+     "mean": 7.281,
+     "median": 0.0,
+     "max": 116,
+     "share_nonzero": 0.449
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 2341,
+     "mean": 8.472,
+     "median": 0.0,
+     "max": 116,
+     "share_nonzero": 0.487
+    },
+    "parents_per_mol_B": {
+     "n": 2341,
+     "mean": 6.044,
+     "median": 5.0,
+     "max": 12,
+     "share_nonzero": 0.6805
+    },
+    "mols_with_ge2_parents_B": 1437,
+    "mask_pairs_share_B": 0.768,
+    "answer_stitched_but_known_A": 502,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "not_computed": 137
+    }
+   }
+  },
+  "np_0_4": {
+   "n_molecules": 1029,
+   "open/noref": {
+    "a_oracle_no_mask": 374,
+    "a_split_single_source_raw_has_answer": 357,
+    "a_split_single_source_raw_lacks_answer": 17,
+    "b_with_mask_rule": 337,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 5.424,
+     "median": 1.0,
+     "max": 317,
+     "share_nonzero": 0.5656
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 1029,
+     "mean": 6.348,
+     "median": 2.0,
+     "max": 317,
+     "share_nonzero": 0.6365
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 7.021,
+     "median": 2.0,
+     "max": 365,
+     "share_nonzero": 0.619
+    },
+    "c_disjoint_from_live_pool_mask": 19,
+    "c_disjoint_from_live_pool_no_mask": 23,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-d7c8273e4158e8ad",
+     "ev-f3dcf0d9320b2a9c",
+     "ev-25ad8d6546cc52eb",
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-160e031ec2ace063",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6b07abbca450ebb9",
+     "ev-90c6206531960b95",
+     "ev-95c28f3b982ecae6",
+     "ev-a5e98d89ae2ed7dc",
+     "ev-af227065b7544217",
+     "ev-b44035c984eb9364",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d17cc1e568355a20",
+     "ev-d27bac39efecf399",
+     "ev-da5a242f2a7448ec"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 1029,
+     "mean": 5.096,
+     "median": 1.0,
+     "max": 316,
+     "share_nonzero": 0.5121
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 1029,
+     "mean": 5.981,
+     "median": 1.0,
+     "max": 316,
+     "share_nonzero": 0.5782
+    },
+    "parents_per_mol_B": {
+     "n": 1029,
+     "mean": 11.485,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9796
+    },
+    "mols_with_ge2_parents_B": 1002,
+    "mask_pairs_share_B": 0.6761,
+    "answer_stitched_but_known_A": 375,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 10,
+     "3_ref_mmp_1cut_mc45": 8,
+     "7_same_generic_scaffold": 1
+    }
+   },
+   "open/twins": {
+    "a_oracle_no_mask": 374,
+    "a_split_single_source_raw_has_answer": 357,
+    "a_split_single_source_raw_lacks_answer": 17,
+    "b_with_mask_rule": 337,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 5.424,
+     "median": 1.0,
+     "max": 317,
+     "share_nonzero": 0.5656
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 1029,
+     "mean": 6.348,
+     "median": 2.0,
+     "max": 317,
+     "share_nonzero": 0.6365
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 7.021,
+     "median": 2.0,
+     "max": 365,
+     "share_nonzero": 0.619
+    },
+    "c_disjoint_from_live_pool_mask": 19,
+    "c_disjoint_from_live_pool_no_mask": 23,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-d7c8273e4158e8ad",
+     "ev-f3dcf0d9320b2a9c",
+     "ev-25ad8d6546cc52eb",
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-160e031ec2ace063",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6b07abbca450ebb9",
+     "ev-90c6206531960b95",
+     "ev-95c28f3b982ecae6",
+     "ev-a5e98d89ae2ed7dc",
+     "ev-af227065b7544217",
+     "ev-b44035c984eb9364",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d17cc1e568355a20",
+     "ev-d27bac39efecf399",
+     "ev-da5a242f2a7448ec"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 1029,
+     "mean": 5.156,
+     "median": 1.0,
+     "max": 323,
+     "share_nonzero": 0.5384
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 1029,
+     "mean": 6.075,
+     "median": 2.0,
+     "max": 323,
+     "share_nonzero": 0.6064
+    },
+    "parents_per_mol_B": {
+     "n": 1029,
+     "mean": 11.485,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9796
+    },
+    "mols_with_ge2_parents_B": 1002,
+    "mask_pairs_share_B": 0.6761,
+    "answer_stitched_but_known_A": 631,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 10,
+     "3_ref_mmp_1cut_mc45": 8,
+     "7_same_generic_scaffold": 1
+    }
+   },
+   "shipped_deltas/noref": {
+    "a_oracle_no_mask": 421,
+    "a_split_single_source_raw_has_answer": 404,
+    "a_split_single_source_raw_lacks_answer": 17,
+    "b_with_mask_rule": 386,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 9.008,
+     "median": 3.0,
+     "max": 546,
+     "share_nonzero": 0.6735
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 1029,
+     "mean": 10.439,
+     "median": 4.0,
+     "max": 615,
+     "share_nonzero": 0.7308
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 11.101,
+     "median": 5.0,
+     "max": 602,
+     "share_nonzero": 0.7075
+    },
+    "c_disjoint_from_live_pool_mask": 21,
+    "c_disjoint_from_live_pool_no_mask": 23,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-f3dcf0d9320b2a9c",
+     "ev-25ad8d6546cc52eb",
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-3110b86ab019c819",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6a82b880d7fba505",
+     "ev-6b07abbca450ebb9",
+     "ev-6fc5982db153fdaa",
+     "ev-70814f258767089a",
+     "ev-72aa12e539be766a",
+     "ev-939d4dc02271b97c",
+     "ev-95c28f3b982ecae6",
+     "ev-969fdb486273e3ba",
+     "ev-a9bdc78762cc0183",
+     "ev-af227065b7544217",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d661a235850a36ca",
+     "ev-ef727f4152cc2d5e"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 1029,
+     "mean": 8.634,
+     "median": 2.0,
+     "max": 545,
+     "share_nonzero": 0.6259
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 1029,
+     "mean": 10.024,
+     "median": 3.0,
+     "max": 614,
+     "share_nonzero": 0.6793
+    },
+    "parents_per_mol_B": {
+     "n": 1029,
+     "mean": 9.087,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.862
+    },
+    "mols_with_ge2_parents_B": 858,
+    "mask_pairs_share_B": 0.7493,
+    "answer_stitched_but_known_A": 421,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 14,
+     "3_ref_mmp_1cut_mc45": 6,
+     "7_same_generic_scaffold": 1
+    }
+   },
+   "shipped_deltas/twins": {
+    "a_oracle_no_mask": 421,
+    "a_split_single_source_raw_has_answer": 404,
+    "a_split_single_source_raw_lacks_answer": 17,
+    "b_with_mask_rule": 386,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 9.008,
+     "median": 3.0,
+     "max": 546,
+     "share_nonzero": 0.6735
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 1029,
+     "mean": 10.439,
+     "median": 4.0,
+     "max": 615,
+     "share_nonzero": 0.7308
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 1029,
+     "mean": 11.101,
+     "median": 5.0,
+     "max": 602,
+     "share_nonzero": 0.7075
+    },
+    "c_disjoint_from_live_pool_mask": 21,
+    "c_disjoint_from_live_pool_no_mask": 23,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-f3dcf0d9320b2a9c",
+     "ev-25ad8d6546cc52eb",
+     "ev-0ba4e0c4319a330d",
+     "ev-0f86e9a78a061a38",
+     "ev-3110b86ab019c819",
+     "ev-4c7a8f5fcf5fe94b",
+     "ev-60c75e6913f74d35",
+     "ev-6a82b880d7fba505",
+     "ev-6b07abbca450ebb9",
+     "ev-6fc5982db153fdaa",
+     "ev-70814f258767089a",
+     "ev-72aa12e539be766a",
+     "ev-939d4dc02271b97c",
+     "ev-95c28f3b982ecae6",
+     "ev-969fdb486273e3ba",
+     "ev-a9bdc78762cc0183",
+     "ev-af227065b7544217",
+     "ev-ba0ca4f3803fea5a",
+     "ev-d661a235850a36ca",
+     "ev-ef727f4152cc2d5e"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 1029,
+     "mean": 8.634,
+     "median": 2.0,
+     "max": 545,
+     "share_nonzero": 0.6259
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 1029,
+     "mean": 10.024,
+     "median": 3.0,
+     "max": 614,
+     "share_nonzero": 0.6793
+    },
+    "parents_per_mol_B": {
+     "n": 1029,
+     "mean": 9.087,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.862
+    },
+    "mols_with_ge2_parents_B": 858,
+    "mask_pairs_share_B": 0.7493,
+    "answer_stitched_but_known_A": 421,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 14,
+     "3_ref_mmp_1cut_mc45": 6,
+     "7_same_generic_scaffold": 1
+    }
+   }
+  },
+  "enveda_0_4": {
+   "n_molecules": 168,
+   "open/noref": {
+    "a_oracle_no_mask": 81,
+    "a_split_single_source_raw_has_answer": 80,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 78,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 6.387,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.6726
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 6.714,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.7262
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 8.452,
+     "median": 4.0,
+     "max": 119,
+     "share_nonzero": 0.7262
+    },
+    "c_disjoint_from_live_pool_mask": 3,
+    "c_disjoint_from_live_pool_no_mask": 3,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-d7c8273e4158e8ad",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 5.923,
+     "median": 1.0,
+     "max": 100,
+     "share_nonzero": 0.6071
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 6.232,
+     "median": 2.0,
+     "max": 100,
+     "share_nonzero": 0.6548
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 11.857,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 1.0
+    },
+    "mols_with_ge2_parents_B": 168,
+    "mask_pairs_share_B": 0.824,
+    "answer_stitched_but_known_A": 81,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2,
+     "3_ref_mmp_1cut_mc45": 1
+    }
+   },
+   "open/twins": {
+    "a_oracle_no_mask": 81,
+    "a_split_single_source_raw_has_answer": 80,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 78,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 6.387,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.6726
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 6.714,
+     "median": 2.0,
+     "max": 101,
+     "share_nonzero": 0.7262
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 8.452,
+     "median": 4.0,
+     "max": 119,
+     "share_nonzero": 0.7262
+    },
+    "c_disjoint_from_live_pool_mask": 3,
+    "c_disjoint_from_live_pool_no_mask": 3,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-d7c8273e4158e8ad",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 6.06,
+     "median": 2.0,
+     "max": 99,
+     "share_nonzero": 0.6369
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 6.31,
+     "median": 2.0,
+     "max": 99,
+     "share_nonzero": 0.6845
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 11.857,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 1.0
+    },
+    "mols_with_ge2_parents_B": 168,
+    "mask_pairs_share_B": 0.824,
+    "answer_stitched_but_known_A": 131,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2,
+     "3_ref_mmp_1cut_mc45": 1
+    }
+   },
+   "shipped_deltas/noref": {
+    "a_oracle_no_mask": 90,
+    "a_split_single_source_raw_has_answer": 89,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 88,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 10.833,
+     "median": 4.0,
+     "max": 140,
+     "share_nonzero": 0.8155
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 11.399,
+     "median": 4.0,
+     "max": 148,
+     "share_nonzero": 0.8393
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 13.298,
+     "median": 7.0,
+     "max": 143,
+     "share_nonzero": 0.8333
+    },
+    "c_disjoint_from_live_pool_mask": 2,
+    "c_disjoint_from_live_pool_no_mask": 2,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 10.31,
+     "median": 3.0,
+     "max": 139,
+     "share_nonzero": 0.75
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 10.863,
+     "median": 3.5,
+     "max": 147,
+     "share_nonzero": 0.7738
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 10.095,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9464
+    },
+    "mols_with_ge2_parents_B": 154,
+    "mask_pairs_share_B": 0.873,
+    "answer_stitched_but_known_A": 90,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2
+    }
+   },
+   "shipped_deltas/twins": {
+    "a_oracle_no_mask": 90,
+    "a_split_single_source_raw_has_answer": 89,
+    "a_split_single_source_raw_lacks_answer": 1,
+    "b_with_mask_rule": 88,
+    "b_new_candidates_per_mol_B_mask": {
+     "n": 168,
+     "mean": 10.833,
+     "median": 4.0,
+     "max": 140,
+     "share_nonzero": 0.8155
+    },
+    "b_new_candidates_per_mol_B_no_mask": {
+     "n": 168,
+     "mean": 11.399,
+     "median": 4.0,
+     "max": 148,
+     "share_nonzero": 0.8393
+    },
+    "b_valid_structures_per_mol_B_mask": {
+     "n": 168,
+     "mean": 13.298,
+     "median": 7.0,
+     "max": 143,
+     "share_nonzero": 0.8333
+    },
+    "c_disjoint_from_live_pool_mask": 2,
+    "c_disjoint_from_live_pool_no_mask": 2,
+    "c_molecule_ids": [
+     "ev-b4c8ebf4d228e8d1",
+     "ev-f3dcf0d9320b2a9c"
+    ],
+    "e_condA_new_candidates_per_mol_mask": {
+     "n": 168,
+     "mean": 10.31,
+     "median": 3.0,
+     "max": 139,
+     "share_nonzero": 0.75
+    },
+    "e_condA_new_candidates_per_mol_no_mask": {
+     "n": 168,
+     "mean": 10.863,
+     "median": 3.5,
+     "max": 147,
+     "share_nonzero": 0.7738
+    },
+    "parents_per_mol_B": {
+     "n": 168,
+     "mean": 10.095,
+     "median": 12.0,
+     "max": 12,
+     "share_nonzero": 0.9464
+    },
+    "mols_with_ge2_parents_B": 154,
+    "mask_pairs_share_B": 0.873,
+    "answer_stitched_but_known_A": 90,
+    "d_enveda_scaffold_hop_ids_in_c": [],
+    "d_bucket_of_c": {
+     "2_seed_mmp_1cut": 2
+    }
+   }
+  }
+ },
+ "enveda_scaffold_hop_ids_from_failure_anatomy": [
+  "ev-21f19b59fd495382",
+  "ev-95a99864c8e50194",
+  "ev-bd5acfebb60c7c15",
+  "ev-c6ebd07fd87f9eb2"
+ ],
+ "scaffold_buckets_of_c": {
+  "ev-b4c8ebf4d228e8d1": {
+   "dataset": "enveda_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.714,
+   "best_ref_tan": 0.804,
+   "best_ref_modcos": 0.869
+  },
+  "ev-d7c8273e4158e8ad": {
+   "dataset": "enveda_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.551,
+   "best_ref_tan": 0.814,
+   "best_ref_modcos": 0.925
+  },
+  "ev-f3dcf0d9320b2a9c": {
+   "dataset": "enveda_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.794,
+   "best_ref_tan": 0.828,
+   "best_ref_modcos": 0.94
+  },
+  "ev-25ad8d6546cc52eb": {
+   "dataset": "timsbench_plant_standards",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.653,
+   "best_ref_tan": 0.974,
+   "best_ref_modcos": 0.896
+  },
+  "ev-0ba4e0c4319a330d": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.588,
+   "best_ref_tan": 0.75,
+   "best_ref_modcos": 0.752
+  },
+  "ev-0f86e9a78a061a38": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.544,
+   "best_ref_tan": 0.978,
+   "best_ref_modcos": 0.856
+  },
+  "ev-160e031ec2ace063": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.556,
+   "best_ref_tan": 0.897,
+   "best_ref_modcos": 0.678
+  },
+  "ev-3110b86ab019c819": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.587,
+   "best_ref_tan": 0.78,
+   "best_ref_modcos": 0.953
+  },
+  "ev-4c7a8f5fcf5fe94b": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.705,
+   "best_ref_tan": 0.75,
+   "best_ref_modcos": 0.761
+  },
+  "ev-60c75e6913f74d35": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.8,
+   "best_ref_tan": 0.8,
+   "best_ref_modcos": 0.868
+  },
+  "ev-6a82b880d7fba505": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.667,
+   "best_ref_tan": 0.754,
+   "best_ref_modcos": 0.969
+  },
+  "ev-6b07abbca450ebb9": {
+   "dataset": "public_natural_products",
+   "bucket": "7_same_generic_scaffold",
+   "best_seed_tan": 0.844,
+   "best_ref_tan": 0.875,
+   "best_ref_modcos": 0.934
+  },
+  "ev-6fc5982db153fdaa": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.528,
+   "best_ref_tan": 0.611,
+   "best_ref_modcos": 0.477
+  },
+  "ev-70814f258767089a": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.657,
+   "best_ref_tan": 0.726,
+   "best_ref_modcos": 0.823
+  },
+  "ev-72aa12e539be766a": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.262,
+   "best_ref_tan": 0.698,
+   "best_ref_modcos": 0.916
+  },
+  "ev-90c6206531960b95": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.645,
+   "best_ref_tan": 0.691,
+   "best_ref_modcos": 0.785
+  },
+  "ev-939d4dc02271b97c": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.849,
+   "best_ref_tan": 0.865,
+   "best_ref_modcos": 0.613
+  },
+  "ev-95c28f3b982ecae6": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.705,
+   "best_ref_tan": 0.895,
+   "best_ref_modcos": 0.655
+  },
+  "ev-969fdb486273e3ba": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.814,
+   "best_ref_tan": 0.86,
+   "best_ref_modcos": 0.998
+  },
+  "ev-a5e98d89ae2ed7dc": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.958,
+   "best_ref_tan": 1.0,
+   "best_ref_modcos": 0.985
+  },
+  "ev-a9bdc78762cc0183": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.26,
+   "best_ref_tan": 0.632,
+   "best_ref_modcos": 0.603
+  },
+  "ev-af227065b7544217": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.177,
+   "best_ref_tan": 0.774,
+   "best_ref_modcos": 0.467
+  },
+  "ev-b44035c984eb9364": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.779,
+   "best_ref_tan": 0.829,
+   "best_ref_modcos": 0.988
+  },
+  "ev-ba0ca4f3803fea5a": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.505,
+   "best_ref_tan": 0.865,
+   "best_ref_modcos": 0.896
+  },
+  "ev-d17cc1e568355a20": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.685,
+   "best_ref_tan": 0.712,
+   "best_ref_modcos": 0.825
+  },
+  "ev-d27bac39efecf399": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 1.0,
+   "best_ref_tan": 0.643,
+   "best_ref_modcos": 0.812
+  },
+  "ev-d661a235850a36ca": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.533,
+   "best_ref_tan": 0.791,
+   "best_ref_modcos": 0.964
+  },
+  "ev-da5a242f2a7448ec": {
+   "dataset": "public_natural_products",
+   "bucket": "3_ref_mmp_1cut_mc45",
+   "best_seed_tan": 0.737,
+   "best_ref_tan": 0.724,
+   "best_ref_modcos": 0.765
+  },
+  "ev-ef727f4152cc2d5e": {
+   "dataset": "public_natural_products",
+   "bucket": "2_seed_mmp_1cut",
+   "best_seed_tan": 0.778,
+   "best_ref_tan": 0.778,
+   "best_ref_modcos": 0.574
+  }
+ },
+ "provisional_baseline": {
+  "what": "Reach v2 Stage-1 pools rebuilt by worktree exp-w5-reach-v3-placement (not yet installed on main): `live` = wide (10/6/10) + glyco_live + mmp_live, Condition B rows; raw = unfiltered vnp1/vnp2/regio rows plus the mmp_live and glyco_live pools",
+  "files": {
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/enveda_natural_products_noref_live.parquet": {
+    "bytes": 197983,
+    "sha256": "f3fa39151965638926be97d6e149ae774c63e7b2c550e738185550aba00d66c4"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/enveda_natural_products_noref_raw.parquet": {
+    "bytes": 833869,
+    "sha256": "d2ee6604dcf9f0494b136830b8b0a485a92ed4799176a749a876943f7893530c"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/enveda_natural_products_noref_mmp_live_gen_v1.json": {
+    "bytes": 701535,
+    "sha256": "bcc50e8ddb2db256059a19b4387c1a2f08218e7869230277366a99953cc0a543"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/enveda_natural_products_noref_glyco_live_gen_v1.json": {
+    "bytes": 414706,
+    "sha256": "95844f767dc8d9085fbebde3ee74b863bbe81fa39161c381cc68f2b9c976b883"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/enveda_natural_products_twins_live.parquet": {
+    "bytes": 199308,
+    "sha256": "94750cb4a89722d82165f48c586896d7ae9ff0d6b2b1902594b852479f1aa3f6"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/enveda_natural_products_twins_raw.parquet": {
+    "bytes": 840790,
+    "sha256": "85abee98c7c40c24d2b8403fd6985eac504338f95b1abc7ac1463dbc079fa3e3"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/enveda_natural_products_twins_mmp_live_gen_v1.json": {
+    "bytes": 701199,
+    "sha256": "c7da1dc53ee23596511d3fdd64fc6544cd681b08f672c734066cfbfa0ac30fab"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/enveda_natural_products_twins_glyco_live_gen_v1.json": {
+    "bytes": 412061,
+    "sha256": "b90c3a7f8b1734d8ec851aa5c062c115f4897b74ed19a8f8778d98eba92e0f27"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/timsbench_plant_standards_noref_live.parquet": {
+    "bytes": 26674,
+    "sha256": "7d81435c381190e5e487e4c31dba6a17bea47b3cde74d21ad75075c2cd9bc265"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/timsbench_plant_standards_noref_raw.parquet": {
+    "bytes": 52358,
+    "sha256": "b940e0bf4d55b944a9ee7e7281092f5e0559f1ea78041abbfc1e4867d59fd325"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/timsbench_plant_standards_noref_mmp_live_gen_v1.json": {
+    "bytes": 60343,
+    "sha256": "d560bb61aacade3ff251727b76e1423a41843641d1cc9219cf702be5bec94d6b"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/timsbench_plant_standards_noref_glyco_live_gen_v1.json": {
+    "bytes": 8210,
+    "sha256": "1a135817798f16a09a37ac9a8e4e3f7735872220c772fee6dc1268076a7aa8bd"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/timsbench_plant_standards_twins_live.parquet": {
+    "bytes": 26705,
+    "sha256": "6ffb6bad2913e19e2836ea0e626fe76e2d335cc923090a94cc565e33a9866e39"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/timsbench_plant_standards_twins_raw.parquet": {
+    "bytes": 53110,
+    "sha256": "070a233ff5655832f66c4a7a5f13bd4fb9c2ee787cd22fc1c4f469c9b2e16920"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/timsbench_plant_standards_twins_mmp_live_gen_v1.json": {
+    "bytes": 60343,
+    "sha256": "86811941334aaef2cda75a445d4d36248c0f2348d018fa1da66a463db372b3c3"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/timsbench_plant_standards_twins_glyco_live_gen_v1.json": {
+    "bytes": 8210,
+    "sha256": "1a135817798f16a09a37ac9a8e4e3f7735872220c772fee6dc1268076a7aa8bd"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/public_natural_products_noref_live.parquet": {
+    "bytes": 1072437,
+    "sha256": "66c08e11fe1a280c9c3e46eb08a7d35a6a20e91af8a59fb423921a829cf4f1e0"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/public_natural_products_noref_raw.parquet": {
+    "bytes": 4467049,
+    "sha256": "9fd47a5068fdebb57d00b1cc0cce3f9525acf85eb7ca8c8ddcddd993a8068ab4"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/public_natural_products_noref_mmp_live_gen_v1.json": {
+    "bytes": 3525521,
+    "sha256": "a8996498a334aa7ada36036f0fb3843f8bc24718f93aaa8ca46a7fb25a8988df"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/public_natural_products_noref_glyco_live_gen_v1.json": {
+    "bytes": 2341684,
+    "sha256": "0c3cffc38afa88fec5da05d5ae96007ec1b449097298f0ddedbd562ec038ebc3"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/public_natural_products_twins_live.parquet": {
+    "bytes": 1074379,
+    "sha256": "d40a61bd9d4ec7aaa80a53d29ab57ccb2eb2e2d6ed83e14ee7b11c9e8b5ab08f"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/public_natural_products_twins_raw.parquet": {
+    "bytes": 4461702,
+    "sha256": "2224cbdef64e6a691abe8259a8f948d3536729bff4b3435b00cd90cfa96ba322"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/public_natural_products_twins_mmp_live_gen_v1.json": {
+    "bytes": 3525212,
+    "sha256": "17edd71313331eef6566c675680e39eb4d8de2802e341c59ff0eacc2e942028e"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/public_natural_products_twins_glyco_live_gen_v1.json": {
+    "bytes": 2339041,
+    "sha256": "4756ed2bf46391b98d96df40465c76114763d6bda00c55466e490263f3587de3"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/gnps_timstof_stress_noref_live.parquet": {
+    "bytes": 2311927,
+    "sha256": "c8f7871ecc1a8ee4971210da7960d8aab9d1584b5844bd5e21f5ba8d7dafb2ae"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/gnps_timstof_stress_noref_raw.parquet": {
+    "bytes": 11597242,
+    "sha256": "66c9abd813e0fe78bcd2603d3e82787774c27be77926e9e6e78ecd2ff8d6fae0"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/gnps_timstof_stress_noref_mmp_live_gen_v1.json": {
+    "bytes": 8678998,
+    "sha256": "96705aef133c243e8fe378997e13c845fe237785115845f0b63285f92a689d62"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/gnps_timstof_stress_noref_glyco_live_gen_v1.json": {
+    "bytes": 3104634,
+    "sha256": "aeacb158c43ae3e17f368caead4e8465945d62c98fae9b7117ce837e4ce88898"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/pools/gnps_timstof_stress_twins_live.parquet": {
+    "bytes": 2316031,
+    "sha256": "e549df5a67fc9fdfb4e5074455c5a427238a33271d3bbc0d7e2d490e891654ce"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/stage1/gnps_timstof_stress_twins_raw.parquet": {
+    "bytes": 11580438,
+    "sha256": "a4edcfd4b19573e916123a9859b4b15a42cb1df957f2478807ade5834442ed76"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/gnps_timstof_stress_twins_mmp_live_gen_v1.json": {
+    "bytes": 8679387,
+    "sha256": "78e502d5f223ff2f49c645ca3071a4c2f35281fe2b62231f3c694e9ddd44012a"
+   },
+   "/home/dean/mass-spec-exp-w5-reach-v3-placement/build/track2_reach_v2/score_cache/gnps_timstof_stress_twins_glyco_live_gen_v1.json": {
+    "bytes": 3102158,
+    "sha256": "8ed75e3963363f693a4410158bb9ad97bea05dcd2a254a7e9fd2da8d6fee0af1"
+   }
+  },
+  "recheck": "re-read (c) against the installed score_cache/pools/{ds}_{mode}_live.parquet once the integrator installs it"
+ },
+ "examples_noref_B": [
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-05329efbd41f88ae",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1(C)OC2CC(=O)OCC23C1C(O)C(=O)C1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321",
+   "formula_rank_of_target": 1,
+   "parent_i": "KLWSYWJRTXQLGN",
+   "parent_j": "IHOHGVDNDQTZGL",
+   "modcos_i": 0.7805,
+   "modcos_j": 0.6298,
+   "smiles_i": "CC1(C)OC2CC(=O)OCC23C1=C(O)C(=O)C1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321",
+   "smiles_j": "CC(=O)OC1C(=O)C2(C)C(CCC3(C)C(c4ccoc4)OC(=O)C4OC432)C23COC(=O)CC2OC(C)(C)C13",
+   "mask_i": 360,
+   "mask_j": 356,
+   "mask_union": 452,
+   "example_pieces": [
+    "O[*:1]",
+    "CC1(C)OC2CC(=O)OCC23C1C([*:1])C(=O)C1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321"
+   ],
+   "example_pair": [
+    0,
+    5
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-0837142fe3333c30",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CCC=CCC1C(=O)CCC1CC(=O)O",
+   "formula_rank_of_target": 1,
+   "parent_i": "NGEWQZIDQIYUNV",
+   "parent_j": "GEWDNTWNSAZUDX",
+   "modcos_i": 0.8778,
+   "modcos_j": 0.8269,
+   "smiles_i": "CC(C)C(O)C(=O)O",
+   "smiles_j": "CCC=CCC1C(=O)CCC1CC(=O)OC",
+   "mask_i": 11,
+   "mask_j": 39,
+   "mask_union": 44,
+   "example_pieces": [
+    "C[*:1]",
+    "O=C(O)CC1CCC(=O)C1CC=CC[*:1]"
+   ],
+   "example_pair": [
+    0,
+    12
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-094a8dcf313cf975",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=c1cc(-c2ccc(O)c(O)c2)oc2c(C3OC(CO)C(O)C(O)C3O)c(O)cc(O)c12",
+   "formula_rank_of_target": 1,
+   "parent_i": "SGEWCQFRYRRZDC",
+   "parent_j": "ODBRNZZJSYPIDI",
+   "modcos_i": 0.9257,
+   "modcos_j": 0.843,
+   "smiles_i": "O=c1cc(-c2ccc(O)cc2)oc2c(C3OC(CO)C(O)C(O)C3O)c(O)cc(O)c12",
+   "smiles_j": "O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)c(C3OC(CO)C(O)C(O)C3O)c(O)c12",
+   "mask_i": 339,
+   "mask_j": 179,
+   "mask_union": 361,
+   "example_pieces": [
+    "O=c1cc([*:1])oc2c(C3OC(CO)C(O)C(O)C3O)c(O)cc(O)c12",
+    "Oc1ccc([*:1])cc1O"
+   ],
+   "example_pair": [
+    0,
+    4
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-0da12290318c5e88",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(C2CC(=O)c3c(O)cc(O)cc3O2)cc1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "SBHXYTNGIZCORC",
+   "parent_j": "FTODBIPDTXRIGS",
+   "modcos_i": 0.9192,
+   "modcos_j": 0.8949,
+   "smiles_i": "O=C1CC(c2ccc(O)c(O)c2)Oc2cc(O)cc(O)c21",
+   "smiles_j": "COc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)ccc1O",
+   "mask_i": 99,
+   "mask_j": 135,
+   "mask_union": 167,
+   "example_pieces": [
+    "O=C1CC([*:1])Oc2cc(O)cc(O)c21",
+    "COc1ccc([*:1])cc1O"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-12655bd09612b20f",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "Cn1c(=O)c2[nH]cnc2n(C)c1=O",
+   "formula_rank_of_target": 1,
+   "parent_i": "RYYVLZVUVIJVGH",
+   "parent_j": "APIXJSLKIYYUKG",
+   "modcos_i": 0.8988,
+   "modcos_j": 0.8089,
+   "smiles_i": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+   "smiles_j": "CC(C)Cn1c(=O)n(C)c(=O)c2[nH]cnc21",
+   "mask_i": 43,
+   "mask_j": 35,
+   "mask_union": 61,
+   "example_pieces": [
+    "C[*:1]",
+    "Cn1c(=O)c2[nH]cnc2n([*:1])c1=O"
+   ],
+   "example_pair": [
+    1,
+    8
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-12871ba853517d89",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c21",
+   "formula_rank_of_target": 1,
+   "parent_i": "YQHMWTPYORBCMF",
+   "parent_j": "DLIKSSGEMUFQOK",
+   "modcos_i": 0.9502,
+   "modcos_j": 0.9252,
+   "smiles_i": "O=C(C=Cc1ccc(O)cc1)c1c(O)cc(O)cc1O",
+   "smiles_j": "O=C1CC(c2ccc(O)cc2)Oc2cc(OC3OC(CO)C(O)C(O)C3O)cc(O)c21",
+   "mask_i": 82,
+   "mask_j": 65,
+   "mask_union": 91,
+   "example_pieces": [
+    "O[*:1]",
+    "O=C1CC(c2ccc(O)cc2)Oc2cc([*:1])cc(O)c21"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-12ce70d66eac4155",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc2c3c1OC1CC(O)C=CC31CCN(C)C2",
+   "formula_rank_of_target": 1,
+   "parent_i": "LROQBKNDGTWXET",
+   "parent_j": "OYSGWKOGUVOGFQ",
+   "modcos_i": 0.8763,
+   "modcos_j": 0.8329,
+   "smiles_i": "COc1ccc2c3c1OC1CC(O)C=CC31CC[N+](C)([O-])C2",
+   "smiles_j": "CN1CCC23C=CC(O)CC2Oc2c(O)ccc(c23)C1",
+   "mask_i": 231,
+   "mask_j": 266,
+   "mask_union": 348,
+   "example_pieces": [
+    "CO[*:1]",
+    "CN1CCC23C=CC(O)CC2Oc2c([*:1])ccc(c23)C1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-1947584ac14c9b35",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(CC2NCC(O)C2OC(C)=O)cc1",
+   "formula_rank_of_target": 1,
+   "parent_i": "JPQPWCGQXFYELU",
+   "parent_j": "WUWYGDWZSNFOAC",
+   "modcos_i": 0.9309,
+   "modcos_j": 0.8646,
+   "smiles_i": "COc1cccc(CC2NCC(O)C2OC(C)=O)c1",
+   "smiles_j": "COc1ccc(C2(C(=O)N3CCC34COC4)CCCC2)cc1",
+   "mask_i": 148,
+   "mask_j": 130,
+   "mask_union": 200,
+   "example_pieces": [
+    "CC(=O)OC1C(O)CNC1C[*:1]",
+    "COc1ccc([*:1])cc1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-21aeb83f945c931d",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(=O)OC1(C(C)=O)CCC2C3CC(C)C4=CC(=O)CCC4(C)C3CCC21C",
+   "formula_rank_of_target": 1,
+   "parent_i": "QOVGIKUHSFCSIK",
+   "parent_j": "HJMATBDGCKEHQI",
+   "modcos_i": 0.8853,
+   "modcos_j": 0.8577,
+   "smiles_i": "CC(=O)C1(O)CCC2C3CC(C)C4=CC(=O)CCC4(C)C3CCC21C",
+   "smiles_j": "CC(=O)OCC(=O)C1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C",
+   "mask_i": 347,
+   "mask_j": 302,
+   "mask_union": 426,
+   "example_pieces": [
+    "CC(=O)C1([*:1])CCC2C3CC(C)C4=CC(=O)CCC4(C)C3CCC21C",
+    "CC(=O)O[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-2480a2ab99df37a4",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1CCC2(OC1)OC1CC3C4CCC5CC(O)CCC5(C)C4CCC3(C)C1C2C",
+   "formula_rank_of_target": 1,
+   "parent_i": "WQLVFSAGQJTQCK",
+   "parent_j": "ZNEIIZNXGCIAAL",
+   "modcos_i": 0.8891,
+   "modcos_j": 0.7721,
+   "smiles_i": "CC1CCC2(OC1)OC1CC3C4CC=C5CC(O)CCC5(C)C4CCC3(C)C1C2C",
+   "smiles_j": "CC1CCC2(OC1)OC1CC3C4CCC5CC(OC6OC(CO)C(O)C(O)C6O)CCC5(C)C4CCC3(C)C1C2C",
+   "mask_i": 186,
+   "mask_j": 72,
+   "mask_union": 193,
+   "example_pieces": [
+    "C[*:1]",
+    "CC1C2C(CC3C4CCC5CC(O)CCC5(C)C4CCC32C)OC12CCC([*:1])CO2"
+   ],
+   "example_pair": [
+    0,
+    19
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-291b428e569094fe",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1cc2c(cc1O)C(Cc1ccc(O)cc1)NCC2",
+   "formula_rank_of_target": 1,
+   "parent_i": "WZRCQWQRFZITDX",
+   "parent_j": "TYCOTCJGKOUVJT",
+   "modcos_i": 0.9133,
+   "modcos_j": 0.9002,
+   "smiles_i": "Oc1ccc(CC2NCCc3cc(O)c(O)cc32)cc1",
+   "smiles_j": "COc1ccc(CC(=O)Nc2c(-c3ccc(F)cc3)ncn2C)cc1",
+   "mask_i": 128,
+   "mask_j": 118,
+   "mask_union": 191,
+   "example_pieces": [
+    "O[*:1]",
+    "COc1cc2c(cc1O)C(Cc1ccc([*:1])cc1)NCC2"
+   ],
+   "example_pair": [
+    0,
+    20
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-295891ed5a641c01",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COC(=O)C1C(O)CCC2CN3CCc4c([nH]c5ccccc45)C3CC21",
+   "formula_rank_of_target": 1,
+   "parent_i": "AADVZSXPNRLYLV",
+   "parent_j": "RXPRRQLKFXBCSJ",
+   "modcos_i": 0.9236,
+   "modcos_j": 0.8955,
+   "smiles_i": "O=C(O)C1C(O)CCC2CN3CCc4c([nH]c5ccccc45)C3CC21",
+   "smiles_j": "CCC12CCCN3CCc4c(n(c5ccccc45)C(O)(C(=O)OC)C1)C32",
+   "mask_i": 87,
+   "mask_j": 136,
+   "mask_union": 156,
+   "example_pieces": [
+    "OC1CCC2CN3CCc4c([nH]c5ccccc45)C3CC2C1[*:1]",
+    "COC(=O)[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-2ad3f154e40ee894",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "Cc1c(C(C)C2NCC(C)CC2O)ccc2c1CC1C2CC=C2CC(O)CCC21C",
+   "formula_rank_of_target": 1,
+   "parent_i": "WXQHVBNTINGJJR",
+   "parent_j": "QASFUMOKHFSJGL",
+   "modcos_i": 0.8446,
+   "modcos_j": 0.816,
+   "smiles_i": "Cc1c(C(C)C2NCC(C)CC2O)ccc2c1CC1C2CC=C2CC(OC3OC(CO)C(O)C(O)C3O)CCC21C",
+   "smiles_j": "CC1=C2CC3C(CC=C4CC(O)CCC43C)C2CCC12OC1CC(C)CNC1C2C",
+   "mask_i": 106,
+   "mask_j": 296,
+   "mask_union": 299,
+   "example_pieces": [
+    "CC1CNC(C(C)[*:1])C(O)C1",
+    "Cc1c([*:1])ccc2c1CC1C2CC=C2CC(O)CCC21C"
+   ],
+   "example_pair": [
+    0,
+    19
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-2fbe21c90b124d4c",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(C)=CCCC(C)(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C",
+   "formula_rank_of_target": 2,
+   "parent_i": "JDCPEKQWFDWQLI",
+   "parent_j": "ZRBFCAALKKNCJG",
+   "modcos_i": 0.8125,
+   "modcos_j": 0.7786,
+   "smiles_i": "CC(C)=CCCC(C)(OC1OC(COC2OC(CO)C(O)C2O)C(O)C(O)C1O)C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C",
+   "smiles_j": "CC(C)=CCCC(C)(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C",
+   "mask_i": 181,
+   "mask_j": 195,
+   "mask_union": 233,
+   "example_pieces": [
+    "CC(C)=CCCC(C)(C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C)[*:1]",
+    "OCC1OC(OCC2OC(O[*:1])C(O)C(O)C2O)C(O)C(O)C1O"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-36e3ca9f1118757a",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC2OC(COC3OC(C)C(O)C(O)C3O)C(O)C(O)C2O)ccc1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "IKGXIBQEEMLURG",
+   "parent_j": "NMGVHLDIHNFGQB",
+   "modcos_i": 0.9701,
+   "modcos_j": 0.9468,
+   "smiles_i": "CC1OC(OCC2OC(Oc3c(-c4ccc(O)c(O)c4)oc4cc(O)cc(O)c4c3=O)C(O)C(O)C2O)C(O)C(O)C1O",
+   "smiles_j": "COc1cc(O)c2c(=O)c(OC3OC(COC4OC(C)C(O)C(OC5OC(C)C(O)C(O)C5O)C4O)C(O)C(O)C3O)c(-c3ccc(O)c(O)c3)oc2c1",
+   "mask_i": 30,
+   "mask_j": 28,
+   "mask_union": 32,
+   "example_pieces": [
+    "CC1OC(O[*:1])C(O)C(O)C1O",
+    "COc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC2OC(C[*:1])C(O)C(O)C2O)ccc1O"
+   ],
+   "example_pair": [
+    0,
+    14
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-3cc18bc9deb71d44",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1OC(n2cnc3c(N)ncnc32)C(O)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "OIRDTQYFTABQOQ",
+   "parent_j": "VJSHSPNFYFRXGN",
+   "modcos_i": 0.9851,
+   "modcos_j": 0.9799,
+   "smiles_i": "Nc1ncnc2c1ncn2C1OC(CO)C(O)C1O",
+   "smiles_j": "Cn1c(N)nc2c(ncn2C2CC(O)C(CO)O2)c1=O",
+   "mask_i": 28,
+   "mask_j": 12,
+   "mask_union": 31,
+   "example_pieces": [
+    "N[*:1]",
+    "CC1OC(n2cnc3c([*:1])ncnc32)C(O)C1O"
+   ],
+   "example_pair": [
+    0,
+    21
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-40d954ff22dc02ca",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(-c2cc(=O)c3c(O)c(OC)c(OC)c(OC)c3o2)cc1OC",
+   "formula_rank_of_target": 1,
+   "parent_i": "LXEVSYZNYDZSOB",
+   "parent_j": "SSXJHQZOHUYEGD",
+   "modcos_i": 0.877,
+   "modcos_j": 0.8389,
+   "smiles_i": "COc1ccc(-c2cc(=O)c3c(O)c(OC)c(OC)c(OC)c3o2)cc1",
+   "smiles_j": "COc1ccc(-c2oc3c(OC)c(OC)c(OC)c(OC)c3c(=O)c2OC)cc1OC",
+   "mask_i": 20,
+   "mask_j": 14,
+   "mask_union": 23,
+   "example_pieces": [
+    "CO[*:1]",
+    "COc1cc(-c2cc(=O)c3c(O)c(OC)c(OC)c(OC)c3o2)ccc1[*:1]"
+   ],
+   "example_pair": [
+    0,
+    13
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-424a8939e3572e65",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CCCCCCCCCc1cc(=O)c2ccccc2[nH]1",
+   "formula_rank_of_target": 1,
+   "parent_i": "UYRHHBXYXSYGHA",
+   "parent_j": "IASGNHXZHCRCBY",
+   "modcos_i": 0.986,
+   "modcos_j": 0.9413,
+   "smiles_i": "CCCCCCCc1cc(=O)c2ccccc2[nH]1",
+   "smiles_j": "CCCCCc1cc(=O)c2ccccc2[nH]1",
+   "mask_i": 35,
+   "mask_j": 24,
+   "mask_union": 37,
+   "example_pieces": [
+    "CCCCCCC[*:1]",
+    "O=c1cc(CC[*:1])[nH]c2ccccc12"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-4316c4acc44a58b0",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(-c2coc3cc(OC4OC(CO)C(O)C(O)C4O)ccc3c2=O)cc1",
+   "formula_rank_of_target": 1,
+   "parent_i": "LFEUICHQZGNOHD",
+   "parent_j": "TUUBGLDJKKCMRH",
+   "modcos_i": 0.9861,
+   "modcos_j": 0.976,
+   "smiles_i": "COc1ccc(-c2coc3cc(OC4OC(CO)C(O)C(O)C4O)cc(O)c3c2=O)cc1",
+   "smiles_j": "COc1ccc(-c2coc3cc(OC4OC(CO)C(O)C(O)C4OC4OCC(O)(CO)C4O)ccc3c2=O)cc1",
+   "mask_i": 105,
+   "mask_j": 64,
+   "mask_union": 113,
+   "example_pieces": [
+    "CO[*:1]",
+    "O=c1c(-c2ccc([*:1])cc2)coc2cc(OC3OC(CO)C(O)C(O)C3O)ccc12"
+   ],
+   "example_pair": [
+    0,
+    20
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-459ffd11f3ad8aef",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C(OCC1OC(OC(=O)c2cc(O)c(O)c(O)c2)C(O)C(OC(=O)c2cc(O)c(O)c(O)c2)C1O)c1cc(O)c(O)c(O)c1",
+   "formula_rank_of_target": 1,
+   "parent_i": "LYGRISUQIZNHGM",
+   "parent_j": "IGKWMHUOBKCUQU",
+   "modcos_i": 0.9535,
+   "modcos_j": 0.8885,
+   "smiles_i": "O=C(OCC1OC(OC(=O)c2cc(O)c(O)c(O)c2)C(O)C(O)C1O)c1cc(O)c(O)c(O)c1",
+   "smiles_j": "O=C(OCC1OCC(OC(=O)c2cc(O)c(O)c(O)c2)C(O)C1O)c1cc(O)c(O)c(O)c1",
+   "mask_i": 38,
+   "mask_j": 30,
+   "mask_union": 46,
+   "example_pieces": [
+    "O=C(OCC1OC(OC(=O)c2cc(O)c(O)c(O)c2)C(O)C([*:1])C1O)c1cc(O)c(O)c(O)c1",
+    "O=C(O[*:1])c1cc(O)c(O)c(O)c1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-4a01f42ebe51c380",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "c1coc(CNc2ncnc3[nH]cnc23)c1",
+   "formula_rank_of_target": 1,
+   "parent_i": "CAGLGYNQQSIUGX",
+   "parent_j": "UZKQTCBAMSWPJD",
+   "modcos_i": 0.9033,
+   "modcos_j": 0.8811,
+   "smiles_i": "OCC1OC(n2cnc3c(NCc4ccco4)ncnc32)C(O)C1O",
+   "smiles_j": "CC(=CCNc1ncnc2[nH]cnc12)CO",
+   "mask_i": 31,
+   "mask_j": 49,
+   "mask_union": 57,
+   "example_pieces": [
+    "c1coc(CN[*:1])c1",
+    "c1nc([*:1])c2nc[nH]c2n1"
+   ],
+   "example_pair": [
+    1,
+    6
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-4a2d65de74c00821",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=c1c(O)c(-c2cc(O)c(O)c(O)c2)oc2cc(O)cc(O)c12",
+   "formula_rank_of_target": 1,
+   "parent_i": "REFJWTPEDVJJIY",
+   "parent_j": "SOEDEYVDCDYMMH",
+   "modcos_i": 0.6631,
+   "modcos_j": 0.6208,
+   "smiles_i": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+   "smiles_j": "O=c1c(O)c(-c2cc(O)c(O)c(O)c2)oc2cc(O)ccc12",
+   "mask_i": 47,
+   "mask_j": 40,
+   "mask_union": 51,
+   "example_pieces": [
+    "O=c1c(O)c([*:1])oc2cc(O)cc(O)c12",
+    "Oc1cc([*:1])cc(O)c1O"
+   ],
+   "example_pair": [
+    0,
+    3
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-4e9e9d4258a83d1b",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1CCC2C(C)(C)C(O)CCC2(C)C12Cc1c(O)cc(CO)c(C=O)c1O2",
+   "formula_rank_of_target": 1,
+   "parent_i": "QQTZGKRXYRFKIF",
+   "parent_j": "KCAICXOYUFVURO",
+   "modcos_i": 0.8,
+   "modcos_j": 0.7906,
+   "smiles_i": "CC(=O)OC1CCC2(C)C(CCC(C)C23Cc2c(O)cc(CO)c(C=O)c2O3)C1(C)C",
+   "smiles_j": "CC1CCC2C(=CCC(O)C2(C)C)C1(C)Cc1c(O)cc(CO)c(C=O)c1O",
+   "mask_i": 48,
+   "mask_j": 24,
+   "mask_union": 51,
+   "example_pieces": [
+    "CC1CCC2C(C)(C)C([*:1])CCC2(C)C12Cc1c(O)cc(CO)c(C=O)c1O2",
+    "O[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-518e0d1688d05870",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COC1CC(OC2CCC3(C)C4CCC5(C)C(C6=CC(=O)OC6)CCC5(O)C4CCC3(O)C2)OC(C)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "JLPDBLFIVFSOCC",
+   "parent_j": "XQCGNURMLWFQJR",
+   "modcos_i": 0.8457,
+   "modcos_j": 0.7805,
+   "smiles_i": "COC1CC(OC2CCC3(C)C(CCC4C3CCC3(C)C(C5=CC(=O)OC5)C(OC(C)=O)CC43O)C2)OC(C)C1O",
+   "smiles_j": "COC1CC(OC2CCC3(C=O)C4CCC5(C)C(C6=CC(=O)OC6)CCC5(O)C4CCC3(O)C2)OC(C)C1O",
+   "mask_i": 71,
+   "mask_j": 81,
+   "mask_union": 101,
+   "example_pieces": [
+    "COC1CC(O[*:1])OC(C)C1O",
+    "CC12CCC([*:1])CC1(O)CCC1C2CCC2(C)C(C3=CC(=O)OC3)CCC12O"
+   ],
+   "example_pair": [
+    0,
+    6
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-530cb8c4db7196a7",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COC1CC(OC2CCC3(C=O)C4CCC5(C)C(C6=CC(=O)OC6)CCC5(O)C4CCC3(O)C2)OC(C)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "ODJLBQGVINUMMR",
+   "parent_j": "WPKQVDYSPWCVGM",
+   "modcos_i": 0.7392,
+   "modcos_j": 0.7292,
+   "smiles_i": "CC12CCC3C(CCC4(O)CC(O)CCC34C=O)C1(O)CCC2C1=CC(=O)OC1",
+   "smiles_j": "COC1CC(OC2CCC3(CO)C4CCC5(C)C(C6=CC(=O)OC6)CCC5(O)C4CCC3(O)C2)OC(C)C1O",
+   "mask_i": 367,
+   "mask_j": 365,
+   "mask_union": 460,
+   "example_pieces": [
+    "CC12CCC3C(CCC4(O)CC([*:1])CCC34C=O)C1(O)CCC2C1=CC(=O)OC1",
+    "COC1CC(O[*:1])OC(C)C1O"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-544e0ab59c72400c",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CCCCCCCc1cc(=O)c2ccccc2[nH]1",
+   "formula_rank_of_target": 1,
+   "parent_i": "KKRXDNYRUZGPFM",
+   "parent_j": "OLHDQSVEEMQKAE",
+   "modcos_i": 0.986,
+   "modcos_j": 0.7992,
+   "smiles_i": "CCCCCCCCCc1cc(O)c2ccccc2n1",
+   "smiles_j": "CCCCCCC/C=C/C1=CC(=O)C2=CC=CC=C2N1",
+   "mask_i": 41,
+   "mask_j": 13,
+   "mask_union": 43,
+   "example_pieces": [
+    "CCCCCCC[*:1]",
+    "O=c1cc([*:1])[nH]c2ccccc12"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-553133c960abcdee",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1CCC2(OC1)OC1CC3C4CC=C5CC(OC6OC(CO)C(OC7OC(C)C(O)C(O)C7O)C(O)C6OC6OC(C)C(O)C(O)C6O)CCC5(C)C4CCC3(C)C1C2C",
+   "formula_rank_of_target": 1,
+   "parent_i": "QNYOCAYOHKMFCQ",
+   "parent_j": "HDXIQHTUNGFJIC",
+   "modcos_i": 0.7751,
+   "modcos_j": 0.7728,
+   "smiles_i": "C=C1CCC2(OC1)OC1CC3C4CC=C5CC(OC6OC(C)C(O)C(O)C6O)CC(OC6OC(C)C(O)C(O)C6OC6OC(C)C(O)C(O)C6O)C5(C)C4CCC3(C)C1C2C",
+   "smiles_j": "CC1CCC2(OC1)OC1CC3C4CC=C5CC(OC6OC(CO)C(O)C(O)C6OC6OC(C)C(O)C(O)C6O)CCC5(C)C4CCC3(C)C1C2C",
+   "mask_i": 207,
+   "mask_j": 63,
+   "mask_union": 223,
+   "example_pieces": [
+    "CC1OC(O[*:1])C(O)C(O)C1O",
+    "CC1CCC2(OC1)OC1CC3C4CC=C5CC(OC6OC(CO)C([*:1])C(O)C6OC6OC(C)C(O)C(O)C6O)CCC5(C)C4CCC3(C)C1C2C"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-5bea207c3bc86fbd",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1=C2C(=O)C3C(CC=C4CC(O)CCC43C)C2CCC12OC1CC(C)CNC1C2C",
+   "formula_rank_of_target": 1,
+   "parent_i": "QASFUMOKHFSJGL",
+   "parent_j": "HYDDDNUKNMMWBD",
+   "modcos_i": 0.822,
+   "modcos_j": 0.7439,
+   "smiles_i": "CC1=C2CC3C(CC=C4CC(O)CCC43C)C2CCC12OC1CC(C)CNC1C2C",
+   "smiles_j": "CC1=C2C(=O)C3C(CC=C4CC(OC5OC(CO)C(O)C(O)C5O)CCC43C)C2CCC12OC1CC(C)CNC1C2C",
+   "mask_i": 384,
+   "mask_j": 327,
+   "mask_union": 474,
+   "example_pieces": [
+    "C[*:1]",
+    "CC1=C2C(=O)C3C(CC=C4CC(O)CCC43C)C2CCC12OC1CC(C)CNC1C2[*:1]"
+   ],
+   "example_pair": [
+    0,
+    20
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-5e3bf0a65bd67d89",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CCC(C)C(N)C(=O)NC(CCC(=O)O)C(=O)O",
+   "formula_rank_of_target": 1,
+   "parent_i": "AGPKZVBTJJNPAG",
+   "parent_j": "RFMMMVDNIPUKGG",
+   "modcos_i": 0.8659,
+   "modcos_j": 0.8589,
+   "smiles_i": "CCC(C)C(N)C(=O)O",
+   "smiles_j": "CC(=O)NC(CCC(=O)O)C(=O)O",
+   "mask_i": 12,
+   "mask_j": 45,
+   "mask_union": 51,
+   "example_pieces": [
+    "CCC(C)C(N)[*:1]",
+    "O=C(O)CCC(NC(=O)[*:1])C(=O)O"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-5ecad5c0ef007346",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC12CCC(O)CC1(O)CCC1C2CCC2(C)C(C3=CC(=O)OC3)CCC12O",
+   "formula_rank_of_target": 1,
+   "parent_i": "SHIBSTMRCDJXLN",
+   "parent_j": "ODJLBQGVINUMMR",
+   "modcos_i": 0.8896,
+   "modcos_j": 0.8115,
+   "smiles_i": "CC12CCC(O)CC1CCC1C2CC(O)C2(C)C(C3=CC(=O)OC3)CCC12O",
+   "smiles_j": "CC12CCC3C(CCC4(O)CC(O)CCC34C=O)C1(O)CCC2C1=CC(=O)OC1",
+   "mask_i": 223,
+   "mask_j": 187,
+   "mask_union": 250,
+   "example_pieces": [
+    "C[*:1]",
+    "CC12CCC3C(CCC4(O)CC(O)CCC34[*:1])C1(O)CCC2C1=CC(=O)OC1"
+   ],
+   "example_pair": [
+    0,
+    5
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-680e20d354e0c5c1",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1OC(Oc2cc(O)c3c(=O)c(OC4OC(CO)C(O)C(O)C4O)c(-c4ccc(O)cc4)oc3c2)C(O)C(O)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "JPUKWEQWGBDDQB",
+   "parent_j": "UIDGLYUNOUKLBM",
+   "modcos_i": 0.9876,
+   "modcos_j": 0.9858,
+   "smiles_i": "O=c1c(OC2OC(CO)C(O)C(O)C2O)c(-c2ccc(O)cc2)oc2cc(O)cc(O)c12",
+   "smiles_j": "COc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC2OC(COC3OC(C)C(O)C(O)C3O)C(O)C(O)C2O)ccc1O",
+   "mask_i": 30,
+   "mask_j": 34,
+   "mask_union": 45,
+   "example_pieces": [
+    "O=c1c(OC2OC(CO)C(O)C(O)C2O)c(-c2ccc(O)cc2)oc2cc([*:1])cc(O)c12",
+    "CC1OC(O[*:1])C(O)C(O)C1O"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-6ada7f91469f41a6",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC1Cc2c(Cl)cc(C(=O)NC(Cc3ccccc3)C(=O)O)c(O)c2C(=O)O1",
+   "formula_rank_of_target": 1,
+   "parent_i": "DAEYIVCTQUFNTM",
+   "parent_j": "OSFWJKYWJMZKSM",
+   "modcos_i": 0.8444,
+   "modcos_j": 0.8353,
+   "smiles_i": "CC1Cc2ccc(C(=O)NC(Cc3ccccc3)C(=O)O)c(O)c2C(=O)O1",
+   "smiles_j": "CC1Cc2c(Cl)cc(C(=O)O)c(O)c2C(=O)O1",
+   "mask_i": 31,
+   "mask_j": 20,
+   "mask_union": 38,
+   "example_pieces": [
+    "C[*:1]",
+    "O=C(NC(Cc1ccccc1)C(=O)O)c1cc(Cl)c2c(c1O)C(=O)OC([*:1])C2"
+   ],
+   "example_pair": [
+    0,
+    18
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-6d9c1e40b1f17c76",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(C)=CCCC(C)(OC1OC(COC2OCC(O)C(O)C2O)C(O)C(O)C1O)C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C",
+   "formula_rank_of_target": 2,
+   "parent_i": "GZYPWOGIYAIIPV",
+   "parent_j": "OWRMMXDXVOHFNG",
+   "modcos_i": 0.8178,
+   "modcos_j": 0.7679,
+   "smiles_i": "CC(C)=CCCC(C)(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C",
+   "smiles_j": "CC1(C)CCC2(COC3OC(CO)C(O)C(O)C3O)C(O)CC3(C)C(=CCC4C5(C)CCC(OC6OC(COC7OC(COC8OCC(O)C(O)C8O)C(O)C(O)C7O)C(O)C(O)C6O)C(C)(C)C5CCC43C)C2C1",
+   "mask_i": 348,
+   "mask_j": 275,
+   "mask_union": 408,
+   "example_pieces": [
+    "CC(C)=CCCC(C)(C1CCC2(C)C1C(O)CC1C3(C)CCC(OC4OC(CO)C(O)C(O)C4OC4OC(CO)C(O)C(O)C4O)C(C)(C)C3CCC12C)[*:1]",
+    "OC1COC(OCC2OC(O[*:1])C(O)C(O)C2O)C(O)C1O"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-727f1c8a641daeec",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": false,
+   "mask": false,
+   "smiles": "COc1cc(C2c3cc4c(cc3CC3COC(=O)C32)OCO4)cc(OC)c1OC",
+   "formula_rank_of_target": 1,
+   "parent_i": "IOKLSJZBRCYLTH",
+   "parent_j": "RFDMNXDDRXVJTM",
+   "modcos_i": 0.715,
+   "modcos_j": 0.7024,
+   "smiles_i": "COc1cc(OC)c2c(c1Cl)OC1(C(=O)C3=C(CC1C)Nc1c(c(=O)n(C)c(=O)n1C)C3c1cc(OC)c(OC)c(OC)c1)C2=O",
+   "smiles_j": "COc1cc(C2c3cc4c(cc3CC3COC(=O)C32)OCO4)cc(OC)c1O",
+   "mask_i": 2,
+   "mask_j": 3,
+   "mask_union": 4,
+   "example_pieces": [
+    "CO[*:1]",
+    "COc1cc(C2c3cc4c(cc3CC3COC(=O)C32)OCO4)cc(OC)c1[*:1]"
+   ],
+   "example_pair": [
+    1,
+    4
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-74a919c80fab2686",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CCC(C)C(=O)OC1CC(C)C=C2C=CC(C)C(CCC3CC(O)CC(=O)O3)C21",
+   "formula_rank_of_target": 1,
+   "parent_i": "RYMZZMVNJRMUDD",
+   "parent_j": "BOZILQFLQYBIIY",
+   "modcos_i": 0.9665,
+   "modcos_j": 0.9166,
+   "smiles_i": "CCC(C)(C)C(=O)OC1CC(C)C=C2C=CC(C)C(CCC3CC(O)CC(=O)O3)C21",
+   "smiles_j": "CCC(C)C(=O)OC1CCC=C2C=CC(C)C(CCC(O)CC(O)CC(=O)O)C21",
+   "mask_i": 225,
+   "mask_j": 147,
+   "mask_union": 245,
+   "example_pieces": [
+    "CC1C=C2C=CC(C)C(CCC3CC(O)CC(=O)O3)C2C(OC(=O)[*:1])C1",
+    "CCC(C)[*:1]"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-74cfb0096ccab84b",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C(O)C1(O)CC(O)C(O)C(O)C1",
+   "formula_rank_of_target": 1,
+   "parent_i": "CWVRJTMFETXNAD",
+   "parent_j": "AEMOLEFTQBMNLQ",
+   "modcos_i": 0.7891,
+   "modcos_j": 0.7123,
+   "smiles_i": "O=C(C=Cc1ccc(O)c(O)c1)OC1CC(O)(C(=O)O)CC(O)C1O",
+   "smiles_j": "O=C(O)C1OC(O)C(O)C(O)C1O",
+   "mask_i": 23,
+   "mask_j": 30,
+   "mask_union": 36,
+   "example_pieces": [
+    "O=C(O)C1(O)CC(O)C(O)C([*:1])C1",
+    "O[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-79a6d17846ae643c",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "Oc1cc(O)c2c(c1)OC(c1ccc(O)c(O)c1)C(O)C2",
+   "formula_rank_of_target": 1,
+   "parent_i": "JRAAEKBJXQXXBZ",
+   "parent_j": "OZEIRJMOKXRLCR",
+   "modcos_i": 0.8971,
+   "modcos_j": 0.8667,
+   "smiles_i": "OCC1OC(Oc2cc(O)c3c(c2)OC(c2ccc(O)c(O)c2)C(O)C3)C(O)C1O",
+   "smiles_j": "OCC1(O)COC(Oc2cc(O)c3c(c2)OC(c2ccc(O)c(O)c2)C(O)C3)C1O",
+   "mask_i": 138,
+   "mask_j": 136,
+   "mask_union": 172,
+   "example_pieces": [
+    "O[*:1]",
+    "Oc1ccc(C2Oc3cc([*:1])cc(O)c3CC2O)cc1O"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-7c47ab36701803b7",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3C(O)CC21C",
+   "formula_rank_of_target": 1,
+   "parent_i": "DKHHQUXEXCKMMT",
+   "parent_j": "VWQWXZAWFPZJDA",
+   "modcos_i": 0.899,
+   "modcos_j": 0.8848,
+   "smiles_i": "CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)C=CC4(C)C3C(O)CC21C",
+   "smiles_j": "CC12CCC(=O)C=C1CCC1C2C(O)CC2(C)C1CCC2(O)C(=O)COC(=O)CCC(=O)O",
+   "mask_i": 128,
+   "mask_j": 120,
+   "mask_union": 161,
+   "example_pieces": [
+    "CC(=O)OCC(=O)[*:1]",
+    "CC12CCC(=O)C=C1CCC1C2C(O)CC2(C)C1CCC2(O)[*:1]"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-7d4e0494bf838dae",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": false,
+   "mask": false,
+   "smiles": "OCC1OC(Oc2ccc(O)cc2)C(O)C(O)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "XFPSRAYOBUHKRV",
+   "parent_j": "HBMCQTHGYMTCOF",
+   "modcos_i": 0.8936,
+   "modcos_j": 0.8923,
+   "smiles_i": "Cc1cc(O)c(C(C)C)cc1OC1OC(CO)C(O)C(O)C1O",
+   "smiles_j": "CC(=O)Oc1ccc(O)cc1",
+   "mask_i": 13,
+   "mask_j": 4,
+   "mask_union": 13,
+   "example_pieces": [
+    "O[*:1]",
+    "Oc1ccc(OC2OC(C[*:1])C(O)C(O)C2O)cc1"
+   ],
+   "example_pair": [
+    1,
+    18
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-7efbabe476941e21",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C(O)C1OC(Oc2cc3oc(-c4ccccc4)cc(=O)c3c(O)c2O)C(O)C(O)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "DJSISFGPUUYILV",
+   "parent_j": "AOWRAYJMTOYETH",
+   "modcos_i": 0.8807,
+   "modcos_j": 0.8736,
+   "smiles_i": "O=C(O)C1OC(Oc2cc3oc(-c4ccc(O)cc4)cc(=O)c3c(O)c2O)C(O)C(O)C1O",
+   "smiles_j": "COC(=O)C1OC(Oc2cc3oc(-c4ccccc4)cc(=O)c3c(O)c2O)C(O)C(O)C1O",
+   "mask_i": 31,
+   "mask_j": 55,
+   "mask_union": 62,
+   "example_pieces": [
+    "O=C(O)C1OC(O[*:1])C(O)C(O)C1O",
+    "O=c1cc(-c2ccccc2)oc2cc([*:1])c(O)c(O)c12"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-85f092b20a3b444a",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COC1=CC(=O)CC(C)C12Oc1cc(OC)cc(OC)c1C2=O",
+   "formula_rank_of_target": 1,
+   "parent_i": "RFVMVHYMAGKNDK",
+   "parent_j": "DDUHZTYCFQRHIY",
+   "modcos_i": 0.8981,
+   "modcos_j": 0.8941,
+   "smiles_i": "COC1=CC(=O)CC(C)C12Oc1cc(OC)cc(O)c1C2=O",
+   "smiles_j": "COC1=CC(=O)CC(C)C12Oc1c(Cl)c(OC)cc(OC)c1C2=O",
+   "mask_i": 477,
+   "mask_j": 454,
+   "mask_union": 583,
+   "example_pieces": [
+    "COC1=CC(=O)CC(C)C12Oc1cc(OC)cc([*:1])c1C2=O",
+    "CO[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-8f950b5f70ae0b2a",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1cc(CC2COC(=O)C2Cc2ccc(O)c(OC)c2)ccc1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "NQWVSMVXKMHKTF",
+   "parent_j": "ZHTSURKPPVEPAU",
+   "modcos_i": 0.8652,
+   "modcos_j": 0.8402,
+   "smiles_i": "COc1cc(CC2C(=O)OCC2Cc2ccc(OC)c(OC)c2)ccc1O",
+   "smiles_j": "COc1cc(CN2CCOC(c3cccc(F)c3)C2)ccc1O",
+   "mask_i": 226,
+   "mask_j": 101,
+   "mask_union": 260,
+   "example_pieces": [
+    "CO[*:1]",
+    "COc1cc(CC2C(=O)OCC2Cc2ccc(O)c([*:1])c2)ccc1O"
+   ],
+   "example_pair": [
+    0,
+    23
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-94245291c8a05b3e",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C1CC(c2ccccc2)Oc2cc(O)cc(O)c21",
+   "formula_rank_of_target": 1,
+   "parent_i": "FTVWIRXFELQLPI",
+   "parent_j": "CUGDOWNTXKLQMD",
+   "modcos_i": 0.8385,
+   "modcos_j": 0.7885,
+   "smiles_i": "O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c21",
+   "smiles_j": "COc1cc(O)c(C(=O)C=Cc2ccccc2)c(O)c1",
+   "mask_i": 52,
+   "mask_j": 51,
+   "mask_union": 70,
+   "example_pieces": [
+    "O=C1CC([*:1])Oc2cc(O)cc(O)c21",
+    "c1ccc([*:1])cc1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-9437c092f9f23437",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CN1C2CCCC1CC(NC(=O)c1nn(C)c3ccccc13)C2",
+   "formula_rank_of_target": 1,
+   "parent_i": "YPSHDLUXORUBBF",
+   "parent_j": "VIGVTDRZHFWDBM",
+   "modcos_i": 0.9174,
+   "modcos_j": 0.8797,
+   "smiles_i": "CN1C2CCCC1CC(NC(=O)c1cnccc1N)C2",
+   "smiles_j": "Cn1nc(C(=O)NC2CC3CCCC(C2)N3)c2ccccc21",
+   "mask_i": 153,
+   "mask_j": 77,
+   "mask_union": 160,
+   "example_pieces": [
+    "CN1C2CCCC1CC(NC(=O)[*:1])C2",
+    "Cn1nc([*:1])c2ccccc21"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-96139c58807f6b5f",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CN1C2CCC1CC(OC(=O)C(CO)c1ccccc1)C2",
+   "formula_rank_of_target": 1,
+   "parent_i": "WPUIZWXOSDVQJU",
+   "parent_j": "PIPAJLPNWZMYQA",
+   "modcos_i": 0.9153,
+   "modcos_j": 0.89,
+   "smiles_i": "C=C(C(=O)OC1CC2CCC(C1)N2C)c1ccccc1",
+   "smiles_j": "C[N+]1(C)C2CCC1CC(OC(=O)C(CO)c1ccccc1)C2",
+   "mask_i": 91,
+   "mask_j": 95,
+   "mask_union": 115,
+   "example_pieces": [
+    "CN1C2CCC1CC(OC(=O)[*:1])C2",
+    "OCC(c1ccccc1)[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-975f0f8a43114dad",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(C)CC(N)C(=O)NCC(=O)O",
+   "formula_rank_of_target": 1,
+   "parent_i": "AXZJHDNQDSVIDR",
+   "parent_j": "DVCSNHXRZUVYAM",
+   "modcos_i": 0.9534,
+   "modcos_j": 0.9396,
+   "smiles_i": "CC(C)CC(N)C(=O)Nc1ccc([N+](=O)[O-])cc1",
+   "smiles_j": "CC(C)CC(N)C(=O)NC(CC(=O)O)C(=O)O",
+   "mask_i": 8,
+   "mask_j": 8,
+   "mask_union": 12,
+   "example_pieces": [
+    "CC(C)CC(N)C(=O)N[*:1]",
+    "O=C(O)C[*:1]"
+   ],
+   "example_pair": [
+    1,
+    5
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-97696331c4d45337",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1c(C)c2c(c(O)c1CC=C(C)CCC(=O)O)C(=O)OC2",
+   "formula_rank_of_target": 1,
+   "parent_i": "CQAPNPDITPFICO",
+   "parent_j": "PHBPIVAQCZHPDW",
+   "modcos_i": 0.9578,
+   "modcos_j": 0.928,
+   "smiles_i": "CCONC(=O)CCC(C)=CCc1c(O)c2c(c(C)c1OC)COC2=O",
+   "smiles_j": "CC1(C(=O)O)CCN(c2ncc(Cl)cc2F)CC1",
+   "mask_i": 201,
+   "mask_j": 31,
+   "mask_union": 207,
+   "example_pieces": [
+    "CO[*:1]",
+    "CC(=CCc1c(O)c2c(c(C)c1[*:1])COC2=O)CCC(=O)O"
+   ],
+   "example_pair": [
+    0,
+    2
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-a1268a6fe177f55b",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(C(CN(C)C)C2(O)CCCCC2)cc1",
+   "formula_rank_of_target": 1,
+   "parent_i": "KYYIDSXMWOZKMP",
+   "parent_j": "MKAFOJAJJMUXLW",
+   "modcos_i": 0.8659,
+   "modcos_j": 0.8564,
+   "smiles_i": "CN(C)CC(c1ccc(O)cc1)C1(O)CCCCC1",
+   "smiles_j": "CNCC(c1ccc(OC)cc1)C1(O)CCCCC1",
+   "mask_i": 103,
+   "mask_j": 76,
+   "mask_union": 124,
+   "example_pieces": [
+    "CN(C)CC(C1(O)CCCCC1)[*:1]",
+    "COc1ccc([*:1])cc1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-a33fd9934f8c3050",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(CCC(=O)NCC(=O)O)C1CCC2C3C(O)CC4CC(O)CCC4(C)C3CC(O)C12C",
+   "formula_rank_of_target": 1,
+   "parent_i": "AZWGEBXBDOIOHW",
+   "parent_j": "VMFFESMCXOCOIZ",
+   "modcos_i": 0.9484,
+   "modcos_j": 0.9333,
+   "smiles_i": "CC(NC(=O)CCC(C)C1CCC2C3C(O)CC4CC(O)CCC4(C)C3CC(O)C12C)C(=O)O",
+   "smiles_j": "CC(CCC(=O)NC(CC(=O)O)C(=O)O)C1CCC2C3C(O)CC4CC(O)CCC4(C)C3CC(O)C12C",
+   "mask_i": 449,
+   "mask_j": 409,
+   "mask_union": 487,
+   "example_pieces": [
+    "CC(C1CCC2C3C(O)CC4CC(O)CCC4(C)C3CC(O)C21C)[*:1]",
+    "O=C(O)CNC(=O)CC[*:1]"
+   ],
+   "example_pair": [
+    0,
+    16
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-a600673c8e25cb03",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(-c2cc(=O)c3c(O)cc(O)cc3o2)cc1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "ROCUOVBWAWAQFD",
+   "parent_j": "AOLOMULCAJQEIG",
+   "modcos_i": 0.969,
+   "modcos_j": 0.9167,
+   "smiles_i": "COc1cc(O)c2c(=O)cc(-c3ccc(O)c(OC)c3)oc2c1",
+   "smiles_j": "COc1ccc(-c2cc(=O)c3c(O)cc(O)cc3o2)cc1OC",
+   "mask_i": 172,
+   "mask_j": 159,
+   "mask_union": 186,
+   "example_pieces": [
+    "CO[*:1]",
+    "O=c1cc(-c2ccc([*:1])c(O)c2)oc2cc(O)cc(O)c12"
+   ],
+   "example_pair": [
+    0,
+    17
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-a902afcc7fd67847",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C(O)C=Cc1ccc(O)cc1",
+   "formula_rank_of_target": 1,
+   "parent_i": "XDKYBPGIBVMHHB",
+   "parent_j": "UXUFMIJZNYXWDX",
+   "modcos_i": 0.9566,
+   "modcos_j": 0.9513,
+   "smiles_i": "COc1ccc(C(=O)C=Cc2ccc(O)cc2)c(O)c1CC=C(C)C",
+   "smiles_j": "COc1cc(O)c(C(=O)C=Cc2ccc(O)cc2)c(OC)c1",
+   "mask_i": 35,
+   "mask_j": 47,
+   "mask_union": 53,
+   "example_pieces": [
+    "O=C(C=Cc1ccc(O)cc1)[*:1]",
+    "O[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-ad6f8f901647285e",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC(O)C(N)C(=O)NC(Cc1ccccc1)C(=O)O",
+   "formula_rank_of_target": 1,
+   "parent_i": "BQBCIBCLXBKYHW",
+   "parent_j": "NIBHDYJCTCHUIP",
+   "modcos_i": 0.8697,
+   "modcos_j": 0.8507,
+   "smiles_i": "CC(C)CC(NC(=O)C(N)C(C)O)C(=O)O",
+   "smiles_j": "CC1CC(C)C(C(=O)NC(Cc2ccccc2)C(=O)O)O1",
+   "mask_i": 13,
+   "mask_j": 37,
+   "mask_union": 43,
+   "example_pieces": [
+    "CC(O)C(N)C(=O)NC(C(=O)O)[*:1]",
+    "c1ccc(C[*:1])cc1"
+   ],
+   "example_pair": [
+    0,
+    3
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-b079e9af315fc0ed",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1cc(Cc2cnc(N)nc2N)cc(OC)c1OC",
+   "formula_rank_of_target": 1,
+   "parent_i": "GAAPPIKAFNZRLA",
+   "parent_j": "WSWJIZXMAUYHOE",
+   "modcos_i": 0.7405,
+   "modcos_j": 0.7376,
+   "smiles_i": "COc1cc(C(=O)c2cnc(N)nc2N)cc(OC)c1OC",
+   "smiles_j": "COCCOc1c(OC)cc(Cc2cnc(N)nc2N)cc1OC",
+   "mask_i": 64,
+   "mask_j": 45,
+   "mask_union": 74,
+   "example_pieces": [
+    "CO[*:1]",
+    "COc1cc(Cc2cnc(N)nc2N)cc(OC)c1[*:1]"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-b261856a0ef0c738",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COC(=O)C1(Cc2ccc(O)c(CC=C(C)C)c2)OC(=O)C(O)=C1c1ccc(O)cc1",
+   "formula_rank_of_target": 1,
+   "parent_i": "GTXJPUZLSHYCHH",
+   "parent_j": "FCSKUNOKIVAIKK",
+   "modcos_i": 0.8403,
+   "modcos_j": 0.7915,
+   "smiles_i": "COC(=O)C1(Cc2ccc(O)cc2)OC(=O)C(O)=C1c1ccc(O)cc1",
+   "smiles_j": "COC(=O)C1(Cc2ccc(O)c(CC=C(C)C)c2)OC(=O)C(OC)=C1c1ccc(O)cc1",
+   "mask_i": 155,
+   "mask_j": 230,
+   "mask_union": 282,
+   "example_pieces": [
+    "COC(=O)C1(C[*:1])OC(=O)C(O)=C1c1ccc(O)cc1",
+    "CC(C)=CCc1cc([*:1])ccc1O"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-b4c8ebf4d228e8d1",
+   "pset": "open",
+   "in_live_pool": false,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CCCC(NC(C)C(=O)N1C(C(=O)O)CC2CCCCC21)C(=O)OCC",
+   "formula_rank_of_target": 1,
+   "parent_i": "ODAIHABQVKJNIY",
+   "parent_j": "VXFJYXUZANRPDJ",
+   "modcos_i": 0.8689,
+   "modcos_j": 0.8031,
+   "smiles_i": "CCCC(NC(C)C(=O)N1C(C(=O)O)CC2CCCCC21)C(=O)O",
+   "smiles_j": "CCOC(=O)C(CCc1ccccc1)NC(C)C(=O)N1C(C(=O)O)CC2CCCCC21",
+   "mask_i": 21,
+   "mask_j": 36,
+   "mask_union": 49,
+   "example_pieces": [
+    "CC(C(=O)N1C(C(=O)O)CC2CCCCC21)[*:1]",
+    "CCCC(N[*:1])C(=O)OCC"
+   ],
+   "example_pair": [
+    0,
+    21
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-b61011e5f49b159d",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "O=C(C=Cc1ccc(O)cc1)OCC1OC(Oc2c(-c3ccc(O)cc3)oc3cc(O)cc(O)c3c2=O)C(O)C(O)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "UDSPVVBVMAWQTL",
+   "parent_j": "STMNAPXMGWBZSF",
+   "modcos_i": 0.9403,
+   "modcos_j": 0.9356,
+   "smiles_i": "CC1OC(OC2C(Oc3c(-c4ccc(O)cc4)oc4cc(OC5OC(CO)C(O)C(O)C5OC(=O)C=Cc5ccc(O)cc5)cc(O)c4c3=O)OC(CO)C(O)C2O)C(O)C(O)C1O",
+   "smiles_j": "O=C(OCC1OC(Oc2c(-c3ccc(O)cc3)oc3cc(O)cc(O)c3c2=O)C(O)C(O)C1O)c1cc(O)c(O)c(O)c1",
+   "mask_i": 48,
+   "mask_j": 95,
+   "mask_union": 106,
+   "example_pieces": [
+    "O=C(C=Cc1ccc(O)cc1)O[*:1]",
+    "O=c1c(OC2OC(C[*:1])C(O)C(O)C2O)c(-c2ccc(O)cc2)oc2cc(O)cc(O)c12"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-b87a360ad1cd66c1",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "C=C1CC23CCC4C(C)(C(=O)OC5OC(CO)C(O)C(O)C5O)CCCC4(C)C2CCC1(OC1OC(CO)C(O)C(O)C1OC1OC(CO)C(O)C(O)C1O)C3",
+   "formula_rank_of_target": 2,
+   "parent_i": "VKVBSQRURLRCHO",
+   "parent_j": "HELXLJCILKEWJH",
+   "modcos_i": 0.9597,
+   "modcos_j": 0.8965,
+   "smiles_i": "COc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC2OC(CO)C(O)C(O)C2O)ccc1OC1OC(CO)C(O)C(O)C1O",
+   "smiles_j": "C=C1CC23CCC4C(C)(C(=O)OC5OC(CO)C(O)C(O)C5O)CCCC4(C)C2CCC1(OC1OC(CO)C(O)C(OC2OC(CO)C(O)C(O)C2O)C1OC1OC(CO)C(O)C(O)C1O)C3",
+   "mask_i": 11,
+   "mask_j": 116,
+   "mask_union": 118,
+   "example_pieces": [
+    "OCC1OC(O[*:1])C(O)C(O)C1O",
+    "C=C1CC23CCC4C(C)(C(=O)OC5OC(CO)C(O)C(O)C5O)CCCC4(C)C2CCC1(OC1OC(CO)C(O)C(O)C1[*:1])C3"
+   ],
+   "example_pair": [
+    0,
+    14
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-b9012703ea462d2b",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "COc1ccc(-c2oc3c(CC=C(C)C)c(OC4OC(CO)C(O)C(O)C4O)cc(O)c3c(=O)c2OC2OC(C)C(O)C(O)C2O)cc1",
+   "formula_rank_of_target": 1,
+   "parent_i": "JYXSWDCPHRTYGU",
+   "parent_j": "IYCPMVXIUPYNHI",
+   "modcos_i": 0.8877,
+   "modcos_j": 0.8696,
+   "smiles_i": "CC1OC(Oc2cc(O)c3c(=O)c(OC4OC(CO)C(O)C(O)C4O)c(-c4ccc(O)cc4)oc3c2)C(O)C(O)C1O",
+   "smiles_j": "COc1ccc(-c2oc3c(CC=C(C)C)c(OC4OC(CO)C(O)C(O)C4O)cc(O)c3c(=O)c2O)cc1",
+   "mask_i": 20,
+   "mask_j": 10,
+   "mask_union": 27,
+   "example_pieces": [
+    "CC1OC(O[*:1])C(O)C(O)C1O",
+    "COc1ccc(-c2oc3c(CC=C(C)C)c(OC4OC(CO)C(O)C(O)C4O)cc(O)c3c(=O)c2[*:1])cc1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-bb96769ac1009d64",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "CC12CC3(O)OC(O1)C1(COC(=O)c4ccccc4)C3CC21OC1OC(CO)C(O)C(O)C1O",
+   "formula_rank_of_target": 1,
+   "parent_i": "FCHVXNVDFYXLIL",
+   "parent_j": "MZHPYFUVDWYNQP",
+   "modcos_i": 0.9041,
+   "modcos_j": 0.8732,
+   "smiles_i": "CC12CC3(O)OC(O1)C1(COC(=O)c4ccc(O)cc4)C3CC21OC1OC(CO)C(O)C(O)C1O",
+   "smiles_j": "CC12CC3([S+](=O)([O-])O)OC(O1)C1(COC(=O)c4ccccc4)C3CC21OC1OC(CO)C(O)C(O)C1O",
+   "mask_i": 49,
+   "mask_j": 31,
+   "mask_union": 55,
+   "example_pieces": [
+    "CC12CC3(O)OC(O1)C1(COC(=O)[*:1])C3CC21OC1OC(CO)C(O)C(O)C1O",
+    "c1ccc([*:1])cc1"
+   ],
+   "example_pair": [
+    0,
+    1
+   ]
+  },
+  {
+   "dataset": "enveda_natural_products",
+   "molecule_id": "ev-bf01d5094f32cb9a",
+   "pset": "open",
+   "in_live_pool": true,
+   "mask_rule": true,
+   "mask": true,
+   "smiles": "Oc1cc(O)c2c(c1)OC(c1ccc(O)c(O)c1)C(O)C2c1c(O)cc(O)c2c1OC(c1ccc(O)c(O)c1)C(O)C2",
+   "formula_rank_of_target": 1,
+   "parent_i": "GMISZFQPFDAPGI",
+   "parent_j": "MOJZMWJRUKIQGL",
+   "modcos_i": 0.8629,
+   "modcos_j": 0.7954,
+   "smiles_i": "Oc1cc(O)c2c(c1)OC(c1ccc(O)c(O)c1)C(O)C2c1c(O)cc2c(c1O)CC(O)C(c1ccc(O)c(O)c1)O2",
+   "smiles_j": "Oc1cc(O)c2c(c1)OC(c1ccc(O)c(O)c1)C(O)C2c1c(O)cc(O)c2c1OC(c1ccc(O)c(O)c1)C(O)C2c1c(O)cc(O)c2c1OC(c1ccc(O)c(O)c1)C(O)C2",
+   "mask_i": 43,
+   "mask_j": 127,
+   "mask_union": 134,
+   "example_pieces": [
+    "O[*:1]",
+    "Oc1cc(O)c2c(c1)OC(c1ccc(O)c(O)c1)C(O)C2c1c(O)cc(O)c2c1OC(c1ccc(O)c(O)c1)C([*:1])C2"
+   ],
+   "example_pair": [
+    0,
+    17
+   ]
+  }
+ ],
+ "casmi_files_read": 0
+}

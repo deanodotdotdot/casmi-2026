@@ -1,0 +1,122 @@
+{
+  "schema_version": "colab_job/v1",
+  "session": "w16-c3-placer-p2",
+  "gpus": [
+    "H100",
+    "A100",
+    "L4"
+  ],
+  "timeout_seconds": 5400,
+  "stall_timeout_seconds": 1800,
+  "max_cu_budget": 30.0,
+  "budget_check": {
+    "candidate_gpus": [
+      "H100",
+      "A100",
+      "L4"
+    ],
+    "timeout_seconds": 5400,
+    "timeout_hours": 1.5,
+    "max_cu_budget": 30.0,
+    "approx_cu_per_hr": {
+      "H100": 18.0,
+      "A100": 12.0,
+      "L4": 2.73
+    },
+    "worst_case_cu_by_gpu": {
+      "H100": 27.0,
+      "A100": 18.0,
+      "L4": 4.095
+    },
+    "worst_case_cu": 27.0,
+    "within_budget": true
+  },
+  "cumulative_cu_check": {
+    "prior_cu": 3.9415,
+    "segment_worst_cu": 27.0,
+    "startup_buffer_cu": 0.5,
+    "projected_cumulative_cu": 31.4415,
+    "hard_cap_cu": 60.0
+  },
+  "tarball_bytes": 1290260,
+  "simulable_mask": {
+    "present": false,
+    "path": null
+  },
+  "job_prefix": "/content/job/c3_placer",
+  "remote_cmd": "bash -c 'set -u\nmkdir -p /content/c3/out\nrm -f /content/c3/.stop_sync\n( n=0; while [ ! -e /content/c3/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/c3/out_partial.tgz.tmp -C /content/c3 out && mv /content/c3/out_partial.tgz.tmp /content/c3/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/c3/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/c3/out.tgz -C /content/c3 out; exit $rc; }\ntrap finish EXIT\ncd /content/code && python -u -m pipeline.c3_placer.gpu_score --pack /content/c3/pack --inputs /content/c3/inputs --out /content/c3/out --stages w13c1,spectral,anacross --budget-seconds 4500\n'",
+  "dry_run": false,
+  "status": "ok",
+  "allocated_gpu": "A100",
+  "static_pack_results": [],
+  "poll_result": {
+    "rc": 0,
+    "polls": 31,
+    "elapsed_s": 978.1,
+    "n_lines": 88,
+    "checkpoint_syncs": []
+  },
+  "log_downloaded": true,
+  "local_log_path": "/home/dean/mass-spec-4-045659-w16-big1c-c3-placer/build/w16_big1c_c3_placer/colab_w16-c3-placer-p2/c3_placer.log",
+  "downloaded_artifacts": [
+    "/content/c3/out.tgz"
+  ],
+  "download_errors": [],
+  "upload_bytes": 2997638631,
+  "n_uploads": 22,
+  "min_cu": 150.0,
+  "stages": "w13c1,spectral,anacross",
+  "remote_status": {
+    "stages": {
+      "w13c1": {
+        "rows": 24620
+      },
+      "spectral": {
+        "rows": 22748
+      },
+      "anacross": {
+        "done": [
+          "anacross_sets__anacross_seed1.npz",
+          "anacross_sets__anacross_seed2.npz"
+        ],
+        "complete": true,
+        "device": "cuda"
+      }
+    },
+    "started": 1796707623.4353964,
+    "parity": {
+      "channels": {
+        "w13c1_h2": {
+          "n": 200,
+          "max_abs": 3.6954879760742188e-06
+        },
+        "glacier_v2": {
+          "n": 200,
+          "max_abs": 0.004541167104731958,
+          "median_abs": 5.689193391389402e-08,
+          "p95_abs": 0.0009261598930317411,
+          "rule": {
+            "median": 0.0001,
+            "p95": 0.002,
+            "max": 0.01
+          }
+        },
+        "flare_v1": {
+          "n": 200,
+          "max_abs": 2.86102294921875e-06,
+          "median_abs": 1.1920928955078125e-07,
+          "p95_abs": 5.394220352172841e-07
+        },
+        "flare_v2": {
+          "n": 200,
+          "max_abs": 2.5033950805664062e-06,
+          "median_abs": 1.1920928955078125e-07,
+          "p95_abs": 7.748603820800781e-07
+        }
+      },
+      "passed": true
+    },
+    "seconds": 971.2,
+    "complete": true
+  }
+}

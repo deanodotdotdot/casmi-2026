@@ -1,0 +1,124 @@
+{
+ "facts": {
+  "checkpoint": "/Users/dean/dev/mass-spec/data/dreams/ssl_model.ckpt",
+  "lightning_version": "2.0.8",
+  "global_step": 71500,
+  "d_model": 1024,
+  "d_peak": 44,
+  "d_fourier": 980,
+  "n_layers": 7,
+  "n_heads": 8,
+  "parameters": 95549381,
+  "parameters_trainable": 95543384,
+  "parameters_with_pretraining_heads": 116051429,
+  "fourier_strategy": "lin_float_int",
+  "fourier_trainable": false,
+  "fourier_n_frequencies": 5997,
+  "fourier_periods_first": [
+   0.00019999999494757503,
+   0.00039999998989515007,
+   0.0006000000284984708
+  ],
+  "fourier_periods_at_split": [
+   0.9995999932289124,
+   0.9998000264167786,
+   2.0,
+   3.0
+  ],
+  "fourier_periods_last": [
+   998.0,
+   999.0
+  ],
+  "fourier_features": 11994,
+  "ff_fourier_depth": 5,
+  "ff_fourier_hidden": 512,
+  "ff_peak_depth": 1,
+  "max_mz": 1000.0,
+  "pretraining_max_peaks": 60,
+  "precursor_intensity": 1.1,
+  "graphormer_mz_diffs": true,
+  "graphormer_parametrized": false,
+  "no_transformer_bias": true,
+  "pre_norm": true,
+  "scnorm": false,
+  "dropout": 0.1,
+  "att_dropout": 0.1,
+  "mask_semantics": "padding rows (m/z 0) are masked as queries, not as keys"
+ },
+ "n_spectra": 1000,
+ "step0": {
+  "fourier_extension_and_additive_conditions": {
+   "condition_mode": "additive",
+   "fourier_periods": [
+    2000.0,
+    4000.0
+   ],
+   "max_abs_diff": 0.0,
+   "cosine_min": 0.9999995827674866,
+   "cosine_mean": 1.0,
+   "cosine_median": 1.0,
+   "exact": true
+  },
+  "additive_conditions_only": {
+   "condition_mode": "additive",
+   "fourier_periods": [],
+   "max_abs_diff": 0.0,
+   "cosine_min": 0.9999995827674866,
+   "cosine_mean": 1.0,
+   "cosine_median": 1.0,
+   "exact": true
+  },
+  "fourier_extension_and_condition_tokens": {
+   "condition_mode": "tokens",
+   "fourier_periods": [
+    2000.0,
+    4000.0
+   ],
+   "max_abs_diff": 0.19889231026172638,
+   "cosine_min": 0.437096506357193,
+   "cosine_mean": 0.8059195280075073,
+   "cosine_median": 0.8184358477592468,
+   "exact": false
+  },
+  "default": {
+   "condition_mode": "additive",
+   "check": "fourier_extension_and_additive_conditions",
+   "exact": true,
+   "max_abs_diff": 0.0
+  }
+ },
+ "bf16_autocast": {
+  "n_spectra": 200,
+  "device": "cpu",
+  "condition_mode": "additive",
+  "front_end_fp32_transformer_bf16": {
+   "cosine_mean": 0.9999725222587585,
+   "cosine_min": 0.9999524354934692
+  },
+  "everything_bf16_unfixed": {
+   "cosine_mean": 0.2408766746520996,
+   "cosine_min": -0.007110050413757563
+  }
+ },
+ "regimes": {
+  "frozen": {
+   "regime": "frozen",
+   "backbone_trainable": 0,
+   "backbone_total": 95549381,
+   "additions_trainable": 87040
+  },
+  "lower_frozen": {
+   "regime": "lower_frozen",
+   "backbone_trainable": 50350080,
+   "backbone_total": 95549381,
+   "additions_trainable": 87040
+  },
+  "all": {
+   "regime": "all",
+   "backbone_trainable": 95543384,
+   "backbone_total": 95549381,
+   "additions_trainable": 87040
+  }
+ },
+ "elapsed_s": 66.5
+}

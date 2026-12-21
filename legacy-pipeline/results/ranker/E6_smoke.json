@@ -1,0 +1,220 @@
+{
+ "run": "E6_smoke",
+ "config": {
+  "preset": "E6",
+  "run_name": "",
+  "regime": "all",
+  "structure_encoder": "fingerprint",
+  "backbone_init": "dreams",
+  "condition_mode": "additive",
+  "use_instrument_token": false,
+  "fourier_periods": [
+   2000.0,
+   4000.0
+  ],
+  "hard_negatives": true,
+  "k_negatives": 16,
+  "negative_library_share": 0.5,
+  "curriculum_final_share": 0.1,
+  "curriculum_lr_restart": 0.3,
+  "curriculum_warmup_steps": 200,
+  "batch_size": 32,
+  "synthetic_cap": 0.3,
+  "match_polarity_molecules": true,
+  "batch_mode": "mixed",
+  "lr_pretrained": 1e-05,
+  "lr_new": 0.001,
+  "lr_scratch": 0.0001,
+  "scratch_warmup_steps": 5000,
+  "weight_decay": 0.01,
+  "warmup_epochs": 1,
+  "epochs": 2,
+  "patience": 3,
+  "temperature": 0.05,
+  "learn_temperature": false,
+  "condition_dropout": 0.1,
+  "energy_dropout": 0.5,
+  "grad_clip": 1.0,
+  "mixed_precision": true,
+  "n_val_molecules": 200,
+  "n_train_molecules": 2000,
+  "pool_tiers": "A",
+  "ppm": 5.0,
+  "seed": 0,
+  "device": "cpu",
+  "processes": 4,
+  "smoke": true,
+  "max_steps_per_epoch": null,
+  "log_every": 10,
+  "dreams_checkpoint": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/data/dreams/ssl_model.ckpt",
+  "library": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/build/clean/combined.parquet",
+  "pool": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/build/pool/pool.parquet",
+  "exclude_keys": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/benchmark/frozen/exclude_keys.txt",
+  "fingerprints_dir": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/build/ranker/fingerprints",
+  "checkpoints_dir": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/build/ranker/checkpoints",
+  "results_dir": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/results/ranker",
+  "pool_cache_dir": "",
+  "backbone_args_override": null
+ },
+ "hardware": {
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "python": "3.12.9",
+  "torch": "2.14.1",
+  "device": "cpu",
+  "device_name": "arm",
+  "cpu_count": 16
+ },
+ "backbone": {
+  "d_model": 1024,
+  "n_layers": 7,
+  "n_heads": 8,
+  "d_fourier": 980,
+  "d_peak": 44
+ },
+ "data": {
+  "train_molecules": 947,
+  "val_molecules": 200,
+  "spectra": 11493,
+  "pool_rows": 1140414,
+  "enveda180_train_molecules": 646,
+  "enveda180_train_spectra": 4945,
+  "train_spectra": 9999,
+  "enveda180_val_molecules": 132,
+  "polarity_match": {
+   "negative_molecules": 833,
+   "both_molecules": 719,
+   "positive_only_molecules": 1167,
+   "positive_only_kept": 114,
+   "positive_only_dropped": 1053,
+   "no_polarity_molecules": 0,
+   "train_molecules_before": 2000,
+   "train_molecules_after": 947,
+   "enveda180": {
+    "negative_molecules": 570,
+    "both_molecules": 514,
+    "positive_only_molecules": 787,
+    "positive_only_kept": 76,
+    "positive_only_dropped": 711,
+    "no_polarity_molecules": 0,
+    "train_molecules_before": 1357,
+    "train_molecules_after": 646
+   },
+   "seed": 0
+  },
+  "train_window_negatives": 95560,
+  "train_window_negatives_library_share": 0.5858622854750942,
+  "epoch_molecules": 430,
+  "epoch_enveda180_molecules": 129
+ },
+ "regime_counts": {
+  "regime": "frozen",
+  "backbone_trainable": 0,
+  "backbone_total": 95549381,
+  "additions_trainable": 87040
+ },
+ "schedule": {
+  "steps_per_epoch": 14,
+  "total_steps": 28,
+  "curriculum_start_step": 25,
+  "curriculum_warmup_steps": 1,
+  "scratch_warmup_steps": 0,
+  "lr": {
+   "pretrained": 1e-05,
+   "new": 0.001
+  }
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "steps": 14,
+   "loss": 3.1217226130621776,
+   "val": {
+    "n": 200,
+    "mrr@25": 0.13429103417446736,
+    "hit@1": 0.045,
+    "hit@25": 0.565,
+    "answer_absent": 0,
+    "window_median": 77.5,
+    "groups": {
+     "rest": {
+      "n": 68,
+      "mrr@25": 0.19013821036585063,
+      "hit@1": 0.07352941176470588,
+      "hit@25": 0.6617647058823529
+     },
+     "enveda180": {
+      "n": 132,
+      "mrr@25": 0.10552127674254262,
+      "hit@1": 0.030303030303030304,
+      "hit@25": 0.5151515151515151
+     }
+    }
+   },
+   "negatives_used": 0,
+   "temperature": 0.04999999701976776,
+   "lr_mult": 0.5559822380516539,
+   "lr": {
+    "pretrained": 5.559822380516539e-06,
+    "new": 0.0005559822380516539
+   },
+   "train_s": 12.6,
+   "val_s": 2.7
+  },
+  {
+   "epoch": 2,
+   "steps": 28,
+   "loss": 2.4021468928882053,
+   "val": {
+    "n": 200,
+    "mrr@25": 0.1698004146623258,
+    "hit@1": 0.085,
+    "hit@25": 0.625,
+    "answer_absent": 0,
+    "window_median": 77.5,
+    "groups": {
+     "rest": {
+      "n": 68,
+      "mrr@25": 0.22942737748578626,
+      "hit@1": 0.11764705882352941,
+      "hit@25": 0.6764705882352942
+     },
+     "enveda180": {
+      "n": 132,
+      "mrr@25": 0.13908349441993698,
+      "hit@1": 0.06818181818181818,
+      "hit@25": 0.5984848484848485
+     }
+    }
+   },
+   "negatives_used": 1297,
+   "temperature": 0.04999999701976776,
+   "lr_mult": 0.15,
+   "lr": {
+    "pretrained": 1.5e-06,
+    "new": 0.00015
+   },
+   "train_s": 24.8,
+   "val_s": 2.7
+  }
+ ],
+ "best": {
+  "epoch": 2,
+  "mrr@25": 0.22942737748578626,
+  "selection": "rest",
+  "selected_from_epoch": 2,
+  "checkpoint": "/Users/dean/dev/mass-spec/.claude/worktrees/agent-a9bc44c0d352acc8d/build/ranker/checkpoints/E6_smoke/best.pt"
+ },
+ "stages_s": {
+  "data": 2.8,
+  "model": 1.5,
+  "train": 37.4,
+  "validate": 5.4
+ },
+ "elapsed_s": 48.6,
+ "regime_counts_after_warmup": {
+  "regime": "all",
+  "backbone_trainable": 95543384,
+  "backbone_total": 95549381,
+  "additions_trainable": 87040
+ }
+}

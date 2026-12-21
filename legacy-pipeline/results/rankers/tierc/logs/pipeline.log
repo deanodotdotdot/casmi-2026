@@ -1,0 +1,46 @@
+[2026-11-04 17:03:55] start smoke_tables: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 300 --tier-c build/rankers/tierc/tierc_benchmark.parquet --tag tierc --molecules build/rankers/tierc/dev_ids.txt --limit 40 --out-dir build/rankers/tierc/smoke --conditions class1 class2 class3 --processes 12
+[2026-11-04 17:04:45] end smoke_tables (50 s) rc=0 watchdog=0
+[2026-11-04 17:05:27] start tables: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 300 --tag tierc --tier-c build/rankers/tierc/tierc_benchmark.parquet --molecules build/rankers/tierc/dev_ids.txt --conditions class1 class2 class3 --processes 12
+[2026-11-04 17:09:39] end tables (252 s) rc=0 watchdog=0
+[2026-11-04 17:09:39] start tables_resample: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 300 --tag tierc --tier-c build/rankers/tierc/tierc_benchmark.parquet --molecules build/rankers/tierc/dev_ids.txt --t1-resample --processes 12
+[2026-11-04 17:10:19] end tables_resample (40 s) rc=0 watchdog=0
+[2026-11-04 17:10:19] start metric_keys: .venv/bin/python -I rankers/scope.py metric-keys --top 300 --tag tierc --processes 12
+[2026-11-04 17:10:25] start check_twins: .venv/bin/python -I rankers/tierc/check_twins.py --others 40 --processes 4
+[2026-11-04 17:10:29] end metric_keys (10 s) rc=0 watchdog=0
+[2026-11-04 17:10:29] start presimulate: .venv/bin/python -I rankers/scope.py presimulate --top 300 --tag tierc --glacier-top 100 --tables t1 t1_retier t1_retier_resample --processes 3 --threads 4
+[2026-11-04 17:11:46] end check_twins (81 s) rc=0 watchdog=0
+[2026-11-04 17:12:10] end presimulate (101 s) rc=0 watchdog=0
+[2026-11-04 17:12:10] start score_poolstruct: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --top 300 --tag tierc --processes 12
+[2026-11-04 17:13:21] end score_poolstruct (71 s) rc=0 watchdog=0
+[2026-11-04 17:13:21] start score_poolstruct_retier: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --retier --top 300 --tag tierc --processes 12
+[2026-11-04 17:13:31] end score_poolstruct_retier (10 s) rc=0 watchdog=0
+[2026-11-04 17:13:31] start score_poolstruct_resample: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --retier --variant resample --top 300 --tag tierc --processes 12
+[2026-11-04 17:13:42] end score_poolstruct_resample (11 s) rc=0 watchdog=0
+[2026-11-04 17:13:42] start score_frag2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --top 300 --tag tierc --processes 12
+[2026-11-04 17:16:08] end score_frag2 (146 s) rc=0 watchdog=0
+[2026-11-04 17:16:08] start score_frag2_retier: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --retier --top 300 --tag tierc --processes 12
+[2026-11-04 17:16:23] end score_frag2_retier (15 s) rc=0 watchdog=0
+[2026-11-04 17:16:23] start score_frag2_resample: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --retier --variant resample --top 300 --tag tierc --processes 12
+[2026-11-04 17:16:38] end score_frag2_resample (15 s) rc=0 watchdog=0
+[2026-11-04 17:16:38] start score_analogue: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --top 300 --tag tierc --processes 12
+[2026-11-04 17:18:45] end score_analogue (127 s) rc=0 watchdog=0
+[2026-11-04 17:18:45] start score_analogue_retier: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --retier --top 300 --tag tierc --processes 12
+[2026-11-04 17:19:05] end score_analogue_retier (20 s) rc=0 watchdog=0
+[2026-11-04 17:19:05] start score_analogue_resample: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --retier --variant resample --top 300 --tag tierc --processes 12
+[2026-11-04 17:19:25] end score_analogue_resample (20 s) rc=0 watchdog=0
+[2026-11-04 17:19:25] start score_glacier: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --top 300 --tag tierc --processes 4 --glacier-top 100
+[2026-11-04 17:20:16] end score_glacier (51 s) rc=0 watchdog=0
+[2026-11-04 17:20:16] start score_glacier_retier: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --retier --top 300 --tag tierc --processes 4 --glacier-top 100
+[2026-11-04 17:20:36] end score_glacier_retier (20 s) rc=0 watchdog=0
+[2026-11-04 17:20:36] start score_glacier_resample: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --retier --variant resample --top 300 --tag tierc --processes 4 --glacier-top 100
+[2026-11-04 17:20:56] end score_glacier_resample (20 s) rc=0 watchdog=0
+[2026-11-04 17:21:10] start read: .venv/bin/python -I rankers/tierc/read.py
+[2026-11-04 17:25:27] end read (257 s) rc=0 watchdog=0
+[2026-11-04 17:25:45] start casmi_served: .venv/bin/python -I predict/run.py --method merge_rerank_combined3_regroup_top300_poolstruct_tierc --spectra build/rankers/casmi2022/queries.parquet --library build/clean/combined.parquet --pool build/pool/pool.parquet --processes 12 --threads 4 --pool-counts build/kaggle/code_dataset/pool_counts.parquet --fragment-cache build/rankers/tierc/casmi/fragments --out build/rankers/tierc/casmi/submissions/merge_rerank_combined3_regroup_top300_poolstruct_tierc_served.csv --timing-json build/rankers/tierc/casmi/submissions/merge_rerank_combined3_regroup_top300_poolstruct_tierc_served.json
+[2026-11-04 17:30:02] end casmi_served (257 s) rc=0 watchdog=0
+[2026-11-04 17:30:30] start e2e: .venv/bin/python -I benchmark/baselines.py --methods merge_rerank_combined3_regroup_top300_poolstruct_tierc --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB_tierc --tiers 1 --processes 6 --conditions class3 class1 class2 --molecules build/rankers/tierc/dev_ids.txt --tier-c-table build/rankers/tierc/tierc_benchmark.parquet --fragment-cache build/rankers/tierc/fragments --key-cache build/rankers/tierc/benchmark_key_cache.parquet --out-dir build/rankers/tierc/e2e --results-dir results/rankers/tierc/e2e
+[2026-11-04 17:43:42] end e2e (792 s) rc=0 watchdog=0
+[2026-11-04 17:43:42] start skew: .venv/bin/python -I rankers/tierc/skew.py --suffix @poolAB_tierc
+[2026-11-04 17:45:12] end skew (90 s) rc=0 watchdog=0
+[2026-11-04 18:19:18] start dry_run: .venv/bin/python -I deploy/kaggle.py dry-run --methods merge_rerank_combined3_regroup_top300_poolstruct_tierc
+[2026-11-04 18:37:23] end dry_run (1085 s) rc=0 watchdog=0

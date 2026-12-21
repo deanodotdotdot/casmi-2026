@@ -1,0 +1,32 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track2_w10c_isdb_predicted_parents",
+  "date_utc": "2026-12-04",
+  "branch": "exp-w10c-isdb-predicted-parents",
+  "track": "track2",
+  "title": "W10-C2: Idea #59 ISDB v5.0.0 PredictedParentIndex (Flat-0.70 + Rank-TopK Stage-1 Ceiling Check)",
+  "verdict": "DROP",
+  "hypothesis": "ISDB v5.0.0 PredictedParentIndex over unmeasured COCONUT 2.0 precursors rescues >=4/21 not_generated timsTOF misses and lifts isolated-fallback np_annotated LAO Net@25% >= +0.0012 at H_top1=0.0000.",
+  "outcome": "DROP at 0-CU CPU (0 CASMI reads, zero production edits): Phase-1 flat-cutoff kill-test yields 0/21 at modcos>=0.70 (max oracle modcos=0.5697, though 4/21 reach Rank #1-#2). Phase-2 rank-topK Stage-1 across dev04 (!promoted & n_live<2, top-2 vnp1 + top-1 mmp_edit at modcos>=0.30, mp>=4, FLARE v2 top-3) recovers only 6 disjoint np_0_4 hits (2 Enveda, 0 TIMS, 4 Public NP) in 1,295 Cond-B pairs (214.8:1 decoy:hit; 3,848 dev04 pairs; uncapped 14 hits at 340.6:1). Even at 100% oracle Stage-2 recall and 0.0000 Cond-A harm at min_place=4, np_annotated delta Net@25% is mathematically capped at +0.000365 (uncapped +0.000851), strictly below the +0.0012 gate.",
+  "metrics": {
+    "phase1_n_targets": 21,
+    "phase1_oracle_isdb_covered": 13,
+    "phase1_mc70_mp5_hits": 0,
+    "phase1_rank_top2_hits": 4,
+    "phase1_max_oracle_modcos": 0.5697,
+    "phase2_k3_dev_pairs_AB": 3848,
+    "phase2_k3_np04_disjoint_hits_B": 6,
+    "phase2_k3_enveda_disjoint_hits_B": 2,
+    "phase2_k3_np04_decoy_to_hit_B": 214.8,
+    "phase2_k3_max_oracle_net25_ceiling": 0.000365,
+    "phase2_uncapped_np04_disjoint_hits_B": 14,
+    "phase2_uncapped_max_oracle_net25_ceiling": 0.000851,
+    "gpu_cu_spent": 0.0,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/track2_w10c_isdb_predicted_parents/README.md",
+  "commit": "6e5bfe2a",
+  "merged": false,
+  "graveyard_id": "w10c-isdb-predicted-parents-04dec",
+  "notes": "Stopped cleanly before Stage-2 scoring because 100%-oracle zero-harm Net@25% ceiling (+0.000365 at k=3, +0.000851 uncapped) is strictly below the +0.0012 gate."
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "audit3_fiora_killtest/v1",
+  "elapsed_s": 1.62,
+  "casmi_files_read": 0,
+  "kill_gate_mrr": 0.008,
+  "n_unseen_neg_only": 101,
+  "by_dataset": {
+    "public_natural_products": 99,
+    "enveda_natural_products": 2
+  },
+  "fiora_coverage_shortlist_rate": 1.0,
+  "standalone_inside_formula": {
+    "fiora_cos": {
+      "n": 93,
+      "median_rank": 4.0,
+      "hit1_rate": 0.2581,
+      "mrr25": 0.3735
+    },
+    "g2_neg_cos": {
+      "n": 93,
+      "median_rank": 2.0,
+      "hit1_rate": 0.3871,
+      "mrr25": 0.5526
+    },
+    "g2_hybrid": {
+      "n": 93,
+      "median_rank": 2.0,
+      "hit1_rate": 0.4086,
+      "mrr25": 0.5693
+    }
+  },
+  "baseline_wave_d_s4_t1a": {
+    "noref_mrr": 0.6767,
+    "nolib_mrr": 0.7353
+  },
+  "oof_cll_w_ge_0_shrink0": {
+    "weights_by_fold": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0
+    },
+    "noref": {
+      "n": 101,
+      "base": 0.6767,
+      "variant": 0.6767,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0,
+      "top1_base": 54,
+      "top1_var": 54,
+      "hit25_base": 0.9208,
+      "hit25_var": 0.9208
+    },
+    "nolib": {
+      "n": 101,
+      "base": 0.7353,
+      "variant": 0.7353,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0,
+      "top1_base": 65,
+      "top1_var": 65,
+      "hit25_base": 0.9208,
+      "hit25_var": 0.9208
+    }
+  },
+  "oof_mrr_grid_w_ge_0_shrink0": {
+    "weights_by_fold": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 7.0,
+      "4": 0.0
+    },
+    "noref": {
+      "n": 101,
+      "base": 0.6767,
+      "variant": 0.6701,
+      "diff": -0.0066,
+      "ci95": [
+        -0.0182,
+        0.0
+      ],
+      "better": 0,
+      "worse": 2,
+      "top1_base": 54,
+      "top1_var": 53,
+      "hit25_base": 0.9208,
+      "hit25_var": 0.9208
+    },
+    "nolib": {
+      "n": 101,
+      "base": 0.7353,
+      "variant": 0.7287,
+      "diff": -0.0066,
+      "ci95": [
+        -0.0182,
+        0.0
+      ],
+      "better": 0,
+      "worse": 2,
+      "top1_base": 65,
+      "top1_var": 64,
+      "hit25_base": 0.9208,
+      "hit25_var": 0.9208
+    }
+  },
+  "insample_sweep": [
+    {
+      "w": 0.0,
+      "noref_mrr": 0.6767,
+      "noref_delta": 0.0,
+      "nolib_mrr": 0.7353,
+      "nolib_delta": 0.0
+    },
+    {
+      "w": 1.0,
+      "noref_mrr": 0.6715,
+      "noref_delta": -0.0052,
+      "nolib_mrr": 0.7301,
+      "nolib_delta": -0.0052
+    },
+    {
+      "w": 2.0,
+      "noref_mrr": 0.6713,
+      "noref_delta": -0.0054,
+      "nolib_mrr": 0.725,
+      "nolib_delta": -0.0103
+    },
+    {
+      "w": 4.0,
+      "noref_mrr": 0.6678,
+      "noref_delta": -0.0089,
+      "nolib_mrr": 0.7214,
+      "nolib_delta": -0.0139
+    },
+    {
+      "w": 6.0,
+      "noref_mrr": 0.67,
+      "noref_delta": -0.0067,
+      "nolib_mrr": 0.7244,
+      "nolib_delta": -0.0109
+    },
+    {
+      "w": 8.0,
+      "noref_mrr": 0.6694,
+      "noref_delta": -0.0073,
+      "nolib_mrr": 0.7239,
+      "nolib_delta": -0.0114
+    },
+    {
+      "w": 10.0,
+      "noref_mrr": 0.6692,
+      "noref_delta": -0.0076,
+      "nolib_mrr": 0.7236,
+      "nolib_delta": -0.0117
+    },
+    {
+      "w": 15.0,
+      "noref_mrr": 0.6575,
+      "noref_delta": -0.0192,
+      "nolib_mrr": 0.7119,
+      "nolib_delta": -0.0234
+    },
+    {
+      "w": 20.0,
+      "noref_mrr": 0.6331,
+      "noref_delta": -0.0437,
+      "nolib_mrr": 0.6875,
+      "nolib_delta": -0.0478
+    }
+  ],
+  "recommendation": "NO_GO_DROP",
+  "reason": "Strictly unseen (~pluskal_ms2) neg_only (n=101) 5-fold OOF delta over wave_d_s4_t1a (s3_neg_v2): CLL OOF noref=+0.0000 [0.0, 0.0] (nolib=+0.0000), MRR-grid OOF noref=-0.0066 [-0.0182, 0.0]. Fails +0.0080 MRR kill gate -> DROP #47 before spending 2.0 CU GPU retraining."
+}

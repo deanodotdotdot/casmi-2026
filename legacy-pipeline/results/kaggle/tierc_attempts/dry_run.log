@@ -1,0 +1,205 @@
+$ uv pip install --python /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/venv/bin/python -q numpy pandas pyarrow scipy numba rdkit==2026.3.3 torch==2.11.0
+$ /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/venv/bin/python /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/notebook_merge_rerank_combined3_regroup_top300_poolstruct_tierc.py
+[   0.0 s] python 3.13.12 on macOS-26.7.2-arm64-arm-64bit-Mach-O, 4 cpus, method merge_rerank_combined3_regroup_top300_poolstruct_tierc
+[   0.1 s] numpy 2.5.4
+[   1.2 s] pandas 3.1.0
+[   1.2 s] pyarrow 26.0.0
+[   1.2 s] scipy 1.18.1
+[   2.0 s] numba 0.68.1
+[   2.3 s] rdkit 2026.03.3
+[   4.0 s] torch 2.11.0
+[   4.0 s] xgboost missing
+[   4.0 s] scikit-learn missing
+[   4.0 s] dataset /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-pipeline (built 2026-10-29T23:06:48+00:00, commit 85ab34b); competition files /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+[   4.0 s] code dataset /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-code (built 2026-11-04T23:19:07+00:00, commit 25e777a): ['code.zip', 'code_manifest.json', 'dataset-metadata.json', 'merge_params.json', 'pool_counts.parquet']
+[   4.1 s] code: ['clean', 'pool', 'predict', 'ranker']
+[   4.1 s] copying 6.32 GB to /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp (123.1 GB free there)
+[   4.6 s] copied library.parquet (1,320 MB) in 0 s
+[   5.4 s] copied pool.parquet (2,169 MB) in 1 s
+[   5.4 s] copied pool_A.parquet (29 MB) in 0 s
+[   5.6 s] copied ranker.pt (425 MB) in 0 s
+[   6.5 s] copied pool_A_embeddings.npy (2,336 MB) in 1 s
+[   6.6 s] copied pool_A_embeddings_keys.parquet (18 MB) in 0 s
+[   6.6 s] copied pool_counts.parquet (26 MB) in 0 s
+[   6.6 s] /Users/dean/dev/mass-spec/build/kaggle/dry_run/venv/bin/python -m predict.run --spectra /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet --library /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/library.parquet --pool /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/pool.parquet --method merge_rerank_combined3_regroup_top300_poolstruct_tierc --out /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/working/submission.csv --timing-json /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/working/timing.json --checkpoint /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/ranker.pt --pool-embeddings /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/pool_A_embeddings --pool-cache-dir /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp --processes 4 --threads 4 --merge-params /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-code/merge_params.json --pool-counts /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/pool_counts.parquet
+spectra 1,213 of 400 molecules; unknown adduct 0, empty after cleaning 0 (0.2 s); method merge_rerank_combined3_regroup_top300_poolstruct_tierc: tiers AB, library True, order prior
+library 2,235,970 spectra, 112,461,713 peaks; matching loop compiled (3.3 s)
+ranker /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/ranker.pt: tier-A pool 1,140,414 rows (2.0 s)
+embedded 1,213 query spectra (9.8 s)
+pool counts pool_counts.parquet: 2,549,554 keys with a PubMed or patent count or taxa (0.5 s)
+tier C: 72,256 rows of /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-tierc/tierc.parquet (factor 1; 0 duplicates of pool rows left out)
+fingerprinting 1,361 structures (0 from no cache, 4 processes)
+pool windows: 2,793,335 rows within 5 ppm of 400 masses, tiers B (53 of 89 row groups opened, 55,574,528 rows scanned, 3.5 s)
+fingerprinting 2,793,335 structures (0 from no cache, 4 processes)
+merge windows (AB): 400 molecules, 5 ppm window size median 6742, empty 0; 0 fill windows at 10 ppm (95.1 s)
+fragments: 118,037 candidates fragmented in 10.6 s on 4 processes (0.36 ms per candidate per process)
+frag2: 118,037 structures in 12.1 s on 4 processes
+glacier: /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/datasets/mass-spec-glacier/glacier_msg.ckpt on cpu
+glacier: 2,000/37,563 simulations (44 s)
+glacier: 4,000/37,563 simulations (86 s)
+glacier: 6,000/37,563 simulations (129 s)
+glacier: 8,000/37,563 simulations (171 s)
+glacier: 10,000/37,563 simulations (214 s)
+glacier: 12,000/37,563 simulations (258 s)
+glacier: 14,000/37,563 simulations (301 s)
+glacier: 16,000/37,563 simulations (350 s)
+glacier: 18,000/37,563 simulations (393 s)
+glacier: 20,000/37,563 simulations (435 s)
+glacier: 22,000/37,563 simulations (480 s)
+glacier: 24,000/37,563 simulations (525 s)
+glacier: 26,000/37,563 simulations (572 s)
+glacier: 28,000/37,563 simulations (619 s)
+glacier: 30,000/37,563 simulations (664 s)
+glacier: 32,000/37,563 simulations (709 s)
+glacier: 34,000/37,563 simulations (752 s)
+glacier: 36,000/37,563 simulations (796 s)
+glacier: 37,563 simulations in 831.0 s (22.1 ms each)
+analogue index: 1,389,374 positive rows (38,683,966 prefilter entries), 517,019 negative rows (10,899,481 prefilter entries) (6 s)
+analogue structures: 274,634 library molecules (0 s)
+poolstruct: NP-likeness model /Users/dean/dev/mass-spec/build/kaggle/dry_run/venv/lib/python3.13/site-packages/rdkit/Contrib/NP_Score/publicnp.model.gz (npscorer /Users/dean/dev/mass-spec/build/kaggle/dry_run/venv/lib/python3.13/site-packages/rdkit/Contrib/NP_Score/npscorer.py); SA scorer /Users/dean/dev/mass-spec/build/kaggle/dry_run/venv/lib/python3.13/site-packages/rdkit/Contrib/SA_Score/sascorer.py
+re-ranked 400 molecules: {'top_s': 0.0, 'fragments_s': 14.3, 'features_s': 923.0, 'model_s': 16.9, 'extra_frag2_s': 19.9, 'extra_glacier_s': 837.2, 'extra_analogue_s': 31.0, 'extra_poolstruct_s': 34.8, 'fragmented': 118037, 'fragment_s': 10.6}
+wrote /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/working/submission.csv: 400 molecules, 25-25 guesses each (mean 25.0), 0 fallback, 400 with a promoted hit; 1069.2 s
+[1078.0 s] wrote /Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/working/submission.csv: 400 molecules, 25-25 guesses each (mean 25.0)
+  molecule_id                                                                           smiles
+0    m_005e53  CN(Cc1ncccc1C(=O)O)CC1(c2ccc(Br)cc2)CC1;CC1CC(c2ccc(Br)cc2)CN1Cc1ncccc1C(=O)...
+1    m_006153  COc1ccc(N2CC(C(=O)Nc3nncn3C3CC3)CC2=O)cc1;COc1ccc(N2CC(C(=O)N3CCCn4ncnc43)CC...
+2    m_00b5aa  COc1ccnc(CN2CCOCC3(CCCC3)C2)c1OC;COC1=C(C=CC(=C1)N)OC2CCC(CC2)N3CCOCC3;COCCN...
+{
+ "method": "merge_rerank_combined3_regroup_top300_poolstruct_tierc",
+ "spectra": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+ "library": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/library.parquet",
+ "pool": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/pool.parquet",
+ "pool_tiers": "AB",
+ "checkpoint": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/ranker.pt",
+ "merge_params": {
+  "cutoff": 0.7,
+  "library_score": "mean",
+  "library_ppm": 10.0,
+  "window_ppm": 5.0,
+  "fill_ppm": 10.0,
+  "tier_prior": 0.6,
+  "combine": "weighted_mean",
+  "adduct_weights": {
+   "[M+H]+": 1.0,
+   "[M-H]-": 1.0,
+   "[M+NH4]+": 0.4,
+   "[M+CH2O2-H]-": 0.3,
+   "[M-2H2O+H]+": 0.3,
+   "[M+Na]+": 0.2,
+   "[M+K]+": 0.2,
+   "[M+Cl]-": 0.2,
+   "[M-H2O+H]+": 0.2,
+   "[M-H2O-H]-": 0.2
+  },
+  "default_adduct_weight": 1.0
+ },
+ "variant": {
+  "submission": "A probe of the hidden test's class 3, submitted on the user's decision of 4 November 2026 (results/rankers/tierc/README.md), not a finals candidate: P's recipe (merge_rerank_combined3_regroup_top300_poolstruct, kernel v16, public 0.404; the same trees, scorers and scope) plus tier C, the 72,256 structures of the GNPS multiplex synthesis libraries' FILTERED partitions in the test's range in no pool row (dataset mass-spec-tierc, tierc.parquet md5 26433c32eb24fd6fc1210c778a20252d), added to the 5 ppm window at factor 1.0, embedded on the fly, read by the trees as undocumented tier-A rows. Dev read against P (read.json): class 3 +0.1202 over the dev set (+0.2555 on the would-be 3, an upper bound by construction: the class-3 proxy is the multiplex program itself); costs class 1 -0.0009, would-be A -0.0015, would-be B -0.0147, regrouped -0.0109 and -0.0108; extended board at p3 0.3, p2B 0.2 +0.0333 [+0.0290, +0.0370]; CASMI 2022's new molecules -0.0017 (casmi.json). No cost breached the bar (-0.03; CASMI -0.01).",
+  "tiers": "AB",
+  "library": true,
+  "order": "prior",
+  "prior_weight": 0.15,
+  "window_ppm_A": 10.0,
+  "rerank": {
+   "model": "rerank_model_combined3_regroup_top300_poolstruct.json",
+   "top": 300,
+   "variant": "A",
+   "extra": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct"
+   ],
+   "keep": 350,
+   "scorer_extra": {
+    "glacier_top_positions": 100
+   }
+  },
+  "tier_c": {
+   "table": "mass-spec-tierc/tierc.parquet",
+   "local": "build/rankers/tierc/kaggle_dataset",
+   "factor": 1.0
+  },
+  "kaggle": {
+   "datasets": [
+    {
+     "slug": "mass-spec-glacier",
+     "local": "build/rankers/glacier/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-analogue",
+     "local": "build/rankers/analogue/kaggle_dataset"
+    },
+    {
+     "slug": "mass-spec-tierc",
+     "local": "build/rankers/tierc/kaggle_dataset"
+    }
+   ],
+   "gpu": false,
+   "pip": []
+  }
+ },
+ "pool_counts": {
+  "file": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-tierc/build/kaggle/dry_run/kaggle/tmp/pool_counts.parquet",
+  "keys": 2549554
+ },
+ "n_spectra": 1213,
+ "spectra_counts": {
+  "spectra": 1213,
+  "unknown_adduct": 0,
+  "empty_after_cleaning": 0
+ },
+ "n_molecules": 400,
+ "fallback_molecules": 0,
+ "molecules_with_promoted_hit": 400,
+ "guesses_min": 25,
+ "guesses_mean": 25.0,
+ "guesses_max": 25,
+ "ranker_counts": {
+  "tier_C_rows": 1361,
+  "tier_C_rows_without_fingerprint": 0,
+  "tier_C_duplicates_left_out": 0,
+  "tier_B_rows": 2793335,
+  "tier_B_rows_without_fingerprint": 162,
+  "tier_B_rows_embedded": 2793173,
+  "molecules": 400,
+  "fill_windows": 0
+ },
+ "ranker_stages_s": {
+  "tier_C_s": 0.8,
+  "tier_A_s": 0.2,
+  "tier_B_read_s": 4.1,
+  "tier_B_fingerprints_s": 64.4,
+  "tier_B_embed_s": 23.6,
+  "tier_B_score_s": 0.8,
+  "order_s": 1.3,
+  "prepare_s": 95.1
+ },
+ "stages_s": {
+  "load": 0.2,
+  "index": 3.3,
+  "ranker_load": 2.0,
+  "embed_queries": 9.8,
+  "pool_counts": 0.6,
+  "windows": 95.1,
+  "lists": 958.0,
+  "rerank": {
+   "top_s": 0.0,
+   "fragments_s": 14.3,
+   "features_s": 923.0,
+   "model_s": 16.9,
+   "extra_frag2_s": 19.9,
+   "extra_glacier_s": 837.2,
+   "extra_analogue_s": 31.0,
+   "extra_poolstruct_s": 34.8,
+   "fragmented": 118037,
+   "fragment_s": 10.6
+  }
+ },
+ "total_s": 1069.2
+}
+[1078.0 s] done
+dry run (merge_rerank_combined3_regroup_top300_poolstruct_tierc) wrote a valid submission for 400 molecules in 1078.3 s
+$ git rev-parse --short HEAD
+$ git status --porcelain --untracked-files=no
+on the placeholder's answer key: {'n': 400, 'mrr': 1.0, 'hit@1': 1.0, 'hit@25': 1.0}

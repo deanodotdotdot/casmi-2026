@@ -1,0 +1,129 @@
+{
+  "schema": "w16_w1a_rerank_colab_launch/v1",
+  "session": "w16-w1a-rerank",
+  "gpus": [
+    "L4",
+    "A100"
+  ],
+  "cu_cap": 12.0,
+  "time_limit_s": 0,
+  "max_rounds": 20,
+  "retry_pause_seconds": 60,
+  "min_cu_balance_guard": 150.0,
+  "max_active_sessions": 6,
+  "stages": "ens4,w13c1,flare,glacier,anacross",
+  "n_uploads": 19,
+  "upload_bytes": 3052735718,
+  "uploads_rehashed": true,
+  "contains_answers": false,
+  "anacross_leak_audit": {
+    "n_contexts": 2076,
+    "n_queries_audited": 144,
+    "n_query_ref_pairs_checked": 165047,
+    "n_unique_rel_structs": 77852,
+    "min_refs_per_query": 42,
+    "max_T_four_way": 0.71875,
+    "unmapped_rels": 0,
+    "leaks": 0,
+    "passed": true
+  },
+  "review_gate": null,
+  "dry_run": true,
+  "pack": {
+    "n_queries": 144,
+    "n_real_queries": 124,
+    "n_blind_queries": 20,
+    "pool_rows": 87510,
+    "parity_rows": 300,
+    "manifest_rows": 87810,
+    "unique_smiles": 85413
+  },
+  "config_path": "/home/dean/mass-spec-w16-w1a-rerank/build/w16_w1a_rerank/colab_w16-w1a-rerank/colab_meta/colab/sessions_w16-w1a-rerank.json",
+  "attempts": [
+    {
+      "schema_version": "colab_job/v1",
+      "session": "w16-w1a-rerank",
+      "gpus": [
+        "L4"
+      ],
+      "timeout_seconds": 14400,
+      "stall_timeout_seconds": 1200,
+      "max_cu_budget": 10.921,
+      "budget_check": {
+        "candidate_gpus": [
+          "L4"
+        ],
+        "timeout_seconds": 14400,
+        "timeout_hours": 4.0,
+        "max_cu_budget": 10.921,
+        "approx_cu_per_hr": {
+          "L4": 2.73
+        },
+        "worst_case_cu_by_gpu": {
+          "L4": 10.92
+        },
+        "worst_case_cu": 10.92,
+        "within_budget": true
+      },
+      "cumulative_cu_check": {
+        "prior_cu": 0.0,
+        "segment_worst_cu": 10.92,
+        "startup_buffer_cu": 0.6825,
+        "projected_cumulative_cu": 11.6025,
+        "hard_cap_cu": 12.0
+      },
+      "tarball_bytes": 1644342,
+      "simulable_mask": {
+        "present": false,
+        "path": null
+      },
+      "job_prefix": "/content/job/w16_w1a_rerank",
+      "remote_cmd": "bash -c 'set -u -o pipefail\nmkdir -p /content/w1a_rerank/out\nrm -f /content/w1a_rerank/.stop_sync\n( n=0; while [ ! -e /content/w1a_rerank/.stop_sync ]; do sleep 5; n=$((n+5)); if [ $n -ge 300 ]; then n=0; tar czf /content/w1a_rerank/out_partial.tgz.tmp -C /content/w1a_rerank --exclude='\"'\"'*.tmp'\"'\"' --exclude='\"'\"'_tmp_cache'\"'\"' out && mv /content/w1a_rerank/out_partial.tgz.tmp /content/w1a_rerank/out_partial.tgz; fi; done ) &\nSYNC=$!\nfinish() { rc=$?; touch /content/w1a_rerank/.stop_sync; wait $SYNC 2>/dev/null; tar czf /content/w1a_rerank/out.tgz -C /content/w1a_rerank --exclude='\"'\"'*.tmp'\"'\"' --exclude='\"'\"'_tmp_cache'\"'\"' out; exit $rc; }\ntrap finish EXIT\n{ cd /content/code && python -u -m pipeline.glacier_search.rerank_remote --pack /content/w1a_rerank/pack --inputs /content/w1a_rerank/inputs --out /content/w1a_rerank/out --stages ens4,w13c1,flare,glacier,anacross --device cuda --threads 8 --budget-seconds 13800; } 2>&1 | tee -a /content/w1a_rerank/out/rerank_live.log\n'",
+      "dry_run": true,
+      "status": "ok"
+    }
+  ],
+  "ladder": [
+    {
+      "gpu": "L4",
+      "manifest_rows": 87810,
+      "gpu_s": 2809.9,
+      "job_s": 2989.9,
+      "overhead_s": 900.0,
+      "total_s": 3889.9,
+      "cu_per_hr": 2.73,
+      "projected_cu": 2.95,
+      "rate_source": "Accelerated 4-verifier stack (w16-perf-verifiers-gpu AMP + length-bucketed batching): ~0.032 s/row on L4",
+      "session_s": 15810,
+      "timeout_s": 14400,
+      "budget_s": 13800,
+      "needed_s": 3886.9,
+      "budget_margin": 4.616,
+      "overhead_cu": 0.6825,
+      "poll_budget_cu": 10.921,
+      "try": true,
+      "reason": "fits"
+    },
+    {
+      "gpu": "A100",
+      "manifest_rows": 87810,
+      "gpu_s": 1580.6,
+      "job_s": 1760.6,
+      "overhead_s": 900.0,
+      "total_s": 2660.6,
+      "cu_per_hr": 12.0,
+      "projected_cu": 8.869,
+      "rate_source": "Accelerated 4-verifier stack (w16-perf-verifiers-gpu AMP + length-bucketed batching): ~0.018 s/row on A100",
+      "session_s": 3597,
+      "timeout_s": 2697,
+      "budget_s": 2097,
+      "needed_s": 2288.8,
+      "budget_margin": 1.191,
+      "overhead_cu": 3.0,
+      "poll_budget_cu": 8.991,
+      "try": false,
+      "reason": "remote budget 2097s < 2289s needed (1.3x projected 1760.6s job)"
+    }
+  ],
+  "status": "dry_run_ok"
+}

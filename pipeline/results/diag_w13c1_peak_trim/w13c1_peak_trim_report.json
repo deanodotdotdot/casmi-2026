@@ -1,0 +1,1495 @@
+{
+  "schema_version": "diag_w13c1_peak_trim/v1",
+  "date_utc": "2026-12-06T09:49:07Z",
+  "elapsed_total_s": 279.07,
+  "env_and_locks": {
+    "threads_start": {
+      "cpu_affinity": [
+        31
+      ],
+      "torch_num_threads": 1,
+      "torch_num_interop_threads": 1,
+      "numba_num_threads": 1,
+      "pyarrow_cpu_count": 1,
+      "pyarrow_io_thread_count": 1,
+      "os_process_threads": 2,
+      "omp_num_threads": "1",
+      "mkl_num_threads": "1",
+      "openblas_num_threads": "1",
+      "numexpr_num_threads": "1",
+      "veclib_maximum_threads": "1",
+      "numba_env_threads": "1",
+      "arrow_env_threads": "1"
+    },
+    "threads_end": {
+      "cpu_affinity": [
+        31
+      ],
+      "torch_num_threads": 1,
+      "torch_num_interop_threads": 1,
+      "numba_num_threads": 1,
+      "pyarrow_cpu_count": 1,
+      "pyarrow_io_thread_count": 1,
+      "os_process_threads": 4,
+      "omp_num_threads": "1",
+      "mkl_num_threads": "1",
+      "openblas_num_threads": "1",
+      "numexpr_num_threads": "1",
+      "veclib_maximum_threads": "1",
+      "numba_env_threads": "1",
+      "arrow_env_threads": "1"
+    },
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "device": "cpu",
+    "use_amp": false,
+    "spec_batch_size": 64,
+    "mol_batch_size": 256,
+    "bucket_width": 8,
+    "per_candidate_formula": true,
+    "infer_missing_adduct": true,
+    "enveda_bounded_slice_n_mols": 25,
+    "enveda_bounded_slice_note": "Deterministic first 25 Enveda dev04 molecules sorted by molecule_id; bounded to keep strictly single-core (taskset -c 31) total runtime <= 3 minutes. Full 168-mol / 423-scan Enveda raw peak-length distribution is also reported verbatim.",
+    "pre_cap_incident_and_root_cause": "An earlier unpinned run (PID 1588103) spiked to 25.9 real cores across 37 threads at 09:36 UTC despite OMP_NUM_THREADS=1 / MKL_NUM_THREADS=1 / OPENBLAS_NUM_THREADS=1. Direct diagnostic verification showed that without Linux CPU affinity pinning before Python startup, PyTorch initializes interop=32 threads, Numba defaults to 32 threads, and PyArrow initializes an 8-thread IO pool. All pre-cap timings from PID 1588103 were discarded and are NOT reported; every timing in this report comes exclusively from a fresh run launched under `taskset -c 31` with kernel-verified single-core affinity.",
+    "ckpt_path": "/home/dean/mass-spec/build/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+    "ckpt_sha256": "9d0b18393e0f6fa45d2a8eddbb741f425ef9024607c2df2e3d1550601d4ad3dc",
+    "compute_units": 0.0,
+    "casmi_files_read": 0,
+    "sealed_1_3_files_read": 0,
+    "external_check_rows_dropped": 32,
+    "timsbench_parity_view_notice": "evaluation_runs/timsbench_plant_standards/up_to_3_spectra/spectra/spectra.parquet (44 scans across 17 dev04 molecules) is a documented conditional-adduct parity view against dev04_cube, used solely for controlled replay benchmarking and parity verification."
+  },
+  "length_distributions": {
+    "enveda_full_168_mols_raw_scans": {
+      "n_molecules": 168,
+      "n_raw_scans_kept": 423,
+      "raw_scans": {
+        "n": 423,
+        "min": 3,
+        "p10": 18.0,
+        "median": 68.0,
+        "p75": 149.5,
+        "p90": 292.6,
+        "max": 300,
+        "mean": 107.948,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 8.98,
+        "pct_le_32": 21.51,
+        "pct_eq_64": 54.37,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.6948,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.7227,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 0.7761,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.7227,
+        "n_batches_baseline_64": 7,
+        "n_batches_trimmed_exact_64": 7,
+        "n_batches_trimmed_bucket8_64": 11
+      }
+    },
+    "enveda_natural_products_slice25": {
+      "n_molecules": 25,
+      "n_raw_scans_kept": 63,
+      "n_unique_mol_formula_pairs": 119,
+      "raw_scans": {
+        "n": 63,
+        "min": 8,
+        "p10": 34.2,
+        "median": 99.0,
+        "p75": 221.0,
+        "p90": 295.6,
+        "max": 300,
+        "mean": 132.667,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 3.17,
+        "pct_le_32": 9.52,
+        "pct_eq_64": 66.67,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.8261,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.8452,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 1.0,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.8452,
+        "n_batches_baseline_64": 1,
+        "n_batches_trimmed_exact_64": 1,
+        "n_batches_trimmed_bucket8_64": 7
+      },
+      "tokenized_batch_rows": {
+        "n": 280,
+        "min": 8,
+        "p10": 8.0,
+        "median": 64.0,
+        "p75": 64.0,
+        "p90": 64.0,
+        "max": 64,
+        "mean": 54.232,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 11.43,
+        "pct_le_32": 17.86,
+        "pct_eq_64": 74.29,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.8077,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.817,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 0.9723,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.817,
+        "n_batches_baseline_64": 5,
+        "n_batches_trimmed_exact_64": 5,
+        "n_batches_trimmed_bucket8_64": 10
+      }
+    },
+    "timsbench_plant_standards": {
+      "n_molecules": 17,
+      "n_raw_scans_kept": 44,
+      "n_unique_mol_formula_pairs": 35,
+      "raw_scans": {
+        "n": 44,
+        "min": 2,
+        "p10": 5.6,
+        "median": 24.0,
+        "p75": 56.0,
+        "p90": 88.7,
+        "max": 176,
+        "mean": 37.341,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 38.64,
+        "pct_le_32": 63.64,
+        "pct_eq_64": 25.0,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.3457,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.3679,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 1.0,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.3679,
+        "n_batches_baseline_64": 1,
+        "n_batches_trimmed_exact_64": 1,
+        "n_batches_trimmed_bucket8_64": 8
+      },
+      "tokenized_batch_rows": {
+        "n": 94,
+        "min": 2,
+        "p10": 3.3,
+        "median": 23.5,
+        "p75": 32.75,
+        "p90": 64.0,
+        "max": 64,
+        "mean": 27.074,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 35.11,
+        "pct_le_32": 74.47,
+        "pct_eq_64": 18.09,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.2829,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.3088,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 0.4589,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.3088,
+        "n_batches_baseline_64": 2,
+        "n_batches_trimmed_exact_64": 2,
+        "n_batches_trimmed_bucket8_64": 8
+      }
+    },
+    "combined_bounded_42mols": {
+      "n_molecules": 42,
+      "n_raw_scans_kept": 107,
+      "n_unique_mol_formula_pairs": 154,
+      "raw_scans": {
+        "n": 107,
+        "min": 2,
+        "p10": 8.6,
+        "median": 62.0,
+        "p75": 129.5,
+        "p90": 260.8,
+        "max": 300,
+        "mean": 93.467,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 17.76,
+        "pct_le_32": 31.78,
+        "pct_eq_64": 49.53,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.6286,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.6489,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 1.0,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.6489,
+        "n_batches_baseline_64": 2,
+        "n_batches_trimmed_exact_64": 2,
+        "n_batches_trimmed_bucket8_64": 8
+      },
+      "tokenized_batch_rows": {
+        "n": 374,
+        "min": 2,
+        "p10": 8.0,
+        "median": 64.0,
+        "p75": 64.0,
+        "p90": 64.0,
+        "max": 64,
+        "mean": 47.406,
+        "pct_eq_0": 0.0,
+        "pct_le_16": 17.38,
+        "pct_le_32": 32.09,
+        "pct_eq_64": 60.16,
+        "projected_l2_ops_frac_row_exact_vs_64sq": 0.6758,
+        "projected_l2_ops_frac_row_bucket8_vs_64sq": 0.6893,
+        "projected_l2_ops_frac_batch64_exact_vs_64sq": 0.7263,
+        "projected_l2_ops_frac_batch64_bucket8_vs_64sq": 0.6893,
+        "n_batches_baseline_64": 6,
+        "n_batches_trimmed_exact_64": 6,
+        "n_batches_trimmed_bucket8_64": 11
+      }
+    }
+  },
+  "step1_baseline_4stage_profile": {
+    "enveda_natural_products": {
+      "n_molecules": 25,
+      "is_bounded_slice": true,
+      "stage_a_tokenize_s": 18.7061,
+      "stage_b_graph_fp5286_s": 18.5995,
+      "stage_c_spec_tower_s": 4.7664,
+      "stage_d_h1_h2_score_s": 0.116,
+      "total_e2e_s": 42.188,
+      "n_unique_pairs": 119,
+      "n_tokenized_rows": 280,
+      "stage_shares_pct": {
+        "stage_a_tokenize_pct": 44.34,
+        "stage_b_graph_fp5286_pct": 44.09,
+        "stage_c_spec_tower_pct": 11.3,
+        "stage_d_h1_h2_score_pct": 0.27
+      }
+    },
+    "timsbench_plant_standards": {
+      "n_molecules": 17,
+      "is_bounded_slice": false,
+      "stage_a_tokenize_s": 0.0838,
+      "stage_b_graph_fp5286_s": 6.4264,
+      "stage_c_spec_tower_s": 1.4936,
+      "stage_d_h1_h2_score_s": 0.0512,
+      "total_e2e_s": 8.055,
+      "n_unique_pairs": 35,
+      "n_tokenized_rows": 94,
+      "stage_shares_pct": {
+        "stage_a_tokenize_pct": 1.04,
+        "stage_b_graph_fp5286_pct": 79.78,
+        "stage_c_spec_tower_pct": 18.54,
+        "stage_d_h1_h2_score_pct": 0.64
+      }
+    },
+    "combined_bounded_42mols": {
+      "n_molecules": 42,
+      "stage_a_tokenize_s": 18.7899,
+      "stage_b_graph_fp5286_s": 25.0259,
+      "stage_c_spec_tower_s": 6.26,
+      "stage_d_h1_h2_score_s": 0.1672,
+      "total_e2e_s": 50.243,
+      "stage_shares_pct": {
+        "stage_a_tokenize_pct": 37.4,
+        "stage_b_graph_fp5286_pct": 49.81,
+        "stage_c_spec_tower_pct": 12.46,
+        "stage_d_h1_h2_score_pct": 0.33
+      },
+      "projected_e2e_speedup_upper_bound_if_spec_zero_pct": 12.46,
+      "projected_e2e_speedup_from_l2_ops_pct": 3.41,
+      "astra_early_stop_gate": {
+        "threshold_pct": 2.0,
+        "triggered": false,
+        "spec_tower_share_combined_pct": 12.46,
+        "projected_e2e_speedup_combined_pct": 3.41,
+        "note": "Spectrum tower is 12.46% of combined 4-stage wall time (projected end-to-end speedup 3.41% >= 2.0%)."
+      }
+    }
+  },
+  "step2_throughput_and_ram": {
+    "cold_isolated_subprocesses": {
+      "baseline": {
+        "mode": "baseline",
+        "threads_start": {
+          "cpu_affinity": [
+            31
+          ],
+          "torch_num_threads": 1,
+          "torch_num_interop_threads": 1,
+          "numba_num_threads": 1,
+          "pyarrow_cpu_count": 1,
+          "pyarrow_io_thread_count": 1,
+          "os_process_threads": 2,
+          "omp_num_threads": "1",
+          "mkl_num_threads": "1",
+          "openblas_num_threads": "1",
+          "numexpr_num_threads": "1",
+          "veclib_maximum_threads": "1",
+          "numba_env_threads": "1",
+          "arrow_env_threads": "1"
+        },
+        "threads_end": {
+          "cpu_affinity": [
+            31
+          ],
+          "torch_num_threads": 1,
+          "torch_num_interop_threads": 1,
+          "numba_num_threads": 1,
+          "pyarrow_cpu_count": 1,
+          "pyarrow_io_thread_count": 1,
+          "os_process_threads": 4,
+          "omp_num_threads": "1",
+          "mkl_num_threads": "1",
+          "openblas_num_threads": "1",
+          "numexpr_num_threads": "1",
+          "veclib_maximum_threads": "1",
+          "numba_env_threads": "1",
+          "arrow_env_threads": "1"
+        },
+        "per_dataset": {
+          "enveda_natural_products": {
+            "stage_a_tokenize_s": 18.2221,
+            "stage_b_graph_fp5286_s": 18.3253,
+            "stage_c_spec_tower_s": 4.7466,
+            "stage_d_h1_h2_score_s": 0.1084,
+            "total_e2e_s": 41.4023,
+            "n_unique_pairs": 119,
+            "n_tokenized_rows": 280,
+            "stage_shares_pct": {
+              "stage_a_tokenize_pct": 44.01,
+              "stage_b_graph_fp5286_pct": 44.26,
+              "stage_c_spec_tower_pct": 11.46,
+              "stage_d_h1_h2_score_pct": 0.26
+            }
+          },
+          "timsbench_plant_standards": {
+            "stage_a_tokenize_s": 0.0888,
+            "stage_b_graph_fp5286_s": 6.4633,
+            "stage_c_spec_tower_s": 1.5093,
+            "stage_d_h1_h2_score_s": 0.053,
+            "total_e2e_s": 8.1143,
+            "n_unique_pairs": 35,
+            "n_tokenized_rows": 94,
+            "stage_shares_pct": {
+              "stage_a_tokenize_pct": 1.09,
+              "stage_b_graph_fp5286_pct": 79.65,
+              "stage_c_spec_tower_pct": 18.6,
+              "stage_d_h1_h2_score_pct": 0.65
+            }
+          }
+        },
+        "combined": {
+          "stage_a_tokenize_s": 18.3109,
+          "stage_b_graph_fp5286_s": 24.7886,
+          "stage_c_spec_tower_s": 6.2559,
+          "stage_d_h1_h2_score_s": 0.1614,
+          "total_e2e_s": 49.5166
+        },
+        "peak_ram_vm_hwm_mb": 2168.59,
+        "peak_ram_ru_maxrss_mb": 2185.59
+      },
+      "trimmed_exact": {
+        "mode": "trimmed_exact",
+        "threads_start": {
+          "cpu_affinity": [
+            31
+          ],
+          "torch_num_threads": 1,
+          "torch_num_interop_threads": 1,
+          "numba_num_threads": 1,
+          "pyarrow_cpu_count": 1,
+          "pyarrow_io_thread_count": 1,
+          "os_process_threads": 2,
+          "omp_num_threads": "1",
+          "mkl_num_threads": "1",
+          "openblas_num_threads": "1",
+          "numexpr_num_threads": "1",
+          "veclib_maximum_threads": "1",
+          "numba_env_threads": "1",
+          "arrow_env_threads": "1"
+        },
+        "threads_end": {
+          "cpu_affinity": [
+            31
+          ],
+          "torch_num_threads": 1,
+          "torch_num_interop_threads": 1,
+          "numba_num_threads": 1,
+          "pyarrow_cpu_count": 1,
+          "pyarrow_io_thread_count": 1,
+          "os_process_threads": 4,
+          "omp_num_threads": "1",
+          "mkl_num_threads": "1",
+          "openblas_num_threads": "1",
+          "numexpr_num_threads": "1",
+          "veclib_maximum_threads": "1",
+          "numba_env_threads": "1",
+          "arrow_env_threads": "1"
+        },
+        "per_dataset": {
+          "enveda_natural_products": {
+            "stage_a_tokenize_s": 17.8342,
+            "stage_b_graph_fp5286_s": 18.2606,
+            "stage_c_spec_tower_s": 4.6245,
+            "stage_d_h1_h2_score_s": 0.1068,
+            "total_e2e_s": 40.826,
+            "n_unique_pairs": 119,
+            "n_tokenized_rows": 280,
+            "stage_shares_pct": {
+              "stage_a_tokenize_pct": 43.68,
+              "stage_b_graph_fp5286_pct": 44.73,
+              "stage_c_spec_tower_pct": 11.33,
+              "stage_d_h1_h2_score_pct": 0.26
+            }
+          },
+          "timsbench_plant_standards": {
+            "stage_a_tokenize_s": 0.0916,
+            "stage_b_graph_fp5286_s": 6.4023,
+            "stage_c_spec_tower_s": 0.8777,
+            "stage_d_h1_h2_score_s": 0.0529,
+            "total_e2e_s": 7.4246,
+            "n_unique_pairs": 35,
+            "n_tokenized_rows": 94,
+            "stage_shares_pct": {
+              "stage_a_tokenize_pct": 1.23,
+              "stage_b_graph_fp5286_pct": 86.23,
+              "stage_c_spec_tower_pct": 11.82,
+              "stage_d_h1_h2_score_pct": 0.71
+            }
+          }
+        },
+        "combined": {
+          "stage_a_tokenize_s": 17.9258,
+          "stage_b_graph_fp5286_s": 24.6629,
+          "stage_c_spec_tower_s": 5.5022,
+          "stage_d_h1_h2_score_s": 0.1597,
+          "total_e2e_s": 48.2506
+        },
+        "peak_ram_vm_hwm_mb": 2153.383,
+        "peak_ram_ru_maxrss_mb": 2185.59
+      }
+    },
+    "cold_deltas": {
+      "combined_bounded_42mols": {
+        "spec_speedup_x": 1.137,
+        "spec_wall_saved_pct": 12.05,
+        "e2e_speedup_x": 1.0262,
+        "e2e_wall_saved_pct": 2.56,
+        "delta_vm_hwm_mb": -15.207,
+        "delta_ru_maxrss_mb": 0.0
+      },
+      "per_dataset": {
+        "enveda_natural_products": {
+          "spec_speedup_x": 1.0264,
+          "spec_wall_saved_pct": 2.57,
+          "e2e_speedup_x": 1.0141,
+          "e2e_wall_saved_pct": 1.39
+        },
+        "timsbench_plant_standards": {
+          "spec_speedup_x": 1.7196,
+          "spec_wall_saved_pct": 41.85,
+          "e2e_speedup_x": 1.0929,
+          "e2e_wall_saved_pct": 8.5
+        }
+      }
+    },
+    "warm_alternating_ababab": {
+      "spectrum_tower_only": {
+        "enveda_natural_products": {
+          "n_passes_ababab": 3,
+          "n_rows": 280,
+          "baseline_s": [
+            4.8793,
+            4.8065,
+            4.7231
+          ],
+          "trimmed_exact_s": [
+            4.8219,
+            4.7506,
+            4.7285
+          ],
+          "baseline_mean_s": 4.803,
+          "baseline_median_s": 4.8065,
+          "trimmed_exact_mean_s": 4.767,
+          "trimmed_exact_median_s": 4.7506,
+          "trimmed_exact_speedup_x": 1.0075,
+          "trimmed_exact_wall_saved_pct": 0.75,
+          "trimmed_bucket8_1pass_s": 4.1462,
+          "trimmed_bucket8_speedup_x": 1.1584,
+          "trimmed_bucket8_wall_saved_pct": 13.67
+        },
+        "timsbench_plant_standards": {
+          "n_passes_ababab": 3,
+          "n_rows": 94,
+          "baseline_s": [
+            1.5167,
+            1.611,
+            1.5981
+          ],
+          "trimmed_exact_s": [
+            0.8828,
+            0.9007,
+            0.8746
+          ],
+          "baseline_mean_s": 1.5753,
+          "baseline_median_s": 1.5981,
+          "trimmed_exact_mean_s": 0.886,
+          "trimmed_exact_median_s": 0.8828,
+          "trimmed_exact_speedup_x": 1.7779,
+          "trimmed_exact_wall_saved_pct": 43.75,
+          "trimmed_bucket8_1pass_s": 0.6706,
+          "trimmed_bucket8_speedup_x": 2.349,
+          "trimmed_bucket8_wall_saved_pct": 57.43
+        },
+        "combined_bounded_42mols": {
+          "baseline_mean_s": 6.3783,
+          "trimmed_exact_mean_s": 5.653,
+          "trimmed_exact_speedup_x": 1.1283,
+          "trimmed_exact_wall_saved_pct": 11.37
+        }
+      },
+      "end_to_end_score_shortlist": {
+        "timsbench_full_4stage_uncached_abab": {
+          "n_passes": 2,
+          "baseline_s": [
+            7.9834,
+            7.879
+          ],
+          "trimmed_exact_s": [
+            7.3973,
+            7.2844
+          ],
+          "baseline_mean_s": 7.9312,
+          "trimmed_exact_mean_s": 7.3408,
+          "speedup_x": 1.0804,
+          "wall_saved_pct": 7.44
+        },
+        "enveda25_warm_smiles_cache_tok_spec_h1h2_abab": {
+          "n_passes": 2,
+          "baseline_s": [
+            5.4336,
+            5.2086
+          ],
+          "trimmed_exact_s": [
+            4.9675,
+            5.0362
+          ],
+          "baseline_mean_s": 5.3211,
+          "trimmed_exact_mean_s": 5.0019,
+          "speedup_x": 1.0638,
+          "wall_saved_pct": 6.0
+        }
+      }
+    }
+  },
+  "step3_fp32_parity_and_ranks": {
+    "replay_parity": {
+      "trimmed_exact": {
+        "enveda_natural_products": {
+          "spec_tower_fp32": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            }
+          },
+          "scorer_arrays_fp32": {
+            "h1_bce": {
+              "n_finite": 2469,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "h2": {
+              "n_finite": 2469,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "z_h1_bce": {
+              "n_finite": 2469,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "z_h2": {
+              "n_finite": 2469,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            }
+          },
+          "standalone_h12_ranks": {
+            "n_molecules": 25,
+            "mrr25_baseline": 0.391964,
+            "mrr25_trimmed": 0.391964,
+            "max_abs_rr_diff": 0.0,
+            "answer_rank_flips": 0,
+            "full_candidate_order_flips": 0
+          }
+        },
+        "timsbench_plant_standards": {
+          "spec_tower_fp32": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            }
+          },
+          "scorer_arrays_fp32": {
+            "h1_bce": {
+              "n_finite": 1700,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "h2": {
+              "n_finite": 1700,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "z_h1_bce": {
+              "n_finite": 1700,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "z_h2": {
+              "n_finite": 1700,
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            }
+          },
+          "standalone_h12_ranks": {
+            "n_molecules": 17,
+            "mrr25_baseline": 0.273422,
+            "mrr25_trimmed": 0.273422,
+            "max_abs_rr_diff": 0.0,
+            "answer_rank_flips": 0,
+            "full_candidate_order_flips": 0
+          }
+        },
+        "full_stack_t33_ranks": {
+          "max_abs_std_ratio_err_baseline": 0.0,
+          "max_abs_std_ratio_err_trimmed": 0.0,
+          "by_dataset_mode": {
+            "enveda_natural_products__noref": {
+              "n_molecules": 25,
+              "mrr25_baseline": 0.821739,
+              "mrr25_trimmed": 0.821739,
+              "top1_baseline": 17,
+              "top1_trimmed": 17,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            },
+            "enveda_natural_products__twins": {
+              "n_molecules": 25,
+              "mrr25_baseline": 0.98,
+              "mrr25_trimmed": 0.98,
+              "top1_baseline": 24,
+              "top1_trimmed": 24,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            },
+            "timsbench_plant_standards__noref": {
+              "n_molecules": 17,
+              "mrr25_baseline": 0.911765,
+              "mrr25_trimmed": 0.911765,
+              "top1_baseline": 14,
+              "top1_trimmed": 14,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            },
+            "timsbench_plant_standards__twins": {
+              "n_molecules": 17,
+              "mrr25_baseline": 1.0,
+              "mrr25_trimmed": 1.0,
+              "top1_baseline": 17,
+              "top1_trimmed": 17,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            }
+          }
+        }
+      },
+      "trimmed_bucket8": {
+        "enveda_natural_products": {
+          "spec_tower_fp32": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 4.768e-06,
+              "mean_abs_diff": 7.102e-08
+            },
+            "global_vec": {
+              "max_abs_diff": 8.941e-08,
+              "mean_abs_diff": 1.821e-09
+            },
+            "peak_weights": {
+              "max_abs_diff": 1.788e-07,
+              "mean_abs_diff": 2.978e-10
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 1.341e-07,
+              "mean_abs_diff": 2.58e-10
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            }
+          },
+          "scorer_arrays_fp32": {
+            "h1_bce": {
+              "n_finite": 2469,
+              "max_abs_diff": 4.121e-05,
+              "mean_abs_diff": 2.252e-06
+            },
+            "h2": {
+              "n_finite": 2469,
+              "max_abs_diff": 1.192e-07,
+              "mean_abs_diff": 1.279e-09
+            },
+            "z_h1_bce": {
+              "n_finite": 2469,
+              "max_abs_diff": 3.966e-07,
+              "mean_abs_diff": 2.254e-08
+            },
+            "z_h2": {
+              "n_finite": 2469,
+              "max_abs_diff": 2.524e-06,
+              "mean_abs_diff": 3.43e-08
+            }
+          },
+          "standalone_h12_ranks": {
+            "n_molecules": 25,
+            "mrr25_baseline": 0.391964,
+            "mrr25_trimmed": 0.391964,
+            "max_abs_rr_diff": 0.0,
+            "answer_rank_flips": 0,
+            "full_candidate_order_flips": 0
+          }
+        },
+        "timsbench_plant_standards": {
+          "spec_tower_fp32": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.861e-06,
+              "mean_abs_diff": 1.432e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 8.941e-08,
+              "mean_abs_diff": 3.546e-09
+            },
+            "peak_weights": {
+              "max_abs_diff": 7.451e-08,
+              "mean_abs_diff": 4.034e-10
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 8.941e-08,
+              "mean_abs_diff": 5.088e-10
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            }
+          },
+          "scorer_arrays_fp32": {
+            "h1_bce": {
+              "n_finite": 1700,
+              "max_abs_diff": 2.43e-05,
+              "mean_abs_diff": 4.972e-06
+            },
+            "h2": {
+              "n_finite": 1700,
+              "max_abs_diff": 2.384e-07,
+              "mean_abs_diff": 8.871e-09
+            },
+            "z_h1_bce": {
+              "n_finite": 1700,
+              "max_abs_diff": 2.458e-07,
+              "mean_abs_diff": 2.862e-08
+            },
+            "z_h2": {
+              "n_finite": 1700,
+              "max_abs_diff": 9.279e-06,
+              "mean_abs_diff": 3.262e-07
+            }
+          },
+          "standalone_h12_ranks": {
+            "n_molecules": 17,
+            "mrr25_baseline": 0.273422,
+            "mrr25_trimmed": 0.273422,
+            "max_abs_rr_diff": 0.0,
+            "answer_rank_flips": 0,
+            "full_candidate_order_flips": 0
+          }
+        },
+        "full_stack_t33_ranks": {
+          "max_abs_std_ratio_err_baseline": 0.0,
+          "max_abs_std_ratio_err_trimmed": 0.0,
+          "by_dataset_mode": {
+            "enveda_natural_products__noref": {
+              "n_molecules": 25,
+              "mrr25_baseline": 0.821739,
+              "mrr25_trimmed": 0.821739,
+              "top1_baseline": 17,
+              "top1_trimmed": 17,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            },
+            "enveda_natural_products__twins": {
+              "n_molecules": 25,
+              "mrr25_baseline": 0.98,
+              "mrr25_trimmed": 0.98,
+              "top1_baseline": 24,
+              "top1_trimmed": 24,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            },
+            "timsbench_plant_standards__noref": {
+              "n_molecules": 17,
+              "mrr25_baseline": 0.911765,
+              "mrr25_trimmed": 0.911765,
+              "top1_baseline": 14,
+              "top1_trimmed": 14,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            },
+            "timsbench_plant_standards__twins": {
+              "n_molecules": 17,
+              "mrr25_baseline": 1.0,
+              "mrr25_trimmed": 1.0,
+              "top1_baseline": 17,
+              "top1_trimmed": 17,
+              "hit25_baseline": 1.0,
+              "hit25_trimmed": 1.0,
+              "max_abs_rr_diff": 0.0,
+              "answer_rank_flips": 0,
+              "full_candidate_order_flips": 0
+            }
+          }
+        }
+      }
+    },
+    "edge_case_mask_suite": {
+      "all_passed": true,
+      "cases": {
+        "empty_0": {
+          "valid_lengths": [
+            0
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.384e-06,
+              "mean_abs_diff": 4.369e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 4.47e-08,
+              "mean_abs_diff": 1.106e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "singleton_1": {
+          "valid_lengths": [
+            1
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 1.907e-06,
+              "mean_abs_diff": 3.863e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.189e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.296e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 1.907e-06,
+              "mean_abs_diff": 4.31e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.133e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 3.725e-08,
+              "mean_abs_diff": 8.978e-09
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "short_2": {
+          "valid_lengths": [
+            2
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 3.338e-06,
+              "mean_abs_diff": 7.829e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.591e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 2.98e-08,
+              "mean_abs_diff": 4.657e-10
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 6.706e-08,
+              "mean_abs_diff": 1.462e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.861e-06,
+              "mean_abs_diff": 8.764e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 5.402e-08,
+              "mean_abs_diff": 1.6e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.863e-09
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 4.47e-08,
+              "mean_abs_diff": 1.073e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "short_7": {
+          "valid_lengths": [
+            7
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.384e-06,
+              "mean_abs_diff": 4.025e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.667e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 2.98e-08,
+              "mean_abs_diff": 2.27e-09
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.015e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.861e-06,
+              "mean_abs_diff": 5.62e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 5.495e-08,
+              "mean_abs_diff": 1.761e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 1.863e-08,
+              "mean_abs_diff": 7.567e-10
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.015e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "short_8": {
+          "valid_lengths": [
+            8
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.384e-06,
+              "mean_abs_diff": 5.101e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 6.706e-08,
+              "mean_abs_diff": 1.442e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 8.941e-08,
+              "mean_abs_diff": 2.095e-09
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.141e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.384e-06,
+              "mean_abs_diff": 5.101e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 6.706e-08,
+              "mean_abs_diff": 1.442e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 8.941e-08,
+              "mean_abs_diff": 2.095e-09
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.141e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "short_9": {
+          "valid_lengths": [
+            9
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 2.861e-06,
+              "mean_abs_diff": 5.193e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 4.47e-08,
+              "mean_abs_diff": 9.526e-09
+            },
+            "peak_weights": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 4.598e-09
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 5.96e-08,
+              "mean_abs_diff": 1.039e-08
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "short_15": {
+          "valid_lengths": [
+            15
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 1.907e-06,
+              "mean_abs_diff": 4.803e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 3.725e-08,
+              "mean_abs_diff": 7.492e-09
+            },
+            "peak_weights": {
+              "max_abs_diff": 1.49e-08,
+              "mean_abs_diff": 8.44e-10
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "short_32": {
+          "valid_lengths": [
+            32
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "full_64": {
+          "valid_lengths": [
+            64
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        },
+        "mixed_scrambled_0_1_7_8_9_32_64": {
+          "valid_lengths": [
+            64,
+            0,
+            9,
+            1,
+            32,
+            7,
+            8
+          ],
+          "trimmed_exact": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "global_vec": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_weights": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          },
+          "trimmed_bucket8": {
+            "shapes_exact_equal": true,
+            "peak_mask_exact_equal": true,
+            "any_non_finite": false,
+            "mean_fp_logits": {
+              "max_abs_diff": 4.768e-06,
+              "mean_abs_diff": 5.658e-07
+            },
+            "global_vec": {
+              "max_abs_diff": 6.706e-08,
+              "mean_abs_diff": 1.057e-08
+            },
+            "peak_weights": {
+              "max_abs_diff": 4.47e-08,
+              "mean_abs_diff": 7.151e-10
+            },
+            "peak_tokens_valid": {
+              "max_abs_diff": 7.451e-08,
+              "mean_abs_diff": 1.552e-09
+            },
+            "peak_tokens_masked": {
+              "max_abs_diff": 0.0,
+              "mean_abs_diff": 0.0
+            },
+            "passed": true
+          }
+        }
+      }
+    }
+  },
+  "recommendation": {
+    "verdict": "LOW_END_TO_END_ROI_ON_CPU_DEFER_OR_OPTIONAL",
+    "parity_ok": true,
+    "reason": "Exact FP32 parity (0 rank flips on H12 and T33 noref/twins, 10/10 edge cases pass) and 1.13x (11.4% saved) warm / 12.1% cold spectrum-tower speedup for trimmed_exact (and +13.7% Enveda25 / +57.4% TIMS Bench warm spec-tower savings for trimmed_bucket8), but spectrum tower is only 12.46% of combined 4-stage CPU wall time (graph+FP5286 is 49.8%), yielding 2.56% cold full 4-stage CPU end-to-end savings."
+  }
+}

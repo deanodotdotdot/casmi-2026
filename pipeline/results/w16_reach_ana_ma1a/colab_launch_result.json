@@ -1,0 +1,183 @@
+{
+ "schema_version": "colab_job/v1",
+ "session": "w16-ana",
+ "gpus": [
+  "T4"
+ ],
+ "timeout_seconds": 4553,
+ "stall_timeout_seconds": 900,
+ "max_cu_budget": 2.4582,
+ "budget_check": {
+  "candidate_gpus": [
+   "T4"
+  ],
+  "timeout_seconds": 4553,
+  "timeout_hours": 1.265,
+  "max_cu_budget": 2.4582,
+  "approx_cu_per_hr": {
+   "T4": 1.2
+  },
+  "worst_case_cu_by_gpu": {
+   "T4": 1.518
+  },
+  "worst_case_cu": 1.518,
+  "within_budget": true
+ },
+ "cumulative_cu_check": {
+  "prior_cu": 1.9495,
+  "segment_worst_cu": 1.518,
+  "startup_buffer_cu": 0.5,
+  "projected_cumulative_cu": 3.9675,
+  "hard_cap_cu": 5.0
+ },
+ "ledger_path": "build/w16_reach_ana_ma1a/colab_run/colab_cu_ledger.jsonl",
+ "tarball_path": "build/w16_reach_ana_ma1a/colab_run/job_code.tar.gz",
+ "tarball_bytes": 1135891,
+ "simulable_mask": {
+  "present": false,
+  "path": null
+ },
+ "job_prefix": "/content/job/w16ana",
+ "remote_cmd": "( cd /content/code || exit 90; echo '2ea75a957c6435ea61398214853cd61e102b42eb0a6f25c0bf6dde1d5a9deaef  /content/w16ana__main__chunk0of4_bundle.npz' | sha256sum -c - || exit 91; echo '05f7cc812168e1f2a4201ebee167cedaba7c0de408ea91638a32a7caff2593d3  /content/w16ana__main__chunk1of4_bundle.npz' | sha256sum -c - || exit 91; echo 'ef4b4db924d248db7231b6da5ba8b35e6be71afad7615a7711432fc34dd580b9  /content/w16ana__main__chunk2of4_bundle.npz' | sha256sum -c - || exit 91; echo 'fd788bc251912a9aeea190d741823063f0546e55f524e96a56a8d0328408dd3b  /content/w16ana__main__chunk3of4_bundle.npz' | sha256sum -c - || exit 91; echo '22a796a87f8c23cf5f2247cf5b1822d821f6c9b99525d9aba67dadf42642a628  /content/w16ana_ckpt_0.pt' | sha256sum -c - || exit 91; echo '950ea2682be12c7590a5bed797c6645591a36e50df45a309b08fca5ca145cd49  /content/w16ana_ckpt_1.pt' | sha256sum -c - || exit 91; python -c 'import numpy, torch' || exit 93; PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True timeout --signal=TERM --kill-after=30 4463 python -u -I pipeline/results/w16_reach_ana_ma1a/colab_score_anacross.py --remote --bundles /content/w16ana__main__chunk0of4_bundle.npz /content/w16ana__main__chunk1of4_bundle.npz /content/w16ana__main__chunk2of4_bundle.npz /content/w16ana__main__chunk3of4_bundle.npz --ckpts /content/w16ana_ckpt_0.pt /content/w16ana_ckpt_1.pt --out /content/w16ana_out --progress /content/ana_progress.tar --batch-units 1024 --workers 4 --shard-jobs 100000; rc=$?; tar cf /content/ana_final.tar -C /content/w16ana_out .; exit $rc )",
+ "dry_run": false,
+ "status": "ok",
+ "allocated_gpu": "T4",
+ "static_pack_results": [],
+ "poll_result": {
+  "rc": 0,
+  "polls": 109,
+  "elapsed_s": 3686.56,
+  "n_lines": 63,
+  "checkpoint_syncs": [
+   {
+    "elapsed_s": 624.12,
+    "synced": [
+     "/content/ana_progress.tar"
+    ],
+    "skipped": [],
+    "errors": []
+   },
+   {
+    "elapsed_s": 1249.76,
+    "synced": [
+     "/content/ana_progress.tar"
+    ],
+    "skipped": [],
+    "errors": []
+   },
+   {
+    "elapsed_s": 1903.72,
+    "synced": [
+     "/content/ana_progress.tar"
+    ],
+    "skipped": [],
+    "errors": []
+   },
+   {
+    "elapsed_s": 2515.92,
+    "synced": [
+     "/content/ana_progress.tar"
+    ],
+    "skipped": [],
+    "errors": []
+   },
+   {
+    "elapsed_s": 3137.67,
+    "synced": [
+     "/content/ana_progress.tar"
+    ],
+    "skipped": [],
+    "errors": []
+   }
+  ]
+ },
+ "log_downloaded": true,
+ "local_log_path": "build/w16_reach_ana_ma1a/colab_run/w16ana.log",
+ "downloaded_artifacts": [
+  "/content/ana_final.tar",
+  "/content/ana_progress.tar"
+ ],
+ "download_errors": [],
+ "alloc_round": 1,
+ "launcher_plan": {
+  "bundles": [
+   [
+    "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/ana_packs/main/chunk0of4_bundle.npz",
+    "2ea75a957c6435ea61398214853cd61e102b42eb0a6f25c0bf6dde1d5a9deaef"
+   ],
+   [
+    "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/ana_packs/main/chunk1of4_bundle.npz",
+    "05f7cc812168e1f2a4201ebee167cedaba7c0de408ea91638a32a7caff2593d3"
+   ],
+   [
+    "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/ana_packs/main/chunk2of4_bundle.npz",
+    "ef4b4db924d248db7231b6da5ba8b35e6be71afad7615a7711432fc34dd580b9"
+   ],
+   [
+    "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/ana_packs/main/chunk3of4_bundle.npz",
+    "fd788bc251912a9aeea190d741823063f0546e55f524e96a56a8d0328408dd3b"
+   ]
+  ],
+  "ckpts": [
+   [
+    "/content/w16ana_ckpt_0.pt",
+    "22a796a87f8c23cf5f2247cf5b1822d821f6c9b99525d9aba67dadf42642a628"
+   ],
+   [
+    "/content/w16ana_ckpt_1.pt",
+    "950ea2682be12c7590a5bed797c6645591a36e50df45a309b08fca5ca145cd49"
+   ]
+  ],
+  "gpus": [
+   "L4",
+   "T4"
+  ],
+  "alloc_rounds": 4,
+  "round_pause_s": 90.0,
+  "upload_bytes": 315369801,
+  "hard_cap_cu": 5.0,
+  "startup_buffer_cu": 0.5,
+  "ledger": "build/w16_reach_ana_ma1a/colab_run/colab_cu_ledger.jsonl",
+  "per_gpu": [
+   {
+    "gpu": "L4",
+    "cu_per_hr": 2.73,
+    "prior_cu": 1.892,
+    "remaining_cu": 2.608,
+    "session_s": 3439,
+    "io_margin_s": 397,
+    "poll_timeout_s": 1778,
+    "remote_timeout_s": 1688,
+    "worst_case_cu": 1.3483,
+    "usable": true,
+    "skip_reason": null
+   },
+   {
+    "gpu": "T4",
+    "cu_per_hr": 1.2,
+    "prior_cu": 1.892,
+    "remaining_cu": 2.608,
+    "session_s": 7824,
+    "io_margin_s": 397,
+    "poll_timeout_s": 4553,
+    "remote_timeout_s": 4463,
+    "worst_case_cu": 1.5177,
+    "usable": true,
+    "skip_reason": null
+   }
+  ],
+  "chosen": {
+   "gpu": "T4",
+   "cu_per_hr": 1.2,
+   "prior_cu": 2.0418,
+   "remaining_cu": 2.4582,
+   "session_s": 7374,
+   "io_margin_s": 397,
+   "poll_timeout_s": 4553,
+   "remote_timeout_s": 4463,
+   "worst_case_cu": 1.5177,
+   "usable": true,
+   "skip_reason": null
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "compare": "rankers/scope.py compare --pair combined3_regroup_top300_poolstruct_isdb 300 combined3_regroup_top300_poolstruct 300 --model combined3_regroup_top300_poolstruct_isdb=build/rankers/isdb/models/rerank_model_combined3_regroup_top300_poolstruct_isdb.json --oof combined3_regroup_top300_poolstruct_isdb=build/rankers/isdb/oof_combined3_regroup_top300_poolstruct_isdb.parquet --oof combined3_regroup_top300_poolstruct=build/rankers/poolprior/oof_combined3_regroup_top300_poolstruct.parquet --no-rule --name compare_p --out-dir results/rankers/isdb",
+ "git_commit": "df2baf0-dirty",
+ "pair": "combined3_regroup_top300_poolstruct_isdb@top300 - combined3_regroup_top300_poolstruct@top300",
+ "a": {
+  "label": "combined3_regroup_top300_poolstruct_isdb",
+  "top": 300,
+  "scorers": [
+   "frag2",
+   "glacier",
+   "analogue",
+   "poolstruct",
+   "isdb"
+  ],
+  "model": "/Users/dean/dev/mass-spec/build/rankers/isdb/models/rerank_model_combined3_regroup_top300_poolstruct_isdb.json",
+  "md5": "0b68ae9256fb7c8822d1fcada4dd0ffe"
+ },
+ "b": {
+  "label": "combined3_regroup_top300_poolstruct",
+  "top": 300,
+  "scorers": [
+   "frag2",
+   "glacier",
+   "analogue",
+   "poolstruct"
+  ],
+  "model": "predict/rerank_model_combined3_regroup_top300_poolstruct.json",
+  "md5": "e6096eb05176ecee6cea62aab70e0080"
+ },
+ "rule": {
+  "board at p2B 0.2 > 0, interval above 0": {
+   "delta": 0.0021,
+   "ci95": [
+    -0.0024,
+    0.007
+   ],
+   "holds": false
+  },
+  "would-be A class2 >= -0.03": {
+   "difference": 0.0053,
+   "ci95": [
+    -0.0054,
+    0.016
+   ],
+   "holds": true
+  },
+  "class 1 (refs >= 1) >= -0.03": {
+   "difference": -0.0028,
+   "ci95": [
+    -0.0116,
+    0.0053
+   ],
+   "holds": true
+  }
+ },
+ "adopted": false,
+ "readings": {
+  "class1, refs >= 1": {
+   "n": 485,
+   "difference": -0.0028,
+   "ci95": [
+    -0.0116,
+    0.0053
+   ],
+   "share_positive": 0.246,
+   "width": 0.0169
+  },
+  "class2, would-be A": {
+   "n": 379,
+   "difference": 0.0053,
+   "ci95": [
+    -0.0054,
+    0.016
+   ],
+   "share_positive": 0.82,
+   "width": 0.0214
+  },
+  "class2, would-be B": {
+   "n": 230,
+   "difference": -0.005,
+   "ci95": [
+    -0.0213,
+    0.0101
+   ],
+   "share_positive": 0.265,
+   "width": 0.0314
+  },
+  "class2, regrouped would-be B": {
+   "n": 220,
+   "difference": 0.0055,
+   "ci95": [
+    -0.0105,
+    0.0237
+   ],
+   "share_positive": 0.74,
+   "width": 0.0342
+  },
+  "regrouped, resampled": {
+   "n": 220,
+   "difference": 0.0065,
+   "ci95": [
+    -0.0084,
+    0.0236
+   ],
+   "share_positive": 0.801,
+   "width": 0.032
+  }
+ },
+ "boards": {
+  "0": {
+   "delta": 0.0009,
+   "ci95": [
+    -0.003,
+    0.0047
+   ]
+  },
+  "0.1": {
+   "delta": 0.0015,
+   "ci95": [
+    -0.0026,
+    0.0056
+   ]
+  },
+  "0.2": {
+   "delta": 0.0021,
+   "ci95": [
+    -0.0024,
+    0.007
+   ]
+  },
+  "0.3": {
+   "delta": 0.0027,
+   "ci95": [
+    -0.0027,
+    0.0086
+   ]
+  }
+ },
+ "boards_kept": {
+  "0": {
+   "delta": 0.0009,
+   "ci95": [
+    -0.003,
+    0.0047
+   ]
+  },
+  "0.1": {
+   "delta": 0.0015,
+   "ci95": [
+    -0.0027,
+    0.0056
+   ]
+  },
+  "0.2": {
+   "delta": 0.002,
+   "ci95": [
+    -0.0027,
+    0.007
+   ]
+  },
+  "0.3": {
+   "delta": 0.0026,
+   "ci95": [
+    -0.0031,
+    0.0086
+   ]
+  }
+ },
+ "boards_resampled": {
+  "0": {
+   "delta": 0.0009,
+   "ci95": [
+    -0.003,
+    0.0047
+   ]
+  },
+  "0.1": {
+   "delta": 0.0016,
+   "ci95": [
+    -0.0025,
+    0.0057
+   ]
+  },
+  "0.2": {
+   "delta": 0.0022,
+   "ci95": [
+    -0.0024,
+    0.0074
+   ]
+  },
+  "0.3": {
+   "delta": 0.0029,
+   "ci95": [
+    -0.0026,
+    0.009
+   ]
+  }
+ }
+}

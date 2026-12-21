@@ -1,0 +1,57 @@
+{
+  "schema_version": "extra_forward_spec/v1",
+  "name": "w36a_gslot_3fam_fg3s2_sdhyb_rx_s15",
+  "target": "glacier_slot",
+  "strict_cv2_std_lock": false,
+  "null_ce_policy": "merge204060",
+  "max_spectra": 16,
+  "variance_lock": {
+    "std_ratio": 1.0,
+    "prior_shrinkage_pct": 0.0,
+    "enforce_non_negative_weights": true
+  },
+  "models": [
+    {
+      "id": "fiora_g3_s2_ens50",
+      "family": "fiora_g3",
+      "checkpoint": "$INPUTS/w33a_fiora_g3_stage2_timstof/fiora_g3_s15_s2_ens50.pt",
+      "sha256": "c063ba2c2d7a1894c7d68750a9c8770f04fb18399cbbbb009b6cf392548e7af6",
+      "metric": "entropy",
+      "batch_size": 64
+    },
+    {
+      "id": "subdag_v5_s2b",
+      "family": "subdag_v5",
+      "checkpoint": "$INPUTS/w35a_subdag_fwd_v5/subdag_v5_s2b_fulldata_best.pt",
+      "sha256": "46d8ce85c4227d2f5bcf18be6ae44d01ce6a042bb21555dec30498131d0b06b0",
+      "metric": "hybrid",
+      "batch_size": 64
+    },
+    {
+      "id": "ringexo_v4_s15",
+      "family": "ringexo_v4",
+      "checkpoint": "$INPUTS/w31a_ringexo_fwd_v4/ringexo_v4_s15_best.pt",
+      "sha256": "97de5bbe1acc7343d11ff70d2fc781f341530f94130e4b28fdadfff7d53c7a75",
+      "metric": "entropy",
+      "batch_size": 64
+    }
+  ],
+  "adduct_routing": {
+    "mode": "blind_query_scan_adducts",
+    "rules": [
+      {
+        "when": "non_nak",
+        "weights": {
+          "fiora_g3_s2_ens50": 0.25,
+          "subdag_v5_s2b": 0.25
+        }
+      },
+      {
+        "when": "has_na_k",
+        "weights": {
+          "ringexo_v4_s15": 0.35
+        }
+      }
+    ]
+  }
+}

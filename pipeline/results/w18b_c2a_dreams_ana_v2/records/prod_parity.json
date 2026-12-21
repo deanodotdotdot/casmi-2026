@@ -1,0 +1,153 @@
+{
+  "schema_version": "w18b_c2a_v2_prod_parity/v1",
+  "casmi_files_read": 0,
+  "sealed_1_3_reads": 0,
+  "dataset": "enveda_natural_products",
+  "mode": "noref",
+  "tier": "up_to_16",
+  "reference_signal": "v2_ABC_sep20_um3cm3_u16",
+  "reference_artifact": "build/w18b_c2a_dreams_ana_v2/v2_candidate_pots.npz",
+  "prod_config_template": "build/w18b_c2a_dreams_ana_v2/dreams_ana_v2_prod_config.json",
+  "molecules": [
+    "ev-063458a3cb126738",
+    "ev-0837142fe3333c30",
+    "ev-094a8dcf313cf975",
+    "ev-0676489579f48737",
+    "ev-03653726e405c630"
+  ],
+  "pool_counts": {
+    "real_pos": 321517,
+    "pool_b_pos": 8652,
+    "real_neg": 75657,
+    "pool_b_neg": 173,
+    "coc_rows": 838442
+  },
+  "offline_scales": {
+    "component_stds": {
+      "real_pos": 0.04731659886311108,
+      "coc_pos": 0.0329293735658598,
+      "real_neg": 0.21350086075453237,
+      "coc_neg": 0.03654359936670933
+    },
+    "pos_pair_std": 0.9378329630597309,
+    "neg_pair_std": 0.9221689533671524,
+    "final_std": 0.9937243569884352,
+    "real_only_final_std": 0.9976442397453383
+  },
+  "recomputed_vs_npz_max_abs_diff": 4.704517877485159e-07,
+  "champion_abc_parity": {
+    "pool_ab_retrieval": "real ReferenceIndex.topk_search on int8 embeddings (top_k_real=512, top_k_aux=256)",
+    "pool_c_retrieval": "precomputed Colab L4 FP32 top-256 neighbor tables (full 838k Pool C int8 not downloaded locally)",
+    "coverage_exact_match": true,
+    "covered_rows": {
+      "n_rows": 484,
+      "pearson_r": 0.9999998,
+      "spearman_rho": 0.9999959,
+      "mae": 0.0004844,
+      "rmse": 0.0007669,
+      "max_abs_diff": 0.0057652
+    },
+    "all_shortlist_rows": {
+      "n_rows": 500,
+      "pearson_r": 0.9999998,
+      "spearman_rho": 0.9999963,
+      "mae": 0.0004689,
+      "rmse": 0.0007545,
+      "max_abs_diff": 0.0057652
+    },
+    "per_molecule": {
+      "ev-063458a3cb126738": {
+        "n_pos": 6,
+        "n_neg": 2,
+        "n_shortlist_rows": 100,
+        "n_covered_rows": 84,
+        "coverage_exact_match": true,
+        "n_rows": 84,
+        "pearson_r": 1.0,
+        "spearman_rho": 1.0,
+        "mae": 0.0001871,
+        "rmse": 0.0002967,
+        "max_abs_diff": 0.0017667
+      },
+      "ev-0837142fe3333c30": {
+        "n_pos": 5,
+        "n_neg": 5,
+        "n_shortlist_rows": 100,
+        "n_covered_rows": 100,
+        "coverage_exact_match": true,
+        "n_rows": 100,
+        "pearson_r": 0.9999997,
+        "spearman_rho": 1.0,
+        "mae": 0.0003726,
+        "rmse": 0.0005055,
+        "max_abs_diff": 0.0022697
+      },
+      "ev-094a8dcf313cf975": {
+        "n_pos": 5,
+        "n_neg": 2,
+        "n_shortlist_rows": 100,
+        "n_covered_rows": 100,
+        "coverage_exact_match": true,
+        "n_rows": 100,
+        "pearson_r": 0.9999999,
+        "spearman_rho": 0.999976,
+        "mae": 0.0003829,
+        "rmse": 0.0005858,
+        "max_abs_diff": 0.0032041
+      },
+      "ev-0676489579f48737": {
+        "n_pos": 5,
+        "n_neg": 0,
+        "n_shortlist_rows": 100,
+        "n_covered_rows": 100,
+        "coverage_exact_match": true,
+        "n_rows": 100,
+        "pearson_r": 0.9999998,
+        "spearman_rho": 0.999988,
+        "mae": 0.0006838,
+        "rmse": 0.0008789,
+        "max_abs_diff": 0.0030311
+      },
+      "ev-03653726e405c630": {
+        "n_pos": 0,
+        "n_neg": 3,
+        "n_shortlist_rows": 100,
+        "n_covered_rows": 100,
+        "coverage_exact_match": true,
+        "n_rows": 100,
+        "pearson_r": 0.9999989,
+        "spearman_rho": 0.999988,
+        "mae": 0.000748,
+        "rmse": 0.0011837,
+        "max_abs_diff": 0.0057652
+      }
+    }
+  },
+  "real_only_ab_live_topk_parity": {
+    "retrieval": "100% live ReferenceIndex.topk_search on int8 embeddings (precomputed_topk=None)",
+    "coverage_exact_match": true,
+    "covered_rows": {
+      "n_rows": 484,
+      "pearson_r": 0.9999996,
+      "spearman_rho": 0.9999953,
+      "mae": 0.0005769,
+      "rmse": 0.0009201,
+      "max_abs_diff": 0.0070608
+    }
+  },
+  "batch_invariance_check": {
+    "molecule_id": "ev-063458a3cb126738",
+    "single_vs_5mol_live_sgemm_max_abs_diff": 3.7976416855656225e-07,
+    "single_vs_5mol_post_retrieval_max_abs_diff": 0.0,
+    "exact_zero_statistical_dependence": true
+  },
+  "prod_scorer_info": {
+    "version": "dreams_ana_v2_prod/v2",
+    "n_covered_mols": 5,
+    "n_covered_rows": 484,
+    "top_k_real": 512,
+    "top_k_aux": 256,
+    "seconds": 2.69
+  },
+  "seconds": 22.99
+}

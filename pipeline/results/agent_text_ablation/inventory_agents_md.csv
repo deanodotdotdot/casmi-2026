@@ -1,0 +1,57 @@
+section,claim,bytes,class,enforced_by_or_lives_in,action
+Start here,three-part map of the repository,1230,restates,README.md,shrink to 2 lines
+Rules for the whole repository,legacy POLICY sections apply everywhere,406,restates,legacy-pipeline/POLICY.md (same rules repeated below),delete
+Rules for the whole repository,where to work (remote box; Colab/Modal; Kaggle; GitHub),207,judgment,,merge into safety line
+Rules for the whole repository,GPU compute: who may allocate (alone vs swarm; 800 CU; six GPUs),1197,safety,swarm part duplicated in pipeline/docs/swarm_coordinator_prompt.md,keep the alone-case; point to the coordinator prompt
+Rules for the whole repository,Google Colab operator rules,1373,restates,`colab skill`; COLAB_OPERATIONS.md; colab_client.py,delete
+Rules for the whole repository,bulk novel-candidate GPU scoring via colab_batch_score.py,445,swarm-only,swarm_coordinator_prompt.md,delete
+Rules for the whole repository,Kaggle 2xT4 390-minute budget,477,restates,pipeline/CURRENT.md; swarm_coordinator_prompt.md,delete
+Rules for the whole repository,interpreter .venv/bin/python with -I,133,judgment,,keep 1 line
+Rules for the whole repository,data/ untrusted; never unpickle,212,safety,test_agent_rules.py::test_no_unlisted_deserialization_in_production_code (new),keep 1 line
+Rules for the whole repository,held-out list final_slice_t1 out of training,153,judgment,11 test files read it; cannot check every training script,keep 1 line
+Rules for the whole repository,commits/merges/pushes/submissions authority,787,safety,,keep condensed
+Rules for the whole repository,symlinks: only .venv,507,enforced,test_agent_rules.py: no tracked symlinks; new_worktree.sh links only .venv; build/ not a link (new),delete
+Rules for the whole repository,subagent models not on the top tier,1091,enforced,.claude/settings.json + test_agent_rules.py::test_subagent_models_are_pinned_below_top_tier (new),keep 1 line for Codex/Gemini harnesses
+Working beside other agents,intro,122,restates,,delete
+Working beside other agents,work in your own worktree; branch is the claim,494,enforced,scripts/new_worktree.sh (fails when the branch exists),keep 1 line
+Working beside other agents,inputs read from main build/; outputs to own build/,709,restates,pipeline/paths.py,delete
+Working beside other agents,one writer per output directory,232,enforced,output-directory locks in every stage,delete
+Working beside other agents,CPU budget; RAM/disk guards; thread caps,1173,enforced,scripts/swarm_status.py cpu-budget; new_worktree.sh guards; run_tests.sh; threading_guard.py,delete
+Working beside other agents,frozen baseline snapshots,360,restates,frozen_baselines.py; judge.py --baseline-profile,delete
+Working beside other agents,scaling to 8+ agents (batch merge; invariant check; summaries; shared helpers),1452,swarm-only,swarm_coordinator_prompt.md; test_repo_invariants.py,delete
+Working beside other agents,branch's reading paths,286,restates,pipeline_readings.py; pipeline_summary.py,delete
+Working beside other agents,shipped weights one file per set,191,restates,fit.py,delete
+Working beside other agents,generated files: rewrite with their script on conflict,258,restates,.gitattributes,delete
+Working beside other agents,files only the integrator edits,303,judgment,,keep 1 line
+Working beside other agents,after a merge the integrator rewrites pages,340,swarm-only,swarm_coordinator_prompt.md,delete
+Keeping an improvement,two endings intro,106,restates,,delete
+Keeping an improvement,not kept: record + graveyard line + push branch,733,judgment,graveyard schema: test_agent_rules.py (new); summary.json: summary_registry.py validate,keep condensed
+Keeping an improvement,kept: everything to main; install outside-git files only at merge,1185,judgment,,keep condensed
+Keeping an improvement,steps 1-3 (commit; report; review),499,judgment,,keep 1 line
+Keeping an improvement,step 4 bring to main (integrator),852,swarm-only,swarm_coordinator_prompt.md,delete
+Keeping an improvement,step 5 update (integrator),205,swarm-only,swarm_coordinator_prompt.md,delete
+Keeping an improvement,step 6 remove worktree last (+ incidents of 1-2 Dec),1537,history,worktree-audit in swarm_status.py; incidents in HISTORY.md,keep 1 line on the open-queue check
+Working in pipeline/,imports clean/ and nothing from legacy-pipeline/,150,enforced,test_repo_invariants.py forbidden imports,delete
+Working in pipeline/,run pipeline tests before pushing,217,judgment,,keep 1 line
+Working in pipeline/,what CURRENT.md says (champion; baseline; default),491,restates,pipeline/CURRENT.md (and already drifting from SUBMISSIONS.md: four profiles tie at 0.491),delete
+Working in pipeline/,options declared once in config.py,474,enforced,test_repo_invariants.py config/notebook parity,keep 1 line
+Implementer/reviewer workflow,two-role workflow; reviewer writes nothing,1500,judgment,,keep condensed
+Model-health gates,1 no silent no-op (rel_l2 >= 0.01),407,enforced,pipeline/model_health.py (new),delete prose; point to the checker
+Model-health gates,2 no clamped scalars; live embeddings,450,enforced,pipeline/model_health.py (new) for scalars; embeddings remain judgment,1 line
+Model-health gates,3 fix bugs behind checkpoint flags,373,judgment,,keep 1 line
+Model-health gates,4 calibrate scales before ensembling,347,judgment,,keep 1 line
+Model-health gates,5 sign bounds on positive evidence,310,judgment,legacy weight sets still hold a negative neutral-loss weight; a test would fail on them,keep 1 line
+Model-health gates,6 tensor-level reviews,465,judgment,duplicates the workflow section,merge
+Evaluation datasets,dataset table,850,judgment,pipeline/evaluation/catalog.py holds paths only,keep names in 1 line
+Evaluation datasets,where they are,216,restates,catalog.py,delete
+Evaluation datasets,answers at places 2-25: never report on it,667,judgment,,keep 1 line
+Evaluation datasets,current champion vs historical standard page,1915,restates,pipeline/CURRENT.md,delete
+Evaluation datasets,board score belongs to the submitted pipeline,546,judgment,,keep 1 line
+Evaluation datasets,fit on folds 0-4; read CASMI once,192,judgment,CASMI lock: test_repo_invariants.py,keep 1 line
+Evaluation datasets,paired difference with interval,138,restates,judge.py computes it,keep 1 line
+Evaluation datasets,archived ranker trained_on,231,judgment,,keep 1 line
+Evaluation datasets,board forecast rules + 18 Nov failure narrative,2881,judgment,narrative in board_moves/forecast.md,keep rule (4 lines); delete narrative
+Legacy dev tiers,tiers 1 and 2 definitions,937,history,legacy README,delete
+clean/,run tests before pushing,89,judgment,,keep 1 line
+legacy-pipeline/,archive; check out c7c1be7 to run,387,judgment,,keep 1 line
+Communicating clearly,writing style for messages,1208,judgment,,decided by the ablation

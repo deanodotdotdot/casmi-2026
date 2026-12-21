@@ -1,0 +1,28 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "w13a3-unified-timstof-pack",
+  "date_utc": "2026-12-04T16:30:00Z",
+  "branch": "exp-w13a-unified-timstof-pack",
+  "track": "infra",
+  "title": "W13-A3 unified leak-free timsTOF training pack (e180 + GLACIER v2 Pos+Neg + CHO hard negatives + Morgan4096/MACCS166)",
+  "verdict": "INFRA",
+  "hypothesis": "Build a compact, 100% leak-free, stereo-intact unified training pack combining 1.51M real dual-polarity spectra (retaining 818k enveda-180 + 406 MetaSci + 436 IIMN across 10 competition adducts), 1.04M native GLACIER v2 Pos+Neg NP sims, 1.71M deduplicated molecules with precomputed 4096b Morgan/166b MACCS FPs, and 1.36M exact-formula hard negatives (>=50% CHO) for W13-C1 and W13-C2.",
+  "outcome": "Built and verified 1.994 GiB unified pack in worktree build/w13_unified_timstof_pack/ (1,505,789 real incl. 818,358 e180 + 842 non-e180 real timsTOF; 1,039,012 native GLACIER v2 sims; 1,705,248 mols with 394,779 stereo SMILES; 1,358,759 hard negatives at 52.56% CHO; 0 banned overlaps; 0 CASMI reads; 0 empty/NaN spectra; use_instrument_token=False and strip_stereo=False contract recorded).",
+  "metrics": {
+    "real_spectra_rows": 1505789,
+    "real_e180_rows": 818358,
+    "real_timstof_non_e180_rows": 842,
+    "sim_spectra_rows": 1039012,
+    "molecules_rows": 1705248,
+    "stereo_smiles_count": 394779,
+    "hard_neg_rows": 1358759,
+    "hard_neg_cho_fraction": 0.5256,
+    "total_gib": 1.994,
+    "final_ik14_overlap": 0,
+    "casmi_files_read": 0
+  },
+  "record_path": "pipeline/results/shared_w13_timstof_pack/README.md",
+  "commit": "be520cbe",
+  "merged": false,
+  "notes": "Install read-only to main/build/w13_unified_timstof_pack/ only after fresh independent reviewer PASS."
+}

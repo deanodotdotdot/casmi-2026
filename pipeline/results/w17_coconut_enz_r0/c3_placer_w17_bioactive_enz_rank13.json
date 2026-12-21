@@ -1,0 +1,77 @@
+{
+ "schema": "c3_placer_live/v1",
+ "description": "Wave 17 Bioactive-898k enzymatic R0 candidate: W16 Big 1C C3Placer (p2_twohop v2 checkpoint, rank13_cal deployment policy) with one-hop Reach + live condition-symmetric two-hop + live wide 1-round W1-A v2 GLACIER+W13-C1 h2 search ('other' plug-in) plus opt-in COCONUT-420k + Bioactive-898k unannotated enzymatic expansion (Top-100 Sim-ModCos U Top-500 ens4, max 1000 products deep / 500 standard, 135 VNG+GR reactions, Tier-1 bypass direct to GLACIER v2 + W13-C1 h2) gated by Track O5 adaptive routing and hard wall-clock budget control.",
+ "checkpoint": "$INPUTS/w16_c3_sub1_live/c3_placer_gpu_p2_twohop_v2.pt",
+ "checkpoint_sha256": "5218e474791ada6af652b71c01de455a8d5c3b372a291d3fce14adabb44689ce",
+ "policy": {
+  "from_checkpoint": "rank13_cal",
+  "mode": "rank13_cal",
+  "theta": 0.2,
+  "gamma": 1.5,
+  "theta1": 0.85,
+  "gamma1": 1.5,
+  "kmax_top": 2,
+  "admit_gate": 0.0
+ },
+ "episode": {
+  "m_reach": 12,
+  "m_other": 12,
+  "n_known": 5,
+  "reach_order": "sp_neural"
+ },
+ "generators": {
+  "twohop": {
+   "enabled": true,
+   "h2_checkpoint_file": "$INPUTS/w15_ma1a_joint_rxn/w15_ma1a_joint_rxn_ema.pt",
+   "top_k": 25,
+   "formula_weight": 2.0887,
+   "n_parents": 25,
+   "top_keep": 100,
+   "workers": 4
+  },
+  "other": {
+   "enabled": true,
+   "routing_policy_file": "$ROOT/pipeline/results/w16_o5_adaptive_routing/routing_policy_v1.json",
+   "policy_name": "r50",
+   "budget_minutes": 165.0,
+   "deep": {
+    "r0_keep": 250,
+    "r1_keep": 350,
+    "parents_per_round": 32,
+    "parents_top": 24,
+    "top_formulas": 5,
+    "k_parents": 60,
+    "top_k": 12
+   },
+   "standard": {
+    "r0_keep": 120,
+    "r1_keep": 150,
+    "parents_per_round": 16,
+    "parents_top": 12,
+    "top_formulas": 3,
+    "k_parents": 40,
+    "top_k": 12
+   },
+   "coconut_enz": {
+    "enabled": true,
+    "store_file": "$INPUTS/w12_coconut_glacier_parents/coconut_glacier_parents.parquet",
+    "extra_store_file": "$INPUTS/w17_bioactive_898k/bioactive_898k_parents.parquet",
+    "deep": {
+     "top_formulas": 10,
+     "top_modcos": 100,
+     "top_ens4": 500,
+     "max_products": 1000
+    },
+    "standard": {
+     "top_formulas": 5,
+     "top_modcos": 50,
+     "top_ens4": 250,
+     "max_products": 500
+    }
+   }
+  }
+ },
+ "anacross": true,
+ "w13c1": true,
+ "fail_open": true
+}

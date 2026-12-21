@@ -1,0 +1,268 @@
+{
+ "table": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-gate/build/rankers/casmidiag/rerank_casmi_top300.parquet",
+ "table_md5": "8818d0286c55b33eb10c0d3ece6174e4",
+ "metric_keys": "/Users/dean/dev/mass-spec/.claude/worktrees/rankers-gate/build/rankers/casmidiag/candidate_metric_keys_casmi.parquet",
+ "condition": "class2",
+ "molecules": 392,
+ "groups": {
+  "new": 392,
+  "would-be A": 202,
+  "would-be B": 182,
+  "would-be 3": 8,
+  "AnalytiCon": 363,
+  "eMolecules": 29,
+  "mass < 348": 159,
+  "mass >= 348": 233
+ },
+ "controls": {
+  "merge_rerank_combined3_regroup_top300": "merge_rerank_combined3_regroup_top300_served.per_molecule.csv",
+  "merge_rerank_combined3_regroup_top300_poolstruct": "merge_rerank_combined3_regroup_top300_poolstruct_served.per_molecule.csv"
+ },
+ "models": {
+  "spectral_top300_prior": {
+   "scorers": [
+    "frag2",
+    "glacier",
+    "analogue",
+    "poolstruct"
+   ],
+   "model": "build/rankers/gate/models/rerank_model_spectral_top300_prior.json",
+   "md5": "2905bb3da8af7ce200c55b5b23218569",
+   "readings": {
+    "new": {
+     "n": 392,
+     "mrr": 0.3174,
+     "ci95": [
+      0.2822,
+      0.3547
+     ],
+     "hit@1": 0.2015,
+     "hit@25": 0.6684
+    },
+    "would-be A": {
+     "n": 202,
+     "mrr": 0.4508,
+     "ci95": [
+      0.4001,
+      0.5026
+     ],
+     "hit@1": 0.2921,
+     "hit@25": 0.8663
+    },
+    "would-be B": {
+     "n": 182,
+     "mrr": 0.1834,
+     "ci95": [
+      0.1373,
+      0.2286
+     ],
+     "hit@1": 0.1099,
+     "hit@25": 0.478
+    },
+    "would-be 3": {
+     "n": 8,
+     "mrr": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "hit@1": 0.0,
+     "hit@25": 0.0
+    },
+    "AnalytiCon": {
+     "n": 363,
+     "mrr": 0.2946,
+     "ci95": [
+      0.2559,
+      0.3325
+     ],
+     "hit@1": 0.1791,
+     "hit@25": 0.6529
+    },
+    "eMolecules": {
+     "n": 29,
+     "mrr": 0.6038,
+     "ci95": [
+      0.443,
+      0.7561
+     ],
+     "hit@1": 0.4828,
+     "hit@25": 0.8621
+    },
+    "mass < 348": {
+     "n": 159,
+     "mrr": 0.2273,
+     "ci95": [
+      0.1719,
+      0.2881
+     ],
+     "hit@1": 0.1447,
+     "hit@25": 0.478
+    },
+    "mass >= 348": {
+     "n": 233,
+     "mrr": 0.379,
+     "ci95": [
+      0.3263,
+      0.429
+     ],
+     "hit@1": 0.2403,
+     "hit@25": 0.7983
+    }
+   },
+   "paired": {
+    "minus merge_rerank_combined3_regroup_top300 (served)": {
+     "new": {
+      "n": 392,
+      "difference": -0.0136,
+      "ci95": [
+       -0.0324,
+       0.0046
+      ],
+      "share_positive": 0.072
+     },
+     "would-be A": {
+      "n": 202,
+      "difference": 0.0013,
+      "ci95": [
+       -0.0305,
+       0.0308
+      ],
+      "share_positive": 0.536
+     },
+     "would-be B": {
+      "n": 182,
+      "difference": -0.0308,
+      "ci95": [
+       -0.0541,
+       -0.0094
+      ],
+      "share_positive": 0.002
+     },
+     "would-be 3": {
+      "n": 8,
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "share_positive": 0.0
+     },
+     "AnalytiCon": {
+      "n": 363,
+      "difference": -0.0175,
+      "ci95": [
+       -0.0364,
+       0.0008
+      ],
+      "share_positive": 0.032
+     },
+     "eMolecules": {
+      "n": 29,
+      "difference": 0.0352,
+      "ci95": [
+       -0.0153,
+       0.0946
+      ],
+      "share_positive": 0.895
+     },
+     "mass < 348": {
+      "n": 159,
+      "difference": 0.0131,
+      "ci95": [
+       -0.0136,
+       0.043
+      ],
+      "share_positive": 0.843
+     },
+     "mass >= 348": {
+      "n": 233,
+      "difference": -0.0319,
+      "ci95": [
+       -0.0569,
+       -0.0105
+      ],
+      "share_positive": 0.002
+     }
+    },
+    "minus merge_rerank_combined3_regroup_top300_poolstruct (served)": {
+     "new": {
+      "n": 392,
+      "difference": -0.0448,
+      "ci95": [
+       -0.064,
+       -0.0246
+      ],
+      "share_positive": 0.0
+     },
+     "would-be A": {
+      "n": 202,
+      "difference": -0.0159,
+      "ci95": [
+       -0.044,
+       0.0134
+      ],
+      "share_positive": 0.142
+     },
+     "would-be B": {
+      "n": 182,
+      "difference": -0.0788,
+      "ci95": [
+       -0.1067,
+       -0.0526
+      ],
+      "share_positive": 0.0
+     },
+     "would-be 3": {
+      "n": 8,
+      "difference": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "share_positive": 0.0
+     },
+     "AnalytiCon": {
+      "n": 363,
+      "difference": -0.0494,
+      "ci95": [
+       -0.0695,
+       -0.0306
+      ],
+      "share_positive": 0.0
+     },
+     "eMolecules": {
+      "n": 29,
+      "difference": 0.0133,
+      "ci95": [
+       -0.0378,
+       0.067
+      ],
+      "share_positive": 0.672
+     },
+     "mass < 348": {
+      "n": 159,
+      "difference": -0.0032,
+      "ci95": [
+       -0.0304,
+       0.0263
+      ],
+      "share_positive": 0.458
+     },
+     "mass >= 348": {
+      "n": 233,
+      "difference": -0.0731,
+      "ci95": [
+       -0.1012,
+       -0.0487
+      ],
+      "share_positive": 0.0
+     }
+    }
+   },
+   "seconds": 5.1
+  }
+ },
+ "git_commit": "331d160-dirty",
+ "finished": "2026-11-04 10:47:59"
+}

@@ -1,0 +1,76 @@
+{
+ "what": "the pre-push skew certification of merge_rerank_combined3_regroup_top300 on main's tree (be8f73e), all of tier 1: a consistency check, not a reading (the final slice is not split off)",
+ "commands": [
+  ".venv/bin/python -I benchmark/baselines.py --methods merge_rerank_combined3_regroup_top300 --pool build/pool/pool.parquet --pool-tiers AB --label-suffix @poolAB --tiers 1 --processes 12",
+  ".venv/bin/python -I rankers/skew.py --method merge_rerank_combined3_regroup_top300 --tier 1"
+ ],
+ "code": "be8f73e (main), no code changes",
+ "started_utc": "2026-11-03T08:41:08Z",
+ "finished_utc": "2026-11-03T09:08:00Z",
+ "wall_s": 1612.78,
+ "max_rss_bytes": 31811076096,
+ "stages_s": {
+  "ranker_load_and_queries": 1.7,
+  "windows": 84.6,
+  "tier_total": 1608.2
+ },
+ "lists_s": {
+  "class1": 384.7,
+  "class1_k1": 223.4,
+  "class1_k3": 221.6,
+  "class1_k10": 221.3,
+  "class2": 223.7,
+  "class3": 226.8
+ },
+ "rerank_s": {
+  "top_s": 0.5,
+  "fragments_s": 154.9,
+  "features_s": 1157.8,
+  "model_s": 137.3,
+  "extra_frag2_s": 420.6,
+  "extra_glacier_s": 44.9,
+  "extra_analogue_s": 687.6
+ },
+ "ranker_stages_s": {
+  "tier_A_s": 0.1,
+  "tier_B_read_s": 11.2,
+  "tier_B_fingerprints_s": 8.6,
+  "tier_B_embed_s": 56.7,
+  "tier_B_score_s": 1.7,
+  "order_s": 3.5,
+  "prepare_s": 82.3
+ },
+ "fragments": {
+  "computed": 408760,
+  "seconds": 16.8,
+  "cached": 889864
+ },
+ "glacier": {
+  "cached_simulations_loaded": 401016,
+  "simulations_made": 0,
+  "cache": "build/rankers/glacier/sim_cache (225 parts before and after)"
+ },
+ "mrr_end_to_end": {
+  "class1": 0.727,
+  "class1_k1": 0.708,
+  "class1_k3": 0.711,
+  "class1_k10": 0.717,
+  "class2": 0.702,
+  "class3": 0.0
+ },
+ "skew": {
+  "class1": 0,
+  "class1_k1": 0,
+  "class1_k3": 0,
+  "class1_k10": 0,
+  "class2": 0
+ },
+ "skew_pass": true,
+ "shared_build_writes": {
+  "build/merge/fragments": "parts 00010 to 00014 appended (405,827 + 10 + 2 + 5 + 2,916 = 408,760 candidates, the record's fragments.computed); 10 parts before",
+  "build/benchmark/key_cache.parquet": "rewritten with the run's new metric keys (58,098,391 to 58,411,549 bytes; 1,346,605 rows after)",
+  "why": "the brief's command runs with the default --fragment-cache and --key-cache; both are append-only caches of values computed from the SMILES alone",
+  "unchanged": "build/merge/query_embeddings_t1.npy, build/rankers/hygiene/candidate_metric_keys.parquet (size and time), the GLACIER cache (225 parts)"
+ },
+ "log": "results/rankers/combined3_regroup_top300/pre_push_e2e.log"
+}

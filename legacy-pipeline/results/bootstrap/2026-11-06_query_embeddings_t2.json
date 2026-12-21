@@ -1,0 +1,24 @@
+{
+ "what": "Tier 2's query-embedding cache published to the remote's input root, so tier-2 table builds and channel refits stop re-embedding (about 36 minutes at 4 torch threads).",
+ "date": "2026-11-06",
+ "file": "build/merge/query_embeddings_t2.npy",
+ "sha256": "bc11fffeeae09cfc8c96e2b378b124959d5d7a2d617f7fdce04c11c35a3a6800",
+ "shape": [19614, 1024],
+ "dtype": "float32",
+ "layout": "benchmark.baselines.merge_query_embeddings: build/benchmark/tier2_answers.parquet's molecule order, then each molecule's query spectra in file order",
+ "producer": {
+  "script": "rankers/class3_isdbref/embed.py (commit 467f305, merged in 82d9d57)",
+  "function": "ranker.score.embed_queries",
+  "checkpoint": "build/ranker/checkpoints/final/best.pt",
+  "checkpoint_sha256": "00120a542f2c2d2de96dbda0c70532f0d71c3515c90cf2bca4c82927ae1821b1 (champion.json's pin)",
+  "torch_threads": 4,
+  "seconds": 2156.9,
+  "machine": "the remote box (Ubuntu 24.04, 32 cores)"
+ },
+ "checks": {
+  "producer_tier1_against_cache": "the first 64 tier-1 query spectra embedded by the same code equal build/merge/query_embeddings_t1.npy (sha256 cb04436a...) with max absolute difference 0.0",
+  "manager_tier2_sample": "256 tier-2 spectra (the first 64 and 192 seeded random ones, seed 0) re-embedded independently with the same checkpoint at 4 threads: max absolute difference 0.0",
+  "reader_check": "merge_query_embeddings re-embeds the first 64 spectra on every use and re-embeds everything when they differ by more than 1e-4"
+ },
+ "pinned": "no: neither query_embeddings_t1.npy nor query_embeddings_t2.npy is in champion.json; this is a cache, not a scientific input"
+}

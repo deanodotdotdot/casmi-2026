@@ -1,0 +1,29 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "wave8_diag_and_w9_gates",
+  "date_utc": "2026-12-03T17:42:00Z",
+  "branch": "exp-w8e-wave9-gates",
+  "track": "other",
+  "title": "W8-E: Stale weakness_map refresh on wave_d_s4_t1a_v2_t1c and 0-CU Wave-9 pre-gates (#39, #41, #42, #47, WUR, MetaSci)",
+  "verdict": "INFRA",
+  "hypothesis": "Refreshing Condition A weakness_map/a2_local_loss onto wave_d_s4_t1a_v2_t1c and running 0-CU CPU pre-gates will isolate GO vs NO-GO decisions for Wave 9 (#39, #41, #42, #47, WUR, MetaSci) before any GPU compute is spent.",
+  "outcome": "All 6 0-CU CPU audits completed (0 GPU CU, 0 CASMI reads). GO: #39 (GLACIER v2 50k pack: 211.6k leak-free CHO COCONUT, 4/4 adducts, 0.17-0.27 CU L4) and #41 (SAFE-GPT Apache-2.0 reachable, pure-PyTorch GPT-2 feasible, 36 unseen not_generated isolated). CONDITIONAL_GO: #42 (30.6%-32.2% cos_FP>=0.85, 14.4%-17.9% ens4 wrong & >=0.85, ~1% exact collision). NO_GO/DROP: #47 (FIORA unseen neg_only OOF +0.0000 CLL / -0.0066 grid vs +0.0080 gate), WUR 2025 (Zenodo 20552933 restricted 403), MetaSci MSV000101494 (only 44 resolved / ~101 extrap net-new IK14, 17 / ~39 CHO).",
+  "metrics": {
+    "np_0_4_noref_t1a_v2_t1c": 0.7181,
+    "np_0_4_lib_cost_t1a_v2_t1c": -0.0377,
+    "cho_minus_chno_t1a_v2_t1c": -0.2328,
+    "idea42_np_cho_nolib_ens4_wrong_cos85": 0.1791,
+    "idea47_unseen_neg_oof_cll_delta": 0.0,
+    "idea47_unseen_neg_oof_grid_delta": -0.0066,
+    "idea39_coconut_leakfree_noref_cho": 211591,
+    "idea39_ranker_real_sim_cos": 0.6373,
+    "idea39_ranker_domain_auc": 0.9555,
+    "idea41_unseen_not_generated_n": 36,
+    "metasci_net_new_ik14_resolved": 44,
+    "metasci_net_new_cho_resolved": 17
+  },
+  "record_path": "pipeline/results/wave8_diag_and_w9_gates/README.md",
+  "commit": "5618a5c1fa56918722279b7fcf813a6455aab18b",
+  "merged": false,
+  "notes": "0 GPU CUs spent, 0 CASMI files read, zero production files modified. Worktree build/wave8_diag/ holds temporary FIORA store and per-mol parquet (not tracked in git)."
+}

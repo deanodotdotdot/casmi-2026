@@ -1,0 +1,83 @@
+{
+ "what": "PubChem-only isomers to simulate, chosen per formula by what the shipped ranker confuses (pipeline/glacier/isomers.py)",
+ "written": "2026-11-12 22:02",
+ "git_commit": "bedb26020d99195b741b7de3f863262b22a310f3-dirty",
+ "design": "pipeline/docs/isomer-synthetic-data.md",
+ "settings": {
+  "sample": 256,
+  "anchors": 4,
+  "top": 12,
+  "random": 4,
+  "seed": 0,
+  "energy_ev": 35.0,
+  "ranker": {
+   "path": "/home/dean/mass-spec/build/isomer_rank/ranker/sim67.pt",
+   "sha256": "247494853ccace05007249fe83770eb0718d8dcb40142d7f6d3355951b9c93ac",
+   "run": "sim67",
+   "condition_mode": "additive",
+   "use_instrument_token": false,
+   "fourier_periods": [
+    1999.999905005102,
+    3999.999810010204
+   ],
+   "mixed_precision": true,
+   "precision": "float32 on the CPU (autocast off)",
+   "threads": 24,
+   "structure_digest": "ae417958e498e0575f4829a4d8d9483a8254f44e368b4cc941c6b3fd1363b76a"
+  },
+  "spectra_embedded_by": {
+   "workers": 8,
+   "threads": 4
+  }
+ },
+ "inputs": {
+  "index": "/home/dean/mass-spec/build/formula_to_isomer/index",
+  "table": "/home/dean/mass-spec/build/simulated_finetune/simulated_v1.parquet"
+ },
+ "counts": {
+  "anchors": 805194,
+  "formulas": 148365,
+  "index_rows_scanned": 90476057,
+  "candidates": 59137057,
+  "formulas_with_candidates": 135477,
+  "left_out_benchmark_aliases_anchors": 5,
+  "candidates_sampled": 14112517,
+  "anchors_sampled": 304675,
+  "scored_rows": 14417192,
+  "selected": 1734736,
+  "selected_by_confusion": 1352607,
+  "selected_at_random": 382129,
+  "formulas_with_a_selection": 135477
+ },
+ "candidates_per_formula_quantiles_10_50_90": [
+  3.0,
+  52.0,
+  970.0
+ ],
+ "anchor_own_cosine_quantiles_10_50_90": [
+  0.685,
+  0.757,
+  0.813
+ ],
+ "score_quantiles_10_50_90": {
+  "confusion": [
+   0.35,
+   0.604,
+   0.766
+  ],
+  "random": [
+   0.159,
+   0.37,
+   0.606
+  ],
+  "all_sampled_candidates": [
+   0.195,
+   0.397,
+   0.629
+  ]
+ },
+ "selected_that_outrank_the_weakest_anchor_of_their_formula": 0.1486,
+ "file": "/home/dean/mass-spec-isomer-synthetic/build/glacier/isomers/selected_unfiltered.parquet",
+ "seconds": 8708.3,
+ "note": "superseded the same evening by the selection with a natural-product-likeness floor (pipeline/docs/isomer-synthetic-data.md); its simulation was stopped after 5,000 structures"
+}

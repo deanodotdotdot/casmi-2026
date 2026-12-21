@@ -1,0 +1,33 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_w12_timsbench_iimn",
+  "date_utc": "2026-12-04T03:06:00Z",
+  "branch": "exp-w12-timsbench-iimn",
+  "track": "Track 3",
+  "title": "W12 Priority 3 (Re-opened #60): TIMS-Bench 27 non-NIST study MGFs + LC-RT/IIMN multi-adduct propagation",
+  "verdict": "INFRA",
+  "hypothesis": "Parsing all 27 non-NIST CC-BY-4.0 TIMS-Bench study MGFs (Zenodo 20816379) and running leak-free LC-RT + IIMN multi-adduct propagation alongside Piper and W9-G MetaSci will clear >=400 leak-free real-timsTOF CHO/NP keys at <=2% decoy FDR and supply >330k unlabelled real timsTOF spectra for Priority 4 DreaMS SSL.",
+  "outcome": "PASS: Parsed 330,167 Bruker timsTOF spectra across 27 non-NIST study MGFs (13 studies, 9.12 GB raw zip deleted, NIST library strictly excluded) and decontaminated directly on disk (dropped 12,792 dev04/test.parquet 10ppm/cos>=0.85 overlaps -> 317,375 clean rows in 100.00 MB zstd, 287,914 strictly non-Piper + 29,461 flagged overlaps_piper_study). Leak-free IIMN propagation at ent>=0.85, |dRT|<=0.75s, <=3ppm achieved 1.89% +7.03 Da decoy FDR (0.00% at 0.5s/3ppm) yielding 436 real timsTOF spectra (343 anchors + 93 propagated multi-adduct spectra, 228 unique IK14s, 170 CHO/NP). Combined with W9-G MetaSci (406 gold timsTOF Pro 2 spectra, 252 CHO/NP), total leak-free real timsTOF yield reaches 473 unique IK14s / 403 CHO/NP IK14s (842 spectra), clearing the >=400 CHO/NP key gate.",
+  "metrics": {
+    "compute_units": 0.0,
+    "casmi_files_read": 0,
+    "timsbench_mgf_files": 27,
+    "timsbench_kept_spectra_before_decontam": 330167,
+    "timsbench_clean_rows_on_disk": 317375,
+    "timsbench_clean_non_piper_rows": 287914,
+    "iimn_selected_entropy": 0.85,
+    "iimn_selected_fdr": 0.0189,
+    "iimn_pack_rows": 436,
+    "iimn_unique_ik14": 228,
+    "iimn_cho_np_ik14": 170,
+    "union_metasci_unique_ik14": 473,
+    "union_metasci_cho_np_ik14": 403
+  },
+  "record_path": "pipeline/results/track3_w12_timsbench_iimn/README.md",
+  "commit": "c41a3d72",
+  "merged": false,
+  "graveyard_id": null,
+  "profile": null,
+  "submission_id": null,
+  "notes": "Artifacts in worktree build/w12_timsbench_iimn/: timsbench_27studies_spectra.parquet (100,001,987 B, 317,375 clean rows, sha256=8caea49e839137a31f9c15b8c7b9e2aa107e904ca837d66e49fbd2608b1da0cf) and iimn_propagated_pack.parquet (270,445 B, 436 rows, sha256=9a7a757cc01abe02d990054f0ae4de43ba7d9089f73cb9f18dce51ca718e2a36). 9.12 GB raw zip deleted."
+}

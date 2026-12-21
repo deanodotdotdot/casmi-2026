@@ -1,0 +1,62 @@
+[2026-11-04 11:22:02] start smoke_t2: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 0 --positions-only --conditions class2 --molecules build/rankers/regroup/dev_glacier_clean.txt --formula-weight 0 --formula-score llr --tag formula --limit 40 --out-dir build/rankers/formula/smoke --processes 8
+[2026-11-04 11:22:13] end smoke_t2 (10 s) rc=1 watchdog=0
+[2026-11-04 11:22:19] start smoke_t2: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 0 --positions-only --conditions class2 --molecules build/rankers/regroup/dev_glacier_clean.txt --formula-weight 0 --formula-score llr --tag formula --limit 40 --out-dir build/rankers/formula/smoke --processes 8
+[2026-11-04 11:22:59] end smoke_t2 (40 s) rc=1 watchdog=0
+[2026-11-04 11:23:10] start smoke_t2: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 0 --positions-only --conditions class2 --molecules build/rankers/regroup/dev_glacier_clean.txt --formula-weight 0 --formula-score llr --tag formula --limit 40 --out-dir build/rankers/formula/smoke --processes 8
+[2026-11-04 11:23:40] end smoke_t2 (30 s) rc=0 watchdog=0
+[2026-11-04 11:34:00] start p1_t2: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --conditions class2 --molecules build/rankers/regroup/dev_glacier_clean.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8
+[2026-11-04 11:40:54] end p1_t2 (414 s) rc=0 watchdog=0
+[2026-11-04 11:40:54] start p1_t2r: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --retier-all resample --molecules build/rankers/regroup/dev_glacier_clean.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8
+[2026-11-04 11:43:05] end p1_t2r (131 s) rc=0 watchdog=0
+[2026-11-04 11:43:05] start p1_t1: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --conditions class2 --molecules build/rankers/scope/measure/dev_AB.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8
+[2026-11-04 11:46:43] end p1_t1 (218 s) rc=0 watchdog=0
+[2026-11-04 11:46:43] start p1_t1rs: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --t1-resample --molecules build/rankers/scope/measure/dev_AB.txt --top 0 --positions-only --formula-weight 0 --formula-score llr --tag formula --out-dir build/rankers/formula/measure --processes 8
+[2026-11-04 11:47:39] end p1_t1rs (56 s) rc=0 watchdog=0
+[2026-11-04 11:47:39] start p1_casmi: .venv/bin/python -I rankers/casmidiag/tables.py positions --formula-weight 0 --formula-score llr --out-dir build/rankers/formula/measure/casmi --processes 8 --threads 4
+[2026-11-04 11:49:10] end p1_casmi (91 s) rc=0 watchdog=0
+[2026-11-04 12:12:24] start p1_choose: .venv/bin/python -I rankers/formula/phase1.py choose
+[2026-11-04 12:17:57] end p1_choose (333 s) rc=0 watchdog=0
+[2026-11-04 12:20:02] start p1_anatomy: .venv/bin/python -I rankers/formula/phase1.py anatomy
+[2026-11-04 12:20:12] end p1_anatomy (10 s) rc=0 watchdog=0
+[2026-11-04 12:20:20] start p1_read: .venv/bin/python -I rankers/formula/phase1.py read --log phase 1 of results/rankers/formula/README.md: the recall of S4's whole lists on the 392 new molecules (and the dev regrouped and plain lists) at weight 0 and under the formula orders of the grid, read for the record with the unguarded tier-2 best (llr by rows, weight 0.1; no order was chosen on tier 2, choice.json at a38cc7c), positions table build/rankers/formula/measure/casmi/rerank_casmi_topall.parquet (positions only, no model)
+[2026-11-04 12:34:58] end p1_read (878 s) rc=0 watchdog=0
+[2026-11-04 12:35:17] start unchanged_s1: .venv/bin/python -I rankers/scope.py check-unchanged --method merge_rerank_combined3_regroup_top300 --n 30 --processes 8 --tag formula --out results/rankers/formula/unchanged_s1.json
+[2026-11-04 12:36:02] end unchanged_s1 (45 s) rc=0 watchdog=0
+[2026-11-04 12:37:58] start explore: .venv/bin/python -I rankers/formula/explore.py
+[2026-11-04 12:40:19] end explore (141 s) rc=0 watchdog=0
+[2026-11-04 12:44:09] start f_smoke: .venv/bin/python -I rankers/score.py --scorer formula --tier 1 --top 300 --limit 50 --processes 8
+[2026-11-04 12:44:14] end f_smoke (5 s) rc=0 watchdog=0
+[2026-11-04 12:44:30] start f_t1: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 1
+[2026-11-04 12:48:17] end f_t1 (227 s) rc=0 watchdog=0
+[2026-11-04 12:48:17] start f_t1r: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 1 --retier
+[2026-11-04 12:48:27] end f_t1r (10 s) rc=0 watchdog=0
+[2026-11-04 12:48:27] start f_t1rs: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 1 --retier --variant resample
+[2026-11-04 12:48:38] end f_t1rs (11 s) rc=0 watchdog=0
+[2026-11-04 12:48:38] start f_t2: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 2
+[2026-11-04 12:59:44] end f_t2 (666 s) rc=0 watchdog=0
+[2026-11-04 12:59:44] start f_t2r: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 2 --retier --variant resample
+[2026-11-04 13:02:00] end f_t2r (136 s) rc=0 watchdog=0
+[2026-11-04 13:02:00] start f_casmi: .venv/bin/python -I rankers/score.py --scorer formula --external casmi --processes 8
+[2026-11-04 13:02:46] end f_casmi (46 s) rc=0 watchdog=0
+[2026-11-04 13:03:01] start f_stack: .venv/bin/python -I rankers/stack.py --scorers frag2 glacier analogue poolstruct formula --keep-ids build/rankers/regroup/dev_glacier_clean.txt --top 300 --max-rounds 800 --threads 12 --retier-train resample --retier-weight-share 0.20 --label combined3_regroup_top300_poolstruct_formula --export --oof-dir build/rankers/formula
+[2026-11-04 13:04:58] end f_stack (117 s) rc=1 watchdog=0
+[2026-11-04 13:06:25] start f_t1: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 1
+[2026-11-04 13:10:22] end f_t1 (237 s) rc=0 watchdog=0
+[2026-11-04 13:10:22] start f_t1r: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 1 --retier
+[2026-11-04 13:10:32] end f_t1r (10 s) rc=0 watchdog=0
+[2026-11-04 13:10:32] start f_t1rs: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 1 --retier --variant resample
+[2026-11-04 13:10:43] end f_t1rs (11 s) rc=0 watchdog=0
+[2026-11-04 13:10:43] start f_t2: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 2
+[2026-11-04 13:22:24] end f_t2 (701 s) rc=0 watchdog=0
+[2026-11-04 13:22:24] start f_t2r: .venv/bin/python -I rankers/score.py --scorer formula --top 300 --processes 8 --tier 2 --retier --variant resample
+[2026-11-04 13:24:41] end f_t2r (137 s) rc=0 watchdog=0
+[2026-11-04 13:24:41] start f_casmi: .venv/bin/python -I rankers/score.py --scorer formula --external casmi --processes 8
+[2026-11-04 13:25:26] end f_casmi (45 s) rc=0 watchdog=0
+[2026-11-04 13:25:34] start f_stack: .venv/bin/python -I rankers/stack.py --scorers frag2 glacier analogue poolstruct formula --keep-ids build/rankers/regroup/dev_glacier_clean.txt --top 300 --max-rounds 800 --threads 12 --retier-train resample --retier-weight-share 0.20 --label combined3_regroup_top300_poolstruct_formula --export --oof-dir build/rankers/formula
+[2026-11-04 13:32:53] end f_stack (439 s) rc=0 watchdog=0
+[2026-11-04 13:32:54] start f_compare: .venv/bin/python -I rankers/scope.py compare --pair combined3_regroup_top300_poolstruct_formula 300 combined3_regroup_top300_poolstruct 300 --model combined3_regroup_top300_poolstruct_formula=build/rankers/formula/models/rerank_model_combined3_regroup_top300_poolstruct_formula.json --oof combined3_regroup_top300_poolstruct_formula=build/rankers/formula/oof_combined3_regroup_top300_poolstruct_formula.parquet --oof combined3_regroup_top300_poolstruct=build/rankers/poolprior/oof_combined3_regroup_top300_poolstruct.parquet --no-rule --name compare_p --out-dir results/rankers/formula
+[2026-11-04 13:37:06] end f_compare (252 s) rc=0 watchdog=0
+[2026-11-04 13:37:06] start f_verdict: .venv/bin/python -I rankers/frag3/verdict.py --compare results/rankers/formula/compare_p.json --pair combined3_regroup_top300_poolstruct_formula@top300 - combined3_regroup_top300_poolstruct@top300 --out results/rankers/formula/verdict_p.json
+[2026-11-04 13:37:11] end f_verdict (5 s) rc=0 watchdog=0
+[2026-11-04 13:37:45] start f_casmi_read: .venv/bin/python -I rankers/casmidiag/read_casmi.py --models combined3_regroup_top300_poolstruct_formula --model combined3_regroup_top300_poolstruct_formula=build/rankers/formula/models/rerank_model_combined3_regroup_top300_poolstruct_formula.json --name formula_read --log the formula columns as tree features (F = P's recipe + formula, results/rankers/formula/README.md, the follow-up's rule at 6def78b) read on the CASMI feature table against S1's and P's served reads
+[2026-11-04 13:37:55] end f_casmi_read (10 s) rc=0 watchdog=0

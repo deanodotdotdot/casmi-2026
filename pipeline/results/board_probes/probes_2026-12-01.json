@@ -1,0 +1,126 @@
+{
+ "what": "subset probes of the public board on 1 December 2026: two submissions that diagnose the ~38% of answers outside the first 75 places of the Wave D + S4 pipeline (profile wave_d_s4, submission 59127707, public score 0.482). They are not rankings.",
+ "pipeline": {
+  "profile": "wave_d_s4",
+  "scored_submission": 59127707,
+  "public_score": 0.482,
+  "ranker_dataset": "mass-spec-ranker-wave-d-s4",
+  "note": "every probe runs the wave_d_s4 pipeline unchanged; only the guesses written differ (pipeline/submission.py --probe NAME)"
+ },
+ "board": "the public board scores about 31% of the hidden test, about 125 of its about 400 molecules, and prints three decimals. For a subset probe keeping real top-25 guesses on a deterministic share f of molecules and 16 to 88 Da fillers on the rest, public score / f estimates conditional MRR@25 inside the kept subset and (0.482 - public score) / (1 - f) estimates conditional MRR@25 inside the filled subset, subject to hypergeometric split noise on n_pub ~ 125 of N ~ 400.",
+ "code": {
+  "submitted_from": "ba609fd1 + uncommitted subset probe changes on branch probe-cause2-cause3 (pre-submit independent read-only review PASS)",
+  "committed_as": "48c81256"
+ },
+ "subset_probes": {
+  "bottom-40-spectral": {
+   "option": "--probe bottom-40-spectral",
+   "notebook": "mass-spec-pipeline-submit-probe-bot40, version 1",
+   "code_dataset": "mass-spec-pipeline-code-probe-bot40, version 1",
+   "ranker_dataset": "mass-spec-ranker-wave-d-s4, version 1",
+   "submission_ref": 59183865,
+   "submitted_utc": "2026-12-01T01:28:40",
+   "commit_smoke_check": "20/400 molecules on 2x Tesla T4 in 395 s (pipeline 203.0 s; 20/20 ranked, 0 fallbacks; kept bottom 8/20 with max(score-prior) in [18.97, 32.89], filled top 12/20 in [33.30, 40.40]; 25 guesses per molecule, submission.check passed)",
+   "pre_registered_predictions": {
+    "cause_2_100_percent": {
+     "public_score": 0.024,
+     "range": [
+      0.0,
+      0.05
+     ],
+     "basis": "local dev 0-4 calibration (cause1_local/summary.md): >95% of wrong-formula / spectrum-collapse (Cause 2) misses land in the bottom 40% by zero-prior max(score - prior) (AUROC 0.984 to 0.997 vs solved)"
+    },
+    "mixed_50_50_cause_1_and_2": {
+     "public_score": 0.118
+    },
+    "cause_1_100_percent": {
+     "range": [
+      0.16,
+      0.193
+     ],
+     "basis": "under missing-from-DB (Cause 1), a close structural look-alike in the 93M index achieves nearly normal max(score - prior) (AUROC 0.56 to 0.58), so misses spread across both bottom 40% and top 60%"
+    }
+   },
+   "public_score": 0.174,
+   "reading": {
+    "bottom_40_contribution": 0.174,
+    "top_60_contribution": 0.308,
+    "bottom_40_conditional_mrr": 0.435,
+    "bottom_40_conditional_mrr_how": "0.174 / 0.40 (36.1% of total score from the lowest-spectral-confidence 40%)",
+    "top_60_conditional_mrr": 0.513,
+    "top_60_conditional_mrr_how": "(0.482 - 0.174) / 0.60",
+    "split_noise_note": "hypergeometric split SD on k_bot40 out of n_pub = 125 from N = 400 is 4.55 molecules (40% +/- 3.6%, 95% range 33% to 47%), giving bottom-40 conditional MRR 0.370 to 0.527 from split count alone",
+    "null_flat_expectation": {
+     "score": 0.193,
+     "sd": 0.0269,
+     "z": -0.7
+    },
+    "cause_2_monte_carlo_bound": {
+     "model": "N = 400, n_pub = 125, total MRR = 0.482 (~58.6% hit@25, ~41.4% zero); 95% of Cause 2 misses fall in bottom 40%; optimistic upper bound giving solvable molecules in bottom 40% the same MRR as in top 60% (4,000 draws)",
+     "p_obs_ge_0.174_if_cause2_15pct_c1b40_45pct": 0.0037,
+     "p_obs_ge_0.174_if_cause2_10pct_c1b40_45pct": 0.034,
+     "p_obs_ge_0.174_if_cause2_5pct_c1b40_45pct": 0.2805,
+     "p_obs_ge_0.174_if_cause2_0pct_c1b40_45pct": 0.468,
+     "verdict": "rules out Cause 2 >= 15% of the test at p < 0.004; consistent with ~0% to 6% Cause 2 and ~32% to 38% non-Cause-2 misses (primarily Cause 1 structures absent from the 93M index)"
+    }
+   }
+  },
+  "heavy-half": {
+   "option": "--probe heavy-half",
+   "notebook": "mass-spec-pipeline-submit-probe-heavy, version 1",
+   "code_dataset": "mass-spec-pipeline-code-probe-heavy, version 1",
+   "ranker_dataset": "mass-spec-ranker-wave-d-s4, version 1",
+   "submission_ref": 59183866,
+   "submitted_utc": "2026-12-01T01:28:42",
+   "commit_smoke_check": "20/400 molecules on 2x Tesla T4 in 360 s (pipeline 214.8 s; 20/20 ranked, 0 fallbacks; kept heaviest 10/20 by consensus_mass in [341.15, 404.09] Da, filled lighter 10/20 in [249.14, 339.17] Da; 25 guesses per molecule, submission.check passed)",
+   "public_score": 0.274,
+   "reading": {
+    "heavy_half_contribution": 0.274,
+    "light_half_contribution": 0.208,
+    "heavy_half_conditional_mrr": 0.548,
+    "heavy_half_conditional_mrr_how": "2 * 0.274 (56.8% of total score from the heaviest 50%, > ~348 Da)",
+    "light_half_conditional_mrr": 0.416,
+    "light_half_conditional_mrr_how": "2 * (0.482 - 0.274) (43.2% of total score from the lightest 50%, <= ~348 Da)",
+    "heavy_minus_light_mrr": 0.132,
+    "null_equal_halves": {
+     "expected_score": 0.241,
+     "diff": 0.033,
+     "sd_split": 0.0275,
+     "z": 1.2,
+     "two_sided_p": 0.2295,
+     "unconditional_se_on_mrr_diff": 0.083,
+     "verdict": "refutes heavy-molecule collapse (Heavy worse than Light by >= 0.10 MRR rejected at p < 0.002); Heavy is our stronger half and Light (<= ~348 Da) is the weaker half"
+    }
+   },
+   "local_dev04_reference_at_348_da": {
+    "scope": "unseen dev folds 0-4, K=100 eligible (exp1_features_recomputed.parquet, zero CASMI reads)",
+    "enveda_natural_products": {
+     "light_le_348_n": 79,
+     "heavy_gt_348_n": 87,
+     "nolib_mrr25_light": 0.9119,
+     "nolib_mrr25_heavy": 0.9018,
+     "noref_mrr25_light": 0.7741,
+     "noref_mrr25_heavy": 0.8257,
+     "noref_lib_promoted_light": 0.3291,
+     "noref_lib_promoted_heavy": 0.1954,
+     "note": "with library off Light slightly beats Heavy (+0.010); turning noref library promotion on drops Light by -0.1378 vs -0.0761 for Heavy, creating a +0.0516 Heavy-over-Light gap"
+    },
+    "public_natural_products": {
+     "light_le_348_n": 383,
+     "heavy_gt_348_n": 414,
+     "nolib_mrr25_light": 0.7394,
+     "nolib_mrr25_heavy": 0.7857,
+     "noref_mrr25_light": 0.6471,
+     "noref_mrr25_heavy": 0.7025,
+     "noref_lib_promoted_light": 0.3264,
+     "noref_lib_promoted_heavy": 0.2512
+    }
+   }
+  }
+ },
+ "what_follows": {
+  "cause_2_ruled_out_as_main_loss": "formula and spectrum collapse accounts for at most a small minority of the test (point estimate ~0% to 6%, >= 15% rejected at p < 0.004); heavy-molecule formula overhauls and wide ppm expansions are not the bottleneck.",
+  "cause_1_confirmed_as_dominant_out_of_top75_loss": "most of the ~38% of answers outside the first 75 places are non-Cause-2 misses where wave_d_s4 still retrieves a high-scoring structural look-alike in the 93M index (primarily true structures absent from the 93M database). Pure-spectral confidence barely separates hits from misses on the real test set (0.435 vs 0.513 MRR), so pure-spectral gating cannot safely replace Place 1.",
+  "light_half_is_the_weaker_half": "heaviest 50% (> ~348 Da) scores ~0.548 MRR while lightest 50% (<= ~348 Da) scores ~0.416 MRR. Local dev folds show noref library false promotions hit <= 348 Da molecules nearly twice as hard (-0.138 vs -0.076 on Enveda), alongside heavier PubChem isomer crowding and synthetic decoys at lower mass."
+ }
+}

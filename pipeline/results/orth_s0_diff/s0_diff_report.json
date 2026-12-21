@@ -1,0 +1,1198 @@
+{
+ "pairs": {
+  "definition": "non-enveda-180, unbanned, both molecules measured in the same (molecular_formula, adduct, instrument_class, ingest_lib) group; Morgan r=2 2048-bit Tanimoto >= 0.50 on stereo-stripped canonical molecules; group-level pairs (a molecule pair measured in two groups counts twice)",
+  "ban": {
+   "casmi_files_read": 0,
+   "final_slice_t1_keys": 579,
+   "exclude_keys.txt": 5806,
+   "exclude_alias_keys.txt": 683,
+   "total_banned_keys": 6489,
+   "dev04_metric_keys": 12007,
+   "canonical_total": 15330,
+   "plain_ik14_extra": 623,
+   "applied_total": 15953,
+   "protected_keys": 579
+  },
+  "rows": {
+   "combined_rows": 2235970,
+   "rows_banned_removed": 393924,
+   "rows_unbanned": 1842046,
+   "rows_non_e180_with_peaks": 704739,
+   "unique_ik14_non_e180": 80434,
+   "post_filter_ban_overlap": 0
+  },
+  "n_molecules_featurized": 49525,
+  "n_unparseable": 0,
+  "same_group_measured_pairs_all_tanimoto": 196462,
+  "groups_with_ge2_molecules": 24171,
+  "close_pairs_before_tautomer_filter": 29262,
+  "tautomer_audit": {
+   "identical_stereofree_smiles": 0,
+   "strict_canonical_tautomer_equal": 43,
+   "probable_proton_shift_skeleton_and_heteroatom_H": 98,
+   "skeleton_equal_any": 2867,
+   "flagged_total": 102,
+   "tautomer_artifact_share": 0.0035,
+   "tautomer_strict_share": 0.0015,
+   "canonicalize_wall_sec": 55.0,
+   "canonicalize_max_sec_per_molecule": 0.862,
+   "rule": "flag = canonical tautomer equal (TautomerEnumerator maxTautomers=1000) OR (identical heavy-atom skeleton AND heteroatom H counts differ: proton shift) OR identical stereo-free SMILES; skeleton-equal pairs whose H moves only on carbon (double-bond position isomers) are kept"
+  },
+  "clean_pairs_before_split": 29160,
+  "split": {
+   "mode": "cluster_hash",
+   "rule": "clusters = union of pair-graph connected components and shared Murcko scaffolds; if the largest cluster exceeds 20% of molecules, the split unit falls back to the Murcko scaffold (acyclic: the molecule) and pairs crossing the split are dropped; val share 15% by sha256 hash",
+   "largest_cluster_molecules": 1107,
+   "n_clusters": 3615,
+   "molecules": 16684,
+   "cross_split_pairs_dropped": 0,
+   "overlap_asserts": {
+    "molecule_overlap": 0,
+    "component_overlap": 0,
+    "scaffold_overlap": 0
+   },
+   "train": {
+    "pairs": 25131,
+    "unique_molecule_pairs": 17426,
+    "molecules": 14231,
+    "components": 5011,
+    "scaffolds": 2475
+   },
+   "val": {
+    "pairs": 4029,
+    "unique_molecule_pairs": 3004,
+    "molecules": 2453,
+    "components": 881,
+    "scaffolds": 480
+   }
+  },
+  "clean": {
+   "pairs": 29160,
+   "unique_molecule_pairs": 20430,
+   "unique_molecules": 16684,
+   "connected_components": 5892,
+   "tanimoto_median": 0.7571,
+   "by_polarity": {
+    "pos": 19450,
+    "neg": 9710
+   },
+   "by_adduct": {
+    "[M+H]+": 9452,
+    "[M+NH4]+": 7056,
+    "[M-H]-": 5665,
+    "[M+C2H4O2-H]-": 3297,
+    "[M+Na]+": 1458,
+    "[M-H2O+H]+": 449,
+    "[M+CH2O2-H]-": 445,
+    "[M]+": 226,
+    "[M-2H2O+H]+": 223,
+    "[2M+H]+": 216,
+    "[M+2H]2+": 181,
+    "[2M-H]-": 159,
+    "[2M+Na]+": 135,
+    "[M+Cl]-": 76,
+    "[2M+Na-2H]-": 60,
+    "[M+K]+": 32,
+    "[M+3H]3+": 17,
+    "[M-H2O-H]-": 4,
+    "[2M+K]+": 4,
+    "[M-2H]-": 3,
+    "[M+Na-2H]-": 1,
+    "[M-3H2O+H]+": 1
+   },
+   "by_instrument_class": {
+    "QTOF": 15830,
+    "Orbitrap": 10564,
+    "unknown": 1459,
+    "ion trap": 1225,
+    "QQQ": 82
+   },
+   "by_ingest_lib_top20": {
+    "spectraverse": 11054,
+    "gnps": 8797,
+    "pluskal_ms2": 3197,
+    "riken": 2449,
+    "massbank": 2227,
+    "msdial": 614,
+    "mona": 252,
+    "mona_natural_products:Dipeptide_pos": 162,
+    "multims2": 146,
+    "mona_natural_products:Dipeptide_neg": 106,
+    "mona_natural_products:BEH_C18_Natural_Products_Pos": 27,
+    "gnps_library": 25,
+    "mona_natural_products:BEH_C18_Natural_Products_Neg": 21,
+    "margherita": 19,
+    "massbank_2026.03": 19,
+    "gnps_reframe_orbitrap:REFRAME-POSITIVE-LIBRARY": 16,
+    "drug_plus": 9,
+    "utrecht_endogenous": 5,
+    "gnps_reframe_orbitrap:REFRAME-NEGATIVE-LIBRARY": 4,
+    "snyder_ms2:mpsnyder_hilic_ms2": 4
+   },
+   "cho_pairs": 11400,
+   "cho_share": 0.3909,
+   "by_edit_type": {
+    "acyclic": 12675,
+    "ring_scaffold_change": 5381,
+    "methyl_methoxy_position": 3877,
+    "bond_or_proton_shift": 2765,
+    "functional_group_interconversion": 1875,
+    "other_position": 1595,
+    "hydroxyl_position": 992
+   },
+   "by_edit_type_unique_molecule_pairs": {
+    "acyclic": 10486,
+    "ring_scaffold_change": 3047,
+    "bond_or_proton_shift": 2199,
+    "methyl_methoxy_position": 1726,
+    "functional_group_interconversion": 1272,
+    "other_position": 1114,
+    "hydroxyl_position": 586
+   }
+  },
+  "files": {
+   "build/orth_s0_diff/close_isomer_pairs.parquet": {
+    "bytes": 1112865,
+    "sha256": "8417b01091023dd442648569b419998835d6b4ee34209e0b1c27fa80b51e4ef9"
+   },
+   "build/orth_s0_diff/tautomer_flagged_pairs.parquet": {
+    "bytes": 14025,
+    "sha256": "7ba90ebed08315b7a8c361f3b29dbf538acc6d61e6d32f5f518016518a090670"
+   },
+   "build/orth_s0_diff/close_isomer_molecules.parquet": {
+    "bytes": 782150,
+    "sha256": "122611689e5e501dfbef6c7ddf35284eb84b4c51c3d5b6e1b5ac0c6f12cc83ef"
+   },
+   "build/orth_s0_diff/pair_spectrum_rows.parquet": {
+    "bytes": 4335733,
+    "sha256": "0343e0f6d08c37e3fee77d8ac4fee7e54d176787ab0d637b3dcc9272a602b238"
+   }
+  }
+ },
+ "timing_sec": {
+  "pairs": 98.6,
+  "snr": 21.5,
+  "slates": 106.7,
+  "exposure": 81.7
+ },
+ "peak_rss_gib": {
+  "pairs": {
+   "main": 2.27,
+   "largest_worker": 0.99
+  },
+  "snr": {
+   "main": 2.92,
+   "largest_worker": 1.39
+  },
+  "slates": {
+   "main": 2.48,
+   "largest_worker": 1.95
+  },
+  "exposure": {
+   "main": 2.92,
+   "largest_worker": 2.28
+  }
+ },
+ "opened_path_manifest": {
+  "pairs": {
+   "guarded_reads": {
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/alias_keys_t1.json": {
+     "bytes": 8848,
+     "sha256": "be502f0831643f34e828d5444571ce0f6622851ade180a4439a38050ca191313"
+    },
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt": {
+     "bytes": 10245,
+     "sha256": "f9935c0752055bfedb267f6d59d51469aaa2bade62a879afca1522194a7b7cf0"
+    },
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_keys.txt": {
+     "bytes": 87090,
+     "sha256": "22b3027348d2a384fd4a537005c16f9fa1e1c5b2db386549fada17583a56c898"
+    },
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/final_slice_t1.txt": {
+     "bytes": 6116,
+     "sha256": "c9ff661814ba443ad4c00181c13a3b3c9c12b80d9243dfb7115af8a90b5fcdce"
+    },
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/tier1.json": {
+     "bytes": 955834,
+     "sha256": "f2fbcf9fc8045a9e09dcaad99eff94df14dd83e0a6b676433475dcadd96e68c8"
+    },
+    "/home/dean/mass-spec/build/clean/combined.parquet": {
+     "bytes": 1396257597,
+     "sha256": "02184f6de4dad6b12b7cc643a0ed7a152ade378b8946a112ea602c9c4deeb252"
+    },
+    "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/answers.parquet": {
+     "bytes": 16094,
+     "sha256": "f94dbfd0345a545bfdcf2ca9f1c12d3ffde7ae3f6cf4e008c96dfe03c60d1063"
+    },
+    "/home/dean/mass-spec/build/evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/answers.parquet": {
+     "bytes": 556562,
+     "sha256": "6c90211b5dd53553c8d34dbfd754b8a3b286fba6422e936e3d76467f3db5ef48"
+    },
+    "/home/dean/mass-spec/build/evaluation/public_natural_products/f242d50756e10c63/answers.parquet": {
+     "bytes": 236950,
+     "sha256": "1f877f510dfd385b1b0f4e52a38671059ae445e3f318007c7037f171bc2585be"
+    },
+    "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/answers.parquet": {
+     "bytes": 6067,
+     "sha256": "fbd6c529871c8bffe910c3e5e2351ef0c9e7413ad66237a66e2e137e22c31e64"
+    }
+   },
+   "python_open_audit_paths": [
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_molecules.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_pairs.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/pair_spectrum_rows.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/tautomer_flagged_pairs.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/alias_keys_t1.json",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_keys.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/final_slice_t1.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/tier1.json",
+    "/home/dean/mass-spec/build/clean/combined.parquet",
+    "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/public_natural_products/f242d50756e10c63/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/answers.parquet"
+   ],
+   "n_locked_paths_opened": 0,
+   "locked_tokens": [
+    "casmi",
+    "sealed_1_3",
+    "final_slice_t1_outcome"
+   ],
+   "note": "pyarrow/numpy reads go through Guard with Python file handles; the audit hook records every Python-level open under build/ or legacy-pipeline/ and raises on locked paths."
+  },
+  "snr": {
+   "guarded_reads": {
+    "/home/dean/mass-spec/build/clean/combined.parquet": {
+     "bytes": 1396257597,
+     "sha256": "02184f6de4dad6b12b7cc643a0ed7a152ade378b8946a112ea602c9c4deeb252"
+    }
+   },
+   "python_open_audit_paths": [
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_molecules.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_pairs.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/pair_spectrum_rows.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/tautomer_flagged_pairs.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/alias_keys_t1.json",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_keys.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/final_slice_t1.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/tier1.json",
+    "/home/dean/mass-spec/build/clean/combined.parquet",
+    "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/public_natural_products/f242d50756e10c63/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/answers.parquet"
+   ],
+   "n_locked_paths_opened": 0,
+   "locked_tokens": [
+    "casmi",
+    "sealed_1_3",
+    "final_slice_t1_outcome"
+   ],
+   "note": "pyarrow/numpy reads go through Guard with Python file handles; the audit hook records every Python-level open under build/ or legacy-pipeline/ and raises on locked paths."
+  },
+  "slates": {
+   "guarded_reads": {
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/formula_hard_negatives_tanimoto_v2_csr.npz": {
+     "bytes": 69543995,
+     "sha256": "87e75cde2c14cfe37d550b72571d02d7cf6b272b850e0dd64f143472ad357f19"
+    },
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/molecules.parquet": {
+     "bytes": 72352462,
+     "sha256": "4605b948161f397bc5c53dc473adcb6dad6f16ee79412d970f1246fa95f62073"
+    },
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/morgan4096_packed.npy": {
+     "bytes": 873087104,
+     "sha256": "ba31d57a79087d8b6323942d7650cb1587ef06d05270689af9ca17b9cbe6c6ba"
+    },
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/real_spectra.parquet": {
+     "bytes": 494790502,
+     "sha256": "f05252b30aad29351754763f387856101d139c1402e4e8d72c6861b804117fd3"
+    },
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/sim_spectra.parquet": {
+     "bytes": 641002773,
+     "sha256": "de27897d0ef7b4e85842614bf593b8e4648c159ee6fdb9cc3fa4edbe54124a06"
+    }
+   },
+   "python_open_audit_paths": [
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_molecules.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_pairs.parquet",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/formula_hard_negatives_tanimoto_v2_csr.npz",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/molecules.parquet",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/morgan4096_packed.npy",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/real_spectra.parquet",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/sim_spectra.parquet"
+   ],
+   "n_locked_paths_opened": 0,
+   "locked_tokens": [
+    "casmi",
+    "sealed_1_3",
+    "final_slice_t1_outcome"
+   ],
+   "note": "pyarrow/numpy reads go through Guard with Python file handles; the audit hook records every Python-level open under build/ or legacy-pipeline/ and raises on locked paths."
+  },
+  "exposure": {
+   "guarded_reads": {
+    "/home/dean/mass-spec/build/dev04_cube/base_candidates.parquet": {
+     "bytes": 32393943,
+     "sha256": "b1161f79cf5247de52b759d41a8deacc969e5a9a8aa9d5528b5776a3f5b871d9"
+    },
+    "/home/dean/mass-spec/build/dev04_cube/channels/flare_v1_v2.parquet": {
+     "bytes": 7567743,
+     "sha256": "922cef9fe79aad9b71d77d51e2746eeb3d2ffe9416dcfbabe19f6be0d462e6d0"
+    },
+    "/home/dean/mass-spec/build/dev04_cube/channels/ranker_ens4.parquet": {
+     "bytes": 17166359,
+     "sha256": "f58d67458504928f3b0b3246660ce96ad445d0ff53b74b04c3bcbe1a8b96e95c"
+    },
+    "/home/dean/mass-spec/build/dev04_cube/molecules.parquet": {
+     "bytes": 121989,
+     "sha256": "212637fc98f05e1d73ea2926e1b97f27a8d1765ec09cb1340775c1f5d4231996"
+    },
+    "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/splits.parquet": {
+     "bytes": 7937,
+     "sha256": "3ad894cf8c576af1318bf77584618ae1d8a17838b581aa7a7a4d0b224110a028"
+    },
+    "/home/dean/mass-spec/build/evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/splits.parquet": {
+     "bytes": 233472,
+     "sha256": "cf6a3d958fbd5a4168954399e1cf4aff6f1c03946943677c36220f0d86d146b1"
+    },
+    "/home/dean/mass-spec/build/evaluation/public_natural_products/f242d50756e10c63/splits.parquet": {
+     "bytes": 102630,
+     "sha256": "7ed73871a896d5c5681a613a9380df589799cea6312cc7f8cea8815c00d614f6"
+    },
+    "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/splits.parquet": {
+     "bytes": 3955,
+     "sha256": "8fd6e8b42d33d3418de26ee7dc05af7eef53bec644afac89bf1701ad58488114"
+    },
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/molecules.parquet": {
+     "bytes": 72352462,
+     "sha256": "4605b948161f397bc5c53dc473adcb6dad6f16ee79412d970f1246fa95f62073"
+    },
+    "/home/dean/mass-spec/build/w14_t07_w13c1_bugfixes/w13c1_v2_dev04_scores_t07.parquet": {
+     "bytes": 25176282,
+     "sha256": "7acc6051d11ce583ec6cf731badcf84272a8463b7be792c533594ad6384fa235"
+    }
+   },
+   "python_open_audit_paths": [
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_molecules.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/close_isomer_pairs.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/pair_spectrum_rows.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/build/orth_s0_diff/tautomer_flagged_pairs.parquet",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/alias_keys_t1.json",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_alias_keys.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/exclude_keys.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/final_slice_t1.txt",
+    "/home/dean/mass-spec-2-544246-s0-diff/legacy-pipeline/benchmark/frozen/tier1.json",
+    "/home/dean/mass-spec/build/clean/combined.parquet",
+    "/home/dean/mass-spec/build/dev04_cube/base_candidates.parquet",
+    "/home/dean/mass-spec/build/dev04_cube/channels/flare_v1_v2.parquet",
+    "/home/dean/mass-spec/build/dev04_cube/channels/ranker_ens4.parquet",
+    "/home/dean/mass-spec/build/dev04_cube/molecules.parquet",
+    "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/enveda_natural_products/3a087f5cd97bb869/splits.parquet",
+    "/home/dean/mass-spec/build/evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/gnps_timstof_stress/39e5eb4ccb6b1cca/splits.parquet",
+    "/home/dean/mass-spec/build/evaluation/public_natural_products/f242d50756e10c63/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/public_natural_products/f242d50756e10c63/splits.parquet",
+    "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/answers.parquet",
+    "/home/dean/mass-spec/build/evaluation/timsbench_plant_standards/8b1bbda511116c24/splits.parquet",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/formula_hard_negatives_tanimoto_v2_csr.npz",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/molecules.parquet",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/morgan4096_packed.npy",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/real_spectra.parquet",
+    "/home/dean/mass-spec/build/w13_unified_timstof_pack/sim_spectra.parquet",
+    "/home/dean/mass-spec/build/w14_t07_w13c1_bugfixes/w13c1_v2_dev04_scores_t07.parquet"
+   ],
+   "n_locked_paths_opened": 0,
+   "locked_tokens": [
+    "casmi",
+    "sealed_1_3",
+    "final_slice_t1_outcome"
+   ],
+   "note": "pyarrow/numpy reads go through Guard with Python file handles; the audit hook records every Python-level open under build/ or legacy-pipeline/ and raises on locked paths."
+  }
+ },
+ "snr": {
+  "sample": {
+   "pairs": 2013,
+   "split": "train only (val untouched)",
+   "strata": "polarity x instrument_class x edit_type, proportional, deterministic sha256 order",
+   "ce_exact_match": 521,
+   "ce_both_missing": 1459,
+   "ce_nearest_only": 33,
+   "with_matched_replicate_of_A": 803,
+   "replicate_pool_pairs": 3892
+  },
+  "isomer_all": {
+   "n": 2009,
+   "one_minus_cos_mean": 0.5622,
+   "one_minus_cos_median": 0.6616,
+   "one_minus_entropy_sim_mean": 0.5928,
+   "frac_diff_peaks_gt005_mean": 0.337
+  },
+  "isomer_ce_exact": {
+   "n": 517,
+   "one_minus_cos_mean": 0.4242,
+   "one_minus_cos_median": 0.2716,
+   "one_minus_entropy_sim_mean": 0.4937,
+   "frac_diff_peaks_gt005_mean": 0.3418
+  },
+  "replicate_pool_same_molecule_same_group_same_ce": {
+   "n": 3892,
+   "one_minus_cos_mean": 0.2813,
+   "one_minus_cos_median": 0.0298,
+   "one_minus_entropy_sim_mean": 0.3429,
+   "frac_diff_peaks_gt005_mean": 0.4017
+  },
+  "replicate_matched_to_sample_A": {
+   "n": 802,
+   "one_minus_cos_mean": 0.3101,
+   "one_minus_cos_median": 0.1416,
+   "one_minus_entropy_sim_mean": 0.4125,
+   "frac_diff_peaks_gt005_mean": 0.277
+  },
+  "isomer_on_pairs_with_matched_replicate": {
+   "n": 801,
+   "one_minus_cos_mean": 0.559,
+   "one_minus_cos_median": 0.6432,
+   "one_minus_entropy_sim_mean": 0.5918,
+   "frac_diff_peaks_gt005_mean": 0.3206
+  },
+  "snr_ratio_isomer_ce_exact_over_replicate": {
+   "one_minus_cos": 1.508,
+   "one_minus_entropy_sim": 1.4398,
+   "frac_diff_peaks": 0.8509
+  },
+  "paired_isomer_minus_matched_replicate": {
+   "ce_matched": {
+    "one_minus_cos": {
+     "n": 793,
+     "clusters": 478,
+     "mean": 0.2476,
+     "ci95": [
+      0.2189,
+      0.2776
+     ]
+    },
+    "one_minus_entropy_sim": {
+     "n": 793,
+     "clusters": 478,
+     "mean": 0.1777,
+     "ci95": [
+      0.1595,
+      0.1966
+     ]
+    },
+    "frac_diff_peaks": {
+     "n": 793,
+     "clusters": 478,
+     "mean": 0.0425,
+     "ci95": [
+      0.0266,
+      0.0585
+     ]
+    }
+   },
+   "any_ce": {
+    "one_minus_cos": {
+     "n": 801,
+     "clusters": 483,
+     "mean": 0.2486,
+     "ci95": [
+      0.2212,
+      0.2759
+     ]
+    }
+   }
+  },
+  "replicate_noise": {
+   "abs_dI_p95_peaks_in_both": 0.152,
+   "abs_dI_p95_all_aligned": 0.3593,
+   "share_peaks_ge02_absent_in_other_replicate": 0.3486
+  },
+  "localization": {
+   "n_pairs": 992,
+   "wall_sec": 3.7,
+   "noise_threshold_abs_dI": 0.152,
+   "scope": "[M+H]+ and [M-H]- pairs of the SNR sample; pieces = bounded bond-cut fragments (all single acyclic cuts, same-ring bond pairs, <=600 acyclic bond pairs), ion = piece mass +/- k H, 10 mDa",
+   "r1": {
+    "size_matched_enrichment_differential_obs_minus_random_atoms": {
+     "n": 804,
+     "clusters": 577,
+     "mean": -0.0508,
+     "ci95": [
+      -0.0678,
+      -0.036
+     ]
+    },
+    "size_matched_enrichment_stable_obs_minus_random_atoms": {
+     "n": 561,
+     "clusters": 438,
+     "mean": -0.1626,
+     "ci95": [
+      -0.1916,
+      -0.1345
+     ]
+    },
+    "size_matched_enrichment_decoy_partner_obs_minus_random_atoms": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0451,
+     "ci95": [
+      -0.062,
+      -0.0289
+     ]
+    },
+    "true_minus_decoy_size_matched_enrichment": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0039,
+     "ci95": [
+      -0.0219,
+      0.0132
+     ]
+    },
+    "mean_diff_atom_frac": 0.2298,
+    "differential_peaks": 7029,
+    "differential_explained_share": 0.5214,
+    "differential_touch_true_diff_atoms": 0.8019,
+    "differential_touch_decoy_diff_atoms_null": 0.8441,
+    "stable_peaks": 3148,
+    "stable_touch_true_diff_atoms": 0.6499,
+    "paired_lift_true_minus_decoy": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0568,
+     "ci95": [
+      -0.0906,
+      -0.0242
+     ]
+    },
+    "paired_lift_differential_minus_stable": {
+     "n": 336,
+     "clusters": 245,
+     "mean": 0.0497,
+     "ci95": [
+      0.0141,
+      0.0876
+     ]
+    }
+   },
+   "r2": {
+    "size_matched_enrichment_differential_obs_minus_random_atoms": {
+     "n": 804,
+     "clusters": 577,
+     "mean": -0.0694,
+     "ci95": [
+      -0.0845,
+      -0.0563
+     ]
+    },
+    "size_matched_enrichment_stable_obs_minus_random_atoms": {
+     "n": 561,
+     "clusters": 438,
+     "mean": -0.2017,
+     "ci95": [
+      -0.2334,
+      -0.1709
+     ]
+    },
+    "size_matched_enrichment_decoy_partner_obs_minus_random_atoms": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0552,
+     "ci95": [
+      -0.0723,
+      -0.0379
+     ]
+    },
+    "true_minus_decoy_size_matched_enrichment": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0115,
+     "ci95": [
+      -0.0311,
+      0.0069
+     ]
+    },
+    "mean_diff_atom_frac": 0.3533,
+    "differential_peaks": 7029,
+    "differential_explained_share": 0.5214,
+    "differential_touch_true_diff_atoms": 0.8709,
+    "differential_touch_decoy_diff_atoms_null": 0.8926,
+    "stable_peaks": 3148,
+    "stable_touch_true_diff_atoms": 0.6639,
+    "paired_lift_true_minus_decoy": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0391,
+     "ci95": [
+      -0.0712,
+      -0.0079
+     ]
+    },
+    "paired_lift_differential_minus_stable": {
+     "n": 336,
+     "clusters": 245,
+     "mean": 0.0676,
+     "ci95": [
+      0.0297,
+      0.1042
+     ]
+    }
+   },
+   "r3": {
+    "size_matched_enrichment_differential_obs_minus_random_atoms": {
+     "n": 804,
+     "clusters": 577,
+     "mean": -0.0535,
+     "ci95": [
+      -0.066,
+      -0.0421
+     ]
+    },
+    "size_matched_enrichment_stable_obs_minus_random_atoms": {
+     "n": 561,
+     "clusters": 438,
+     "mean": -0.1877,
+     "ci95": [
+      -0.2191,
+      -0.1577
+     ]
+    },
+    "size_matched_enrichment_decoy_partner_obs_minus_random_atoms": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.052,
+     "ci95": [
+      -0.0693,
+      -0.0357
+     ]
+    },
+    "true_minus_decoy_size_matched_enrichment": {
+     "n": 668,
+     "clusters": 441,
+     "mean": 0.0011,
+     "ci95": [
+      -0.014,
+      0.0169
+     ]
+    },
+    "mean_diff_atom_frac": 0.4707,
+    "differential_peaks": 7029,
+    "differential_explained_share": 0.5214,
+    "differential_touch_true_diff_atoms": 0.919,
+    "differential_touch_decoy_diff_atoms_null": 0.9296,
+    "stable_peaks": 3148,
+    "stable_touch_true_diff_atoms": 0.7344,
+    "paired_lift_true_minus_decoy": {
+     "n": 668,
+     "clusters": 441,
+     "mean": -0.0158,
+     "ci95": [
+      -0.0372,
+      0.0064
+     ]
+    },
+    "paired_lift_differential_minus_stable": {
+     "n": 336,
+     "clusters": 245,
+     "mean": 0.0821,
+     "ci95": [
+      0.0437,
+      0.1206
+     ]
+    }
+   },
+   "direction_test_r2": {
+    "differential_own_unique_composition": 1739,
+    "differential_other_unique_composition": 474,
+    "stable_own_unique_composition": 155,
+    "stable_other_unique_composition": 89,
+    "direction_precision_own_over_own_plus_other": 0.7858,
+    "diff_per_pair_own_share_vs_swapped_0.5": {
+     "n": 527,
+     "clusters": 370,
+     "mean": 0.7989,
+     "ci95": [
+      0.7726,
+      0.8232
+     ]
+    },
+    "stable_per_pair_own_share_vs_swapped_0.5": {
+     "n": 148,
+     "clusters": 114,
+     "mean": 0.612,
+     "ci95": [
+      0.5402,
+      0.6828
+     ]
+    }
+   }
+  }
+ },
+ "slates": {
+  "pair_vs_slate_split_check": {
+   "pair_molecules_in_pack": 15562,
+   "independent_splits_pair_val_in_slate_train_formulas": 2123,
+   "independent_splits_pair_train_in_slate_val_formulas": 1180,
+   "formulas_holding_pair_train_and_pair_val": 175,
+   "unified_rule": "slate val formulas = 10% formula hash UNION formulas of every pair-val molecule; pair-train pairs inside those formulas are dropped from training (they would share a formula pool with val slates)",
+   "unified_val_formulas": 11110,
+   "unified_pair_train_molecules_dropped": 1902,
+   "unified_K8_train_queries_real": 5438,
+   "unified_K8_val_queries_real": 1749
+  },
+  "csr": {
+   "queries": 675414,
+   "rivals_total": 17828410,
+   "rivals_ge05": 4101333,
+   "rival_is_train_mol_share": 0.6601,
+   "neighbor_cap_max": 128,
+   "split_unit": "formula_key (sha256, 10% val)",
+   "val_formulas": 10397,
+   "formulas": 104926,
+   "molecule_overlap_train_val": 0,
+   "density_by_K": {
+    "K4": {
+     "queries_all": 125423,
+     "queries_real_spectra": 17535,
+     "queries_sim_only": 107888,
+     "train_split": 113402,
+     "val_split": 12021,
+     "train_real": 15929,
+     "val_real": 1606
+    },
+    "K6": {
+     "queries_all": 82974,
+     "queries_real_spectra": 9695,
+     "queries_sim_only": 73279,
+     "train_split": 75133,
+     "val_split": 7841,
+     "train_real": 8879,
+     "val_real": 816
+    },
+    "K8": {
+     "queries_all": 64956,
+     "queries_real_spectra": 7187,
+     "queries_sim_only": 57769,
+     "train_split": 58987,
+     "val_split": 5969,
+     "train_real": 6587,
+     "val_real": 600
+    },
+    "K12": {
+     "queries_all": 49085,
+     "queries_real_spectra": 5138,
+     "queries_sim_only": 43947,
+     "train_split": 44821,
+     "val_split": 4264,
+     "train_real": 4731,
+     "val_real": 407
+    },
+    "K16": {
+     "queries_all": 42129,
+     "queries_real_spectra": 4209,
+     "queries_sim_only": 37920,
+     "train_split": 38562,
+     "val_split": 3567,
+     "train_real": 3868,
+     "val_real": 341
+    }
+   },
+   "rival_split_mismatch_first_2M": 0
+  },
+  "samplers": {
+   "answer_centred": "answer + K-1 nearest same-formula rivals (current practice)",
+   "answer_first_random_pivot": "pivot uniform among answer's Tanimoto>=0.5 rivals (never the answer); K-1 rivals uniform within Tanimoto>=0.5 of the pivot; answer at a uniform position",
+   "pivot_first_exchangeable": "pivot uniform over the formula pool; ball B(p) = Tanimoto>=0.5 of pivot; answer = uniform train molecule with spectra in B(p); K-1 rivals uniform from B(p); answer at a uniform position",
+   "K": "uniform integer in [4, min(16, available)]",
+   "fingerprint": "pack morgan4096_packed (popcount)",
+   "pool_cap": "formula pools above 20,000 members subsampled to 20,000"
+  },
+  "blind_centrality_auc": {
+   "answer_centred": {
+    "n_slates": 1500,
+    "K_mean": 6.7,
+    "answer_position_uniform_chi2_p": 0.0,
+    "mean_tanimoto_to_slate": {
+     "auc": 0.6478,
+     "ci95": [
+      0.6325,
+      0.6633
+     ],
+     "abs_dev_from_half": 0.1478,
+     "n_slates": 1500
+    },
+    "min_diff_atom_frac": {
+     "auc": 0.4528,
+     "ci95": [
+      0.4386,
+      0.4659
+     ],
+     "abs_dev_from_half": 0.0472,
+     "n_slates": 1500
+    },
+    "u_a_unique_frac": {
+     "auc": 0.3656,
+     "ci95": [
+      0.3519,
+      0.379
+     ],
+     "abs_dev_from_half": 0.1344,
+     "n_slates": 1500
+    },
+    "degree": {
+     "auc": 0.5086,
+     "ci95": [
+      0.4962,
+      0.5205
+     ],
+     "abs_dev_from_half": 0.0086,
+     "n_slates": 1500
+    },
+    "is_train_mol": {
+     "auc": 0.5961,
+     "ci95": [
+      0.5889,
+      0.603
+     ],
+     "abs_dev_from_half": 0.0961,
+     "n_slates": 1500
+    },
+    "has_real_spectra": {
+     "auc": 0.5211,
+     "ci95": [
+      0.5139,
+      0.5284
+     ],
+     "abs_dev_from_half": 0.0211,
+     "n_slates": 1500
+    }
+   },
+   "answer_first_random_pivot": {
+    "n_slates": 1500,
+    "K_mean": 6.96,
+    "answer_position_uniform_chi2_p": 0.2305,
+    "mean_tanimoto_to_slate": {
+     "auc": 0.5094,
+     "ci95": [
+      0.4939,
+      0.5267
+     ],
+     "abs_dev_from_half": 0.0094,
+     "n_slates": 1500
+    },
+    "min_diff_atom_frac": {
+     "auc": 0.498,
+     "ci95": [
+      0.4834,
+      0.5144
+     ],
+     "abs_dev_from_half": 0.002,
+     "n_slates": 1500
+    },
+    "u_a_unique_frac": {
+     "auc": 0.4938,
+     "ci95": [
+      0.4783,
+      0.5082
+     ],
+     "abs_dev_from_half": 0.0062,
+     "n_slates": 1500
+    },
+    "degree": {
+     "auc": 0.4783,
+     "ci95": [
+      0.4656,
+      0.4905
+     ],
+     "abs_dev_from_half": 0.0217,
+     "n_slates": 1500
+    },
+    "is_train_mol": {
+     "auc": 0.6222,
+     "ci95": [
+      0.6138,
+      0.6299
+     ],
+     "abs_dev_from_half": 0.1222,
+     "n_slates": 1500
+    },
+    "has_real_spectra": {
+     "auc": 0.5238,
+     "ci95": [
+      0.5161,
+      0.5316
+     ],
+     "abs_dev_from_half": 0.0238,
+     "n_slates": 1500
+    }
+   },
+   "pivot_first_exchangeable": {
+    "n_slates": 1408,
+    "K_mean": 6.69,
+    "answer_position_uniform_chi2_p": 0.7615,
+    "mean_tanimoto_to_slate": {
+     "auc": 0.5203,
+     "ci95": [
+      0.5015,
+      0.5386
+     ],
+     "abs_dev_from_half": 0.0203,
+     "n_slates": 1408
+    },
+    "min_diff_atom_frac": {
+     "auc": 0.4919,
+     "ci95": [
+      0.4761,
+      0.508
+     ],
+     "abs_dev_from_half": 0.0081,
+     "n_slates": 1408
+    },
+    "u_a_unique_frac": {
+     "auc": 0.476,
+     "ci95": [
+      0.4604,
+      0.4933
+     ],
+     "abs_dev_from_half": 0.024,
+     "n_slates": 1408
+    },
+    "degree": {
+     "auc": 0.5261,
+     "ci95": [
+      0.5138,
+      0.5393
+     ],
+     "abs_dev_from_half": 0.0261,
+     "n_slates": 1408
+    },
+    "is_train_mol": {
+     "auc": 0.6558,
+     "ci95": [
+      0.6468,
+      0.6647
+     ],
+     "abs_dev_from_half": 0.1558,
+     "n_slates": 1408
+    },
+    "has_real_spectra": {
+     "auc": 0.5446,
+     "ci95": [
+      0.5359,
+      0.5531
+     ],
+     "abs_dev_from_half": 0.0446,
+     "n_slates": 1408
+    }
+   }
+  },
+  "wl_speed_ms_per_slate": {
+   "slates": 179,
+   "mean_K": 13.84,
+   "ms_per_slate_parse_plus_all_pairs_r123": 11.89
+  },
+  "wl_vs_mcs": {
+   "pairs": 400,
+   "timeouts": 0,
+   "timeout_sec": 600,
+   "max_sec": 56.51,
+   "median_sec": 0.001,
+   "wall_sec": 68.6,
+   "mean_edit_atoms": 4.35,
+   "edit_type_mix": {
+    "acyclic": 144,
+    "ring_scaffold_change": 77,
+    "methyl_methoxy_position": 67,
+    "functional_group_interconversion": 51,
+    "hydroxyl_position": 32,
+    "other_position": 21,
+    "bond_or_proton_shift": 8
+   },
+   "r1": {
+    "precision": 0.2451,
+    "recall": 0.3387,
+    "recall_within_1_bond": 0.5538,
+    "mean_wl_diff_atoms": 6.01
+   },
+   "r2": {
+    "precision": 0.2388,
+    "recall": 0.5158,
+    "recall_within_1_bond": 0.6952,
+    "mean_wl_diff_atoms": 9.39
+   },
+   "r3": {
+    "precision": 0.2318,
+    "recall": 0.674,
+    "recall_within_1_bond": 0.7924,
+    "mean_wl_diff_atoms": 12.64
+   }
+  },
+  "stereo_invariance": {
+   "molecules_with_stereo_tokens_checked": 2000,
+   "unparseable": 0,
+   "Stereo_inv_max_abs_dev": 0.0,
+   "checks": "WL r=3 label multiset, stereo-free canonical SMILES, Morgan r=2 bits: raw stereo SMILES vs stereo-stripped re-ingested SMILES"
+  }
+ },
+ "exposure": {
+  "population": {
+   "dev04_folds_0_4": 3370,
+   "s_sel_molecules": 2345,
+   "inspected_excluded": 6,
+   "used_molecules": 2339,
+   "by_dataset": {
+    "gnps_timstof_stress": 1618,
+    "public_natural_products": 604,
+    "enveda_natural_products": 107,
+    "timsbench_plant_standards": 10
+   },
+   "candidate_rows": 270289,
+   "answers": 2188
+  },
+  "answers_in_pack": 0,
+  "rival_exposure_counts": {
+   "all_candidates": {
+    "unseen": 158669,
+    "train_mol": 71274,
+    "hard_neg_only": 22788,
+    "share_seen_any": 0.3722
+   },
+   "shortlist": {
+    "unseen": 155404,
+    "train_mol": 37823,
+    "hard_neg_only": 22729,
+    "share_seen_any": 0.2804
+   },
+   "same_formula_shortlist": {
+    "unseen": 112476,
+    "train_mol": 32820,
+    "hard_neg_only": 19180,
+    "share_seen_any": 0.3162
+   }
+  },
+  "score_shift_seen_minus_unseen_z": {
+   "w13_t07_h2": {
+    "hard_neg_only": {
+     "n_strata": 3345,
+     "clusters": 744,
+     "mean_dz": -0.1662,
+     "ci95": [
+      -0.2015,
+      -0.1312
+     ],
+     "raw_mean_z_seen": -0.2872,
+     "raw_mean_z_unseen": -0.0741,
+     "n_seen_rivals": 22729
+    },
+    "train_mol": {
+     "n_strata": 4995,
+     "clusters": 1006,
+     "mean_dz": 0.6395,
+     "ci95": [
+      0.5488,
+      0.7365
+     ],
+     "raw_mean_z_seen": 0.4769,
+     "raw_mean_z_unseen": -0.0741,
+     "n_seen_rivals": 37823
+    }
+   },
+   "flare_v2": {
+    "hard_neg_only": {
+     "n_strata": 3345,
+     "clusters": 744,
+     "mean_dz": -0.1759,
+     "ci95": [
+      -0.2144,
+      -0.1465
+     ],
+     "raw_mean_z_seen": -0.1141,
+     "raw_mean_z_unseen": 0.0256,
+     "n_seen_rivals": 22729
+    },
+    "train_mol": {
+     "n_strata": 4995,
+     "clusters": 1006,
+     "mean_dz": -0.0367,
+     "ci95": [
+      -0.0909,
+      0.0191
+     ],
+     "raw_mean_z_seen": -0.0368,
+     "raw_mean_z_unseen": 0.0256,
+     "n_seen_rivals": 37823
+    }
+   },
+   "ranker_ens4": {
+    "hard_neg_only": {
+     "n_strata": 3345,
+     "clusters": 744,
+     "mean_dz": -0.1429,
+     "ci95": [
+      -0.1944,
+      -0.1005
+     ],
+     "raw_mean_z_seen": -0.0195,
+     "raw_mean_z_unseen": 0.0903,
+     "n_seen_rivals": 22729
+    },
+    "train_mol": {
+     "n_strata": 4995,
+     "clusters": 1006,
+     "mean_dz": -0.5248,
+     "ci95": [
+      -0.5611,
+      -0.4897
+     ],
+     "raw_mean_z_seen": -0.3591,
+     "raw_mean_z_unseen": 0.0903,
+     "n_seen_rivals": 37823
+    }
+   }
+  },
+  "difference_in_differences_pack_trained_h2_vs_pre_pack_channels": {
+   "hard_neg_only__h2_minus_flare_v2": {
+    "n_strata": 3345,
+    "clusters": 744,
+    "mean_dz": 0.0097,
+    "ci95": [
+     -0.0291,
+     0.0569
+    ]
+   },
+   "hard_neg_only__h2_minus_ranker_ens4": {
+    "n_strata": 3345,
+    "clusters": 744,
+    "mean_dz": -0.0233,
+    "ci95": [
+     -0.0756,
+     0.0465
+    ]
+   },
+   "train_mol__h2_minus_flare_v2": {
+    "n_strata": 4995,
+    "clusters": 1006,
+    "mean_dz": 0.6763,
+    "ci95": [
+     0.6178,
+     0.7357
+    ]
+   },
+   "train_mol__h2_minus_ranker_ens4": {
+    "n_strata": 4995,
+    "clusters": 1006,
+    "mean_dz": 1.1643,
+    "ci95": [
+     1.0756,
+     1.2549
+    ]
+   }
+  },
+  "method": "within-molecule z-score of each channel over shortlist rows; strata = molecule x same-formula-as-answer x Tanimoto-to-answer bin (6 bins); weighted mean of within-stratum (seen - unseen) z difference, weights = min(n_seen, n_unseen); 95% CI = scaffold_group_id cluster bootstrap (2,000)"
+ }
+}

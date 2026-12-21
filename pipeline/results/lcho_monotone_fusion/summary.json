@@ -1,0 +1,28 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "lcho_monotone_fusion",
+  "date_utc": "2026-12-04T16:58:00Z",
+  "branch": "exp-lcho-10-monotone-fusion",
+  "track": "track3",
+  "title": "LCHO-10 monotone HGBR + logistic multi-channel/coverage light-CHO specialist and Stage-2 OOF convex stacker",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "A strictly monotone (+1), zero-prior, within-formula centered 50/50 blend of Monotone HGBR + Monotone Logistic over 18 dev04_cube sub-channels (ens4 spread, g2_fwd_cov, -g2_rev_miss, polarity-split g2, min_4_family_score, n_families_top3) on pure-CHO <=350 Da shortlist groups improves np_cho_light_le348 noref by +0.003 to +0.008 over frozen wave_d_s4_t1a_v2_t1c.",
+  "outcome": "INCONCLUSIVE standalone (not bundle-eligible): strict 5-fold nested OOF CLL selected w_lcho=0.0000 on 5/5 folds for blend50, hgbr, and logistic (incremental np_cho_light_le348 noref +0.0000 [0.0, 0.0], np_0_4 +0.0000). Fixed-w OOF sweep monotonically degraded np_cho_light_le348 (+0.0003 at w=0.10 [+11/-16] to -0.0284 at w=1.00), and direct 18-feature CLL clamped 17/18 channels to 0.0 (-0.0007). Reusable NestedOOFConvexStacker and pure-NumPy JSON HGBR/Logistic library (parity max|dp|=0.0) are tested and ready for Wave LCHO-C bundling.",
+  "metrics": {
+    "delta_np_cho_light_le348_noref_vs_t1ac": 0.0,
+    "delta_np_0_4_noref_vs_t1ac": 0.0,
+    "delta_enveda_0_4_noref_vs_t1ac": 0.0,
+    "delta_timsbench_noref_vs_t1ac": 0.0,
+    "delta_np_chno_noref_vs_t1ac": 0.0,
+    "delta_w010_np_cho_light_le348_noref": 0.0003,
+    "delta_w025_np_cho_light_le348_noref": -0.0067,
+    "delta_direct_cll_18z_np_cho_light_le348_noref": -0.0007,
+    "null_control_mean_np_cho_light_le348_noref": -0.00374,
+    "hgbr_json_parity_max_abs_dp": 0.0
+  },
+  "record_path": "pipeline/results/lcho_monotone_fusion/README.md",
+  "commit": "e068f421",
+  "merged": false,
+  "graveyard_id": null,
+  "notes": "Standalone LCHO-10 confirms zero net additive signal in existing dev04_cube sub-channels beyond wave_d_s4_t1a_v2_t1c; NestedOOFConvexStacker in pipeline/isomer_rank/lcho_monotone_fusion.py is ready for Wave LCHO-C bundling of genuinely new-physics specialists (LCHO-01..09)."
+}

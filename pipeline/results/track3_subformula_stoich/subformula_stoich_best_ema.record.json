@@ -1,0 +1,59 @@
+{
+  "arch": "subformula_stoich_v1",
+  "config": {
+    "arch": "subformula_stoich_v1",
+    "peak_dim": 20,
+    "mol_dim": 2263,
+    "d_model": 256,
+    "d_hidden": 512,
+    "d_cross": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "n_mol_slots": 8,
+    "dropout": 0.1,
+    "init_logit_scale": 20.0,
+    "init_alpha_peak": 0.5,
+    "init_alpha_motif": 0.25,
+    "attention_mask_mode": "keys",
+    "strip_stereo": false,
+    "tol_ppm": 20.0,
+    "max_peaks": 64
+  },
+  "best_epoch": 2,
+  "train_steps": 413,
+  "best_val_composite": 0.50194,
+  "val_metrics": {
+    "val_all_mrr": 0.51414,
+    "val_cho_mrr": 0.54016,
+    "val_neg_mrr": 0.50432,
+    "val_chno_mrr": 0.35916,
+    "val_tims_mrr": 0.52607,
+    "val_composite": 0.50194,
+    "n_val_eval": 800
+  },
+  "rel_l2_movement": {
+    "spec_encoder": 0.039245,
+    "mol_encoder": 0.05739
+  },
+  "scalar_health": {
+    "logit_scale": 20.1253,
+    "logit_scale_headroom": 0.2017,
+    "alpha_peak": 0.5078,
+    "alpha_peak_headroom": 0.2348,
+    "alpha_motif": 0.2564,
+    "alpha_motif_headroom": 0.1059,
+    "all_scalars_healthy": true
+  },
+  "adduct_emb_norm": 2.927991,
+  "gates": {
+    "gate1_spec_encoder_moved_ge_1pct": true,
+    "gate1_mol_encoder_moved_ge_1pct": true,
+    "gate1_best_epoch_gt_0": true,
+    "gate2_scalars_healthy_ge_5pct_headroom": true,
+    "gate2_adduct_emb_nonzero": true,
+    "gate3_attention_mask_keys": true,
+    "gate4_strip_stereo_false": true,
+    "gate5_positive_alphas": true
+  },
+  "all_gates_passed": true
+}

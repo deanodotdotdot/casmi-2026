@@ -1,0 +1,64 @@
+{
+ "budget_check": {
+  "approx_cu_per_hr": {
+   "A100": 12.0,
+   "H100": 18.0,
+   "L4": 2.73
+  },
+  "candidate_gpus": [
+   "H100",
+   "A100",
+   "L4"
+  ],
+  "max_cu_budget": 25.0,
+  "timeout_hours": 1.333,
+  "timeout_seconds": 4800,
+  "within_budget": true,
+  "worst_case_cu": 24.0,
+  "worst_case_cu_by_gpu": {
+   "A100": 16.0,
+   "H100": 24.0,
+   "L4": 3.64
+  }
+ },
+ "cumulative_cu_check": null,
+ "dry_run": true,
+ "gpus": [
+  "H100",
+  "A100",
+  "L4"
+ ],
+ "job_prefix": "/content/job/run",
+ "launcher_plan": {
+  "alloc_rounds": 4,
+  "gpus": [
+   "H100",
+   "A100",
+   "L4"
+  ],
+  "pack_bytes": 188560404,
+  "pack_sha256": "e63068c6448731763aef8b47ff1f741298250ec2ceb2671d0a2aae4e014b6fa8",
+  "pack_tar": "/home/dean/mass-spec-2-544246-s1b-diffcross-v3/build/orth_diffcross_v3/pack_diffcross_v2.tar.gz",
+  "remote_cmd": "( cd /content/code || exit 90; echo 'e63068c6448731763aef8b47ff1f741298250ec2ceb2671d0a2aae4e014b6fa8  /content/pack_diffcross_v2.tar.gz' | sha256sum -c - || exit 91; echo '9d0b18393e0f6fa45d2a8eddbb741f425ef9024607c2df2e3d1550601d4ad3dc  /content/w13c1_subformula_v2_last.pt' | sha256sum -c - || exit 95; mkdir -p /content/pack && tar xzf /content/pack_diffcross_v2.tar.gz -C /content/pack || exit 92; ( python -c 'import numba, rdkit' 2>/dev/null || pip install -q numba rdkit ) || exit 93; python -u pipeline/orth_diffcross_v3/train.py --pack /content/pack/pack_diffcross_v2 --out /content/out --w13-ckpt /content/w13c1_subformula_v2_last.pt --max-steps 10000 --ckpt-every 500 --seed 42 --max-cu-budget 25.0 --lr-backbone 5e-05 --lr-head 0.0003 --workers 4 --max-wall-seconds 4380; rc=$?; tar czf /content/diffcross_v3_out.tar.gz -C /content --exclude='ckpt_step*.pt' out; exit $rc )",
+  "resume_from": null,
+  "round_pause_s": 90.0,
+  "w13_bytes": 90617023,
+  "w13_ckpt": "/home/dean/mass-spec/build/w13c1_subformula_v2/w13c1_subformula_v2_last.pt",
+  "w13_sha256": "9d0b18393e0f6fa45d2a8eddbb741f425ef9024607c2df2e3d1550601d4ad3dc"
+ },
+ "ledger_path": "build/orth_diffcross_v3/dry_run/colab_cu_ledger.jsonl",
+ "live_guard": "skipped in dry run (no colab call)",
+ "max_cu_budget": 25.0,
+ "remote_cmd": "( cd /content/code || exit 90; echo 'e63068c6448731763aef8b47ff1f741298250ec2ceb2671d0a2aae4e014b6fa8  /content/pack_diffcross_v2.tar.gz' | sha256sum -c - || exit 91; echo '9d0b18393e0f6fa45d2a8eddbb741f425ef9024607c2df2e3d1550601d4ad3dc  /content/w13c1_subformula_v2_last.pt' | sha256sum -c - || exit 95; mkdir -p /content/pack && tar xzf /content/pack_diffcross_v2.tar.gz -C /content/pack || exit 92; ( python -c 'import numba, rdkit' 2>/dev/null || pip install -q numba rdkit ) || exit 93; python -u pipeline/orth_diffcross_v3/train.py --pack /content/pack/pack_diffcross_v2 --out /content/out --w13-ckpt /content/w13c1_subformula_v2_last.pt --max-steps 10000 --ckpt-every 500 --seed 42 --max-cu-budget 25.0 --lr-backbone 5e-05 --lr-head 0.0003 --workers 4 --max-wall-seconds 4380; rc=$?; tar czf /content/diffcross_v3_out.tar.gz -C /content --exclude='ckpt_step*.pt' out; exit $rc )",
+ "schema_version": "colab_job/v1",
+ "session": "s1b-diffcross-v3",
+ "simulable_mask": {
+  "path": null,
+  "present": false
+ },
+ "stall_timeout_seconds": 600,
+ "status": "ok",
+ "tarball_bytes": 1174425,
+ "tarball_path": "build/orth_diffcross_v3/dry_run/job_code.tar.gz",
+ "timeout_seconds": 4800
+}

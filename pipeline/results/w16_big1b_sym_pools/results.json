@@ -1,0 +1,236 @@
+{
+  "experiment": "w16_big1b_sym_pools",
+  "kind": "generation input for the Class 3 placer (no end-to-end ranking change)",
+  "cohort": {
+    "name": "boardsim_ac dev_2_3 primary pool",
+    "n": 1175,
+    "by_dataset": {
+      "gnps_timstof_stress": 1057,
+      "enveda_natural_products": 105,
+      "timsbench_plant_standards": 13
+    },
+    "protected_overlap": {
+      "n_protected_keys": 579,
+      "primary_key_overlap": 0,
+      "accepted_key_overlap": 0
+    }
+  },
+  "profile": "w15_0492_anacross",
+  "batch_delta_net": false,
+  "distinct_beam_runs": 2810,
+  "hits": {
+    "B_tier3a": {
+      "boardsim dev_2_3": {
+        "n": 1175,
+        "hit12": 237,
+        "hit25": 262,
+        "hit50": 280,
+        "hit100": 287,
+        "reach1hop": 467,
+        "union25": 521,
+        "net_new25": 54,
+        "net_new25_pp": 4.6,
+        "net_new25_pp_cluster_ci95": [
+          3.32,
+          5.78
+        ],
+        "union100": 531,
+        "net_new100": 64,
+        "net_new100_pp": 5.45,
+        "net_new100_pp_cluster_ci95": [
+          3.54,
+          6.94
+        ]
+      },
+      "Enveda natural products": {
+        "n": 105,
+        "hit12": 60,
+        "hit25": 63,
+        "hit50": 68,
+        "hit100": 69,
+        "reach1hop": 84,
+        "union25": 88,
+        "net_new25": 4,
+        "net_new25_pp": 3.81,
+        "net_new25_pp_cluster_ci95": [
+          0.94,
+          8.18
+        ],
+        "union100": 89,
+        "net_new100": 5,
+        "net_new100_pp": 4.76,
+        "net_new100_pp_cluster_ci95": [
+          0.98,
+          9.52
+        ]
+      },
+      "TIMS Bench plant standards": {
+        "n": 13,
+        "hit12": 7,
+        "hit25": 7,
+        "hit50": 7,
+        "hit100": 7,
+        "reach1hop": 10,
+        "union25": 11,
+        "net_new25": 1,
+        "net_new25_pp": 7.69,
+        "net_new25_pp_cluster_ci95": [
+          0.0,
+          23.08
+        ],
+        "union100": 11,
+        "net_new100": 1,
+        "net_new100_pp": 7.69,
+        "net_new100_pp_cluster_ci95": [
+          0.0,
+          23.08
+        ]
+      }
+    },
+    "B_tier3b": {
+      "boardsim dev_2_3": {
+        "n": 1175,
+        "hit12": 163,
+        "hit25": 177,
+        "hit50": 185,
+        "hit100": 187,
+        "reach1hop": 272,
+        "union25": 343,
+        "net_new25": 71,
+        "net_new25_pp": 6.04,
+        "net_new25_pp_cluster_ci95": [
+          4.54,
+          7.86
+        ],
+        "union100": 348,
+        "net_new100": 76,
+        "net_new100_pp": 6.47,
+        "net_new100_pp_cluster_ci95": [
+          4.92,
+          8.29
+        ]
+      },
+      "Enveda natural products": {
+        "n": 105,
+        "hit12": 49,
+        "hit25": 51,
+        "hit50": 53,
+        "hit100": 54,
+        "reach1hop": 51,
+        "union25": 66,
+        "net_new25": 15,
+        "net_new25_pp": 14.29,
+        "net_new25_pp_cluster_ci95": [
+          7.77,
+          21.36
+        ],
+        "union100": 68,
+        "net_new100": 17,
+        "net_new100_pp": 16.19,
+        "net_new100_pp_cluster_ci95": [
+          9.43,
+          23.64
+        ]
+      },
+      "TIMS Bench plant standards": {
+        "n": 13,
+        "hit12": 6,
+        "hit25": 6,
+        "hit50": 6,
+        "hit100": 6,
+        "reach1hop": 7,
+        "union25": 10,
+        "net_new25": 3,
+        "net_new25_pp": 23.08,
+        "net_new25_pp_cluster_ci95": [
+          0.0,
+          46.15
+        ],
+        "union100": 10,
+        "net_new100": 3,
+        "net_new100_pp": 23.08,
+        "net_new100_pp_cluster_ci95": [
+          0.0,
+          46.15
+        ]
+      }
+    }
+  },
+  "parity_archived_B_tier3b": {
+    "archived_record": "pipeline/results/w16_big1_unfilt_2hop/generation_spectral.jsonl.gz",
+    "n": 1175,
+    "archived_hit100": 187,
+    "archived_reach_3b": 272,
+    "archived_net_new100": 76,
+    "this_hit100": 187,
+    "this_net_new100": 76,
+    "this_reach_3b": 272,
+    "identical_ranked_top100": 1174,
+    "identical_top100_set": 1174,
+    "identical_hit25_50_100": 1175,
+    "reach1hop_flag_agreement_3b": 1175,
+    "reach1hop_flag_agreement_3a": 1175,
+    "mismatched_ranked_top100_ids": [
+      "ev-5717110a8b9dab51"
+    ],
+    "read_disclosure": "The archived Big 1B record is mixed: besides the 1,175 dev_2_3 queries it holds dev04 anchor molecules of sealed clusters. The first parity cross-check (report.py at 1a2565c2, and inline development checks) deserialized every record of it before filtering in_dev23, and also loaded Big 1B's mixed-cohort blind-formula cache (cache/formulas.json). Those reads are outside pool construction and fed no pool, score or parent; zero sealed-cluster reads is NOT claimed for them. A rerun with --archive-parity decompresses the whole file but parses only cohort lines; the default report reads this saved record instead.",
+    "computed_at": "report.py at commit 1a2565c2 (saved; not recomputed)",
+    "b_tier3b_formulas_equal_cond_a": 1171
+  },
+  "shortcut_auc": {
+    "A_twins_vs_B_tier3a": {
+      "gen_h1_z": 0.5021,
+      "gen_h2": 0.5063,
+      "parent_modcos": 0.5055,
+      "parent_n_matched": 0.4983,
+      "edit_hops": 0.4743,
+      "min_parent_rank": 0.491,
+      "n_routes": 0.5398,
+      "formula_llr": 0.5026,
+      "formula_rank": 0.4991,
+      "n_generated": 0.5023,
+      "n_pool": 0.5024
+    },
+    "A_twins_vs_B_tier3b": {
+      "gen_h1_z": 0.4902,
+      "gen_h2": 0.4976,
+      "parent_modcos": 0.4782,
+      "parent_n_matched": 0.4922,
+      "edit_hops": 0.5032,
+      "min_parent_rank": 0.5192,
+      "n_routes": 0.5177,
+      "formula_llr": 0.5054,
+      "formula_rank": 0.4998,
+      "n_generated": 0.4886,
+      "n_pool": 0.489
+    }
+  },
+  "run_sharing": {
+    "A_twins==A_noref": 1175,
+    "A_twins==A_unannot": 1161,
+    "A_twins==B_tier3a": 201,
+    "A_twins==B_tier3b": 139,
+    "B_tier3a==B_tier3b": 528
+  },
+  "encodings": {
+    "seeded": 2899,
+    "computed": 4,
+    "verify_max_abs_diff": 0.0,
+    "verified": 12
+  },
+  "outputs": {
+    "build/w16_big1b_sym_pools/twohop_sym_pools_dev23.parquet": {
+      "bytes": 5756746,
+      "sha256": "ff5466d2d76fcf745735a9c552e46bc22e62ca6d2dcc819cb95bed95bebf251a",
+      "rows": 153895
+    },
+    "build/w16_big1b_sym_pools/twohop_sym_eval_dev23.parquet": {
+      "bytes": 186254,
+      "sha256": "9ba0a41503f42de0e40eacd35872e3eb804020df589082e5d467e0483601d51a",
+      "rows": 5875
+    }
+  },
+  "gpu": false,
+  "compute_units": 0.0,
+  "read_boundary": "see read_guard.json: zero sealed-cluster reads is claimed for pool construction (prepare, generate) and the default report only, not for the first parity cross-check."
+}

@@ -1,0 +1,2145 @@
+{
+ "what": "every weight of the default set fitted together on the natural-product development folds (pipeline/results/isomer_rank/scripts/joint_fit.py)",
+ "default_set": "ranker-glacier-fragments-analogues",
+ "baseline": "/home/dean/mass-spec-pubchem-only-share/build/evaluation_runs/branches/pubchem-only-share",
+ "development": [
+  "enveda_natural_products",
+  "timsbench_plant_standards",
+  "public_natural_products"
+ ],
+ "rule": "Written before any fit was read (17 November 2026). The candidates are the fits (i) to (iv), by the conditional log-likelihood, and (v), a direct search of board-like MRR@25. Each is read out of fold (a fold with the weights fitted on the other four) against the default set, board-like MRR@25 paired by molecule, on Enveda natural products (all), TIMS Bench plant standards (all) and Public natural products (the molecules the ranker never saw), and on the three pooled (each molecule once). The chosen vector is the log-likelihood fit with the largest pooled out-of-fold gain; (v) is chosen in its place only when it beats that fit on every one of the three development datasets with the paired interval's lower end above zero on each. The shipped weights are the chosen fit on every development fold. The chosen vector is read once on CASMI 2022 transfer and CASMI 2017. It is written as a set of weights when (a) the key row's (172 molecules) paired difference is above zero with its interval's lower end above -0.02, and (b) Enveda natural products' out-of-fold interval has its lower end above -0.02 (the design's section 7 rule, with the gain above zero for a proposal).",
+ "amendment": {
+  "text": "Written after the development diagnostics (diagnose) and before any reading of the external check (17 November 2026). The rule's choice, (iii), is read first, and that reading counts. Its development gain sits in the answers with 10 or more PubMed records and it loses on those with none (-0.024 [-0.047, -0.002], 104 molecules); reweighted to CASMI 2022 transfer's documentation mix it gains +0.006, against +0.020 for (iv), the fit weighted to that mix, which gains in every PubMed stratum. The development datasets hold no PubChem-only answer, so they cannot rank the fits on what the board holds most. So (iv) is read second, and reported as a second reading. The same shipping rule applies to each; if (iii) fails it and (iv) passes, (iv) may be written as a set, marked as the second reading and not the pre-registered choice.",
+  "written": "2026-11-17T13:48:36"
+ },
+ "choice": "iii_within_formula_and_class",
+ "default": {
+  "a": 2.0887,
+  "lambda": 0.0143,
+  "b": 24.8251,
+  "c": 17.767,
+  "f": 3.0212,
+  "l": -0.1639,
+  "an": 2.2037
+ },
+ "fits": {
+  "i_all_free": {
+   "weights": {
+    "a": 2.4193,
+    "lambda": 0.2778,
+    "b": 10.2917,
+    "c": 8.6213,
+    "f": 2.4235,
+    "l": 0.0482,
+    "an": 1.9412
+   },
+   "per_fold": {
+    "-1": [
+     2.4193041121491414,
+     0.2777647729907833,
+     10.29173040402705,
+     8.621322307121888,
+     2.4235275461546717,
+     0.04821005695171835,
+     1.9411521896955692
+    ],
+    "0": [
+     2.3864601450559553,
+     0.28191622673311495,
+     10.498398444447526,
+     8.710172675883882,
+     2.2821695247504357,
+     0.06990073427317821,
+     1.946840821645529
+    ],
+    "1": [
+     2.5533196252080788,
+     0.27412252826730643,
+     10.259476734462082,
+     8.406862303691806,
+     2.323528007170736,
+     -0.1843065496705229,
+     1.8290058280025168
+    ],
+    "2": [
+     1.8019856262529654,
+     0.2776374027038417,
+     10.602759066402864,
+     8.897548904808044,
+     2.9034985276655405,
+     0.0446597406180306,
+     1.9539483585674386
+    ],
+    "3": [
+     2.551826488813456,
+     0.27730677751427385,
+     9.759359429351711,
+     8.748694235921292,
+     2.2285852468833856,
+     0.1721167762218454,
+     2.0141566456528888
+    ],
+    "4": [
+     2.6688814316340443,
+     0.2784627200613702,
+     10.377584312408656,
+     8.393515662885006,
+     2.5056335554113063,
+     0.14632482698136787,
+     1.947839315452088
+    ]
+   },
+   "spread_between_folds": {
+    "a": [
+     1.802,
+     2.6689
+    ],
+    "lambda": [
+     0.2741,
+     0.2819
+    ],
+    "b": [
+     9.7594,
+     10.6028
+    ],
+    "c": [
+     8.3935,
+     8.8975
+    ],
+    "f": [
+     2.2286,
+     2.9035
+    ],
+    "l": [
+     -0.1843,
+     0.1721
+    ],
+    "an": [
+     1.829,
+     2.0142
+    ]
+   },
+   "molecules_fitted": 978,
+   "oof": {
+    "enveda_natural_products / all": {
+     "molecules": 168,
+     "default": 0.8304,
+     "fit": 0.8824,
+     "difference": [
+      0.052,
+      0.027,
+      0.0819
+     ],
+     "up": 18,
+     "down": 1
+    },
+    "enveda_natural_products / all / no reference": {
+     "molecules": 168,
+     "default": 0.6696,
+     "fit": 0.7585,
+     "difference": [
+      0.089,
+      0.054,
+      0.1249
+     ],
+     "up": 39,
+     "down": 3
+    },
+    "timsbench_plant_standards / all": {
+     "molecules": 17,
+     "default": 0.8824,
+     "fit": 0.9706,
+     "difference": [
+      0.0882,
+      0.0,
+      0.1765
+     ],
+     "up": 3,
+     "down": 0
+    },
+    "public_natural_products / never seen": {
+     "molecules": 844,
+     "default": 0.6631,
+     "fit": 0.7096,
+     "difference": [
+      0.0465,
+      0.034,
+      0.0606
+     ],
+     "up": 163,
+     "down": 49
+    },
+    "pooled": {
+     "molecules": 1029,
+     "default": 0.6941,
+     "fit": 0.7422,
+     "difference": [
+      0.0481,
+      0.0362,
+      0.0601
+     ]
+    }
+   },
+   "shortlist_changes": {
+    "enveda_natural_products": {
+     "molecules_with_another_shortlist": 167,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 4980
+    },
+    "timsbench_plant_standards": {
+     "molecules_with_another_shortlist": 17,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 522
+    },
+    "public_natural_products": {
+     "molecules_with_another_shortlist": 3287,
+     "answer_enters": 30,
+     "answer_leaves": 7,
+     "rows_changed": 78772
+    }
+   }
+  },
+  "ii_a_lambda_b_held": {
+   "weights": {
+    "a": 2.0887,
+    "lambda": 0.0143,
+    "b": 24.8251,
+    "c": 9.0441,
+    "f": 1.299,
+    "l": 0.0706,
+    "an": 2.7718
+   },
+   "per_fold": {
+    "-1": [
+     2.0887,
+     0.0143,
+     24.8251,
+     9.04414208890314,
+     1.2989760400100128,
+     0.07058121124203978,
+     2.7717794715600315
+    ],
+    "0": [
+     2.0887,
+     0.0143,
+     24.8251,
+     9.031267686675848,
+     1.2851946900625428,
+     0.016422036274268387,
+     2.8284123889586246
+    ],
+    "1": [
+     2.0887,
+     0.0143,
+     24.8251,
+     8.824495996484746,
+     1.1127030663051605,
+     -0.09626108462758753,
+     2.7642852780983973
+    ],
+    "2": [
+     2.0887,
+     0.0143,
+     24.8251,
+     9.073132138790024,
+     1.9602158123504962,
+     0.06646037274713876,
+     2.8200992918426677
+    ],
+    "3": [
+     2.0887,
+     0.0143,
+     24.8251,
+     9.308110850215847,
+     1.0007201924077909,
+     0.1632190882693514,
+     2.717214862503307
+    ],
+    "4": [
+     2.0887,
+     0.0143,
+     24.8251,
+     8.994093392458781,
+     1.2743181959041363,
+     0.17800149107485758,
+     2.734872924106732
+    ]
+   },
+   "spread_between_folds": {
+    "a": [
+     2.0887,
+     2.0887
+    ],
+    "lambda": [
+     0.0143,
+     0.0143
+    ],
+    "b": [
+     24.8251,
+     24.8251
+    ],
+    "c": [
+     8.8245,
+     9.3081
+    ],
+    "f": [
+     1.0007,
+     1.9602
+    ],
+    "l": [
+     -0.0963,
+     0.178
+    ],
+    "an": [
+     2.7172,
+     2.8284
+    ]
+   },
+   "molecules_fitted": 978,
+   "oof": {
+    "enveda_natural_products / all": {
+     "molecules": 168,
+     "default": 0.8304,
+     "fit": 0.8255,
+     "difference": [
+      -0.005,
+      -0.0185,
+      0.0073
+     ],
+     "up": 3,
+     "down": 7
+    },
+    "enveda_natural_products / all / no reference": {
+     "molecules": 168,
+     "default": 0.6696,
+     "fit": 0.6601,
+     "difference": [
+      -0.0095,
+      -0.0276,
+      0.0084
+     ],
+     "up": 12,
+     "down": 13
+    },
+    "timsbench_plant_standards / all": {
+     "molecules": 17,
+     "default": 0.8824,
+     "fit": 0.8824,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "up": 0,
+     "down": 0
+    },
+    "public_natural_products / never seen": {
+     "molecules": 844,
+     "default": 0.6631,
+     "fit": 0.6673,
+     "difference": [
+      0.0041,
+      -0.0025,
+      0.0108
+     ],
+     "up": 65,
+     "down": 49
+    },
+    "pooled": {
+     "molecules": 1029,
+     "default": 0.6941,
+     "fit": 0.6966,
+     "difference": [
+      0.0026,
+      -0.003,
+      0.0085
+     ]
+    }
+   },
+   "shortlist_changes": {
+    "enveda_natural_products": {
+     "molecules_with_another_shortlist": 0,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 0
+    },
+    "timsbench_plant_standards": {
+     "molecules_with_another_shortlist": 0,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 0
+    },
+    "public_natural_products": {
+     "molecules_with_another_shortlist": 0,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 0
+    }
+   }
+  },
+  "iii_within_formula_and_class": {
+   "weights": {
+    "a": 2.0887,
+    "lambda": 0.277,
+    "b": 10.12,
+    "c": 8.6582,
+    "f": 2.4643,
+    "l": 0.0341,
+    "an": 1.8755
+   },
+   "per_fold": {
+    "-1": [
+     2.0887,
+     0.27700648704620157,
+     10.119951342339917,
+     8.658242654072167,
+     2.46432853723464,
+     0.034121212068222447,
+     1.8755055113101509
+    ],
+    "0": [
+     2.0887,
+     0.27995035586978234,
+     10.265076434830483,
+     8.715047655278118,
+     2.345968521541662,
+     0.04904900939177947,
+     1.894764002626273
+    ],
+    "1": [
+     2.0887,
+     0.2743048195481095,
+     9.975060062261033,
+     8.468274669210683,
+     2.345562497452347,
+     -0.19965371804163023,
+     1.7589544981464094
+    ],
+    "2": [
+     2.0887,
+     0.27778344258571946,
+     10.483593593938618,
+     8.867446292323939,
+     2.90742950233239,
+     0.042542523370974056,
+     1.8725993648481185
+    ],
+    "3": [
+     2.0887,
+     0.2770193554346758,
+     9.54259822196792,
+     8.80006486899837,
+     2.269232150773215,
+     0.16061916374063231,
+     1.943358866073446
+    ],
+    "4": [
+     2.0887,
+     0.2766457062467851,
+     10.359575214658225,
+     8.456810970361726,
+     2.5637713855794466,
+     0.1334891101314731,
+     1.8931686275761797
+    ]
+   },
+   "spread_between_folds": {
+    "a": [
+     2.0887,
+     2.0887
+    ],
+    "lambda": [
+     0.2743,
+     0.28
+    ],
+    "b": [
+     9.5426,
+     10.4836
+    ],
+    "c": [
+     8.4568,
+     8.8674
+    ],
+    "f": [
+     2.2692,
+     2.9074
+    ],
+    "l": [
+     -0.1997,
+     0.1606
+    ],
+    "an": [
+     1.759,
+     1.9434
+    ]
+   },
+   "molecules_fitted": 955,
+   "oof": {
+    "enveda_natural_products / all": {
+     "molecules": 168,
+     "default": 0.8304,
+     "fit": 0.8824,
+     "difference": [
+      0.052,
+      0.0282,
+      0.0791
+     ],
+     "up": 18,
+     "down": 1
+    },
+    "enveda_natural_products / all / no reference": {
+     "molecules": 168,
+     "default": 0.6696,
+     "fit": 0.7585,
+     "difference": [
+      0.089,
+      0.0556,
+      0.1244
+     ],
+     "up": 39,
+     "down": 3
+    },
+    "timsbench_plant_standards / all": {
+     "molecules": 17,
+     "default": 0.8824,
+     "fit": 0.9706,
+     "difference": [
+      0.0882,
+      0.0,
+      0.2059
+     ],
+     "up": 3,
+     "down": 0
+    },
+    "public_natural_products / never seen": {
+     "molecules": 844,
+     "default": 0.6631,
+     "fit": 0.711,
+     "difference": [
+      0.0479,
+      0.0347,
+      0.0614
+     ],
+     "up": 165,
+     "down": 47
+    },
+    "pooled": {
+     "molecules": 1029,
+     "default": 0.6941,
+     "fit": 0.7433,
+     "difference": [
+      0.0493,
+      0.0373,
+      0.0612
+     ]
+    }
+   },
+   "shortlist_changes": {
+    "enveda_natural_products": {
+     "molecules_with_another_shortlist": 167,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 4967
+    },
+    "timsbench_plant_standards": {
+     "molecules_with_another_shortlist": 17,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 525
+    },
+    "public_natural_products": {
+     "molecules_with_another_shortlist": 3285,
+     "answer_enters": 31,
+     "answer_leaves": 7,
+     "rows_changed": 78091
+    }
+   }
+  },
+  "iv_all_free_mix": {
+   "weights": {
+    "a": 2.0642,
+    "lambda": 0.0941,
+    "b": 9.8772,
+    "c": 8.2445,
+    "f": 2.7991,
+    "l": 0.4777,
+    "an": 2.7983
+   },
+   "per_fold": {
+    "-1": [
+     2.064233925958095,
+     0.09408502484198464,
+     9.877242029355902,
+     8.244460589313029,
+     2.79910186819466,
+     0.477680576256814,
+     2.798262200430689
+    ],
+    "0": [
+     2.4177016305219965,
+     0.09906359701662892,
+     10.315464065734986,
+     8.14133694984303,
+     2.6426844068672017,
+     0.26995590797348057,
+     2.70595065911819
+    ],
+    "1": [
+     2.176888511963772,
+     0.08914011151444791,
+     9.701910767209643,
+     7.597461380835611,
+     2.5619914217875506,
+     0.5112475911198815,
+     2.5256606917771407
+    ],
+    "2": [
+     0.9840538360014511,
+     0.09617121719297274,
+     10.125221007162345,
+     8.262452736237773,
+     3.1598977128830255,
+     0.527671815165097,
+     2.9205029149352395
+    ],
+    "3": [
+     2.076105212634841,
+     0.08486856820747314,
+     9.037821241931889,
+     9.361926492355824,
+     2.5992415018775423,
+     0.5827674316837401,
+     2.718118772651973
+    ],
+    "4": [
+     2.1662935105201364,
+     0.10323173401251584,
+     10.333793146386201,
+     7.933983060638545,
+     3.1917599481907644,
+     0.47069382288371225,
+     3.107703406126916
+    ]
+   },
+   "spread_between_folds": {
+    "a": [
+     0.9841,
+     2.4177
+    ],
+    "lambda": [
+     0.0849,
+     0.1032
+    ],
+    "b": [
+     9.0378,
+     10.3338
+    ],
+    "c": [
+     7.5975,
+     9.3619
+    ],
+    "f": [
+     2.562,
+     3.1918
+    ],
+    "l": [
+     0.27,
+     0.5828
+    ],
+    "an": [
+     2.5257,
+     3.1077
+    ]
+   },
+   "molecules_fitted": 978,
+   "oof": {
+    "enveda_natural_products / all": {
+     "molecules": 168,
+     "default": 0.8304,
+     "fit": 0.8594,
+     "difference": [
+      0.029,
+      0.0111,
+      0.051
+     ],
+     "up": 14,
+     "down": 2
+    },
+    "enveda_natural_products / all / no reference": {
+     "molecules": 168,
+     "default": 0.6696,
+     "fit": 0.7337,
+     "difference": [
+      0.0642,
+      0.0403,
+      0.0909
+     ],
+     "up": 34,
+     "down": 2
+    },
+    "timsbench_plant_standards / all": {
+     "molecules": 17,
+     "default": 0.8824,
+     "fit": 0.9118,
+     "difference": [
+      0.0294,
+      0.0,
+      0.0882
+     ],
+     "up": 1,
+     "down": 0
+    },
+    "public_natural_products / never seen": {
+     "molecules": 844,
+     "default": 0.6631,
+     "fit": 0.6981,
+     "difference": [
+      0.0349,
+      0.0247,
+      0.0454
+     ],
+     "up": 142,
+     "down": 35
+    },
+    "pooled": {
+     "molecules": 1029,
+     "default": 0.6941,
+     "fit": 0.7279,
+     "difference": [
+      0.0339,
+      0.0242,
+      0.0435
+     ]
+    }
+   },
+   "shortlist_changes": {
+    "enveda_natural_products": {
+     "molecules_with_another_shortlist": 167,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 4925
+    },
+    "timsbench_plant_standards": {
+     "molecules_with_another_shortlist": 17,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 522
+    },
+    "public_natural_products": {
+     "molecules_with_another_shortlist": 3284,
+     "answer_enters": 27,
+     "answer_leaves": 4,
+     "rows_changed": 75734
+    }
+   }
+  },
+  "i_glacier_unseen": {
+   "weights": {
+    "a": 3.2941,
+    "lambda": 0.1994,
+    "b": 10.9038,
+    "c": 4.1972,
+    "f": 3.4156,
+    "l": 0.2571,
+    "an": 2.3496
+   },
+   "per_fold": {
+    "-1": [
+     3.294124206270232,
+     0.19939157914269917,
+     10.903844692898234,
+     4.197226002129639,
+     3.4156002981975395,
+     0.25712321336360533,
+     2.349586052753127
+    ],
+    "0": [
+     3.6976168121857254,
+     0.2064531887685478,
+     10.517419278169497,
+     5.10443765723247,
+     3.147321733928205,
+     0.23893790561722486,
+     2.3517063588887313
+    ],
+    "1": [
+     3.7735723436857875,
+     0.1865994732941085,
+     10.771059125586211,
+     5.294549617373099,
+     3.004030527735315,
+     0.031220172432481402,
+     2.0696963282510197
+    ],
+    "2": [
+     1.451022433838621,
+     0.1983178255183481,
+     11.401485253162143,
+     4.265692420925857,
+     3.986004687743176,
+     0.26168278126501915,
+     2.5837150495360297
+    ],
+    "3": [
+     3.5888543528831893,
+     0.2206850801708461,
+     10.44073973879155,
+     2.658830883121897,
+     3.382890346227601,
+     0.33888016247935165,
+     2.2115011755199023
+    ],
+    "4": [
+     3.1491847520607186,
+     0.18703619238509336,
+     11.61221634912595,
+     3.721801055071726,
+     3.643054110122698,
+     0.4471174973946135,
+     2.580175975600425
+    ]
+   },
+   "spread_between_folds": {
+    "a": [
+     1.451,
+     3.7736
+    ],
+    "lambda": [
+     0.1866,
+     0.2207
+    ],
+    "b": [
+     10.4407,
+     11.6122
+    ],
+    "c": [
+     2.6588,
+     5.2945
+    ],
+    "f": [
+     3.004,
+     3.986
+    ],
+    "l": [
+     0.0312,
+     0.4471
+    ],
+    "an": [
+     2.0697,
+     2.5837
+    ]
+   },
+   "molecules_fitted": 175,
+   "oof": {
+    "enveda_natural_products / all": {
+     "molecules": 168,
+     "default": 0.8304,
+     "fit": 0.8731,
+     "difference": [
+      0.0427,
+      0.0215,
+      0.0689
+     ],
+     "up": 16,
+     "down": 1
+    },
+    "enveda_natural_products / all / no reference": {
+     "molecules": 168,
+     "default": 0.6696,
+     "fit": 0.7531,
+     "difference": [
+      0.0835,
+      0.0519,
+      0.1156
+     ],
+     "up": 37,
+     "down": 2
+    },
+    "timsbench_plant_standards / all": {
+     "molecules": 17,
+     "default": 0.8824,
+     "fit": 0.9706,
+     "difference": [
+      0.0882,
+      0.0,
+      0.1765
+     ],
+     "up": 3,
+     "down": 0
+    },
+    "public_natural_products / never seen": {
+     "molecules": 844,
+     "default": 0.6631,
+     "fit": 0.7085,
+     "difference": [
+      0.0453,
+      0.0318,
+      0.0585
+     ],
+     "up": 163,
+     "down": 53
+    },
+    "pooled": {
+     "molecules": 1029,
+     "default": 0.6941,
+     "fit": 0.7397,
+     "difference": [
+      0.0456,
+      0.0343,
+      0.0576
+     ]
+    }
+   },
+   "shortlist_changes": {
+    "enveda_natural_products": {
+     "molecules_with_another_shortlist": 167,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 4801
+    },
+    "timsbench_plant_standards": {
+     "molecules_with_another_shortlist": 17,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 494
+    },
+    "public_natural_products": {
+     "molecules_with_another_shortlist": 3286,
+     "answer_enters": 28,
+     "answer_leaves": 6,
+     "rows_changed": 77301
+    }
+   }
+  },
+  "v_mrr_search": {
+   "weights": {
+    "a": 1.5665,
+    "lambda": 0.286,
+    "b": 14.7709,
+    "c": 2.66,
+    "f": 2.2659,
+    "l": 0.0,
+    "an": 2.2037
+   },
+   "per_fold": {
+    "-1": [
+     1.566525,
+     0.28600000000000003,
+     14.7709345,
+     2.66,
+     2.2659,
+     0.0,
+     2.2037
+    ],
+    "0": [
+     0.5874468749999999,
+     0.28600000000000003,
+     10.33965415,
+     6.662625,
+     4.018196,
+     0.1639,
+     1.652775
+    ],
+    "1": [
+     1.566525,
+     0.28600000000000003,
+     14.7709345,
+     2.66,
+     2.2659,
+     0.3278,
+     2.930921
+    ],
+    "2": [
+     2.777971,
+     0.28600000000000003,
+     14.7709345,
+     1.5,
+     2.2659,
+     0.0,
+     2.930921
+    ],
+    "3": [
+     1.566525,
+     0.28600000000000003,
+     16.986574674999996,
+     0.75,
+     4.018196,
+     0.1639,
+     2.2037
+    ],
+    "4": [
+     1.566525,
+     0.28600000000000003,
+     12.555294324999998,
+     3.0,
+     2.004075255,
+     0.1639,
+     2.2037
+    ]
+   },
+   "spread_between_folds": {
+    "a": [
+     0.5874,
+     2.778
+    ],
+    "lambda": [
+     0.286,
+     0.286
+    ],
+    "b": [
+     10.3397,
+     16.9866
+    ],
+    "c": [
+     0.75,
+     6.6626
+    ],
+    "f": [
+     2.0041,
+     4.0182
+    ],
+    "l": [
+     0.0,
+     0.3278
+    ],
+    "an": [
+     1.6528,
+     2.9309
+    ]
+   },
+   "molecules_fitted": null,
+   "oof": {
+    "enveda_natural_products / all": {
+     "molecules": 168,
+     "default": 0.8304,
+     "fit": 0.8876,
+     "difference": [
+      0.0571,
+      0.0302,
+      0.0892
+     ],
+     "up": 17,
+     "down": 1
+    },
+    "enveda_natural_products / all / no reference": {
+     "molecules": 168,
+     "default": 0.6696,
+     "fit": 0.7627,
+     "difference": [
+      0.0931,
+      0.0572,
+      0.1315
+     ],
+     "up": 38,
+     "down": 4
+    },
+    "timsbench_plant_standards / all": {
+     "molecules": 17,
+     "default": 0.8824,
+     "fit": 0.9706,
+     "difference": [
+      0.0882,
+      0.0,
+      0.1765
+     ],
+     "up": 3,
+     "down": 0
+    },
+    "public_natural_products / never seen": {
+     "molecules": 844,
+     "default": 0.6631,
+     "fit": 0.7056,
+     "difference": [
+      0.0425,
+      0.0285,
+      0.0558
+     ],
+     "up": 160,
+     "down": 63
+    },
+    "pooled": {
+     "molecules": 1029,
+     "default": 0.6941,
+     "fit": 0.7397,
+     "difference": [
+      0.0456,
+      0.0331,
+      0.0582
+     ]
+    }
+   },
+   "shortlist_changes": {
+    "enveda_natural_products": {
+     "molecules_with_another_shortlist": 167,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 2899
+    },
+    "timsbench_plant_standards": {
+     "molecules_with_another_shortlist": 17,
+     "answer_enters": 0,
+     "answer_leaves": 0,
+     "rows_changed": 365
+    },
+    "public_natural_products": {
+     "molecules_with_another_shortlist": 3248,
+     "answer_enters": 27,
+     "answer_leaves": 5,
+     "rows_changed": 50121
+    }
+   }
+  }
+ },
+ "l2": 0.0001,
+ "mix": {
+  "0": 0.58,
+  "1-9": 0.26,
+  "10-99": 0.07,
+  "100+": 0.1
+ },
+ "diagnose": {
+  "fits": {
+   "i_all_free": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       -0.0243,
+       -0.0482,
+       -0.0011
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.026,
+       0.0061,
+       0.046
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0598,
+       0.0354,
+       0.0867
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0795,
+       0.0591,
+       0.1019
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0047
+   },
+   "ii_a_lambda_b_held": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       0.0002,
+       -0.0091,
+       0.0118
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0035,
+       -0.0102,
+       0.0163
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       -0.0021,
+       -0.0122,
+       0.0081
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.005,
+       -0.003,
+       0.014
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0014
+   },
+   "iii_within_formula_and_class": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       -0.0238,
+       -0.0474,
+       -0.0019
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.03,
+       0.01,
+       0.0495
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0594,
+       0.0353,
+       0.0846
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0793,
+       0.0581,
+       0.1008
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.006
+   },
+   "iv_all_free_mix": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       0.0146,
+       0.0043,
+       0.0275
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0171,
+       -0.0003,
+       0.0357
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.038,
+       0.0166,
+       0.0615
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0507,
+       0.036,
+       0.067
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0204
+   },
+   "i_glacier_unseen": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       -0.0115,
+       -0.0365,
+       0.0131
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0239,
+       0.0041,
+       0.0422
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0497,
+       0.0249,
+       0.0764
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0768,
+       0.0576,
+       0.0996
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0106
+   },
+   "v_mrr_search": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       -0.0228,
+       -0.0501,
+       0.0028
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0237,
+       0.001,
+       0.0459
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.046,
+       0.0206,
+       0.0734
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.082,
+       0.0606,
+       0.1042
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0043
+   }
+  },
+  "parts": {
+   "lambda only": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       -0.02,
+       -0.0369,
+       -0.0064
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0131,
+       0.0,
+       0.0252
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0527,
+       0.0336,
+       0.0749
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0591,
+       0.0427,
+       0.0771
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0014
+   },
+   "b only": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       0.0064,
+       0.0003,
+       0.0131
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       -0.0015,
+       -0.0152,
+       0.0114
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0216,
+       0.0065,
+       0.0382
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0009,
+       -0.0081,
+       0.0103
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0049
+   },
+   "a, lambda, b": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       -0.0214,
+       -0.0415,
+       -0.0048
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0217,
+       0.0043,
+       0.0393
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0634,
+       0.0414,
+       0.0888
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0676,
+       0.0487,
+       0.0873
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0044
+   },
+   "c, f, l, an": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       0.0035,
+       -0.0033,
+       0.0148
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0011,
+       -0.0122,
+       0.0144
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       -0.0052,
+       -0.0135,
+       0.002
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0015,
+       -0.005,
+       0.0088
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0021
+   },
+   "every weight but lambda": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       0.0072,
+       0.003,
+       0.0123
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0133,
+       0.0032,
+       0.0242
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0198,
+       0.0061,
+       0.0359
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.009,
+       0.0004,
+       0.0187
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0099
+   },
+   "b and c": {
+    "by_pubmed_stratum": {
+     "0": {
+      "molecules": 104,
+      "difference": [
+       0.008,
+       0.0031,
+       0.0139
+      ]
+     },
+     "1-9": {
+      "molecules": 324,
+      "difference": [
+       0.0082,
+       -0.005,
+       0.0224
+      ]
+     },
+     "10-99": {
+      "molecules": 212,
+      "difference": [
+       0.0153,
+       0.0002,
+       0.0319
+      ]
+     },
+     "100+": {
+      "molecules": 389,
+      "difference": [
+       0.0109,
+       0.0019,
+       0.0208
+      ]
+     }
+    },
+    "reweighted_to_the_mix": 0.0089
+   }
+  }
+ },
+ "temperature": {
+  "iii_within_formula_and_class": {
+   "choice": "iii_within_formula_and_class",
+   "temperature": {
+    "-1": {
+     "t": 0.9796,
+     "molecules": 395
+    },
+    "0": {
+     "t": 0.9763,
+     "molecules": 318
+    },
+    "1": {
+     "t": 0.9837,
+     "molecules": 313
+    },
+    "2": {
+     "t": 1.0129,
+     "molecules": 317
+    },
+    "3": {
+     "t": 0.9796,
+     "molecules": 320
+    },
+    "4": {
+     "t": 0.9487,
+     "molecules": 312
+    }
+   },
+   "oof": {
+    "enveda_natural_products / all / all": {
+     "molecules": 168,
+     "without": 0.8824,
+     "with": 0.8824,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "enveda_natural_products / all / weak": {
+     "molecules": 51,
+     "without": 0.8801,
+     "with": 0.8801,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "enveda_natural_products / all / all / no reference": {
+     "molecules": 168,
+     "without": 0.7585,
+     "with": 0.7585,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "enveda_natural_products / all / weak / no reference": {
+     "molecules": 51,
+     "without": 0.8139,
+     "with": 0.8139,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "timsbench_plant_standards / all / all": {
+     "molecules": 17,
+     "without": 0.9706,
+     "with": 0.9706,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "timsbench_plant_standards / all / weak": {
+     "molecules": 2,
+     "without": 1.0,
+     "with": 1.0,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "public_natural_products / never seen / all": {
+     "molecules": 844,
+     "without": 0.711,
+     "with": 0.7121,
+     "difference": [
+      0.001,
+      -0.0,
+      0.0027
+     ]
+    },
+    "public_natural_products / never seen / weak": {
+     "molecules": 374,
+     "without": 0.6715,
+     "with": 0.6738,
+     "difference": [
+      0.0024,
+      -0.0001,
+      0.0061
+     ]
+    }
+   }
+  },
+  "iv_all_free_mix": {
+   "choice": "iv_all_free_mix",
+   "temperature": {
+    "-1": {
+     "t": 0.9161,
+     "molecules": 395
+    },
+    "0": {
+     "t": 0.9341,
+     "molecules": 318
+    },
+    "1": {
+     "t": 0.9655,
+     "molecules": 313
+    },
+    "2": {
+     "t": 0.9351,
+     "molecules": 317
+    },
+    "3": {
+     "t": 0.9042,
+     "molecules": 320
+    },
+    "4": {
+     "t": 0.8406,
+     "molecules": 312
+    }
+   },
+   "oof": {
+    "enveda_natural_products / all / all": {
+     "molecules": 168,
+     "without": 0.8594,
+     "with": 0.8597,
+     "difference": [
+      0.0003,
+      0.0,
+      0.0008
+     ]
+    },
+    "enveda_natural_products / all / weak": {
+     "molecules": 51,
+     "without": 0.8421,
+     "with": 0.8429,
+     "difference": [
+      0.0008,
+      0.0,
+      0.0025
+     ]
+    },
+    "enveda_natural_products / all / all / no reference": {
+     "molecules": 168,
+     "without": 0.7337,
+     "with": 0.7341,
+     "difference": [
+      0.0003,
+      0.0,
+      0.001
+     ]
+    },
+    "enveda_natural_products / all / weak / no reference": {
+     "molecules": 51,
+     "without": 0.7584,
+     "with": 0.7596,
+     "difference": [
+      0.0011,
+      0.0,
+      0.0031
+     ]
+    },
+    "timsbench_plant_standards / all / all": {
+     "molecules": 17,
+     "without": 0.9118,
+     "with": 0.9118,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "timsbench_plant_standards / all / weak": {
+     "molecules": 2,
+     "without": 1.0,
+     "with": 1.0,
+     "difference": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "public_natural_products / never seen / all": {
+     "molecules": 844,
+     "without": 0.6981,
+     "with": 0.6998,
+     "difference": [
+      0.0017,
+      0.0003,
+      0.0037
+     ]
+    },
+    "public_natural_products / never seen / weak": {
+     "molecules": 374,
+     "without": 0.6451,
+     "with": 0.649,
+     "difference": [
+      0.0039,
+      0.0007,
+      0.0084
+     ]
+    }
+   }
+  }
+ },
+ "external": {
+  "order_read": [
+   "iii_within_formula_and_class",
+   "iv_all_free_mix"
+  ],
+  "note": "the rule's choice (iii) was read first and counts; (iv) second, by the amendment",
+  "iii_within_formula_and_class": {
+   "choice": "iii_within_formula_and_class",
+   "weights": {
+    "a": 2.0887,
+    "lambda": 0.277,
+    "b": 10.12,
+    "c": 8.6582,
+    "f": 2.4643,
+    "l": 0.0341,
+    "an": 1.8755
+   },
+   "rows": {
+    "casmi2022_transfer / never seen, no reference left, annotated answer": {
+     "molecules": 172,
+     "default": 0.3784,
+     "chosen": 0.4133,
+     "difference": [
+      0.0349,
+      0.0086,
+      0.0635
+     ],
+     "up": 51,
+     "down": 30,
+     "library_off_difference": [
+      0.0291,
+      -0.0001,
+      0.0585
+     ],
+     "molecules_without_candidates": 1
+    },
+    "casmi2022_transfer / never seen, no reference left, PubChem-only answer": {
+     "molecules": 201,
+     "default": 0.2671,
+     "chosen": 0.2069,
+     "difference": [
+      -0.0603,
+      -0.0902,
+      -0.0322
+     ],
+     "up": 8,
+     "down": 69,
+     "library_off_difference": [
+      -0.0646,
+      -0.0936,
+      -0.0347
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2022_transfer / never seen, no reference left": {
+     "molecules": 373,
+     "default": 0.3184,
+     "chosen": 0.302,
+     "difference": [
+      -0.0164,
+      -0.0379,
+      0.0044
+     ],
+     "up": 59,
+     "down": 99,
+     "library_off_difference": [
+      -0.0214,
+      -0.043,
+      0.0003
+     ],
+     "molecules_without_candidates": 1
+    },
+    "casmi2022_transfer / whole dataset": {
+     "molecules": 468,
+     "default": 0.4132,
+     "chosen": 0.4046,
+     "difference": [
+      -0.0086,
+      -0.0252,
+      0.0086
+     ],
+     "up": 67,
+     "down": 100,
+     "library_off_difference": [
+      -0.0016,
+      -0.022,
+      0.0184
+     ],
+     "molecules_without_candidates": 1
+    },
+    "casmi2017 / never seen, no reference left, annotated answer": {
+     "molecules": 16,
+     "default": 0.3985,
+     "chosen": 0.4773,
+     "difference": [
+      0.0789,
+      0.0066,
+      0.1896
+     ],
+     "up": 4,
+     "down": 3,
+     "library_off_difference": [
+      0.082,
+      -0.0023,
+      0.2068
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2017 / never seen, no reference left, PubChem-only answer": {
+     "molecules": 4,
+     "default": 0.4028,
+     "chosen": 0.2405,
+     "difference": [
+      -0.1622,
+      -0.3914,
+      -0.0208
+     ],
+     "up": 0,
+     "down": 3,
+     "library_off_difference": [
+      -0.1622,
+      -0.3958,
+      -0.0208
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2017 / never seen, no reference left": {
+     "molecules": 20,
+     "default": 0.3993,
+     "chosen": 0.43,
+     "difference": [
+      0.0307,
+      -0.0556,
+      0.1375
+     ],
+     "up": 4,
+     "down": 6,
+     "library_off_difference": [
+      0.0332,
+      -0.0591,
+      0.1436
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2017 / whole dataset": {
+     "molecules": 164,
+     "default": 0.7082,
+     "chosen": 0.7369,
+     "difference": [
+      0.0288,
+      0.0009,
+      0.0576
+     ],
+     "up": 23,
+     "down": 13,
+     "library_off_difference": [
+      0.0749,
+      0.034,
+      0.115
+     ],
+     "molecules_without_candidates": 0
+    }
+   },
+   "shortlist_changes": {
+    "casmi2022_transfer": {
+     "molecules_with_another_shortlist": 450,
+     "answer_enters": 9,
+     "answer_leaves": 25,
+     "rows_changed": 10761
+    },
+    "casmi2017": {
+     "molecules_with_another_shortlist": 161,
+     "answer_enters": 3,
+     "answer_leaves": 1,
+     "rows_changed": 4576
+    }
+   },
+   "forecast": {
+    "board_now": 0.409,
+    "range": [
+     0.418,
+     0.429
+    ],
+    "rule": "the board has moved by 0.26 to 0.57 of the key row's gain (the protocol); board differences under 0.03 are noise"
+   }
+  },
+  "iv_all_free_mix": {
+   "choice": "iv_all_free_mix",
+   "weights": {
+    "a": 2.0642,
+    "lambda": 0.0941,
+    "b": 9.8772,
+    "c": 8.2445,
+    "f": 2.7991,
+    "l": 0.4777,
+    "an": 2.7983
+   },
+   "rows": {
+    "casmi2022_transfer / never seen, no reference left, annotated answer": {
+     "molecules": 172,
+     "default": 0.3784,
+     "chosen": 0.4214,
+     "difference": [
+      0.043,
+      0.0179,
+      0.0687
+     ],
+     "up": 56,
+     "down": 22,
+     "library_off_difference": [
+      0.0397,
+      0.0126,
+      0.0692
+     ],
+     "molecules_without_candidates": 1
+    },
+    "casmi2022_transfer / never seen, no reference left, PubChem-only answer": {
+     "molecules": 201,
+     "default": 0.2671,
+     "chosen": 0.2051,
+     "difference": [
+      -0.0621,
+      -0.0882,
+      -0.0384
+     ],
+     "up": 10,
+     "down": 63,
+     "library_off_difference": [
+      -0.0655,
+      -0.0923,
+      -0.0401
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2022_transfer / never seen, no reference left": {
+     "molecules": 373,
+     "default": 0.3184,
+     "chosen": 0.3048,
+     "difference": [
+      -0.0136,
+      -0.0315,
+      0.0058
+     ],
+     "up": 66,
+     "down": 85,
+     "library_off_difference": [
+      -0.017,
+      -0.0373,
+      0.0029
+     ],
+     "molecules_without_candidates": 1
+    },
+    "casmi2022_transfer / whole dataset": {
+     "molecules": 468,
+     "default": 0.4132,
+     "chosen": 0.407,
+     "difference": [
+      -0.0062,
+      -0.0221,
+      0.0099
+     ],
+     "up": 73,
+     "down": 86,
+     "library_off_difference": [
+      -0.0032,
+      -0.0207,
+      0.0142
+     ],
+     "molecules_without_candidates": 1
+    },
+    "casmi2017 / never seen, no reference left, annotated answer": {
+     "molecules": 16,
+     "default": 0.3985,
+     "chosen": 0.3859,
+     "difference": [
+      -0.0126,
+      -0.0914,
+      0.0395
+     ],
+     "up": 3,
+     "down": 3,
+     "library_off_difference": [
+      -0.0143,
+      -0.0929,
+      0.039
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2017 / never seen, no reference left, PubChem-only answer": {
+     "molecules": 4,
+     "default": 0.4028,
+     "chosen": 0.4067,
+     "difference": [
+      0.0039,
+      -0.3919,
+      0.4792
+     ],
+     "up": 1,
+     "down": 3,
+     "library_off_difference": [
+      0.0039,
+      -0.3958,
+      0.4792
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2017 / never seen, no reference left": {
+     "molecules": 20,
+     "default": 0.3993,
+     "chosen": 0.39,
+     "difference": [
+      -0.0093,
+      -0.1051,
+      0.0946
+     ],
+     "up": 4,
+     "down": 6,
+     "library_off_difference": [
+      -0.0107,
+      -0.1043,
+      0.0915
+     ],
+     "molecules_without_candidates": 0
+    },
+    "casmi2017 / whole dataset": {
+     "molecules": 164,
+     "default": 0.7082,
+     "chosen": 0.7231,
+     "difference": [
+      0.0149,
+      -0.0068,
+      0.037
+     ],
+     "up": 20,
+     "down": 11,
+     "library_off_difference": [
+      0.0458,
+      0.0133,
+      0.0774
+     ],
+     "molecules_without_candidates": 0
+    }
+   },
+   "shortlist_changes": {
+    "casmi2022_transfer": {
+     "molecules_with_another_shortlist": 449,
+     "answer_enters": 8,
+     "answer_leaves": 21,
+     "rows_changed": 10390
+    },
+    "casmi2017": {
+     "molecules_with_another_shortlist": 160,
+     "answer_enters": 3,
+     "answer_leaves": 0,
+     "rows_changed": 4425
+    }
+   },
+   "forecast": {
+    "board_now": 0.409,
+    "range": [
+     0.42,
+     0.434
+    ],
+    "rule": "the board has moved by 0.26 to 0.57 of the key row's gain (the protocol); board differences under 0.03 are noise"
+   }
+  }
+ },
+ "git_commit": "8ff4ac98e626f817d70bd0c9a42c15c5496e2cf2-dirty",
+ "date": "2026-11-17"
+}

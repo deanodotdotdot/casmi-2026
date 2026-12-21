@@ -1,0 +1,285 @@
+{
+ "pair": "combined3_regroup_top300_b75_poolstruct_glacier2@top300:b75 - combined3_regroup_top300_poolstruct@top300",
+ "compare": "results/rankers/stack3/compare.json",
+ "compare_git_commit": "097997a-dirty",
+ "models": {
+  "a": {
+   "label": "combined3_regroup_top300_b75_poolstruct_glacier2",
+   "model": "/Users/dean/dev/mass-spec/build/rankers/stack3/models/rerank_model_combined3_regroup_top300_b75_poolstruct_glacier2.json",
+   "md5": "5be44889a83923c3dbe775b3d0f65fa2",
+   "top": 300,
+   "table_tag": "b75"
+  },
+  "b": {
+   "label": "combined3_regroup_top300_poolstruct",
+   "model": "predict/rerank_model_combined3_regroup_top300_poolstruct.json",
+   "md5": "e6096eb05176ecee6cea62aab70e0080",
+   "top": 300
+  }
+ },
+ "rule": {
+  "board at p2B 0.2 > 0, interval above 0": {
+   "delta": -0.0014,
+   "ci95": [
+    -0.008,
+    0.0047
+   ],
+   "holds": false
+  },
+  "would-be A class2 >= -0.03": {
+   "difference": -0.0029,
+   "ci95": [
+    -0.0168,
+    0.0103
+   ],
+   "holds": true
+  },
+  "class 1 (refs >= 1) >= -0.03": {
+   "difference": 0.0144,
+   "ci95": [
+    0.0038,
+    0.0247
+   ],
+   "holds": true
+  },
+  "adopted": false
+ },
+ "readings": {
+  "class 1, refs >= 1": {
+   "n": 485,
+   "difference": 0.0144,
+   "ci95": [
+    0.0038,
+    0.0247
+   ],
+   "share_positive": 0.995,
+   "width": 0.0209
+  },
+  "class 2, would-be A": {
+   "n": 379,
+   "difference": -0.0029,
+   "ci95": [
+    -0.0168,
+    0.0103
+   ],
+   "share_positive": 0.323,
+   "width": 0.0271
+  },
+  "class 2, would-be B (plain rows)": {
+   "n": 230,
+   "difference": 0.0204,
+   "ci95": [
+    -0.0005,
+    0.041
+   ],
+   "share_positive": 0.972,
+   "width": 0.0415
+  },
+  "regrouped, counts kept": {
+   "n": 220,
+   "difference": -0.0101,
+   "ci95": [
+    -0.0315,
+    0.0106
+   ],
+   "share_positive": 0.16,
+   "width": 0.0421
+  },
+  "regrouped, counts resampled": {
+   "n": 220,
+   "difference": -0.0236,
+   "ci95": [
+    -0.046,
+    -0.0032
+   ],
+   "share_positive": 0.016,
+   "width": 0.0428
+  },
+  "tier 2 out of fold, plain rows": {
+   "class1": {
+    "n": 699,
+    "difference": -0.001,
+    "ci95": [
+     -0.0102,
+     0.0084
+    ],
+    "share_positive": 0.409
+   },
+   "class1_k1": {
+    "n": 699,
+    "difference": 0.0,
+    "ci95": [
+     -0.0111,
+     0.0113
+    ],
+    "share_positive": 0.517
+   },
+   "class1_k3": {
+    "n": 699,
+    "difference": -0.0038,
+    "ci95": [
+     -0.0158,
+     0.0072
+    ],
+    "share_positive": 0.25
+   },
+   "class1_k10": {
+    "n": 699,
+    "difference": -0.0012,
+    "ci95": [
+     -0.0113,
+     0.0095
+    ],
+    "share_positive": 0.41
+   },
+   "class2": {
+    "n": 699,
+    "difference": 0.0059,
+    "ci95": [
+     -0.0067,
+     0.0185
+    ],
+    "share_positive": 0.851
+   },
+   "even": {
+    "n": 699,
+    "difference": 0.0016,
+    "ci95": [
+     -0.0042,
+     0.0074
+    ],
+    "share_positive": 0.726
+   },
+   "50/30/20": {
+    "n": 699,
+    "difference": 0.0013,
+    "ci95": [
+     -0.0052,
+     0.0081
+    ],
+    "share_positive": 0.66
+   },
+   "20/40/40": {
+    "n": 699,
+    "difference": 0.0021,
+    "ci95": [
+     -0.0036,
+     0.008
+    ],
+    "share_positive": 0.781
+   },
+   "60/40/0": {
+    "n": 699,
+    "difference": 0.0017,
+    "ci95": [
+     -0.0064,
+     0.0105
+    ],
+    "share_positive": 0.673
+   }
+  },
+  "tier 2 out of fold, regrouped lists": {
+   "class2": {
+    "n": 682,
+    "difference": -0.0071,
+    "ci95": [
+     -0.0193,
+     0.0052
+    ],
+    "share_positive": 0.136
+   }
+  },
+  "board, mean of kept and resampled": {
+   "0": {
+    "delta": 0.0019,
+    "ci95": [
+     -0.0032,
+     0.0068
+    ]
+   },
+   "0.1": {
+    "delta": 0.0002,
+    "ci95": [
+     -0.0052,
+     0.0055
+    ]
+   },
+   "0.2": {
+    "delta": -0.0014,
+    "ci95": [
+     -0.008,
+     0.0047
+    ]
+   },
+   "0.3": {
+    "delta": -0.0031,
+    "ci95": [
+     -0.0111,
+     0.0048
+    ]
+   }
+  },
+  "board, kept": {
+   "0": {
+    "delta": 0.0019,
+    "ci95": [
+     -0.0032,
+     0.0068
+    ]
+   },
+   "0.1": {
+    "delta": 0.0009,
+    "ci95": [
+     -0.0046,
+     0.0063
+    ]
+   },
+   "0.2": {
+    "delta": -0.0001,
+    "ci95": [
+     -0.0067,
+     0.0062
+    ]
+   },
+   "0.3": {
+    "delta": -0.0011,
+    "ci95": [
+     -0.009,
+     0.0066
+    ]
+   }
+  },
+  "board, resampled": {
+   "0": {
+    "delta": 0.0019,
+    "ci95": [
+     -0.0032,
+     0.0068
+    ]
+   },
+   "0.1": {
+    "delta": -0.0004,
+    "ci95": [
+     -0.0061,
+     0.0048
+    ]
+   },
+   "0.2": {
+    "delta": -0.0028,
+    "ci95": [
+     -0.0095,
+     0.0038
+    ]
+   },
+   "0.3": {
+    "delta": -0.0052,
+    "ci95": [
+     -0.0137,
+     0.0032
+    ]
+   }
+  }
+ },
+ "git_commit": "097997a-dirty",
+ "rule_source": "results/rankers/stack3/rule.md"
+}

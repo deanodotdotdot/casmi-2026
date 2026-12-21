@@ -1,0 +1,145 @@
+{
+ "status": "dry_run",
+ "launcher_plan": {
+  "bundles": [
+   [
+    "/home/dean/mass-spec-4-045659-w16-reach-ana-ma1a/build/w16_reach_ana_ma1a/ana_packs/bench2/sample_bundle.npz",
+    "20391893177fb5111580974f5cfd36430b4206000f9cf034175fed2e309086bc"
+   ]
+  ],
+  "ckpts": [
+   [
+    "/content/w16ana/ckpt_0.pt",
+    "22a796a87f8c23cf5f2247cf5b1822d821f6c9b99525d9aba67dadf42642a628"
+   ],
+   [
+    "/content/w16ana/ckpt_1.pt",
+    "950ea2682be12c7590a5bed797c6645591a36e50df45a309b08fca5ca145cd49"
+   ]
+  ],
+  "gpus": [
+   "H100",
+   "A100",
+   "L4",
+   "T4"
+  ],
+  "alloc_rounds": 4,
+  "round_pause_s": 90.0,
+  "upload_bytes": 163374842,
+  "hard_cap_cu": 3.0,
+  "startup_buffer_cu": 0.5,
+  "ledger": "build/w16_reach_ana_ma1a/colab_dry2/colab_cu_ledger.jsonl",
+  "per_gpu": [
+   {
+    "gpu": "H100",
+    "cu_per_hr": 18.0,
+    "prior_cu": 0.0,
+    "remaining_cu": 2.5,
+    "session_s": 500,
+    "io_margin_s": 280,
+    "poll_timeout_s": 220,
+    "remote_timeout_s": 130,
+    "worst_case_cu": 1.1,
+    "usable": false,
+    "skip_reason": "remote time 220 s < 600 s under the remaining 2.5 CU"
+   },
+   {
+    "gpu": "A100",
+    "cu_per_hr": 12.0,
+    "prior_cu": 0.0,
+    "remaining_cu": 2.5,
+    "session_s": 750,
+    "io_margin_s": 280,
+    "poll_timeout_s": 470,
+    "remote_timeout_s": 380,
+    "worst_case_cu": 1.5667,
+    "usable": false,
+    "skip_reason": "remote time 470 s < 600 s under the remaining 2.5 CU"
+   },
+   {
+    "gpu": "L4",
+    "cu_per_hr": 2.73,
+    "prior_cu": 0.0,
+    "remaining_cu": 2.5,
+    "session_s": 3296,
+    "io_margin_s": 280,
+    "poll_timeout_s": 3016,
+    "remote_timeout_s": 2926,
+    "worst_case_cu": 2.2871,
+    "usable": true,
+    "skip_reason": null
+   },
+   {
+    "gpu": "T4",
+    "cu_per_hr": 1.2,
+    "prior_cu": 0.0,
+    "remaining_cu": 2.5,
+    "session_s": 7500,
+    "io_margin_s": 280,
+    "poll_timeout_s": 7200,
+    "remote_timeout_s": 7110,
+    "worst_case_cu": 2.4,
+    "usable": true,
+    "skip_reason": null
+   }
+  ],
+  "dry_runs": {
+   "L4": {
+    "timeout_seconds": 3016,
+    "max_cu_budget": 2.5,
+    "budget_check": {
+     "candidate_gpus": [
+      "L4"
+     ],
+     "timeout_seconds": 3016,
+     "timeout_hours": 0.838,
+     "max_cu_budget": 2.5,
+     "approx_cu_per_hr": {
+      "L4": 2.73
+     },
+     "worst_case_cu_by_gpu": {
+      "L4": 2.287
+     },
+     "worst_case_cu": 2.287,
+     "within_budget": true
+    },
+    "cumulative_cu_check": {
+     "prior_cu": 0.0,
+     "segment_worst_cu": 2.287,
+     "startup_buffer_cu": 0.5,
+     "projected_cumulative_cu": 2.787,
+     "hard_cap_cu": 3.0
+    },
+    "status": "ok"
+   },
+   "T4": {
+    "timeout_seconds": 7200,
+    "max_cu_budget": 2.5,
+    "budget_check": {
+     "candidate_gpus": [
+      "T4"
+     ],
+     "timeout_seconds": 7200,
+     "timeout_hours": 2.0,
+     "max_cu_budget": 2.5,
+     "approx_cu_per_hr": {
+      "T4": 1.2
+     },
+     "worst_case_cu_by_gpu": {
+      "T4": 2.4
+     },
+     "worst_case_cu": 2.4,
+     "within_budget": true
+    },
+    "cumulative_cu_check": {
+     "prior_cu": 0.0,
+     "segment_worst_cu": 2.4,
+     "startup_buffer_cu": 0.5,
+     "projected_cumulative_cu": 2.9,
+     "hard_cap_cu": 3.0
+    },
+    "status": "ok"
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "bundle-poolstruct-column-example",
+  "bundle": "champion-baseline",
+  "target": "predict_kept",
+  "stages": {
+    "predict_kept": {
+      "producer": "predict",
+      "parameters": {"column": "poolstruct_np", "higher_better": true, "top": 300},
+      "inputs": {
+        "candidates": {"stage": "candidates_kept", "output": "candidates", "contract": "candidates/v1"},
+        "features_poolstruct": {"stage": "features_poolstruct_kept", "output": "features", "contract": "features/v1"},
+        "metric_keys": {"stage": "policy", "output": "metric_keys", "contract": "metric-keys/v1"},
+        "dev_ids": {"stage": "policy", "output": "dev_ids", "contract": "molecule-ids/v1"},
+        "exclude_ids": {"stage": "policy", "output": "exclude", "contract": "molecule-ids/v1"},
+        "keep_ids": {"stage": "policy", "output": "keep_ids", "contract": "molecule-ids/v1"}
+      },
+      "outputs": {"predictions": {"path": "predictions.parquet", "contract": "candidate-order/v1"}}
+    }
+  }
+}

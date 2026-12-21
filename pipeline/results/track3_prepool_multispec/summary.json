@@ -1,0 +1,33 @@
+{
+  "schema_version": "experiment_summary/v1",
+  "id": "track3_prepool_multispec",
+  "date_utc": "2026-12-02T23:30:00Z",
+  "branch": "exp-w5-prepool-multispec",
+  "track": "Track 3",
+  "title": "PrePool-MultiSpec (Deep Research idea #17): all spectra of a molecule concatenated before ranker B's DreaMS encoder, as a zero-gated residual",
+  "verdict": "INCONCLUSIVE",
+  "hypothesis": "Concatenating the top peaks of all K spectra of a molecule (K up to 8) before the 7-layer DreaMS encoder, with per-peak adduct, polarity, energy and slot tokens and a cross-spectrum mass-shift attention bias, as a zero-gated residual over the frozen ranker (K = 1 bit-exact), lifts np_cho by the Track 3 gate (+0.020, interval above 0) without a fall on Enveda natural products or TIMS Bench plant standards.",
+  "outcome": "NOT KEPT: stopped before the GPU run (2 December 2026, by the coordinator; 0 CU; the model was never trained). The pre-set Phase 0 stop rule read the ranker's own score and did not trigger (best-single-spectrum oracle +0.0922 on np_cho, 101 np_cho molecules with exactly one polarity right). The coordinator stopped the experiment on the stack reading of the same audit: through the frozen wave_d_s4_t1a stack the label-using oracle reads np_cho +0.0117 (+64/-7; +0.0061 to +0.0178, noref), under the +0.020 Track 3 gate, and enveda_0_4 -0.0015 (+3/-1); the zero control reads 0.000. The stack keeps about 0.13 of the ranker channel's own gain on np_cho (ranker = 0.20 of the locked combiner_v2; the other channels already order most of the molecules; library promotions take part). Phase 1 (model, pack builder, trainer, Colab launcher, cube evaluation, 22 tests) stays on the branch, built and never run on a GPU.",
+  "metrics": {
+    "phase0_oracle_ranker_own_np_cho": 0.0922,
+    "phase0_oracle_ranker_own_np_0_4": 0.0892,
+    "phase0_oracle_ranker_own_enveda_0_4": 0.1028,
+    "phase0_oracle_stack_noref_np_cho": 0.0117,
+    "phase0_oracle_stack_noref_np_0_4": 0.0095,
+    "phase0_oracle_stack_noref_enveda_0_4": -0.0015,
+    "phase0_oracle_stack_noref_timsbench": 0.0,
+    "phase0_oracle_stack_nolib_np_cho": 0.0152,
+    "phase0_polarity_oracle_stack_noref_np_cho": 0.0084,
+    "phase0_stack_share_of_ranker_gain_np_cho": 0.127,
+    "phase0_np_cho_exactly_one_polarity_right": 101,
+    "phase0_control_reads": 0.0,
+    "compute_units": 0.0
+  },
+  "record_path": "pipeline/results/track3_prepool_multispec/phase0_judge_oracle_single.json",
+  "commit": "b5605b40",
+  "merged": false,
+  "graveyard_id": "prepool-multispec-ranker-02dec",
+  "profile": null,
+  "submission_id": null,
+  "notes": "Stopped by the coordinator on the stack reading; the pre-set rule did not trigger. Proposed graveyard line in the README."
+}

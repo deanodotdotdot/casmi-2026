@@ -1,0 +1,58 @@
+{
+  "a100_profile": {
+    "batch_size": 512,
+    "lr": 0.0008,
+    "max_epoch_samples": 512000,
+    "projected_cu": "5.5-7.5 CU",
+    "projected_minutes": "28-38 min"
+  },
+  "casmi_files_read": 0,
+  "checks_on_gpu_before_stop": [
+    "pipeline/model_health.py on best & last",
+    "P3 blind == 0.0 & P3 stereo == 0.0",
+    "200-row GPU-vs-CPU parity (r >= 0.9999)",
+    "Full dev04_cube (Enveda, TIMS, PubNP, GNPS) + S_sel P1 nulls + MetaSci 104"
+  ],
+  "code_tar": {
+    "bytes": 42439,
+    "path": "/home/dean/mass-spec-w28a-massformer-bidir-np/build/w28a_massformer_bidir_np/specfwd_bidir_code.tar.gz",
+    "sha256": "c72c4f96af5d6056e88dda7e0bbc239c07525a7ee1590ee22a0d4832b3b15408"
+  },
+  "cond_emb_lr_mult": 4.0,
+  "cond_mlp_lr_mult": 2.0,
+  "e180_frac": 0.22,
+  "gpus": [
+    "A100",
+    "L4"
+  ],
+  "l4_profile": {
+    "batch_size": 256,
+    "lr": 0.0006,
+    "max_epoch_samples": 384000,
+    "projected_cu": "2.5-3.3 CU",
+    "projected_minutes": "55-70 min"
+  },
+  "max_cu_budget": 12.0,
+  "pack_counts": {
+    "e180_spectra": 815528,
+    "mean_peaks_per_spectrum": 25.73,
+    "missing_ce_spectra": 113831,
+    "neg_spectra": 402243,
+    "non_e180_spectra": 585560,
+    "pos_spectra": 998845,
+    "single_ce_spectra": 931742,
+    "stepped_ce_spectra": 355515,
+    "total_peaks": 36043496,
+    "total_spectra": 1401088,
+    "train_molecules": 247532,
+    "train_non_e180_molecules": 78755,
+    "train_spectra": 1332558,
+    "unique_molecules": 260388,
+    "val_molecules": 12856,
+    "val_spectra": 68530
+  },
+  "phase0_epochs": 6,
+  "schema_version": "w28a_colab_launch_plan/v1",
+  "session": "w28a-specfwd-stage1",
+  "total_epochs": 24
+}

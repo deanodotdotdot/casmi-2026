@@ -1,0 +1,86 @@
+[23:11:47] start tables_t1: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 500 --processes 8
+[23:17:05] end tables_t1 (318 s) rc=0 watchdog=0
+[23:17:05] start tables_t2: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 500 --processes 8
+[23:25:14] end tables_t2 (489 s) rc=0 watchdog=0
+[23:25:14] start tables_t2_resample: .venv/bin/python -I benchmark/rerank_features.py --tiers 2 --top 500 --retier-all resample --processes 8
+[23:29:11] end tables_t2_resample (237 s) rc=0 watchdog=0
+[23:29:11] start tables_t1_resample: .venv/bin/python -I benchmark/rerank_features.py --tiers 1 --top 500 --t1-resample --processes 8
+[23:29:57] end tables_t1_resample (46 s) rc=0 watchdog=0
+[23:29:57] start metric_keys: .venv/bin/python -I rankers/scope.py metric-keys --top 500 --processes 8
+[23:30:42] end metric_keys (45 s) rc=0 watchdog=0
+[23:30:42] start prefix_check: .venv/bin/python -I rankers/scope.py prefix-check --top 500 --tables t1 t1_retier t2
+[23:30:47] end prefix_check (5 s) rc=0 watchdog=0
+[23:30:47] done: tables t1resample metrickeys prefix
+[23:31:26] start frag2_smoke: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --top 500 --limit 50 --processes 8
+[23:31:37] end frag2_smoke (11 s) rc=0 watchdog=0
+[23:31:37] start frag2_t1: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --top 500 --processes 8
+[23:34:58] end frag2_t1 (201 s) rc=0 watchdog=0
+[23:34:58] start frag2_t1r: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --retier --top 500 --processes 8
+[23:35:29] end frag2_t1r (31 s) rc=0 watchdog=0
+[23:35:29] start frag2_t1rs: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 1 --retier --variant resample --top 500 --processes 8
+[23:35:59] end frag2_t1rs (30 s) rc=0 watchdog=0
+[23:35:59] start frag2_t2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 500 --processes 8
+[23:40:41] end frag2_t2 (282 s) rc=0 watchdog=0
+[23:40:41] start frag2_t2r: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 500 --processes 8
+[23:44:48] end frag2_t2r (247 s) rc=0 watchdog=0
+[23:44:48] start frag2_t2_fold0: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 500 --fold 0 --processes 8
+[23:45:13] end frag2_t2_fold0 (25 s) rc=0 watchdog=0
+[23:45:13] start frag2_t2r_fold0: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 500 --fold 0 --processes 8
+[23:45:24] end frag2_t2r_fold0 (11 s) rc=0 watchdog=0
+[23:45:24] start frag2_t2_fold1: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 500 --fold 1 --processes 8
+[23:45:49] end frag2_t2_fold1 (25 s) rc=0 watchdog=0
+[23:45:49] start frag2_t2r_fold1: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 500 --fold 1 --processes 8
+[23:45:59] end frag2_t2r_fold1 (10 s) rc=0 watchdog=0
+[23:45:59] start frag2_t2_fold2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 500 --fold 2 --processes 8
+[23:46:24] end frag2_t2_fold2 (25 s) rc=0 watchdog=0
+[23:46:24] start frag2_t2r_fold2: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 500 --fold 2 --processes 8
+[23:46:35] end frag2_t2r_fold2 (11 s) rc=0 watchdog=0
+[23:46:35] start frag2_t2_fold3: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 500 --fold 3 --processes 8
+[23:47:00] end frag2_t2_fold3 (25 s) rc=0 watchdog=0
+[23:47:00] start frag2_t2r_fold3: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 500 --fold 3 --processes 8
+[23:47:10] end frag2_t2r_fold3 (10 s) rc=0 watchdog=0
+[23:47:10] start frag2_t2_fold4: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --top 500 --fold 4 --processes 8
+[23:47:30] end frag2_t2_fold4 (20 s) rc=0 watchdog=0
+[23:47:30] start frag2_t2r_fold4: .venv/bin/python -I rankers/score.py --scorer frag2 --tier 2 --retier --variant resample --top 500 --fold 4 --processes 8
+[23:47:41] end frag2_t2r_fold4 (11 s) rc=0 watchdog=0
+[23:47:41] start folds_check: .venv/bin/python -I rankers/folds.py check --top 500 --out results/rankers/scope500/fold_tables_check_top500.json
+[23:47:51] end folds_check (10 s) rc=0 watchdog=0
+[23:47:51] start analogue_t1: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --top 500 --processes 8
+[23:52:59] end analogue_t1 (308 s) rc=0 watchdog=0
+[23:52:59] start analogue_t1r: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --retier --top 500 --processes 8
+[23:53:24] end analogue_t1r (25 s) rc=0 watchdog=0
+[23:53:24] start analogue_t1rs: .venv/bin/python -I rankers/score.py --scorer analogue --tier 1 --retier --variant resample --top 500 --processes 8
+[23:53:49] end analogue_t1rs (25 s) rc=0 watchdog=0
+[23:53:49] start analogue_t2: .venv/bin/python -I rankers/score.py --scorer analogue --tier 2 --top 500 --processes 8
+[00:02:19] end analogue_t2 (510 s) rc=0 watchdog=0
+[00:02:19] start analogue_t2r: .venv/bin/python -I rankers/score.py --scorer analogue --tier 2 --retier --variant resample --top 500 --processes 8
+[00:05:05] end analogue_t2r (166 s) rc=0 watchdog=0
+[00:05:05] start glacier_t1r: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --retier --top 500 --glacier-top 100 --processes 4
+[00:05:20] end glacier_t1r (15 s) rc=0 watchdog=0
+[00:05:20] start glacier_t1rs: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --retier --variant resample --top 500 --glacier-top 100 --processes 4
+[00:05:36] end glacier_t1rs (16 s) rc=0 watchdog=0
+[00:05:36] start glacier_t2r: .venv/bin/python -I rankers/score.py --scorer glacier --tier 2 --retier --variant resample --molecules build/rankers/regroup/dev_glacier_clean.txt --top 500 --glacier-top 100 --processes 4
+[00:05:56] end glacier_t2r (20 s) rc=0 watchdog=0
+[00:05:56] start glacier_t2: .venv/bin/python -I rankers/score.py --scorer glacier --tier 2 --molecules build/rankers/regroup/dev_glacier_clean.txt --top 500 --glacier-top 100 --processes 4
+[00:06:21] end glacier_t2 (25 s) rc=0 watchdog=0
+[00:06:21] start glacier_t1: .venv/bin/python -I rankers/score.py --scorer glacier --tier 1 --top 500 --glacier-top 100 --processes 4
+[00:07:22] end glacier_t1 (61 s) rc=0 watchdog=0
+[00:07:22] start poolstruct_t1: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --top 500 --processes 8
+[00:09:53] end poolstruct_t1 (151 s) rc=0 watchdog=0
+[00:09:53] start poolstruct_t1r: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --retier --top 500 --processes 8
+[00:10:19] end poolstruct_t1r (26 s) rc=0 watchdog=0
+[00:10:19] start poolstruct_t1rs: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 1 --retier --variant resample --top 500 --processes 8
+[00:10:44] end poolstruct_t1rs (25 s) rc=0 watchdog=0
+[00:10:44] start poolstruct_t2: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 2 --top 500 --processes 8
+[00:13:56] end poolstruct_t2 (192 s) rc=0 watchdog=0
+[00:13:56] start poolstruct_t2r: .venv/bin/python -I rankers/score.py --scorer poolstruct --tier 2 --retier --variant resample --top 500 --processes 8
+[00:16:47] end poolstruct_t2r (171 s) rc=0 watchdog=0
+[00:16:47] done: frag2 frag2folds foldscheck analogue glacier poolstruct
+[00:17:18] start stack_B: .venv/bin/python -I rankers/stack.py --scorers frag2 glacier analogue poolstruct --keep-ids build/rankers/regroup/dev_glacier_clean.txt --top 500 --max-rounds 800 --threads 12 --retier-train resample --retier-weight-share 0.20 --label combined3_regroup_top500_poolstruct --export --save-oof
+[00:28:44] end stack_B (686 s) rc=0 watchdog=0
+[00:28:44] start compare: .venv/bin/python -I rankers/scope.py compare --pair combined3_regroup_top500_poolstruct 500 combined3_regroup_top300_poolstruct 300 --pair combined3_regroup_top500_poolstruct 500 combined3_regroup_top300 300 --oof combined3_regroup_top500_poolstruct=build/rankers/scope/oof_combined3_regroup_top500_poolstruct.parquet --oof combined3_regroup_top300_poolstruct=build/rankers/scope/oof_combined3_regroup_top300_poolstruct.parquet --oof combined3_regroup_top300=build/rankers/scope/oof_combined3_regroup_top300.parquet --name compare_top500 --out-dir results/rankers/scope500
+[00:33:42] end compare (298 s) rc=1 watchdog=0
+[00:33:42] STOP: compare failed (rc=1, watchdog=0)
+[00:34:07] start compare: .venv/bin/python -I rankers/scope.py compare --pair combined3_regroup_top500_poolstruct 500 combined3_regroup_top300_poolstruct 300 --pair combined3_regroup_top500_poolstruct 500 combined3_regroup_top300 300 --oof combined3_regroup_top500_poolstruct=build/rankers/scope/oof_combined3_regroup_top500_poolstruct.parquet --oof combined3_regroup_top300_poolstruct=build/rankers/poolprior/oof_combined3_regroup_top300_poolstruct.parquet --oof combined3_regroup_top300=build/rankers/scope/oof_combined3_regroup_top300.parquet --name compare_top500 --out-dir results/rankers/scope500
+[00:40:05] end compare (358 s) rc=0 watchdog=0
+[00:40:05] done: compare

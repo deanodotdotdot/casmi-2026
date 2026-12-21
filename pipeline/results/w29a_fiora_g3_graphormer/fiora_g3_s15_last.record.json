@@ -1,0 +1,131 @@
+{
+  "checkpoint": "fiora_g3_s15_last.pt",
+  "conditioning_norms": {
+    "adduct_emb": {
+      "[M+CH2O2-H]-": 7.941816329956055,
+      "[M+Cl]-": 8.969423294067383,
+      "[M+H]+": 6.2652974128723145,
+      "[M+K]+": 8.971688270568848,
+      "[M+NH4]+": 8.833810806274414,
+      "[M+Na]+": 9.628786087036133,
+      "[M-2H2O+H]+": 10.533548355102539,
+      "[M-H2O+H]+": 9.293971061706543,
+      "[M-H2O-H]-": 9.416261672973633,
+      "[M-H]-": 6.839919567108154,
+      "unknown": 7.69283390045166
+    },
+    "ce_kind_emb": {
+      "missing": 4.415677070617676,
+      "single": 3.820188045501709,
+      "stepped": 5.1730055809021
+    },
+    "instrument_emb": {
+      "Orbitrap": 5.218360424041748,
+      "QTOF": 6.988725662231445,
+      "other": 9.687263488769531,
+      "timsTOF": 6.708134651184082,
+      "unknown": 5.624788761138916
+    },
+    "polarity_emb": {
+      "negative": 4.3907470703125,
+      "positive": 5.959805488586426,
+      "unknown": 4.820756912231445
+    }
+  },
+  "epoch": 8,
+  "expected_modules": [
+    "node_enc",
+    "edge_enc",
+    "cond_enc.adduct_emb",
+    "cond_enc.instrument_emb",
+    "cond_enc.ce_kind_emb",
+    "cond_enc.polarity_emb",
+    "cond_enc.ce_cont_mlp",
+    "cond_enc.proj",
+    "virtual_node",
+    "vnode_cond_proj",
+    "spd_bias",
+    "gt_layers",
+    "frag_pool_gate",
+    "loss_attn_emb",
+    "loss_attn_k",
+    "frag_type_emb",
+    "loss_id_emb",
+    "frag_proj",
+    "prec_proj",
+    "frag_transformer",
+    "peak_head",
+    "prec_head"
+  ],
+  "expected_scalars": [],
+  "global_step": 16000,
+  "init_checkpoint": "fiora_g3_ep16_best.pt",
+  "metasci_zs_diagnostic": {
+    "cos_sqrt_frag": 0.68537,
+    "cos_sqrt_full": 0.69919,
+    "ent_frag": 0.65314,
+    "ent_full": 0.66449,
+    "hybrid_frag": 0.66926,
+    "loss": 0.32886,
+    "n": 154
+  },
+  "model_health_failures": [
+    "rel_l2[cond_enc.polarity_emb]=0.008829 < 0.01: module did not adapt (no-op run)",
+    "rel_l2[frag_type_emb]=0.009516 < 0.01: module did not adapt (no-op run)"
+  ],
+  "model_health_pass": false,
+  "n_params": 27605392,
+  "rel_l2": {
+    "cond_enc.adduct_emb": 0.015535936010953492,
+    "cond_enc.ce_cont_mlp": 0.052536811297458755,
+    "cond_enc.ce_kind_emb": 0.01269444305418228,
+    "cond_enc.instrument_emb": 0.01915155311818044,
+    "cond_enc.polarity_emb": 0.008828792486226113,
+    "cond_enc.proj": 0.11931003362792265,
+    "edge_enc": 0.014971641073093244,
+    "frag_pool_gate": 0.06039649137857315,
+    "frag_proj": 0.11244665373628658,
+    "frag_transformer": 0.14272878154639645,
+    "frag_type_emb": 0.009515831467789108,
+    "gt_layers": 0.1243494097571503,
+    "loss_attn_emb": 0.1524552272235613,
+    "loss_attn_k": 0.13798979736799138,
+    "loss_id_emb": 0.05284093068570096,
+    "node_enc": 0.01690763188090542,
+    "peak_head": 0.08233661203671996,
+    "prec_head": 0.09312756899399652,
+    "prec_proj": 0.12246886349444214,
+    "spd_bias": 0.023447551040395826,
+    "virtual_node": 0.06294287937759166,
+    "vnode_cond_proj": 0.07397567023579646
+  },
+  "scalars": {},
+  "schema_version": "fiora_g3/v1",
+  "stage": "stage15",
+  "train_metrics": {
+    "cos_sqrt_frag": 0.74617,
+    "e180_frac": 0.22,
+    "ent_frag": 0.72681,
+    "loss": 0.28985,
+    "n_samples": 256000,
+    "stage2_mix": null
+  },
+  "val_all_metrics": {
+    "cos_sqrt_frag": 0.74839,
+    "cos_sqrt_full": 0.76393,
+    "ent_frag": 0.7265,
+    "ent_full": 0.74219,
+    "hybrid_frag": 0.73745,
+    "loss": 0.26119,
+    "n": 20000
+  },
+  "val_metrics": {
+    "cos_sqrt_frag": 0.66276,
+    "cos_sqrt_full": 0.69791,
+    "ent_frag": 0.63909,
+    "ent_full": 0.67471,
+    "hybrid_frag": 0.65092,
+    "loss": 0.34412,
+    "n": 20000
+  }
+}
